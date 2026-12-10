@@ -73,6 +73,15 @@ describe.each(["dark", "light"] as const)("%s theme", (theme) => {
     expect(contrastRatio(t["accent-fg"], t["accent-tint"])).toBeGreaterThanOrEqual(4.5);
   });
 
+  test("button label stays readable on hover", () => {
+    expect(contrastRatio(t["on-accent"], t["accent-hover"])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test.each(["surface", "raised"])("text stays readable on %s", (ground) => {
+    expect(contrastRatio(t.fg, t[ground])).toBeGreaterThanOrEqual(7);
+    expect(contrastRatio(t.muted, t[ground])).toBeGreaterThanOrEqual(4.5);
+  });
+
   test("logo layers separate", () => {
     expect(contrastRatio(t["logo-front"], t["logo-back"])).toBeGreaterThanOrEqual(3);
   });
