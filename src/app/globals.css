@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+/* Brand scales. Default Tailwind colors are removed so every color comes from here. */
+@theme {
+  --color-*: initial;
+  --color-white: oklch(1 0 0);
+  --color-black: oklch(0 0 0);
+
+  --color-acid-50: oklch(0.971 0.022 125);
+  --color-acid-100: oklch(0.936 0.084 125);
+  --color-acid-200: oklch(0.9 0.224 125);
+  --color-acid-300: oklch(0.815 0.183 125);
+  --color-acid-400: oklch(0.742 0.185 125);
+  --color-acid-500: oklch(0.668 0.166 125);
+  --color-acid-600: oklch(0.59 0.147 125);
+  --color-acid-700: oklch(0.515 0.128 125);
+  --color-acid-800: oklch(0.44 0.104 125);
+  --color-acid-900: oklch(0.37 0.078 125);
+  --color-acid-950: oklch(0.27 0.051 125);
+
+  --color-neutral-50: oklch(0.985 0.004 125);
+  --color-neutral-100: oklch(0.962 0.006 125);
+  --color-neutral-200: oklch(0.915 0.007 125);
+  --color-neutral-300: oklch(0.855 0.008 125);
+  --color-neutral-400: oklch(0.72 0.009 125);
+  --color-neutral-500: oklch(0.585 0.009 125);
+  --color-neutral-600: oklch(0.47 0.009 125);
+  --color-neutral-700: oklch(0.375 0.008 125);
+  --color-neutral-800: oklch(0.285 0.007 125);
+  --color-neutral-900: oklch(0.215 0.006 125);
+  --color-neutral-950: oklch(0.165 0.005 125);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Roles. Dark is the default, with or without the attribute. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--color-neutral-950);
+  --surface: var(--color-neutral-900);
+  --raised: var(--color-neutral-800);
+  --border: oklch(1 0 0 / 0.09);
+  --fg: var(--color-neutral-100);
+  --muted: var(--color-neutral-400);
+  --subtle: var(--color-neutral-500);
+  --accent: var(--color-acid-200);
+  --accent-hover: oklch(0.85 0.214 125);
+  --on-accent: var(--color-neutral-950);
+  --accent-fg: var(--color-acid-200);
+  --accent-tint: oklch(0.235 0.036 125);
+  --focus: oklch(1 0 0 / 0.55);
+  --logo-front: oklch(0.55 0.006 125);
+  --logo-back: var(--color-acid-200);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--color-neutral-100);
+  --surface: var(--color-neutral-50);
+  --raised: oklch(1 0 0);
+  --border: oklch(0 0 0 / 0.08);
+  --fg: var(--color-neutral-950);
+  --muted: var(--color-neutral-600);
+  --subtle: var(--color-neutral-500);
+  --accent: oklch(0.71 0.177 125);
+  --accent-hover: oklch(0.77 0.177 125);
+  --on-accent: var(--color-neutral-950);
+  --accent-fg: oklch(0.505 0.127 125);
+  --accent-tint: oklch(0.945 0.045 125);
+  --focus: oklch(0 0 0 / 0.5);
+  --logo-front: var(--color-neutral-950);
+  --logo-back: oklch(0.71 0.177 125);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-tint: var(--accent-tint);
+  --color-focus: var(--focus);
+  --color-logo-front: var(--logo-front);
+  --color-logo-back: var(--logo-back);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Set briefly while the theme changes so colors swap at once instead of rippling. */
+[data-theme-switching] * {
+  transition: none !important;
 }
