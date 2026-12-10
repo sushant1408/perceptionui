@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
-import { contrastRatio, parseOklch, type Oklch } from "@/brand/contrast";
+import { contrastOver, contrastRatio, parseOklch, type Oklch } from "@/brand/contrast";
 
 const css = readFileSync("src/app/globals.css", "utf8");
 
@@ -45,6 +45,16 @@ function roles(theme: "dark" | "light"): Record<string, Oklch> {
       .map(([name, raw]) => [name, parseOklch(value(raw))]),
   );
 }
+
+test("contrastOver blends the overlay onto the ground before measuring", () => {
+  const ink = parseOklch("oklch(0.2 0 0)");
+  const white = parseOklch("oklch(1 0 0)");
+  const black = parseOklch("oklch(0 0 0)");
+  expect(contrastOver(ink, black, 0, white)).toBeCloseTo(contrastRatio(ink, white), 5);
+  expect(contrastOver(ink, black, 1, white)).toBeCloseTo(contrastRatio(ink, black), 5);
+  // Half black over white is sRGB 0.5 gray, relative luminance ~0.214.
+  expect(contrastOver(white, black, 0.5, white)).toBeCloseTo(1.05 / (0.2140 + 0.05), 2);
+});
 
 test("contrastRatio matches known pairs", () => {
   expect(contrastRatio(parseOklch("oklch(1 0 0)"), parseOklch("oklch(0 0 0)"))).toBeCloseTo(21, 0);
@@ -102,6 +112,22 @@ describe.each(["dark", "light"] as const)("%s theme", (theme) => {
     expect(contrastRatio(t.brand, t.background)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(t.brand, t["brand-tint"])).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(t.destructive, t.background)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test("hover and selected surfaces stand out from what they sit on", () => {
+    // Fumadocs paints the keyboard-selected search result and menu hovers with accent
+    // inside popovers, so accent must differ visibly from every surface it lands on.
+    for (const fill of ["accent", "secondary"]) {
+      for (const ground of ["background", "card", "popover"]) {
+        expect(contrastRatio(t[fill], t[ground]), `${fill} on ${ground}`).toBeGreaterThanOrEqual(1.15);
+      }
+    }
+  });
+
+  test("brand text passes AA on muted and on the active docs sidebar row", () => {
+    expect(contrastRatio(t.brand, t.muted)).toBeGreaterThanOrEqual(4.5);
+    // The current page's link: brand text on brand at 10% over the sidebar.
+    expect(contrastOver(t.brand, t.brand, 0.1, t.sidebar)).toBeGreaterThanOrEqual(4.5);
   });
 
   test("logo layers separate", () => {

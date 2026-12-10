@@ -45,3 +45,14 @@ test("with reduced motion, Fumadocs' drawer, dialogs and popovers fade instead o
   }
   expect(block).toMatch(/--animate-fd-roll-in:\s*fd-fade-in 150ms ease-out;/);
 });
+
+test("with reduced motion, the docs layout transitions only fade and recolor, never move", () => {
+  const media = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+  const rule = media.match(/#nd-docs-layout,\s*#nd-docs-layout \*\s*\{([^}]*)\}/)?.[1] ?? "";
+  const props = rule.match(/transition-property:\s*([^;!]+)/)?.[1].split(",").map((p) => p.trim()) ?? [];
+  expect(rule).toMatch(/!important/);
+  expect(props).toEqual(expect.arrayContaining(["opacity", "color", "background-color"]));
+  for (const moving of ["transform", "translate", "scale", "height", "width", "--fd-sidebar-col", "inset-block", "clip-path"]) {
+    expect(props).not.toContain(moving);
+  }
+});
