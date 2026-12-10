@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "perceptionui",
+  "homepage": "https://perceptionui.dev",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "The cn helper: joins class names and resolves conflicting Tailwind classes.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [{ "path": "src/registry/lib/utils.ts", "type": "registry:lib" }]
+    }
+  ]
+}

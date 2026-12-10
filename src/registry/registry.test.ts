@@ -1,0 +1,38 @@
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { registryItemSchema, registrySchema } from "shadcn/schema";
+import { expect, test } from "vitest";
+import { cn } from "./lib/utils";
+
+const registry = () => registrySchema.parse(JSON.parse(readFileSync("registry.json", "utf8")));
+
+test("registry.json is a valid shadcn registry", () => {
+  expect(registry).not.toThrow();
+  expect(registry().name).toBe("perceptionui");
+  expect(registry().homepage).toBe("https://perceptionui.dev");
+});
+
+test("every registry file exists", () => {
+  const paths = registry().items.flatMap((item) => item.files?.map((file) => file.path) ?? []);
+  expect(paths.length).toBeGreaterThan(0);
+  for (const path of paths) expect(existsSync(path), path).toBe(true);
+});
+
+test("cn merges conflicting Tailwind classes and drops falsy ones", () => {
+  expect(cn("px-2", false && "hidden", "px-4", undefined)).toBe("px-4");
+  expect(cn("text-muted-foreground", "text-foreground")).toBe("text-foreground");
+});
+
+test("built items match their source files exactly", () => {
+  const out = mkdtempSync(join(tmpdir(), "registry-"));
+  execFileSync("pnpm", ["exec", "shadcn", "build", "-o", out], { stdio: "pipe" });
+  const item = registryItemSchema.parse(JSON.parse(readFileSync(join(out, "utils.json"), "utf8")));
+  expect(item.dependencies).toEqual(expect.arrayContaining(["clsx", "tailwind-merge"]));
+  expect(item.files?.[0].content).toBe(readFileSync("src/registry/lib/utils.ts", "utf8"));
+}, 60_000);
+
+test("built registry output is not committed", () => {
+  expect(readFileSync(".gitignore", "utf8")).toMatch(/^\/public\/r$/m);
+});
