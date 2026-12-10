@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { RootProvider } from "fumadocs-ui/provider/next";
 import { themeScript } from "@/brand/theme";
 import "./globals.css";
 
@@ -32,7 +33,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Sets data-theme before first paint so a light-mode visitor never sees a dark flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* Fumadocs' own theme switching is off: data-theme and the pre-paint script stay in charge. */}
+        <RootProvider theme={{ enabled: false }}>{children}</RootProvider>
+      </body>
     </html>
   );
 }

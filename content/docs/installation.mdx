@@ -1,0 +1,23 @@
+---
+title: Installation
+description: What your project needs, and how to add a PerceptionUI component.
+---
+
+## Prerequisites
+
+- React 19 and Tailwind CSS v4.
+- A shadcn-style theme: the standard color variables (`--background`, `--foreground`, `--primary`, `--muted-foreground` and the rest), with dark mode on a `.dark` class. A project set up with `shadcn init` already has this.
+
+## Add a component
+
+Each component installs with the shadcn CLI, straight from PerceptionUI's registry:
+
+```bash
+npx shadcn@latest add https://perceptionui.dev/r/<name>.json
+```
+
+The CLI copies the component's source into your project, installs the packages it needs, and adds any shared helpers it depends on. Every component's page shows its exact command.
+
+## Manual installation
+
+Prefer copying by hand? Every component page also shows the full source and the packages to install.

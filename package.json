@@ -10,12 +10,16 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "fumadocs-core": "16.20.3",
+    "fumadocs-mdx": "16.1.1",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@16.20.3",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/mdx": "^2.0.14",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

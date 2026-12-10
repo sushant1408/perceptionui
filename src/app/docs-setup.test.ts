@@ -1,0 +1,47 @@
+import { readFileSync } from "node:fs";
+import { expect, test } from "vitest";
+
+const css = readFileSync("src/app/globals.css", "utf8");
+
+test("docs use the shadcn bridge and no Fumadocs color preset", () => {
+  expect(css).toMatch(
+    /@import "tailwindcss";[\s\S]*@import "fumadocs-ui\/css\/shadcn\.css";[\s\S]*@import "fumadocs-ui\/css\/preset\.css";/,
+  );
+  expect(css).not.toMatch(
+    /fumadocs-ui\/css\/(neutral|black|vitepress|dusk|catppuccin|ocean|purple|solar|emerald|ruby|aspen)\.css/,
+  );
+});
+
+test("Tailwind's default colors are cleared before Fumadocs registers its own", () => {
+  // Clearing after Fumadocs would also wipe its --color-fd-* theme colors and break the build.
+  expect(css).toMatch(/@import "tailwindcss";\s*@import "\.\/reset-colors\.css";\s*@import "fumadocs-ui/);
+  expect(readFileSync("src/app/reset-colors.css", "utf8")).toMatch(/@theme\s*\{\s*--color-\*:\s*initial;\s*\}/);
+  expect(css).not.toContain("--color-*: initial");
+});
+
+test("Fumadocs' theme provider is off", () => {
+  expect(readFileSync("src/app/layout.tsx", "utf8")).toMatch(/theme=\{\{\s*enabled:\s*false\s*\}\}/);
+});
+
+test.each(["index.mdx", "installation.mdx"])("%s has a title and description", (file) => {
+  const frontmatter =
+    readFileSync(`content/docs/${file}`, "utf8").match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+  expect(frontmatter).toMatch(/^title: .+/m);
+  expect(frontmatter).toMatch(/^description: .+/m);
+});
+
+test("Fumadocs' primary is the text-safe brand color, since it colors active links and the TOC", () => {
+  // shadcn's primary is a fill (pale lime in light mode, ~2:1 as text); brand passes AA as text.
+  const override = css.match(/:root,\s*\.dark\s*\{([^}]*)\}/)?.[1] ?? "";
+  expect(override).toMatch(/--color-fd-primary:\s*var\(--brand\);/);
+  expect(override).toMatch(/--color-fd-primary-foreground:\s*var\(--background\);/);
+});
+
+test("with reduced motion, Fumadocs' drawer, dialogs and popovers fade instead of sliding or scaling", () => {
+  const block = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*:root\s*\{([^}]*)\}/)?.[1] ?? "";
+  for (const name of ["sidebar", "dialog", "popover"]) {
+    expect(block).toMatch(new RegExp(`--animate-fd-${name}-in:\\s*fd-fade-in 150ms ease-out;`));
+    expect(block).toMatch(new RegExp(`--animate-fd-${name}-out:\\s*fd-fade-out 150ms ease-out;`));
+  }
+  expect(block).toMatch(/--animate-fd-roll-in:\s*fd-fade-in 150ms ease-out;/);
+});

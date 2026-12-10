@@ -1,10 +1,12 @@
 @import "tailwindcss";
+@import "./reset-colors.css";
+@import "fumadocs-ui/css/shadcn.css";
+@import "fumadocs-ui/css/preset.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Brand scales. Default Tailwind colors are removed so every color comes from here. */
+/* Brand scales. Tailwind's default palette is cleared in reset-colors.css. */
 @theme {
-  --color-*: initial;
   --color-white: oklch(1 0 0);
   --color-black: oklch(0 0 0);
 
@@ -114,6 +116,33 @@
   --brand-tint: oklch(0.945 0.045 125);
   --logo-front: var(--color-neutral-950);
   --logo-back: oklch(0.71 0.177 125);
+}
+
+/*
+ * Fumadocs mostly uses its primary as text (active links, the table of contents), and
+ * shadcn's primary is a fill that is too pale to read as text in light mode. Point it at
+ * the text-safe brand color; fills on it use the page background as their text color.
+ */
+:root,
+.dark {
+  --color-fd-primary: var(--brand);
+  --color-fd-primary-foreground: var(--background);
+}
+
+/*
+ * Fumadocs' drawer, search dialog and popovers slide and scale, with no reduced-motion
+ * path of their own. For people who ask for less motion, they fade instead.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animate-fd-sidebar-in: fd-fade-in 150ms ease-out;
+    --animate-fd-sidebar-out: fd-fade-out 150ms ease-out;
+    --animate-fd-dialog-in: fd-fade-in 150ms ease-out;
+    --animate-fd-dialog-out: fd-fade-out 150ms ease-out;
+    --animate-fd-popover-in: fd-fade-in 150ms ease-out;
+    --animate-fd-popover-out: fd-fade-out 150ms ease-out;
+    --animate-fd-roll-in: fd-fade-in 150ms ease-out;
+  }
 }
 
 @theme inline {

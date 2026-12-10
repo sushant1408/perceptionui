@@ -10,7 +10,15 @@ export default function Home() {
         <Link href="/" className="rounded-md">
           <Logo />
         </Link>
-        <ThemeToggle />
+        <nav className="flex items-center gap-1">
+          <Link
+            href="/docs"
+            className="inline-flex h-10 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground"
+          >
+            Docs
+          </Link>
+          <ThemeToggle />
+        </nav>
       </header>
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-10 px-6 pt-12 pb-24">
