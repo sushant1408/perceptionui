@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    .back { fill: #bcf610; }
+    .front { fill: #71726e; }
+    @media (prefers-color-scheme: light) {
+      .back { fill: #89b307; }
+      .front { fill: #0e0f0c; }
+    }
+  </style>
+  <rect class="back" x="36" y="14" width="50" height="50" rx="13"/>
+  <path class="front" fill-rule="evenodd" d="M27 36H51A13 13 0 0 1 64 49V73A13 13 0 0 1 51 86H27A13 13 0 0 1 14 73V49A13 13 0 0 1 27 36ZM40 50A10 10 0 1 0 60 50A10 10 0 1 0 40 50Z"/>
+</svg>
