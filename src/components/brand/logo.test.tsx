@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { Logo, LogoMark } from "@/components/brand/logo";
@@ -55,4 +56,12 @@ test("animated logo server render is the visible rest state", () => {
   const html = renderToStaticMarkup(<LogoAnimated />);
   expect(html).not.toMatch(/opacity:\s*0/);
   expect(html).toContain('aria-hidden="true"');
+});
+
+test("entrance runs in CSS from first paint, so hydration can't hide the mark", () => {
+  const html = renderToStaticMarkup(<LogoAnimated />);
+  for (const part of ["back", "front", "window"]) expect(html).toContain(`data-logo-enter="${part}"`);
+  const css = readFileSync("src/app/globals.css", "utf8");
+  expect(css).toMatch(/@media \(prefers-reduced-motion: no-preference\)\s*\{[^]*\[data-logo-enter="window"\]/);
+  expect(readFileSync("src/components/brand/logo-animated.tsx", "utf8")).not.toContain(".animate(");
 });
