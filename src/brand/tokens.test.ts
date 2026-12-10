@@ -34,10 +34,15 @@ function roles(theme: "dark" | "light"): Record<string, Oklch> {
     theme === "dark"
       ? declarations(/:root,\s*\[data-theme="dark"\]/)
       : declarations(/\[data-theme="light"\]/);
+  // A token may point at a scale step or at another token in the same block.
+  const value = (raw: string): string => {
+    const ref = raw.match(/^var\(--([\w-]+)\)$/);
+    return ref && block[ref[1]] ? value(block[ref[1]]) : resolve(raw);
+  };
   return Object.fromEntries(
     Object.entries(block)
-      .filter(([, value]) => !value.includes("var(--font"))
-      .map(([name, value]) => [name, parseOklch(resolve(value))]),
+      .filter(([, raw]) => !raw.includes("var(--font"))
+      .map(([name, raw]) => [name, parseOklch(value(raw))]),
   );
 }
 
@@ -53,38 +58,62 @@ test("parseOklch ignores alpha and rejects other formats", () => {
   expect(() => parseOklch("#ffffff")).toThrow();
 });
 
+const SHADCN = [
+  "background", "foreground", "card", "card-foreground", "popover", "popover-foreground",
+  "primary", "primary-foreground", "secondary", "secondary-foreground", "muted",
+  "muted-foreground", "accent", "accent-foreground", "destructive", "border", "input", "ring",
+  "sidebar", "sidebar-foreground", "sidebar-primary", "sidebar-primary-foreground",
+  "sidebar-accent", "sidebar-accent-foreground", "sidebar-border", "sidebar-ring",
+];
+const EXTRAS = ["primary-hover", "brand", "brand-tint", "subtle", "logo-front", "logo-back"];
+const RETIRED = [
+  "bg", "surface", "raised", "fg", "on-accent", "accent-fg", "accent-tint", "accent-hover", "focus",
+];
+
 describe.each(["dark", "light"] as const)("%s theme", (theme) => {
   const t = roles(theme);
 
-  test("defines every role", () => {
-    for (const role of [
-      "bg", "surface", "raised", "border", "fg", "muted", "subtle", "accent", "accent-hover",
-      "on-accent", "accent-fg", "accent-tint", "focus", "logo-front", "logo-back",
-    ]) {
-      expect(t[role], role).toBeDefined();
+  test("defines every shadcn and PerceptionUI token", () => {
+    for (const name of [...SHADCN, ...EXTRAS]) expect(t[name], name).toBeDefined();
+  });
+
+  test("retired role names are gone", () => {
+    for (const name of RETIRED) expect(t[name], name).toBeUndefined();
+  });
+
+  test("body text reaches AAA", () => {
+    for (const ground of ["background", "card", "popover", "secondary", "accent"]) {
+      expect(contrastRatio(t.foreground, t[ground]), ground).toBeGreaterThanOrEqual(7);
     }
   });
 
-  test("text pairs pass WCAG AA", () => {
-    expect(contrastRatio(t.fg, t.bg)).toBeGreaterThanOrEqual(7);
-    expect(contrastRatio(t.muted, t.bg)).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio(t["accent-fg"], t.bg)).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio(t["on-accent"], t.accent)).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio(t["accent-fg"], t["accent-tint"])).toBeGreaterThanOrEqual(4.5);
+  test("muted text passes AA on every surface", () => {
+    for (const ground of ["background", "card", "popover", "muted", "accent"]) {
+      expect(contrastRatio(t["muted-foreground"], t[ground]), ground).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
-  test("button label stays readable on hover", () => {
-    expect(contrastRatio(t["on-accent"], t["accent-hover"])).toBeGreaterThanOrEqual(4.5);
+  test("button label passes at rest and on hover", () => {
+    expect(contrastRatio(t["primary-foreground"], t.primary)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(t["primary-foreground"], t["primary-hover"])).toBeGreaterThanOrEqual(4.5);
   });
 
-  test.each(["surface", "raised"])("text stays readable on %s", (ground) => {
-    expect(contrastRatio(t.fg, t[ground])).toBeGreaterThanOrEqual(7);
-    expect(contrastRatio(t.muted, t[ground])).toBeGreaterThanOrEqual(4.5);
+  test("brand and destructive text pass AA", () => {
+    expect(contrastRatio(t.brand, t.background)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(t.brand, t["brand-tint"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(t.destructive, t.background)).toBeGreaterThanOrEqual(4.5);
   });
 
   test("logo layers separate", () => {
     expect(contrastRatio(t["logo-front"], t["logo-back"])).toBeGreaterThanOrEqual(3);
   });
+});
+
+test("Tailwind exposes every token as a color", () => {
+  const inline = declarations(/@theme inline/);
+  for (const name of [...SHADCN, ...EXTRAS]) {
+    expect(inline[`color-${name}`], name).toBe(`var(--${name})`);
+  }
 });
 
 test("no hex colors in globals.css", () => {

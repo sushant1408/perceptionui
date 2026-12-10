@@ -37,72 +37,129 @@
 }
 
 /* Roles. Dark is the default, with or without the attribute. */
+/*
+ * Colors use shadcn's standard token names, so components copied into any shadcn
+ * project work with that project's theme, and Fumadocs reads them through its
+ * shadcn bridge. PerceptionUI extras: primary-hover, brand (brand-colored text),
+ * brand-tint (brand chip background), subtle, and the two logo layers.
+ */
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: var(--color-neutral-950);
-  --surface: var(--color-neutral-900);
-  --raised: var(--color-neutral-800);
+  --background: var(--color-neutral-950);
+  --foreground: var(--color-neutral-100);
+  --card: var(--color-neutral-900);
+  --card-foreground: var(--color-neutral-100);
+  --popover: var(--color-neutral-800);
+  --popover-foreground: var(--color-neutral-100);
+  --primary: var(--color-acid-200);
+  --primary-hover: oklch(0.85 0.214 125);
+  --primary-foreground: var(--color-neutral-950);
+  --secondary: var(--color-neutral-800);
+  --secondary-foreground: var(--color-neutral-100);
+  --muted: var(--color-neutral-900);
+  --muted-foreground: var(--color-neutral-400);
+  --accent: var(--color-neutral-800);
+  --accent-foreground: var(--color-neutral-100);
+  --destructive: oklch(0.64 0.215 25);
   --border: oklch(1 0 0 / 0.09);
-  --fg: var(--color-neutral-100);
-  --muted: var(--color-neutral-400);
+  --input: oklch(1 0 0 / 0.15);
+  --ring: oklch(1 0 0 / 0.55);
+  --sidebar: var(--color-neutral-950);
+  --sidebar-foreground: var(--color-neutral-100);
+  --sidebar-primary: var(--color-acid-200);
+  --sidebar-primary-foreground: var(--color-neutral-950);
+  --sidebar-accent: var(--color-neutral-800);
+  --sidebar-accent-foreground: var(--color-neutral-100);
+  --sidebar-border: oklch(1 0 0 / 0.09);
+  --sidebar-ring: oklch(1 0 0 / 0.55);
   --subtle: var(--color-neutral-500);
-  --accent: var(--color-acid-200);
-  --accent-hover: oklch(0.85 0.214 125);
-  --on-accent: var(--color-neutral-950);
-  --accent-fg: var(--color-acid-200);
-  --accent-tint: oklch(0.235 0.036 125);
-  --focus: oklch(1 0 0 / 0.55);
+  --brand: var(--color-acid-200);
+  --brand-tint: oklch(0.235 0.036 125);
   --logo-front: oklch(0.55 0.006 125);
   --logo-back: var(--color-acid-200);
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg: var(--color-neutral-100);
-  --surface: var(--color-neutral-50);
-  --raised: oklch(1 0 0);
+  --background: var(--color-neutral-100);
+  --foreground: var(--color-neutral-950);
+  --card: var(--color-neutral-50);
+  --card-foreground: var(--color-neutral-950);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--color-neutral-950);
+  --primary: oklch(0.71 0.177 125);
+  --primary-hover: oklch(0.77 0.177 125);
+  --primary-foreground: var(--color-neutral-950);
+  --secondary: var(--color-neutral-200);
+  --secondary-foreground: var(--color-neutral-950);
+  --muted: var(--color-neutral-200);
+  --muted-foreground: var(--color-neutral-600);
+  --accent: var(--color-neutral-200);
+  --accent-foreground: var(--color-neutral-950);
+  --destructive: oklch(0.54 0.215 25);
   --border: oklch(0 0 0 / 0.08);
-  --fg: var(--color-neutral-950);
-  --muted: var(--color-neutral-600);
+  --input: oklch(0 0 0 / 0.14);
+  --ring: oklch(0 0 0 / 0.5);
+  --sidebar: var(--color-neutral-100);
+  --sidebar-foreground: var(--color-neutral-950);
+  --sidebar-primary: oklch(0.71 0.177 125);
+  --sidebar-primary-foreground: var(--color-neutral-950);
+  --sidebar-accent: var(--color-neutral-200);
+  --sidebar-accent-foreground: var(--color-neutral-950);
+  --sidebar-border: oklch(0 0 0 / 0.08);
+  --sidebar-ring: oklch(0 0 0 / 0.5);
   --subtle: var(--color-neutral-500);
-  --accent: oklch(0.71 0.177 125);
-  --accent-hover: oklch(0.77 0.177 125);
-  --on-accent: var(--color-neutral-950);
-  --accent-fg: oklch(0.505 0.127 125);
-  --accent-tint: oklch(0.945 0.045 125);
-  --focus: oklch(0 0 0 / 0.5);
+  --brand: oklch(0.505 0.127 125);
+  --brand-tint: oklch(0.945 0.045 125);
   --logo-front: var(--color-neutral-950);
   --logo-back: oklch(0.71 0.177 125);
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-raised: var(--raised);
-  --color-border: var(--border);
-  --color-fg: var(--fg);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
-  --color-subtle: var(--subtle);
+  --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-on-accent: var(--on-accent);
-  --color-accent-fg: var(--accent-fg);
-  --color-accent-tint: var(--accent-tint);
-  --color-focus: var(--focus);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-subtle: var(--subtle);
+  --color-brand: var(--brand);
+  --color-brand-tint: var(--brand-tint);
   --color-logo-front: var(--logo-front);
   --color-logo-back: var(--logo-back);
 }
 
 body {
-  background: var(--bg);
-  color: var(--fg);
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 

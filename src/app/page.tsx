@@ -17,14 +17,14 @@ export default function Home() {
         <LogoAnimated size={144} />
 
         <div className="flex max-w-4xl flex-col gap-6">
-          <span className="inline-flex items-center gap-2 self-start rounded-full bg-accent-tint px-3 py-1 text-sm font-medium text-accent-fg">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+          <span className="inline-flex items-center gap-2 self-start rounded-full bg-brand-tint px-3 py-1 text-sm font-medium text-brand">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
             Coming soon
           </span>
           <h1 className="text-5xl leading-[1.02] font-semibold tracking-[-0.045em] text-balance sm:text-7xl">
-            Components that <span className="text-accent-fg">refuse</span> to be boring.
+            Components that <span className="text-brand">refuse</span> to be boring.
           </h1>
-          <p className="max-w-[65ch] text-lg leading-relaxed text-pretty text-muted">
+          <p className="max-w-[65ch] text-lg leading-relaxed text-pretty text-muted-foreground">
             Copy-paste React components built on Base UI and Tailwind, made to get your site
             noticed.
           </p>

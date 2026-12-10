@@ -18,7 +18,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="inline-flex size-10 touch-manipulation items-center justify-center rounded-full text-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-raised hover:text-fg active:scale-[0.97]"
+      className="inline-flex size-10 touch-manipulation items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,scale] duration-150 ease-out hover:bg-accent hover:text-foreground active:scale-[0.97]"
     >
       <span className="sr-only [[data-theme=light]_&]:hidden">Switch to light theme</span>
       <span className="sr-only hidden [[data-theme=light]_&]:inline">Switch to dark theme</span>
