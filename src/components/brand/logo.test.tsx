@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { Logo, LogoMark } from "@/components/brand/logo";
-import { LogoAnimated } from "@/components/brand/logo-animated";
+import { LogoAnimated, shouldTrackPointer } from "@/components/brand/logo-animated";
 import { frontLayerPath, logoSvg } from "@/components/brand/logo-geometry";
 
 test("front layer path is rect with window hole", () => {
@@ -64,4 +64,13 @@ test("entrance runs in CSS from first paint, so hydration can't hide the mark", 
   const css = readFileSync("src/app/globals.css", "utf8");
   expect(css).toMatch(/@media \(prefers-reduced-motion: no-preference\)\s*\{[^]*\[data-logo-enter="window"\]/);
   expect(readFileSync("src/components/brand/logo-animated.tsx", "utf8")).not.toContain(".animate(");
+});
+
+test.each([
+  [{ finePointer: true, reducedMotion: false, onScreen: true }, true],
+  [{ finePointer: true, reducedMotion: false, onScreen: false }, false],
+  [{ finePointer: false, reducedMotion: false, onScreen: true }, false],
+  [{ finePointer: true, reducedMotion: true, onScreen: true }, false],
+])("parallax tracks the pointer only when it can be seen and felt: %o", (state, expected) => {
+  expect(shouldTrackPointer(state)).toBe(expected);
 });
