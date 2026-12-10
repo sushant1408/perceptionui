@@ -8,17 +8,20 @@ function toggleTheme() {
 }
 
 /**
- * Which icon shows is decided by CSS from <html data-theme>, so the server render is
- * always right and there is no state to hydrate: sun in dark mode, moon in light.
+ * Which icon and label show is decided by CSS from <html data-theme>, so the server render
+ * is always right and there is no state to hydrate: in dark mode a sun and "Switch to light
+ * theme", in light mode a moon and "Switch to dark theme". display: none also removes the
+ * inactive label from the accessibility tree.
  */
 export function ThemeToggle() {
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label="Toggle color theme"
       className="inline-flex size-10 touch-manipulation items-center justify-center rounded-full text-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-raised hover:text-fg active:scale-[0.97]"
     >
+      <span className="sr-only [[data-theme=light]_&]:hidden">Switch to light theme</span>
+      <span className="sr-only hidden [[data-theme=light]_&]:inline">Switch to dark theme</span>
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
