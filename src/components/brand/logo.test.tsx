@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { Logo, LogoMark } from "@/components/brand/logo";
+import { LogoAnimated } from "@/components/brand/logo-animated";
 import { frontLayerPath, logoSvg } from "@/components/brand/logo-geometry";
 
 test("front layer path is rect with window hole", () => {
@@ -35,4 +36,23 @@ test("LogoMark uses theme variables, not literal colors", () => {
 
 test("Logo renders the wordmark as text", () => {
   expect(renderToStaticMarkup(<Logo />)).toContain(">perceptionui<");
+});
+
+test("two animated logos get distinct mask ids", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <LogoAnimated />
+      <LogoAnimated />
+    </>,
+  );
+  const ids = [...html.matchAll(/<mask id="([^"]+)"/g)].map((m) => m[1]);
+  expect(ids).toHaveLength(2);
+  expect(new Set(ids).size).toBe(2);
+  for (const id of ids) expect(html).toContain(`url(#${id})`);
+});
+
+test("animated logo server render is the visible rest state", () => {
+  const html = renderToStaticMarkup(<LogoAnimated />);
+  expect(html).not.toMatch(/opacity:\s*0/);
+  expect(html).toContain('aria-hidden="true"');
 });
