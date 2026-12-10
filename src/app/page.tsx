@@ -29,21 +29,6 @@ export default function Home() {
             noticed.
           </p>
         </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href="#"
-            className="inline-flex h-11 touch-manipulation items-center rounded-full bg-accent px-5 text-sm font-medium text-on-accent transition-[background-color,scale] duration-150 ease-out hover:bg-accent-hover active:scale-[0.97]"
-          >
-            Browse components
-          </a>
-          <a
-            href="#"
-            className="inline-flex h-11 touch-manipulation items-center rounded-full px-5 text-sm font-medium text-fg ring-1 ring-border transition-[background-color,scale] duration-150 ease-out ring-inset hover:bg-raised active:scale-[0.97]"
-          >
-            Read the docs
-          </a>
-        </div>
       </main>
     </div>
   );
