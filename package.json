@@ -12,6 +12,7 @@
     "prebuild": "pnpm registry:build"
   },
   "dependencies": {
+    "@base-ui/react": "1.9.0",
     "clsx": "^2.1.1",
     "fumadocs-core": "16.20.3",
     "fumadocs-mdx": "16.1.1",

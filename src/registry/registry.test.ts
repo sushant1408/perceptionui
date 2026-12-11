@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
 import { expect, test } from "vitest";
-import { cn } from "./lib/utils";
+import { cn } from "./perception/lib/utils";
 
 const registry = () => registrySchema.parse(JSON.parse(readFileSync("registry.json", "utf8")));
 
@@ -20,6 +20,25 @@ test("every registry file exists", () => {
   for (const path of paths) expect(existsSync(path), path).toBe(true);
 });
 
+test("registry files live under the perception style folder", () => {
+  for (const item of registry().items)
+    for (const file of item.files ?? [])
+      expect(file.path).toMatch(/^src\/registry\/perception\/(lib|ui|examples)\/[\w.-]+$/);
+});
+
+test("registry files import only packages, siblings or perception paths", () => {
+  for (const item of registry().items)
+    for (const file of item.files ?? []) {
+      if (!/\.tsx?$/.test(file.path)) continue;
+      const source = readFileSync(file.path, "utf8");
+      const specifiers = [...source.matchAll(/from\s+["']([^"']+)["']|import\s+["']([^"']+)["']/g)].map(
+        (m) => m[1] ?? m[2],
+      );
+      for (const s of specifiers)
+        if (s.startsWith("@/")) expect(s, `${file.path}: ${s}`).toMatch(/^@\/registry\/perception\/(lib|ui)\//);
+    }
+});
+
 test("cn merges conflicting Tailwind classes and drops falsy ones", () => {
   expect(cn("px-2", false && "hidden", "px-4", undefined)).toBe("px-4");
   expect(cn("text-muted-foreground", "text-foreground")).toBe("text-foreground");
@@ -30,7 +49,7 @@ test("built items match their source files exactly", () => {
   execFileSync("pnpm", ["exec", "shadcn", "build", "-o", out], { stdio: "pipe" });
   const item = registryItemSchema.parse(JSON.parse(readFileSync(join(out, "utils.json"), "utf8")));
   expect(item.dependencies).toEqual(expect.arrayContaining(["clsx", "tailwind-merge"]));
-  expect(item.files?.[0].content).toBe(readFileSync("src/registry/lib/utils.ts", "utf8"));
+  expect(item.files?.[0].content).toBe(readFileSync("src/registry/perception/lib/utils.ts", "utf8"));
 }, 60_000);
 
 test("built registry output is not committed", () => {
