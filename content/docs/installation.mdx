@@ -21,3 +21,18 @@ The CLI copies the component's source into your project, installs the packages i
 ## Manual installation
 
 Prefer copying by hand? Every component page also shows the full source and the packages to install.
+
+## Shared utilities
+
+Some components use shared Tailwind utilities, such as the [Morph](/docs/utilities/morph). They come in the `perceptionui` package, and the CLI installs it for you. Installing by hand, add it once:
+
+```npm
+npm install perceptionui
+```
+
+Then import it in your global CSS file, right after Tailwind:
+
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```

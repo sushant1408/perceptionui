@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 
 const css = readFileSync("src/app/globals.css", "utf8");
@@ -96,5 +96,44 @@ describe("the Dialog page", () => {
 
   test("the docs keep processed markdown for Copy page", () => {
     expect(readFileSync("src/lib/source.ts", "utf8")).toMatch(/includeProcessedMarkdown:\s*true/);
+  });
+});
+
+describe("the Morph page", () => {
+  const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+  const read = (path: string) => (existsSync(path) ? readFileSync(path, "utf8") : "");
+  const page = read("content/docs/utilities/morph.mdx");
+  const section = (name: string) => {
+    const start = page.indexOf(`## ${name}\n`);
+    const next = page.indexOf("\n## ", start + 1);
+    return start < 0 ? "" : page.slice(start, next < 0 ? undefined : next);
+  };
+
+  test("Utilities follows Components in the docs tree and holds the Morph", () => {
+    expect(json("content/docs/meta.json").pages).toEqual(["index", "installation", "components", "utilities"]);
+    expect(json("content/docs/utilities/meta.json")).toEqual({ title: "Utilities", pages: ["morph"] });
+  });
+
+  test("has a title, a one-line description, the demo and every section, in order", () => {
+    expect(page).toMatch(/^---\ntitle: Morph\ndescription: [^\n]+\n---/);
+    expect(page).toContain('<ComponentPreview name="dialog-demo" />');
+    const headings = [...page.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
+    expect(headings).toEqual(["Installation", "Usage", "Variables", "Notes"]);
+  });
+
+  test("Usage names the three utilities and Variables names all ten variables", () => {
+    for (const name of ["morph", "morph-surface", "morph-content"]) expect(section("Usage")).toContain(`\`${name}\``);
+    const variables = [
+      "--morph-x", "--morph-y", "--morph-w", "--morph-h", "--morph-radius", "--morph-from",
+      "--morph-duration-enter", "--morph-duration-exit", "--morph-ease", "--morph-surface-radius",
+    ];
+    for (const name of variables) expect(section("Variables")).toContain(`\`${name}\``);
+  });
+
+  test("Installation shows the package and the import, here and on the Installation page", () => {
+    for (const text of [section("Installation"), read("content/docs/installation.mdx")]) {
+      expect(text).toContain("npm install perceptionui");
+      expect(text).toContain('@import "perceptionui/tailwind.css";');
+    }
   });
 });
