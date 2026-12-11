@@ -4,7 +4,6 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { XIcon } from "lucide-react";
 import { createContext, useContext, useLayoutEffect, useRef, useState, type ComponentProps } from "react";
 import { cn } from "@/registry/perception/lib/utils";
-import "./dialog.css";
 
 /** The trigger as the Morph sees it: where it is, its corner radius and its color. */
 export type MorphTrigger = {
@@ -15,9 +14,10 @@ export type MorphTrigger = {
 };
 
 /**
- * The custom properties that start the dialog as its trigger: the trigger's offset from the
- * viewport centre, its size, radius and color. `null` means there is nothing to grow from (opened
- * from code, or the trigger left the page), and the dialog fades in from the centre instead.
+ * The Morph's custom properties (from perceptionui/tailwind.css): the trigger's offset from the
+ * viewport centre, where the dialog rests, its size, radius and color. `null` means there is
+ * nothing to grow from (opened from code, a trigger that left the page or has no size), and the
+ * dialog fades in from the centre instead.
  */
 export function morphOrigin(
   trigger: MorphTrigger | null,
@@ -25,14 +25,15 @@ export function morphOrigin(
 ): Record<string, string> | null {
   if (!trigger?.connected) return null;
   const { left, top, width, height } = trigger.rect;
+  if (width === 0 || height === 0) return null;
   const transparent = trigger.background === "transparent" || trigger.background === "rgba(0, 0, 0, 0)";
   return {
-    "--dialog-dx": `${left + width / 2 - viewport.width / 2}px`,
-    "--dialog-dy": `${top + height / 2 - viewport.height / 2}px`,
-    "--dialog-tw": `${width}px`,
-    "--dialog-th": `${height}px`,
-    "--dialog-tr": trigger.radius || "0px",
-    "--dialog-from": transparent ? "var(--accent)" : trigger.background,
+    "--morph-x": `${left + width / 2 - viewport.width / 2}px`,
+    "--morph-y": `${top + height / 2 - viewport.height / 2}px`,
+    "--morph-w": `${width}px`,
+    "--morph-h": `${height}px`,
+    "--morph-radius": trigger.radius || "0px",
+    "--morph-from": transparent ? "var(--accent)" : trigger.background,
   };
 }
 
@@ -49,7 +50,9 @@ function measure(element: Element | null): MorphTrigger | null {
 }
 
 function measureOrigin(trigger: Element | null) {
-  return morphOrigin(measure(trigger), { width: window.innerWidth, height: window.innerHeight });
+  // The scroll lock reserves the scrollbar's gutter, so the dialog centres on the client area.
+  const { clientWidth, clientHeight } = document.documentElement;
+  return morphOrigin(measure(trigger), { width: clientWidth, height: clientHeight });
 }
 
 /**
@@ -134,24 +137,35 @@ function DialogContent({
 
   return (
     <BaseDialog.Portal>
-      <BaseDialog.Backdrop data-slot="dialog-backdrop" className="pui-dialog-backdrop" />
+      <BaseDialog.Backdrop
+        data-slot="dialog-backdrop"
+        className="fixed inset-0 z-50 min-h-dvh bg-black/60 backdrop-blur-xs transition-opacity duration-380 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:duration-150 supports-[-webkit-touch-callout:none]:absolute"
+      />
       <BaseDialog.Popup
         data-slot="dialog-content"
         data-size={size}
         data-morph={origin ? "trigger" : "none"}
         style={(state) => ({ ...origin, ...(typeof style === "function" ? style(state) : style) })}
         className={(state) =>
-          cn("pui-dialog-popup", typeof className === "function" ? className(state) : className)
+          cn(
+            "group/dialog morph fixed top-1/2 left-1/2 z-50 w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 outline-none data-[size=lg]:w-[min(36rem,calc(100vw-2rem))] data-[size=sm]:w-[min(24rem,calc(100vw-2rem))] data-nested-dialog-open:-translate-y-[calc(50%+0.75rem)] data-nested-dialog-open:scale-96 motion-reduce:data-nested-dialog-open:-translate-y-1/2 motion-reduce:data-nested-dialog-open:scale-100",
+            typeof className === "function" ? className(state) : className,
+          )
         }
         {...props}
       >
-        <div aria-hidden className="pui-dialog-shadow" />
-        <div className="pui-dialog-shell">
-          <div className="pui-dialog-body">
-            <div className="pui-dialog-content p-6 pointer-coarse:p-5">{children}</div>
+        {/* Depth sits outside the clipped surface, so the Morph never crops it. */}
+        <div
+          aria-hidden
+          className="morph-content pointer-events-none absolute inset-0 rounded-2xl shadow-[0_0_0_1px_oklch(0_0_0/0.06),0_2px_4px_oklch(0_0_0/0.04),0_12px_32px_-8px_oklch(0_0_0/0.18),0_32px_64px_-16px_oklch(0_0_0/0.16)] dark:shadow-none"
+        />
+        {/* A dialog with another open on top of it dims, so the top one reads as the one to answer. */}
+        <div className="morph-surface relative overflow-hidden rounded-2xl bg-popover text-popover-foreground after:pointer-events-none after:absolute after:inset-0 after:z-2 after:bg-black/32 after:opacity-0 after:transition-opacity after:duration-380 after:ease-[cubic-bezier(0.32,0.72,0,1)] group-data-nested-dialog-open/dialog:after:opacity-100 dark:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.09),inset_0_1px_0_oklch(1_0_0/0.04)]">
+          <div className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain">
+            <div className="morph-content p-6 pointer-coarse:p-5">{children}</div>
           </div>
           {showCloseButton && (
-            <div className="pui-dialog-content absolute top-3 right-3 flex">
+            <div className="morph-content absolute top-3 right-3 flex">
               <BaseDialog.Close
                 data-slot="dialog-close-button"
                 aria-label="Close"

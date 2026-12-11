@@ -35,10 +35,6 @@
         {
           "path": "src/registry/perception/ui/dialog.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "src/registry/perception/ui/dialog.css",
-          "type": "registry:ui"
         }
       ]
     },

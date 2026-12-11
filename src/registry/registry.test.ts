@@ -78,7 +78,6 @@ test("built items match their source files exactly", () => {
   const files = dialog.files ?? [];
   expect(files.map((f) => f.path)).toEqual([
     "src/registry/perception/ui/dialog.tsx",
-    "src/registry/perception/ui/dialog.css",
   ]);
   for (const file of files) expect(file.content, file.path).toBe(readFileSync(file.path, "utf8"));
 }, 60_000);

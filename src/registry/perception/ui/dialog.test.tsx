@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { DialogFooter, DialogHeader, morphOrigin, type MorphTrigger } from "./dialog";
@@ -13,22 +13,30 @@ const trigger = (over: Partial<MorphTrigger> = {}): MorphTrigger => ({
   ...over,
 });
 
-test("morphOrigin measures the trigger's offset from the viewport centre and its size", () => {
-  expect(morphOrigin(trigger(), viewport)).toMatchObject({
-    "--dialog-dx": "401px",
-    "--dialog-dy": "-300.5px",
-    "--dialog-tw": "110px",
-    "--dialog-th": "40px",
-    "--dialog-tr": "10px",
-    "--dialog-from": "rgb(188, 246, 16)",
+test("morphOrigin speaks the morph variables", () => {
+  const origin = morphOrigin(
+    trigger({ rect: { left: 10, top: 20, width: 100, height: 40 } }),
+    { width: 1000, height: 800 },
+  );
+  expect(origin).toEqual({
+    "--morph-x": "-440px",
+    "--morph-y": "-360px",
+    "--morph-w": "100px",
+    "--morph-h": "40px",
+    "--morph-radius": "10px",
+    "--morph-from": "rgb(188, 246, 16)",
   });
 });
 
+test("a zero-size trigger has nothing to grow from", () => {
+  expect(morphOrigin(trigger({ rect: { left: 40, top: 40, width: 0, height: 0 } }), viewport)).toBeNull();
+});
+
 test("morphOrigin starts a transparent trigger in the accent color", () => {
-  expect(morphOrigin(trigger({ background: "rgba(0, 0, 0, 0)" }), viewport)?.["--dialog-from"]).toBe(
+  expect(morphOrigin(trigger({ background: "rgba(0, 0, 0, 0)" }), viewport)?.["--morph-from"]).toBe(
     "var(--accent)",
   );
-  expect(morphOrigin(trigger({ background: "transparent" }), viewport)?.["--dialog-from"]).toBe(
+  expect(morphOrigin(trigger({ background: "transparent" }), viewport)?.["--morph-from"]).toBe(
     "var(--accent)",
   );
 });
@@ -46,51 +54,40 @@ test("header and footer carry their slots and merge classes", () => {
   expect(renderToStaticMarkup(<DialogFooter />)).toContain('data-slot="dialog-footer"');
 });
 
-const css = readFileSync("src/registry/perception/ui/dialog.css", "utf8");
+const source = readFileSync("src/registry/perception/ui/dialog.tsx", "utf8");
+/** The JSX from an opening tag up to the next element, where its props and classes live. */
+const element = (start: string, end: string) => source.slice(source.indexOf(start), source.indexOf(end, source.indexOf(start)));
+const word = (name: string) => new RegExp(`["\\s]${name}["\\s]`);
 
-test("dialog.css uses the decided motion values", () => {
-  expect(css).toContain("--dialog-enter: 380ms");
-  expect(css).toContain("--dialog-exit: 380ms");
-  expect(css).toContain("cubic-bezier(0.32, 0.72, 0, 1)");
-  expect(css).toContain("oklch(0 0 0 / 0.6)");
-  expect(css).toContain("blur(4px)");
-  expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
+test("the dialog ships no stylesheet", () => {
+  expect(existsSync("src/registry/perception/ui/dialog.css")).toBe(false);
+  expect(source).not.toMatch(/import\s+["'][^"']+\.css["']/);
+  expect(source).not.toContain("pui-");
 });
 
-test("dialog.css animates only clip-path, translate, scale and opacity", () => {
-  const allowed = new Set(["clip-path", "translate", "scale", "opacity", "none"]);
-  const values = [...css.matchAll(/transition(?:-property)?\s*:\s*([^;]+);/g)].map((m) => m[1]);
-  expect(values.length).toBeGreaterThan(0);
-  for (const value of values)
-    for (const part of value.split(","))
-      expect(allowed, `${part.trim()} in: ${value}`).toContain(part.trim().split(/\s+/)[0]);
+test("the popup, surface and content carry the Morph", () => {
+  expect(element("<BaseDialog.Popup", "{/* Depth")).toMatch(word("morph"));
+  expect(element("aria-hidden", "/>")).toMatch(word("morph-content"));
+  expect(element("{/* A dialog with another", "{children}")).toMatch(word("morph-surface"));
+  expect(source).toMatch(/className="[^"]*\bmorph-content\b[^"]*">\{children\}/);
+  expect(source).toMatch(/<div className="morph-content[^"]*">\s*<BaseDialog\.Close/);
 });
 
-test("dialog.tsx imports its stylesheet", () => {
-  expect(readFileSync("src/registry/perception/ui/dialog.tsx", "utf8")).toMatch(/import "\.\/dialog\.css";/);
+test("reduced motion keeps a nested parent still", () => {
+  const popup = element("<BaseDialog.Popup", "{/* Depth");
+  expect(popup).toMatch(/motion-reduce:[\w:-]*nested-dialog-open[\w:-]*:scale-100/);
+  expect(popup).toMatch(/motion-reduce:[\w:-]*nested-dialog-open[\w:-]*:-translate-y-1\/2/);
 });
 
-test("reduced motion overrides the Morph's states at their own specificity", () => {
-  // The Morph's rules carry [data-morph]; overrides without it lose and the dialog still moves.
-  const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
-  for (const state of ["data-starting-style", "data-ending-style"]) {
-    expect(reduced).toContain(`.pui-dialog-popup[data-morph][${state}],`);
-    expect(reduced).toContain(`.pui-dialog-popup[data-morph][${state}] .pui-dialog-shell`);
-    expect(reduced).toContain(`.pui-dialog-popup[data-morph][${state}] :is(.pui-dialog-content, .pui-dialog-shadow)`);
-  }
-});
-
-test("the stylesheet sits in Tailwind's components layer, so className utilities still win", () => {
-  const body = css.replace(/\/\*[\s\S]*?\*\//g, "").trim();
-  expect(body.startsWith("@layer components {")).toBe(true);
-  expect(body.endsWith("}")).toBe(true);
+test("reduced motion shortens the backdrop too", () => {
+  const backdrop = element("<BaseDialog.Backdrop", "/>");
+  expect(backdrop).toMatch(word("duration-380"));
+  expect(backdrop).toMatch(word("motion-reduce:duration-150"));
 });
 
 test("the close button fades with the content but keeps its own hover transition", () => {
-  const source = readFileSync("src/registry/perception/ui/dialog.tsx", "utf8");
   const close = source.match(/data-slot="dialog-close-button"[\s\S]*?className="([^"]+)"/)?.[1] ?? "";
   // The fade lives on a wrapper; a fade rule on the button itself would replace its hover transition.
-  expect(close).not.toContain("pui-dialog-content");
+  expect(close).not.toContain("morph-content");
   expect(close).toContain("transition-[background-color,color]");
-  expect(source).toMatch(/<div className="pui-dialog-content absolute top-3 right-3 flex">\s*<BaseDialog\.Close/);
 });

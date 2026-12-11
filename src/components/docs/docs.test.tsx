@@ -21,7 +21,6 @@ test("an item's source is its files' exact text", async () => {
   const dialog = await readItemSource("dialog");
   expect(dialog.map((f) => f.path)).toEqual([
     "src/registry/perception/ui/dialog.tsx",
-    "src/registry/perception/ui/dialog.css",
   ]);
 });
 
@@ -59,7 +58,7 @@ describe("Copy page Markdown", () => {
     expect(md.startsWith("# Dialog\n\nA window.\n\nBuilt on Base UI: https://base-ui.com/react/components/dialog\n")).toBe(true);
     expect(md).toContain("```tsx title=\"dialog-destructive.tsx\"\n" + readFileSync("src/registry/perception/examples/dialog-destructive.tsx", "utf8"));
     expect(md).toContain("```tsx title=\"dialog.tsx\"\n");
-    expect(md).toContain("```css title=\"dialog.css\"\n");
+    expect(md).not.toContain("dialog.css");
     expect(md).toContain("`DialogContentOwnProps` in `dialog.tsx`, plus every prop of Base UI's `Dialog.Popup`");
     expect(md).toContain("npx shadcn@latest add https://perceptionui.dev/r/dialog.json");
     expect(md).not.toMatch(/<\/?(ComponentPreview|ComponentSource|PropsTable|BaseUiLink|Tabs?)\b/);

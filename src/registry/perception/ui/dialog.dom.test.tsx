@@ -10,6 +10,11 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
+// Happy-dom has no layout, so every rect is 0x0; give the trigger a real size to grow from.
+HTMLElement.prototype.getBoundingClientRect = function () {
+  return { x: 40, y: 40, left: 40, top: 40, right: 140, bottom: 80, width: 100, height: 40, toJSON() {} } as DOMRect;
+};
+
 /** A card with its own Delete action inside the dialog; deleting removes the card, trigger and all. */
 function DeletableCard() {
   const [deleted, setDeleted] = useState(false);
