@@ -32,7 +32,7 @@ export default function DialogNested() {
         <DialogFooter className="sm:justify-between">
           {/* A dialog opened from inside another: the first one steps back until this one closes. */}
           <Dialog open={confirming} onOpenChange={setConfirming}>
-            <DialogTrigger className={`${button} text-destructive hover:bg-destructive/10`}>Delete project…</DialogTrigger>
+            <DialogTrigger className={`${button} text-destructive hover:bg-destructive/10`}>Delete project...</DialogTrigger>
             <DialogContent size="sm" showCloseButton={false}>
               <DialogHeader className="pr-0">
                 <DialogTitle>Delete “Design system v3”?</DialogTitle>

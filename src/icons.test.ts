@@ -20,7 +20,7 @@ test("icons come from Lucide, not inline SVG", () => {
 
 test("no text characters stand in for icons", () => {
   // Arrows, check marks, crosses and geometric shapes, anywhere in JSX text.
-  const glyph = />[^<{]*[←-⇿✓-✘×■-◿][^<]*</;
+  const glyph = />[^<{]*[\u2190-\u21FF\u2713-\u2718\u00D7\u25A0-\u25FF][^<]*</;
   const offenders = uiFiles("src").filter((file) => glyph.test(readFileSync(file, "utf8")));
   expect(offenders).toEqual([]);
 });

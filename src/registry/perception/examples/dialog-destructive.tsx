@@ -17,7 +17,7 @@ const button =
 export default function DialogDestructive() {
   return (
     <Dialog>
-      <DialogTrigger className={`${button} text-destructive hover:bg-destructive/10`}>Delete project…</DialogTrigger>
+      <DialogTrigger className={`${button} text-destructive hover:bg-destructive/10`}>Delete project...</DialogTrigger>
       {/* A confirmation has one way out besides its buttons: Esc. Focus starts on Cancel. */}
       <DialogContent size="sm" showCloseButton={false}>
         <DialogHeader className="pr-0">

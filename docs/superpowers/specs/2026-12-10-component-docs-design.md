@@ -1,4 +1,4 @@
-# Component Documentation — Design
+# Component Documentation - Design
 
 **Status:** Awaiting approval
 **Date:** 2026-12-10
@@ -74,7 +74,7 @@ In order, top to bottom:
 
 1. **Header:** component name, one-sentence description, a link to the Base UI primitive it builds on (when it builds on one), and a **Copy page** button that copies the page as Markdown.
 2. **Preview:** `Preview | Code` tabs; full-width stage on the page background; a **replay** button for components with entrance motion. The Code tab shows the demo file's exact source.
-3. **Customize panel** beside the preview (React Bits–style): controls (select, segmented, toggle, slider, text) that change the live preview's props. The code shown for the customized state updates with it. Defined per component by a small controls file next to the demo.
+3. **Customize panel** beside the preview (React Bits-style): controls (select, segmented, toggle, slider, text) that change the live preview's props. The code shown for the customized state updates with it. Defined per component by a small controls file next to the demo.
 4. **Installation:** `CLI | Manual` tabs. CLI shows the `shadcn add` command with `pnpm | npm | yarn | bun` tabs. Manual shows the dependency install line and the full component source with a copy button.
 5. **Usage:** the import lines and the smallest working example.
 6. **Composition:** a tree of the component's parts (for example `Dialog › Trigger, Content › Title, Description, Close`). Only for compound components.

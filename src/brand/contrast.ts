@@ -9,7 +9,7 @@ export function parseOklch(value: string): Oklch {
   return { l: Number(match[1]), c: Number(match[2]), h: Number(match[3]) };
 }
 
-/** OKLCH to gamma-encoded sRGB channels, each clamped to 0–1 (Björn Ottosson's OKLab matrices). */
+/** OKLCH to gamma-encoded sRGB channels, each clamped to 0-1 (Björn Ottosson's OKLab matrices). */
 export function oklchToSrgb(l: number, c: number, h: number): [number, number, number] {
   const hue = (h * Math.PI) / 180;
   const a = c * Math.cos(hue);
@@ -45,13 +45,13 @@ function ratio(a: number, b: number): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** WCAG 2 contrast ratio between two colors, 1–21. */
+/** WCAG 2 contrast ratio between two colors, 1-21. */
 export function contrastRatio(a: Oklch, b: Oklch): number {
   return ratio(relativeLuminance(a), relativeLuminance(b));
 }
 
 /**
- * Contrast of `fg` on a translucent `overlay` (at `alpha`, 0–1) laid over `ground`,
+ * Contrast of `fg` on a translucent `overlay` (at `alpha`, 0-1) laid over `ground`,
  * blended in gamma-encoded sRGB the way browsers composite, e.g. `bg-primary/10`.
  */
 export function contrastOver(fg: Oklch, overlay: Oklch, alpha: number, ground: Oklch): number {

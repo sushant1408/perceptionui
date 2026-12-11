@@ -1,4 +1,4 @@
-# Dialog — Design
+# Dialog - Design
 
 Status: **approved by the user on 2026-12-11.** Decided from the prototype at `/proto/dialog` on 2026-12-11.
 Parent spec: `2026-12-10-component-docs-design.md` (the Dialog is its pilot component).
@@ -59,9 +59,9 @@ shadcn-compatible names, so the component drops into any shadcn project, built o
   <DialogContent>
     <DialogHeader>
       <DialogTitle>Rename project</DialogTitle>
-      <DialogDescription>…</DialogDescription>
+      <DialogDescription>...</DialogDescription>
     </DialogHeader>
-    …
+    ...
     <DialogFooter>
       <DialogClose>Cancel</DialogClose>
       <button type="submit">Save changes</button>
@@ -72,7 +72,7 @@ shadcn-compatible names, so the component drops into any shadcn project, built o
 
 | Part | Wraps | PerceptionUI props |
 |---|---|---|
-| `Dialog` | `Dialog.Root` | none of its own; all Root props pass through (`open`, `onOpenChange`, `defaultOpen`, `modal`, `disablePointerDismissal`, …) |
+| `Dialog` | `Dialog.Root` | none of its own; all Root props pass through (`open`, `onOpenChange`, `defaultOpen`, `modal`, `disablePointerDismissal`, ...) |
 | `DialogTrigger` | `Dialog.Trigger` | none; it records itself as the morph origin when pressed |
 | `DialogContent` | `Dialog.Portal` + `Dialog.Backdrop` + `Dialog.Popup` | `size?: "sm" \| "default" \| "lg"` (24rem, 28rem, 36rem; default `"default"`), `showCloseButton?: boolean` (default `true`). Popup props such as `initialFocus` and `finalFocus` pass through |
 | `DialogHeader`, `DialogFooter` | `div` | layout only |

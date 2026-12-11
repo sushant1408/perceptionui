@@ -68,10 +68,10 @@ git commit -m "chore: add vitest and brand identity spec and plan"
 - Modify: `src/app/globals.css` (replace entirely)
 
 **Interfaces:**
-- Produces (Tailwind utilities later tasks use): colors `acid-{50…950}`, `neutral-{50…950}`, `white`, `black`, and roles `bg`, `surface`, `raised`, `border`, `fg`, `muted`, `subtle`, `accent`, `accent-hover`, `on-accent`, `accent-fg`, `accent-tint`, `focus`, `logo-front`, `logo-back` (e.g. `bg-bg`, `text-fg`, `bg-accent`, `text-accent-fg`, `outline-focus`, `fill-logo-back`). CSS variables of the same names prefixed `--color-`. A `dark:` variant keyed to `[data-theme=dark]`.
-- Produces: `oklchToSrgb(l: number, c: number, h: number): [number, number, number]` (gamma-encoded, clamped 0–1) and `contrastRatio(a: Oklch, b: Oklch): number` where `type Oklch = { l: number; c: number; h: number }`; `parseOklch(value: string): Oklch` (accepts an optional `/ alpha` and ignores it; throws on anything that isn't `oklch(...)`).
+- Produces (Tailwind utilities later tasks use): colors `acid-{50...950}`, `neutral-{50...950}`, `white`, `black`, and roles `bg`, `surface`, `raised`, `border`, `fg`, `muted`, `subtle`, `accent`, `accent-hover`, `on-accent`, `accent-fg`, `accent-tint`, `focus`, `logo-front`, `logo-back` (e.g. `bg-bg`, `text-fg`, `bg-accent`, `text-accent-fg`, `outline-focus`, `fill-logo-back`). CSS variables of the same names prefixed `--color-`. A `dark:` variant keyed to `[data-theme=dark]`.
+- Produces: `oklchToSrgb(l: number, c: number, h: number): [number, number, number]` (gamma-encoded, clamped 0-1) and `contrastRatio(a: Oklch, b: Oklch): number` where `type Oklch = { l: number; c: number; h: number }`; `parseOklch(value: string): Oklch` (accepts an optional `/ alpha` and ignores it; throws on anything that isn't `oklch(...)`).
 
-- [ ] **Step 1: Write the failing tests** in `src/brand/tokens.test.ts`. Read `src/app/globals.css` with `fs`, extract the declarations of the `:root, [data-theme="dark"]` block and the `[data-theme="light"]` block, and resolve `var(--color-…)` references against the `@theme` scale.
+- [ ] **Step 1: Write the failing tests** in `src/brand/tokens.test.ts`. Read `src/app/globals.css` with `fs`, extract the declarations of the `:root, [data-theme="dark"]` block and the `[data-theme="light"]` block, and resolve `var(--color-...)` references against the `@theme` scale.
 
 ```ts
 test("contrastRatio matches known pairs", () => {
@@ -142,7 +142,7 @@ test("script survives storage that throws", () => {
 - [ ] **Step 2: Run** `pnpm test`. Expected: FAIL (module not found).
 - [ ] **Step 3: Implement `src/brand/theme.ts`.** `themeScript` must reference only `document` and `localStorage` globals, wrap storage access in try/catch, and stay under 300 characters.
 - [ ] **Step 4: Run** `pnpm test`. Expected: pass.
-- [ ] **Step 5: Update `src/app/layout.tsx`**: `<html lang="en" data-theme="dark" suppressHydrationWarning className={…font vars…}>`, `<head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>`. Metadata: `metadataBase: new URL("https://perceptionui.dev")`, `title: { default: "PerceptionUI", template: "%s · PerceptionUI" }`, `description: "Components that refuse to be boring. Copy-paste React components built on Base UI and Tailwind."`.
+- [ ] **Step 5: Update `src/app/layout.tsx`**: `<html lang="en" data-theme="dark" suppressHydrationWarning className={...font vars...}>`, `<head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>`. Metadata: `metadataBase: new URL("https://perceptionui.dev")`, `title: { default: "PerceptionUI", template: "%s · PerceptionUI" }`, `description: "Components that refuse to be boring. Copy-paste React components built on Base UI and Tailwind."`.
 - [ ] **Step 6: Implement `<ThemeToggle />`** (`"use client"`): a `<button type="button" aria-label="Toggle color theme">` rendering both a sun and a moon inline SVG icon; which one shows is pure CSS (`[data-theme=light]` shows the moon, otherwise the sun), so the server render is always correct and no state or effect is needed. On click: read `document.documentElement.dataset.theme`, call `applyTheme` with the other value. 40×40 hit area, `touch-action: manipulation`, `active:scale-[0.97]`, hover color change gated by Tailwind's `hover:`.
 - [ ] **Step 7: Verify in the browser** (`pnpm dev`, `http://localhost:3000`): page loads dark; click toggle → light, no color transitions ripple; reload → stays light with no dark flash; run `localStorage.theme = "blue"` and reload → dark; `pnpm exec eslint src` clean.
 - [ ] **Step 8: Commit** `git add src/brand/theme* src/components/brand/theme-toggle.tsx src/app/layout.tsx && git commit -m "feat: dark-default theme with prepaint script and toggle"`
@@ -213,7 +213,7 @@ Load `/emil-animations` before writing motion code.
 Behavior (exact values from the logo decision):
 - Structure: back `<rect>` in a group; front `<rect>` in a group with `mask` whose black window `<circle>` is its own element so it can scale. Mask id from `useId()`; masks sit on unmoving wrapper groups so parallax doesn't drag the mask.
 - Entrance (WAAPI, on mount): back 650ms delay 150ms from 12px top-right offset, opacity 0 → 1; front 650ms delay 330ms from 12px bottom-left; both `cubic-bezier(0.32, 0.72, 0, 1)`; window scale 0.15 → 1, 550ms, delay 850ms, `cubic-bezier(0.34, 1.56, 0.64, 1)`, `transform-box: fill-box; transform-origin: center`. Use `fill: "backwards"` so the at-rest render (no animation) is the final, fully visible state.
-- Parallax: only when `matchMedia("(hover: hover) and (pointer: fine)")` matches; pointer position over the element normalized to −1…1 moves front ±2.5 and back ∓2 viewBox units via CSS `transform` transition 300ms ease-out; on leave return over 500ms.
+- Parallax: only when `matchMedia("(hover: hover) and (pointer: fine)")` matches; pointer position over the element normalized to −1...1 moves front ±2.5 and back ∓2 viewBox units via CSS `transform` transition 300ms ease-out; on leave return over 500ms.
 - Reduced motion (`prefers-reduced-motion: reduce`, checked in the effect, also listening for changes): no entrance, no parallax.
 
 - [ ] **Step 1: Write the failing tests** (append to `logo.test.tsx`):
@@ -253,7 +253,7 @@ Read `node_modules/next/dist/docs/app/api-reference/file-conventions/metadata/ap
 - Delete: `src/app/favicon.ico`, `src/app/proto/`, `public/{file,globe,next,vercel,window}.svg`
 
 **Interfaces:**
-- Consumes: `logoSvg`, `LOGO` (Task 4); `Logo`, `LogoAnimated`, `ThemeToggle` (Tasks 3–5); role utilities (Task 2).
+- Consumes: `logoSvg`, `LOGO` (Task 4); `Logo`, `LogoAnimated`, `ThemeToggle` (Tasks 3-5); role utilities (Task 2).
 
 - [ ] **Step 1: Write the failing tests** in `src/app/brand-assets.test.ts`:
 
@@ -274,7 +274,7 @@ test("starter assets are gone", () => {
 - [ ] **Step 2: Run** `pnpm test`. Expected: FAIL.
 - [ ] **Step 3: Write `src/app/icon.svg`**: the mark with dark colors (front `#71726e`, back `#bcf610`) by default, and a `<style>` `@media (prefers-color-scheme: light)` swapping to front `#0e0f0c`, back `#89b307` via classes. Front layer is the `frontLayerPath()` string with `fill-rule="evenodd"`.
 - [ ] **Step 4: Write `src/app/apple-icon.tsx`**: `size = { width: 180, height: 180 }`, `contentType = "image/png"`; `ImageResponse` with a full-bleed `#0e0f0c` background and an `<img>` of `logoSvg({ front: "#71726e", back: "#bcf610" }, 120)` as a `data:image/svg+xml` URI, centered.
-- [ ] **Step 5: Write `src/app/opengraph-image.tsx`**: `size = { width: 1200, height: 630 }`, `alt = "PerceptionUI: components that refuse to be boring"`; `#0e0f0c` background, the mark (200px) and "perceptionui" in Geist SemiBold at 96px with −0.045em tracking in `#f1f3ef`, and the line "Components that refuse to be boring." in `#bcf610`. Font: `pnpm add -D geist`, then `ls node_modules/geist/dist/fonts/geist-sans/` and load the SemiBold `.ttf` (or `.otf`) with `readFile(join(process.cwd(), …))`; satori can't read `.woff2`.
+- [ ] **Step 5: Write `src/app/opengraph-image.tsx`**: `size = { width: 1200, height: 630 }`, `alt = "PerceptionUI: components that refuse to be boring"`; `#0e0f0c` background, the mark (200px) and "perceptionui" in Geist SemiBold at 96px with −0.045em tracking in `#f1f3ef`, and the line "Components that refuse to be boring." in `#bcf610`. Font: `pnpm add -D geist`, then `ls node_modules/geist/dist/fonts/geist-sans/` and load the SemiBold `.ttf` (or `.otf`) with `readFile(join(process.cwd(), ...))`; satori can't read `.woff2`.
 - [ ] **Step 6: Replace `src/app/page.tsx`**: a header with `<Logo />` and `<ThemeToggle />`; a hero with `<LogoAnimated />`, a chip (`bg-accent-tint text-accent-fg`, "New: animated backgrounds"), `<h1>` "Components that <span class="text-accent-fg">refuse</span> to be boring." (`text-balance`, tight negative tracking), a `text-muted` paragraph capped at 65ch, one primary link-button "Browse components" (`bg-accent text-on-accent hover:bg-accent-hover`, `href="#"` for now), and one ghost link "Read the docs". Role utilities only, no raw scale steps.
 - [ ] **Step 7: Delete** the starter assets and `src/app/proto/`.
 - [ ] **Step 8: Run** `pnpm test`, `pnpm exec eslint src`, `npx tsc --noEmit`, `pnpm build`. Expected: all pass; the build lists `/icon.svg`, `/apple-icon`, `/opengraph-image` as static.

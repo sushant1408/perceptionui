@@ -4,7 +4,7 @@
 
 **Goal:** Stand up the PerceptionUI docs at `/docs` (Fumadocs, Base UI edition, fully themed), move the site's colors onto shadcn's standard token names with a `.dark` class, and build a shadcn-format registry served at `/r/<name>.json`, proven with a real `utils` item.
 
-**Architecture:** The site keeps `data-theme` as its theme source of truth and also sets a `dark` class, so components written for shadcn projects and Fumadocs' own styles follow the same toggle. Colors are declared once under shadcn names (`--background`, `--primary`, …) mapped to the existing OKLCH scales; Fumadocs' `shadcn.css` bridge maps its `--color-fd-*` variables onto those names, so the docs need no colors of their own. Registry sources live in `src/registry/`, are listed in a root `registry.json`, and are compiled by `shadcn build` into `public/r/` before every `next build`.
+**Architecture:** The site keeps `data-theme` as its theme source of truth and also sets a `dark` class, so components written for shadcn projects and Fumadocs' own styles follow the same toggle. Colors are declared once under shadcn names (`--background`, `--primary`, ...) mapped to the existing OKLCH scales; Fumadocs' `shadcn.css` bridge maps its `--color-fd-*` variables onto those names, so the docs need no colors of their own. Registry sources live in `src/registry/`, are listed in a root `registry.json`, and are compiled by `shadcn build` into `public/r/` before every `next build`.
 
 **Tech Stack:** Next.js 16.5.1 (App Router, `cacheComponents`, `partialPrefetching`), React 19.3.1, Tailwind CSS 4.3.3, Fumadocs 16.20.3 (`fumadocs-core`, `fumadocs-ui@npm:@fumadocs/base-ui`, `fumadocs-mdx` 16.1.1), shadcn CLI 4.24.1, Vitest 4 (node environment), pnpm.
 
@@ -18,7 +18,7 @@
 - Colors are OKLCH only; no hex, rgb or hsl in `src/app/globals.css`.
 - One theme system: `<html data-theme>` stays the source of truth, dark by default, light only when chosen; the inline head script sets it before paint. Fumadocs' `next-themes` provider is disabled (`<RootProvider theme={{ enabled: false }}>`) and its theme switch is not rendered.
 - Components and docs use shadcn's token names and the `.dark` class; nothing new may use `data-theme` selectors.
-- No Fumadocs color preset (`neutral.css`, `purple.css`, …) is imported; only `fumadocs-ui/css/shadcn.css` and `fumadocs-ui/css/preset.css`.
+- No Fumadocs color preset (`neutral.css`, `purple.css`, ...) is imported; only `fumadocs-ui/css/shadcn.css` and `fumadocs-ui/css/preset.css`.
 - Every text pairing introduced must pass WCAG AA (4.5:1), body text 7:1, and be covered in `src/brand/tokens.test.ts`.
 - Every animation keeps a `prefers-reduced-motion` path.
 - If Fumadocs conflicts with `cacheComponents` or `partialPrefetching`: first turn off the conflicting Next option; then switch from the Base UI edition to stock `fumadocs-ui`. Leaving Fumadocs is not the implementer's call: stop and ask.
@@ -103,7 +103,7 @@ git commit -m "feat: theme sets the dark class alongside data-theme"
 
 **Interfaces:**
 - Consumes: Task 1's `.dark` variant.
-- Produces: CSS variables and Tailwind colors (`bg-*`, `text-*`, `border-*`, …) named:
+- Produces: CSS variables and Tailwind colors (`bg-*`, `text-*`, `border-*`, ...) named:
   - shadcn: `background`, `foreground`, `card`, `card-foreground`, `popover`, `popover-foreground`, `primary`, `primary-foreground`, `secondary`, `secondary-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `destructive`, `border`, `input`, `ring`, `sidebar`, `sidebar-foreground`, `sidebar-primary`, `sidebar-primary-foreground`, `sidebar-accent`, `sidebar-accent-foreground`, `sidebar-border`, `sidebar-ring`
   - PerceptionUI extras: `primary-hover`, `brand` (brand-colored text), `brand-tint` (brand chip background), `subtle`, `logo-front`, `logo-back`
   - The old role names (`bg`, `surface`, `raised`, `fg`, `on-accent`, `accent-fg`, `accent-tint`, `accent-hover`, `focus`) no longer exist.
