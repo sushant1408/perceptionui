@@ -56,3 +56,17 @@ test("with reduced motion, the docs layout transitions only fade and recolor, ne
     expect(props).not.toContain(moving);
   }
 });
+
+test("the global focus ring sits in the base layer, so a component's own focus style wins", () => {
+  // Unlayered, it beat every utility, e.g. Fumadocs' outline-hidden on the search field.
+  const layered = css.match(/@layer base\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+  expect(layered).toMatch(/:focus-visible\s*\{\s*outline: 2px solid var\(--ring\);/);
+  const unlayered = css.replace(/@layer base\s*\{[\s\S]*?\n\}/, "");
+  expect(unlayered).not.toMatch(/(^|\n):focus-visible\s*\{/);
+});
+
+test("a link wrapping the logo gets rounded corners, so its focus ring is not a square", () => {
+  // The docs nav title is Fumadocs' own <a>, which takes no class from us.
+  const layered = css.match(/@layer base\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+  expect(layered).toMatch(/a:has\(> \[data-logo\]\)\s*\{\s*border-radius: var\(--radius-md\);/);
+});

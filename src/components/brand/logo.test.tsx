@@ -74,3 +74,7 @@ test.each([
 ])("parallax tracks the pointer only when it can be seen and felt: %o", (state, expected) => {
   expect(shouldTrackPointer(state)).toBe(expected);
 });
+
+test("the lockup marks itself so a wrapping link can be styled", () => {
+  expect(renderToStaticMarkup(<Logo />)).toMatch(/^<span data-logo="" /);
+});

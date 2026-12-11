@@ -13,19 +13,24 @@ function toggleTheme() {
  * theme", in light mode a moon and "Switch to dark theme". display: none also removes the
  * inactive label from the accessibility tree.
  */
-export function ThemeToggle() {
+export function ThemeToggle({
+  className = "size-10 rounded-full [&_svg]:size-5",
+}: {
+  /** The button's shape and icon size; the default is the 40px circle used on the homepage. */
+  className?: string;
+}) {
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      className="inline-flex size-10 touch-manipulation items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,scale] duration-150 ease-out hover:bg-accent hover:text-foreground active:scale-[0.97]"
+      className={`inline-flex touch-manipulation items-center justify-center text-muted-foreground transition-[color,background-color,scale] duration-150 ease-out hover:bg-accent hover:text-foreground active:scale-[0.97] ${className}`}
     >
       <span className="sr-only [[data-theme=light]_&]:hidden">Switch to light theme</span>
       <span className="sr-only hidden [[data-theme=light]_&]:inline">Switch to dark theme</span>
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
-        className="size-5 [[data-theme=light]_&]:hidden"
+        className="[[data-theme=light]_&]:hidden"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.75}
@@ -37,7 +42,7 @@ export function ThemeToggle() {
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
-        className="hidden size-5 [[data-theme=light]_&]:block"
+        className="hidden [[data-theme=light]_&]:block"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.75}

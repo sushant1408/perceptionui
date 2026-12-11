@@ -14,9 +14,14 @@ test("docs nav shows the PerceptionUI logo and links home", () => {
   expect(baseOptions().nav?.url ?? "/").toBe("/");
 });
 
-test("docs nav carries the site's theme toggle", () => {
-  const custom = baseOptions().links?.find((item) => item.type === "custom");
-  expect(custom?.secondary).toBe(true);
-  const html = renderToStaticMarkup(<>{custom && "children" in custom ? custom.children : null}</>);
+test("the theme toggle sits in the nav row beside the sidebar button, not among the links", () => {
+  expect(baseOptions().links ?? []).toHaveLength(0);
+  const html = renderToStaticMarkup(<>{baseOptions().nav?.children}</>);
   expect(html).toContain("Switch to light theme");
+  // Sized like Fumadocs' icon-sm ghost buttons it sits next to.
+  expect(html).toMatch(/<button[^>]*class="[^"]*rounded-md[^"]*p-1\.5[^"]*\[&amp;_svg\]:size-4\.5/);
+  // Focuses like the Fumadocs buttons beside it: an inner ring, not the site's offset outline.
+  expect(html).toMatch(/focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-fd-ring/);
+  // Right-aligned in the mobile header, where nav children fill a flex-1 slot.
+  expect(html).toMatch(/^<div class="flex justify-end">/);
 });

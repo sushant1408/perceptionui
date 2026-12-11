@@ -195,9 +195,20 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
+/*
+ * The site-wide focus ring lives in the base layer so components can replace it: an
+ * unlayered rule outranks every utility, which drew a box inside Fumadocs' search field.
+ */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Rounds the focus ring of links that wrap the logo, like the docs nav title. */
+  a:has(> [data-logo]) {
+    border-radius: var(--radius-md);
+  }
 }
 
 /* Set briefly while the theme changes so colors swap at once instead of rippling. */
