@@ -162,7 +162,7 @@ function DialogContent({
             <BaseDialog.Close
               data-slot="dialog-close-button"
               aria-label="Close"
-              className="pui-dialog-content absolute top-3 right-3 inline-flex size-8 touch-manipulation items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color] duration-150 ease-out before:absolute before:-inset-1 hover:bg-accent hover:text-foreground pointer-coarse:before:-inset-1.5"
+              className="pui-dialog-content absolute top-3 right-3 inline-flex size-8 touch-manipulation items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color] duration-150 ease-out before:absolute before:-inset-1 hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:before:-inset-1.5"
             >
               <svg aria-hidden viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
                 <path d="M4 4l8 8M12 4l-8 8" />

@@ -40,6 +40,81 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "dialog-demo",
+      "type": "registry:example",
+      "title": "Dialog demo",
+      "description": "Rename a project: the main Dialog example.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dialog-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dialog-destructive",
+      "type": "registry:example",
+      "title": "Destructive dialog",
+      "description": "A delete confirmation that starts focus on Cancel.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dialog-destructive.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dialog-nested",
+      "type": "registry:example",
+      "title": "Nested dialog",
+      "description": "A confirmation opened from inside another dialog.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dialog-nested.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dialog-scroll",
+      "type": "registry:example",
+      "title": "Scrolling dialog",
+      "description": "Content longer than the viewport scrolls inside the dialog.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dialog-scroll.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dialog-controlled",
+      "type": "registry:example",
+      "title": "Dialog opened from code",
+      "description": "Opened without a trigger, so it fades in from the centre.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dialog-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

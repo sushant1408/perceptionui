@@ -39,6 +39,27 @@ test("registry files import only packages, siblings or perception paths", () => 
     }
 });
 
+const EXAMPLES = ["dialog-demo", "dialog-destructive", "dialog-nested", "dialog-scroll", "dialog-controlled"];
+
+test("every Dialog example is a registry item", () => {
+  const names = registry()
+    .items.filter((item) => item.type === "registry:example")
+    .map((item) => item.name);
+  expect(names).toEqual(expect.arrayContaining(EXAMPLES));
+});
+
+test("examples are one default-exported file that uses the Dialog", () => {
+  for (const item of registry().items.filter((i) => i.type === "registry:example")) {
+    expect(item.files, item.name).toHaveLength(1);
+    const [file] = item.files ?? [];
+    expect(file.path).toBe(`src/registry/perception/examples/${item.name}.tsx`);
+    const source = readFileSync(file.path, "utf8");
+    expect(source, item.name).toMatch(/export default function \w+\(\)/);
+    expect(source, item.name).toContain('from "@/registry/perception/ui/dialog"');
+    expect(item.registryDependencies, item.name).toContain("https://perceptionui.dev/r/dialog.json");
+  }
+});
+
 test("cn merges conflicting Tailwind classes and drops falsy ones", () => {
   expect(cn("px-2", false && "hidden", "px-4", undefined)).toBe("px-4");
   expect(cn("text-muted-foreground", "text-foreground")).toBe("text-foreground");
