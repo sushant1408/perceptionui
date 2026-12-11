@@ -69,3 +69,13 @@ test("dialog.css animates only clip-path, translate, scale and opacity", () => {
 test("dialog.tsx imports its stylesheet", () => {
   expect(readFileSync("src/registry/perception/ui/dialog.tsx", "utf8")).toMatch(/import "\.\/dialog\.css";/);
 });
+
+test("reduced motion overrides the Morph's states at their own specificity", () => {
+  // The Morph's rules carry [data-morph]; overrides without it lose and the dialog still moves.
+  const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+  for (const state of ["data-starting-style", "data-ending-style"]) {
+    expect(reduced).toContain(`.pui-dialog-popup[data-morph][${state}],`);
+    expect(reduced).toContain(`.pui-dialog-popup[data-morph][${state}] .pui-dialog-shell`);
+    expect(reduced).toContain(`.pui-dialog-popup[data-morph][${state}] :is(.pui-dialog-content, .pui-dialog-shadow)`);
+  }
+});

@@ -177,34 +177,35 @@
 
 /* ---------- Reduced motion: a short fade, nothing moves ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .pui-dialog-popup,
-  .pui-dialog-popup[data-starting-style],
-  .pui-dialog-popup[data-ending-style],
-  .pui-dialog-popup[data-nested-dialog-open] {
+  /* Every selector carries [data-morph], matching the Morph's own rules, or they would win. */
+  .pui-dialog-popup[data-morph],
+  .pui-dialog-popup[data-morph][data-starting-style],
+  .pui-dialog-popup[data-morph][data-ending-style],
+  .pui-dialog-popup[data-morph][data-nested-dialog-open] {
     translate: -50% -50%;
     scale: 1;
     transition-property: opacity;
     transition-duration: 150ms;
   }
-  .pui-dialog-popup[data-starting-style],
-  .pui-dialog-popup[data-ending-style] {
+  .pui-dialog-popup[data-morph][data-starting-style],
+  .pui-dialog-popup[data-morph][data-ending-style] {
     opacity: 0;
   }
   .pui-dialog-backdrop {
     transition-duration: 150ms;
   }
-  .pui-dialog-popup .pui-dialog-shell,
-  .pui-dialog-popup[data-starting-style] .pui-dialog-shell,
-  .pui-dialog-popup[data-ending-style] .pui-dialog-shell {
-    clip-path: none;
+  .pui-dialog-popup[data-morph] .pui-dialog-shell,
+  .pui-dialog-popup[data-morph][data-starting-style] .pui-dialog-shell,
+  .pui-dialog-popup[data-morph][data-ending-style] .pui-dialog-shell {
+    clip-path: inset(0 round var(--dialog-radius));
     transition: none;
   }
   .pui-dialog-shell::before {
     display: none;
   }
-  .pui-dialog-popup :is(.pui-dialog-content, .pui-dialog-shadow),
-  .pui-dialog-popup[data-starting-style] :is(.pui-dialog-content, .pui-dialog-shadow),
-  .pui-dialog-popup[data-ending-style] :is(.pui-dialog-content, .pui-dialog-shadow) {
+  .pui-dialog-popup[data-morph] :is(.pui-dialog-content, .pui-dialog-shadow),
+  .pui-dialog-popup[data-morph][data-starting-style] :is(.pui-dialog-content, .pui-dialog-shadow),
+  .pui-dialog-popup[data-morph][data-ending-style] :is(.pui-dialog-content, .pui-dialog-shadow) {
     opacity: 1;
     transition: none;
   }

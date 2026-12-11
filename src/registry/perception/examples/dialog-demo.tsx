@@ -38,8 +38,9 @@ export default function DialogDemo() {
       </DialogTrigger>
       <DialogContent
         initialFocus={() => {
-          // Select the current name so it can be retyped, but don't pop the keyboard on phones.
-          if (!window.matchMedia("(pointer: fine)").matches) return true;
+          // Select the current name so it can be retyped. On touch, focus the dialog itself
+          // instead: focusing the field would pop the keyboard over it uninvited.
+          if (!window.matchMedia("(pointer: fine)").matches) return input.current?.closest<HTMLElement>("[role=dialog]");
           input.current?.select();
           return input.current;
         }}

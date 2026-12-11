@@ -20,7 +20,7 @@ export function CustomizableStage({ controls: name }: { controls: string }) {
   const set = (prop: string, value: string | boolean) => setValues((current) => ({ ...current, [prop]: value }));
 
   return (
-    <div className="not-prose md:grid md:grid-cols-[minmax(0,1fr)_16rem]">
+    <div className="not-prose md:grid md:grid-cols-[minmax(0,1fr)_17rem]">
       <PreviewStage replay>
         {def.render(values)}
       </PreviewStage>
@@ -75,7 +75,7 @@ function ControlField({
             <Radio.Root
               key={option}
               value={option}
-              className="inline-flex h-8 touch-manipulation items-center justify-center rounded-[6px] text-[13px] text-muted-foreground transition-[background-color,color,box-shadow] duration-150 ease-out hover:text-foreground data-checked:bg-background data-checked:text-foreground data-checked:shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06)] dark:data-checked:bg-accent pointer-coarse:h-10"
+              className="inline-flex h-8 touch-manipulation items-center justify-center rounded-[6px] text-[13px] text-muted-foreground transition-[background-color,color,box-shadow] duration-150 ease-out hover:text-foreground data-checked:bg-background data-checked:text-foreground data-checked:shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06)] dark:data-checked:bg-foreground/[0.12] dark:data-checked:shadow-none pointer-coarse:h-10"
             >
               {option}
             </Radio.Root>

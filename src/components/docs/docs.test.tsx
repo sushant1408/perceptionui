@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
+import { toCopyMarkdown } from "./copy-markdown";
 import { registryIndex } from "./registry-index";
 import { readItemSource } from "./registry-source";
 
@@ -26,4 +27,46 @@ test("an item's source is its files' exact text", async () => {
 
 test("an unknown item is an error, not an empty block", async () => {
   await expect(readItemSource("nope")).rejects.toThrow(/nope/);
+});
+
+describe("Copy page Markdown", () => {
+  const mdx = [
+    '<BaseUiLink href="https://base-ui.com/react/components/dialog" />',
+    "",
+    '<ComponentPreview name="dialog-destructive" />',
+    "",
+    '<Tabs items={["CLI", "Manual"]}>',
+    '<Tab value="CLI">',
+    "",
+    "```npm",
+    "npx shadcn@latest add https://perceptionui.dev/r/dialog.json",
+    "```",
+    "",
+    "</Tab>",
+    "</Tabs>",
+    "",
+    '<ComponentSource name="dialog" />',
+    "",
+    "<PropsTable",
+    '  path="src/registry/perception/ui/dialog.tsx"',
+    '  name="DialogContentOwnProps"',
+    '  baseUi={{ part: "Dialog.Popup", href: "https://base-ui.com/react/components/dialog#popup" }}',
+    "/>",
+  ].join("\n");
+
+  test("is self-contained: title, real code where the components were, no JSX left", async () => {
+    const md = await toCopyMarkdown(mdx, { title: "Dialog", description: "A window." });
+    expect(md.startsWith("# Dialog\n\nA window.\n\nBuilt on Base UI: https://base-ui.com/react/components/dialog\n")).toBe(true);
+    expect(md).toContain("```tsx title=\"dialog-destructive.tsx\"\n" + readFileSync("src/registry/perception/examples/dialog-destructive.tsx", "utf8"));
+    expect(md).toContain("```tsx title=\"dialog.tsx\"\n");
+    expect(md).toContain("```css title=\"dialog.css\"\n");
+    expect(md).toContain("`DialogContentOwnProps` in `dialog.tsx`, plus every prop of Base UI's `Dialog.Popup`");
+    expect(md).toContain("npx shadcn@latest add https://perceptionui.dev/r/dialog.json");
+    expect(md).not.toMatch(/<\/?(ComponentPreview|ComponentSource|PropsTable|BaseUiLink|Tabs?)\b/);
+  });
+
+  test("reads the Base UI part however the processed Markdown quotes the object", async () => {
+    const tag = '<PropsTable path="src/registry/perception/ui/dialog.tsx" name="DialogContentOwnProps" baseUi={{"part":"Dialog.Popup","href":"x"}} />';
+    expect(await toCopyMarkdown(tag, { title: "Dialog" })).toContain("plus every prop of Base UI's `Dialog.Popup`");
+  });
 });

@@ -1,8 +1,10 @@
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from "fumadocs-ui/layouts/docs/page";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { toCopyMarkdown } from "@/components/docs/copy-markdown";
 import { CopyPageButton } from "@/components/docs/copy-page";
 import { getMDXComponents } from "@/components/mdx";
 import { source } from "@/lib/source";
@@ -32,7 +34,7 @@ async function DocsContent({ params }: { params: Params }) {
     <DocsPage toc={toc} full={page.data.full}>
       <div className="flex items-start justify-between gap-4">
         <DocsTitle>{page.data.title}</DocsTitle>
-        <CopyPageButton markdown={await page.data.getText("processed")} />
+        <CopyPageButton markdown={await copyMarkdown(slug)} />
       </div>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
@@ -40,6 +42,15 @@ async function DocsContent({ params }: { params: Params }) {
       </DocsBody>
     </DocsPage>
   );
+}
+
+/** The page as self-contained Markdown, built once at build time (it reads the example files). */
+async function copyMarkdown(slug: string[] | undefined) {
+  "use cache";
+  cacheLife("max");
+  const page = source.getPage(slug);
+  if (!page) return "";
+  return toCopyMarkdown(await page.data.getText("processed"), page.data);
 }
 
 /** Holds the page's shape while content streams in, so nothing shifts when it arrives. */

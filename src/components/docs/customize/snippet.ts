@@ -19,7 +19,8 @@ export function snippet(def: ControlsDef, values: ControlValues): string {
         .filter((control) => control.component === component)
         .map((control) => attribute(control, values[control.prop] ?? control.default))
         .filter(Boolean);
-      return `<${[component, ...props].join(" ")}>`;
+      // Props go one per line, as Prettier prints JSX, so a narrow panel never breaks one in two.
+      return props.length ? `<${component}\n${props.map((prop) => `  ${prop}`).join("\n")}\n>` : `<${component}>`;
     })
     .join("\n");
 }

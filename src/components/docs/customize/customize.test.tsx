@@ -14,11 +14,12 @@ test("at defaults, the snippet is the demo's own opening tags", () => {
 });
 
 test("the snippet prints only the props that differ from their defaults", () => {
+  // Each prop on its own line, as Prettier prints JSX, so the narrow panel never breaks a prop.
   expect(snippet(dialogControls, { size: "lg", showCloseButton: false, dismissible: false })).toBe(
-    '<Dialog disablePointerDismissal>\n<DialogContent size="lg" showCloseButton={false}>',
+    '<Dialog\n  disablePointerDismissal\n>\n<DialogContent\n  size="lg"\n  showCloseButton={false}\n>',
   );
   expect(snippet(dialogControls, { size: "sm", showCloseButton: true, dismissible: true })).toBe(
-    '<Dialog>\n<DialogContent size="sm">',
+    '<Dialog>\n<DialogContent\n  size="sm"\n>',
   );
 });
 
