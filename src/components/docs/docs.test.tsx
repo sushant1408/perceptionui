@@ -24,6 +24,15 @@ test("an item's source is its files' exact text", async () => {
   ]);
 });
 
+test("the Manual tab installs perceptionui and adds the import", async () => {
+  const mdx = readFileSync("content/docs/components/dialog.mdx", "utf8");
+  const manual = mdx.slice(mdx.indexOf('<Tab value="Manual">'), mdx.indexOf("</Tabs>"));
+  expect(manual).toContain("npm install @base-ui/react@1.9.0 lucide-react perceptionui");
+  expect(manual).toContain('@import "perceptionui/tailwind.css";');
+  expect(manual).toContain('<ComponentSource name="dialog" />');
+  expect(await readItemSource("dialog")).toHaveLength(1);
+});
+
 test("an unknown item is an error, not an empty block", async () => {
   await expect(readItemSource("nope")).rejects.toThrow(/nope/);
 });

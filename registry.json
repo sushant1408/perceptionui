@@ -26,7 +26,8 @@
       "description": "A window over the page that grows out of the button that opened it.",
       "dependencies": [
         "@base-ui/react@1.9.0",
-        "lucide-react"
+        "lucide-react",
+        "perceptionui"
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json"
@@ -36,7 +37,10 @@
           "path": "src/registry/perception/ui/dialog.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
     },
     {
       "name": "dialog-demo",

@@ -60,6 +60,14 @@ test("examples are one default-exported file that uses the Dialog", () => {
   }
 });
 
+test("the dialog installs one file and the perceptionui package", () => {
+  const registry = JSON.parse(readFileSync("registry.json", "utf8"));
+  const dialog = registry.items.find((item: { name: string }) => item.name === "dialog");
+  expect(dialog.files.map((file: { path: string }) => file.path)).toEqual(["src/registry/perception/ui/dialog.tsx"]);
+  expect(dialog.dependencies).toEqual(["@base-ui/react@1.9.0", "lucide-react", "perceptionui"]);
+  expect(Object.keys(dialog.css ?? {})).toContain('@import "perceptionui/tailwind.css"');
+});
+
 test("cn merges conflicting Tailwind classes and drops falsy ones", () => {
   expect(cn("px-2", false && "hidden", "px-4", undefined)).toBe("px-4");
   expect(cn("text-muted-foreground", "text-foreground")).toBe("text-foreground");
@@ -73,7 +81,7 @@ test("built items match their source files exactly", () => {
   expect(item.files?.[0].content).toBe(readFileSync("src/registry/perception/lib/utils.ts", "utf8"));
 
   const dialog = registryItemSchema.parse(JSON.parse(readFileSync(join(out, "dialog.json"), "utf8")));
-  expect(dialog.dependencies).toEqual(["@base-ui/react@1.9.0", "lucide-react"]);
+  expect(dialog.dependencies).toEqual(["@base-ui/react@1.9.0", "lucide-react", "perceptionui"]);
   expect(dialog.registryDependencies).toEqual(["https://perceptionui.dev/r/utils.json"]);
   const files = dialog.files ?? [];
   expect(files.map((f) => f.path)).toEqual([

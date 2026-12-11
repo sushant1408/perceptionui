@@ -19,13 +19,20 @@ npx shadcn@latest add https://perceptionui.dev/r/dialog.json
 </Tab>
 <Tab value="Manual">
 
-Install Base UI:
+Install Base UI, Lucide and PerceptionUI's shared utilities:
 
 ```npm
-npm install @base-ui/react@1.9.0
+npm install @base-ui/react@1.9.0 lucide-react perceptionui
 ```
 
-Then copy both files into your components folder. The CSS carries the Morph, so keep it next to the component.
+Import the utilities in your global CSS file, right after Tailwind. They carry the [Morph](/docs/utilities/morph).
+
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```
+
+Then copy the component into your components folder:
 
 <ComponentSource name="dialog" />
 
