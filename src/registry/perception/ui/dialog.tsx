@@ -69,6 +69,15 @@ function Dialog({ onOpenChange, onOpenChangeComplete, open, ...props }: BaseDial
     wasOpen.current = open;
   }, [open]);
 
+  // A trigger removed by the same click that closed the dialog (a deleted card) is still on the
+  // page when the close is measured; once the removal commits, fall back to the centre fade.
+  // It runs after every commit, so a removal in a later render is caught too; clearing `origin`
+  // makes the guard false, so it can't loop.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => {
+    if (origin && !trigger.current?.isConnected) setOrigin(null);
+  });
+
   return (
     <MorphContext.Provider value={origin}>
       <BaseDialog.Root
@@ -142,13 +151,15 @@ function DialogContent({
             <div className="pui-dialog-content p-6 pointer-coarse:p-5">{children}</div>
           </div>
           {showCloseButton && (
-            <BaseDialog.Close
-              data-slot="dialog-close-button"
-              aria-label="Close"
-              className="pui-dialog-content absolute top-3 right-3 inline-flex size-8 touch-manipulation items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color] duration-150 ease-out before:absolute before:-inset-1 hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:before:-inset-1.5"
-            >
-              <XIcon aria-hidden className="size-4" strokeWidth={1.75} />
-            </BaseDialog.Close>
+            <div className="pui-dialog-content absolute top-3 right-3 flex">
+              <BaseDialog.Close
+                data-slot="dialog-close-button"
+                aria-label="Close"
+                className="relative inline-flex size-8 touch-manipulation items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color] duration-150 ease-out before:absolute before:-inset-1 hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:before:-inset-1.5"
+              >
+                <XIcon aria-hidden className="size-4" strokeWidth={1.75} />
+              </BaseDialog.Close>
+            </div>
           )}
         </div>
       </BaseDialog.Popup>

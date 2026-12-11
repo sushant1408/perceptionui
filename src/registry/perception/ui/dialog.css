@@ -6,207 +6,209 @@
  * Only clip-path, translate, scale and opacity animate.
  */
 
-.pui-dialog-backdrop,
-.pui-dialog-popup {
-  --dialog-enter: 380ms;
-  --dialog-exit: 380ms;
-  --dialog-ease: cubic-bezier(0.32, 0.72, 0, 1);
-  --dialog-radius: 16px;
-}
+@layer components {
+  .pui-dialog-backdrop,
+  .pui-dialog-popup {
+    --dialog-enter: 380ms;
+    --dialog-exit: 380ms;
+    --dialog-ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --dialog-radius: 16px;
+  }
 
-.pui-dialog-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  min-height: 100dvh;
-  background: oklch(0 0 0 / 0.6);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  transition: opacity var(--dialog-enter) var(--dialog-ease);
-}
-.pui-dialog-backdrop[data-starting-style],
-.pui-dialog-backdrop[data-ending-style] {
-  opacity: 0;
-}
-.pui-dialog-backdrop[data-ending-style] {
-  transition-duration: var(--dialog-exit);
-}
-/* iOS Safari: a fixed backdrop leaves the toolbar area uncovered. */
-@supports (-webkit-touch-callout: none) {
   .pui-dialog-backdrop {
-    position: absolute;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    min-height: 100dvh;
+    background: oklch(0 0 0 / 0.6);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    transition: opacity var(--dialog-enter) var(--dialog-ease);
   }
-}
-
-.pui-dialog-popup {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: 50;
-  width: min(28rem, calc(100vw - 2rem));
-  translate: -50% -50%;
-  outline: none;
-  transition:
-    translate var(--dialog-enter) var(--dialog-ease),
-    scale var(--dialog-enter) var(--dialog-ease),
-    opacity var(--dialog-enter) var(--dialog-ease);
-}
-.pui-dialog-popup[data-size="sm"] {
-  width: min(24rem, calc(100vw - 2rem));
-}
-.pui-dialog-popup[data-size="lg"] {
-  width: min(36rem, calc(100vw - 2rem));
-}
-.pui-dialog-popup[data-ending-style] {
-  transition-duration: var(--dialog-exit);
-}
-
-/* Depth sits outside the clipped shell, so the morph never crops it. */
-.pui-dialog-shadow {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--dialog-radius);
-  pointer-events: none;
-  box-shadow:
-    0 0 0 1px oklch(0 0 0 / 0.06),
-    0 2px 4px oklch(0 0 0 / 0.04),
-    0 12px 32px -8px oklch(0 0 0 / 0.18),
-    0 32px 64px -16px oklch(0 0 0 / 0.16);
-  transition: opacity calc(var(--dialog-enter) * 0.55) var(--dialog-ease) calc(var(--dialog-enter) * 0.4);
-}
-:where(.dark) .pui-dialog-shadow {
-  box-shadow: none;
-}
-
-.pui-dialog-shell {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--dialog-radius);
-  background: var(--popover);
-  color: var(--popover-foreground);
-  clip-path: inset(0 round var(--dialog-radius));
-  transition: clip-path var(--dialog-enter) var(--dialog-ease);
-}
-:where(.dark) .pui-dialog-shell {
-  box-shadow:
-    inset 0 0 0 1px oklch(1 0 0 / 0.09),
-    inset 0 1px 0 oklch(1 0 0 / 0.04);
-}
-/* The shell starts in the trigger's own color and settles into the surface. */
-.pui-dialog-shell::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: var(--dialog-from, var(--accent));
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity calc(var(--dialog-enter) * 0.7) var(--dialog-ease);
-}
-/* A dialog with another open on top of it dims, so the top one reads as the one to answer. */
-.pui-dialog-shell::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: oklch(0 0 0 / 0.32);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--dialog-enter) var(--dialog-ease);
-}
-.pui-dialog-popup[data-nested-dialog-open] .pui-dialog-shell::after {
-  opacity: 1;
-}
-
-.pui-dialog-body {
-  max-height: calc(100dvh - 2rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-/* Content arrives once the shell has room for it, and leaves first. */
-.pui-dialog-content {
-  transition: opacity calc(var(--dialog-enter) * 0.55) var(--dialog-ease) calc(var(--dialog-enter) * 0.4);
-}
-
-/* ---------- Morph: from the trigger and back ---------- */
-.pui-dialog-popup[data-morph="trigger"][data-starting-style],
-.pui-dialog-popup[data-morph="trigger"][data-ending-style] {
-  translate: calc(-50% + var(--dialog-dx)) calc(-50% + var(--dialog-dy));
-}
-.pui-dialog-popup[data-morph="trigger"][data-starting-style] .pui-dialog-shell,
-.pui-dialog-popup[data-morph="trigger"][data-ending-style] .pui-dialog-shell {
-  clip-path: inset(
-    calc(50% - var(--dialog-th) / 2) calc(50% - var(--dialog-tw) / 2) round var(--dialog-tr)
-  );
-}
-.pui-dialog-popup[data-morph="trigger"][data-starting-style] .pui-dialog-shell::before,
-.pui-dialog-popup[data-morph="trigger"][data-ending-style] .pui-dialog-shell::before {
-  opacity: 1;
-}
-.pui-dialog-popup[data-morph="trigger"][data-starting-style] :is(.pui-dialog-content, .pui-dialog-shadow),
-.pui-dialog-popup[data-morph="trigger"][data-ending-style] :is(.pui-dialog-content, .pui-dialog-shadow) {
-  opacity: 0;
-}
-.pui-dialog-popup[data-ending-style] .pui-dialog-shell {
-  transition-duration: var(--dialog-exit);
-}
-.pui-dialog-popup[data-ending-style] .pui-dialog-shell::before {
-  transition-duration: calc(var(--dialog-exit) * 0.5);
-}
-.pui-dialog-popup[data-ending-style] :is(.pui-dialog-content, .pui-dialog-shadow) {
-  transition-delay: 0s;
-  transition-duration: calc(var(--dialog-exit) * 0.4);
-}
-
-/* ---------- No trigger to grow from: scale and fade from the centre ---------- */
-.pui-dialog-popup[data-morph="none"][data-starting-style],
-.pui-dialog-popup[data-morph="none"][data-ending-style] {
-  opacity: 0;
-  scale: 0.96;
-}
-.pui-dialog-popup[data-morph="none"] :is(.pui-dialog-content, .pui-dialog-shadow) {
-  transition: none;
-}
-
-/* ---------- A nested dialog is open on top: step back ---------- */
-.pui-dialog-popup[data-nested-dialog-open] {
-  scale: 0.96;
-  translate: -50% calc(-50% - 0.75rem);
-}
-
-/* ---------- Reduced motion: a short fade, nothing moves ---------- */
-@media (prefers-reduced-motion: reduce) {
-  /* Every selector carries [data-morph], matching the Morph's own rules, or they would win. */
-  .pui-dialog-popup[data-morph],
-  .pui-dialog-popup[data-morph][data-starting-style],
-  .pui-dialog-popup[data-morph][data-ending-style],
-  .pui-dialog-popup[data-morph][data-nested-dialog-open] {
-    translate: -50% -50%;
-    scale: 1;
-    transition-property: opacity;
-    transition-duration: 150ms;
-  }
-  .pui-dialog-popup[data-morph][data-starting-style],
-  .pui-dialog-popup[data-morph][data-ending-style] {
+  .pui-dialog-backdrop[data-starting-style],
+  .pui-dialog-backdrop[data-ending-style] {
     opacity: 0;
   }
-  .pui-dialog-backdrop {
-    transition-duration: 150ms;
+  .pui-dialog-backdrop[data-ending-style] {
+    transition-duration: var(--dialog-exit);
   }
-  .pui-dialog-popup[data-morph] .pui-dialog-shell,
-  .pui-dialog-popup[data-morph][data-starting-style] .pui-dialog-shell,
-  .pui-dialog-popup[data-morph][data-ending-style] .pui-dialog-shell {
+  /* iOS Safari: a fixed backdrop leaves the toolbar area uncovered. */
+  @supports (-webkit-touch-callout: none) {
+    .pui-dialog-backdrop {
+      position: absolute;
+    }
+  }
+
+  .pui-dialog-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 50;
+    width: min(28rem, calc(100vw - 2rem));
+    translate: -50% -50%;
+    outline: none;
+    transition:
+      translate var(--dialog-enter) var(--dialog-ease),
+      scale var(--dialog-enter) var(--dialog-ease),
+      opacity var(--dialog-enter) var(--dialog-ease);
+  }
+  .pui-dialog-popup[data-size="sm"] {
+    width: min(24rem, calc(100vw - 2rem));
+  }
+  .pui-dialog-popup[data-size="lg"] {
+    width: min(36rem, calc(100vw - 2rem));
+  }
+  .pui-dialog-popup[data-ending-style] {
+    transition-duration: var(--dialog-exit);
+  }
+
+  /* Depth sits outside the clipped shell, so the morph never crops it. */
+  .pui-dialog-shadow {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--dialog-radius);
+    pointer-events: none;
+    box-shadow:
+      0 0 0 1px oklch(0 0 0 / 0.06),
+      0 2px 4px oklch(0 0 0 / 0.04),
+      0 12px 32px -8px oklch(0 0 0 / 0.18),
+      0 32px 64px -16px oklch(0 0 0 / 0.16);
+    transition: opacity calc(var(--dialog-enter) * 0.55) var(--dialog-ease) calc(var(--dialog-enter) * 0.4);
+  }
+  :where(.dark) .pui-dialog-shadow {
+    box-shadow: none;
+  }
+
+  .pui-dialog-shell {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--dialog-radius);
+    background: var(--popover);
+    color: var(--popover-foreground);
     clip-path: inset(0 round var(--dialog-radius));
-    transition: none;
+    transition: clip-path var(--dialog-enter) var(--dialog-ease);
   }
+  :where(.dark) .pui-dialog-shell {
+    box-shadow:
+      inset 0 0 0 1px oklch(1 0 0 / 0.09),
+      inset 0 1px 0 oklch(1 0 0 / 0.04);
+  }
+  /* The shell starts in the trigger's own color and settles into the surface. */
   .pui-dialog-shell::before {
-    display: none;
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--dialog-from, var(--accent));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity calc(var(--dialog-enter) * 0.7) var(--dialog-ease);
   }
-  .pui-dialog-popup[data-morph] :is(.pui-dialog-content, .pui-dialog-shadow),
-  .pui-dialog-popup[data-morph][data-starting-style] :is(.pui-dialog-content, .pui-dialog-shadow),
-  .pui-dialog-popup[data-morph][data-ending-style] :is(.pui-dialog-content, .pui-dialog-shadow) {
+  /* A dialog with another open on top of it dims, so the top one reads as the one to answer. */
+  .pui-dialog-shell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: oklch(0 0 0 / 0.32);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dialog-enter) var(--dialog-ease);
+  }
+  .pui-dialog-popup[data-nested-dialog-open] .pui-dialog-shell::after {
     opacity: 1;
+  }
+
+  .pui-dialog-body {
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Content arrives once the shell has room for it, and leaves first. */
+  .pui-dialog-content {
+    transition: opacity calc(var(--dialog-enter) * 0.55) var(--dialog-ease) calc(var(--dialog-enter) * 0.4);
+  }
+
+  /* ---------- Morph: from the trigger and back ---------- */
+  .pui-dialog-popup[data-morph="trigger"][data-starting-style],
+  .pui-dialog-popup[data-morph="trigger"][data-ending-style] {
+    translate: calc(-50% + var(--dialog-dx)) calc(-50% + var(--dialog-dy));
+  }
+  .pui-dialog-popup[data-morph="trigger"][data-starting-style] .pui-dialog-shell,
+  .pui-dialog-popup[data-morph="trigger"][data-ending-style] .pui-dialog-shell {
+    clip-path: inset(
+      calc(50% - var(--dialog-th) / 2) calc(50% - var(--dialog-tw) / 2) round var(--dialog-tr)
+    );
+  }
+  .pui-dialog-popup[data-morph="trigger"][data-starting-style] .pui-dialog-shell::before,
+  .pui-dialog-popup[data-morph="trigger"][data-ending-style] .pui-dialog-shell::before {
+    opacity: 1;
+  }
+  .pui-dialog-popup[data-morph="trigger"][data-starting-style] :is(.pui-dialog-content, .pui-dialog-shadow),
+  .pui-dialog-popup[data-morph="trigger"][data-ending-style] :is(.pui-dialog-content, .pui-dialog-shadow) {
+    opacity: 0;
+  }
+  .pui-dialog-popup[data-ending-style] .pui-dialog-shell {
+    transition-duration: var(--dialog-exit);
+  }
+  .pui-dialog-popup[data-ending-style] .pui-dialog-shell::before {
+    transition-duration: calc(var(--dialog-exit) * 0.5);
+  }
+  .pui-dialog-popup[data-ending-style] :is(.pui-dialog-content, .pui-dialog-shadow) {
+    transition-delay: 0s;
+    transition-duration: calc(var(--dialog-exit) * 0.4);
+  }
+
+  /* ---------- No trigger to grow from: scale and fade from the centre ---------- */
+  .pui-dialog-popup[data-morph="none"][data-starting-style],
+  .pui-dialog-popup[data-morph="none"][data-ending-style] {
+    opacity: 0;
+    scale: 0.96;
+  }
+  .pui-dialog-popup[data-morph="none"] :is(.pui-dialog-content, .pui-dialog-shadow) {
     transition: none;
+  }
+
+  /* ---------- A nested dialog is open on top: step back ---------- */
+  .pui-dialog-popup[data-nested-dialog-open] {
+    scale: 0.96;
+    translate: -50% calc(-50% - 0.75rem);
+  }
+
+  /* ---------- Reduced motion: a short fade, nothing moves ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    /* Every selector carries [data-morph], matching the Morph's own rules, or they would win. */
+    .pui-dialog-popup[data-morph],
+    .pui-dialog-popup[data-morph][data-starting-style],
+    .pui-dialog-popup[data-morph][data-ending-style],
+    .pui-dialog-popup[data-morph][data-nested-dialog-open] {
+      translate: -50% -50%;
+      scale: 1;
+      transition-property: opacity;
+      transition-duration: 150ms;
+    }
+    .pui-dialog-popup[data-morph][data-starting-style],
+    .pui-dialog-popup[data-morph][data-ending-style] {
+      opacity: 0;
+    }
+    .pui-dialog-backdrop {
+      transition-duration: 150ms;
+    }
+    .pui-dialog-popup[data-morph] .pui-dialog-shell,
+    .pui-dialog-popup[data-morph][data-starting-style] .pui-dialog-shell,
+    .pui-dialog-popup[data-morph][data-ending-style] .pui-dialog-shell {
+      clip-path: inset(0 round var(--dialog-radius));
+      transition: none;
+    }
+    .pui-dialog-shell::before {
+      display: none;
+    }
+    .pui-dialog-popup[data-morph] :is(.pui-dialog-content, .pui-dialog-shadow),
+    .pui-dialog-popup[data-morph][data-starting-style] :is(.pui-dialog-content, .pui-dialog-shadow),
+    .pui-dialog-popup[data-morph][data-ending-style] :is(.pui-dialog-content, .pui-dialog-shadow) {
+      opacity: 1;
+      transition: none;
+    }
   }
 }

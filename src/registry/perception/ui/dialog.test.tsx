@@ -79,3 +79,18 @@ test("reduced motion overrides the Morph's states at their own specificity", () 
     expect(reduced).toContain(`.pui-dialog-popup[data-morph][${state}] :is(.pui-dialog-content, .pui-dialog-shadow)`);
   }
 });
+
+test("the stylesheet sits in Tailwind's components layer, so className utilities still win", () => {
+  const body = css.replace(/\/\*[\s\S]*?\*\//g, "").trim();
+  expect(body.startsWith("@layer components {")).toBe(true);
+  expect(body.endsWith("}")).toBe(true);
+});
+
+test("the close button fades with the content but keeps its own hover transition", () => {
+  const source = readFileSync("src/registry/perception/ui/dialog.tsx", "utf8");
+  const close = source.match(/data-slot="dialog-close-button"[\s\S]*?className="([^"]+)"/)?.[1] ?? "";
+  // The fade lives on a wrapper; a fade rule on the button itself would replace its hover transition.
+  expect(close).not.toContain("pui-dialog-content");
+  expect(close).toContain("transition-[background-color,color]");
+  expect(source).toMatch(/<div className="pui-dialog-content absolute top-3 right-3 flex">\s*<BaseDialog\.Close/);
+});

@@ -33,6 +33,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "geist": "^1.9.2",
+    "happy-dom": "^21.0.4",
     "shadcn": "4.24.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
