@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 const css = readFileSync("src/app/globals.css", "utf8");
 
@@ -69,4 +69,32 @@ test("a link wrapping the logo gets rounded corners, so its focus ring is not a 
   // The docs nav title is Fumadocs' own <a>, which takes no class from us.
   const layered = css.match(/@layer base\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
   expect(layered).toMatch(/a:has\(> \[data-logo\]\)\s*\{\s*border-radius: var\(--radius-md\);/);
+});
+
+describe("the Dialog page", () => {
+  const page = readFileSync("content/docs/components/dialog.mdx", "utf8");
+  const registry = JSON.parse(readFileSync("registry.json", "utf8")) as { items: { name: string; type: string }[] };
+
+  test("has a title and every section, in order", () => {
+    expect(page).toMatch(/^---\ntitle: Dialog\n/);
+    const headings = [...page.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
+    expect(headings).toEqual(["Installation", "Usage", "Composition", "Examples", "API reference", "Accessibility"]);
+  });
+
+  test("shows the demo with its Customize panel, the install command and the source", () => {
+    expect(page).toMatch(/<ComponentPreview name="dialog-demo" controls="dialog"/);
+    expect(page).toMatch(/```npm\nnpx shadcn@latest add https:\/\/perceptionui\.dev\/r\/dialog\.json\n```/);
+    expect(page).toContain('<ComponentSource name="dialog"');
+    expect(page).toMatch(/<PropsTable[^>]*name="DialogContentOwnProps"/);
+  });
+
+  test("previews every Dialog example", () => {
+    for (const item of registry.items.filter((entry) => entry.type === "registry:example")) {
+      expect(page).toContain(`<ComponentPreview name="${item.name}"`);
+    }
+  });
+
+  test("the docs keep processed markdown for Copy page", () => {
+    expect(readFileSync("src/lib/source.ts", "utf8")).toMatch(/includeProcessedMarkdown:\s*true/);
+  });
 });

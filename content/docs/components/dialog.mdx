@@ -1,0 +1,150 @@
+---
+title: Dialog
+description: A window over the page that grows out of the button that opened it.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/dialog" />
+
+<ComponentPreview name="dialog-demo" controls="dialog" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+```npm
+npx shadcn@latest add https://perceptionui.dev/r/dialog.json
+```
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+```npm
+npm install @base-ui/react@1.9.0
+```
+
+Then copy both files into your components folder. The CSS carries the Morph, so keep it next to the component.
+
+<ComponentSource name="dialog" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+```
+
+```tsx
+<Dialog>
+  <DialogTrigger>Open</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Rename project</DialogTitle>
+      <DialogDescription>Everyone it’s shared with sees the new name.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose>Cancel</DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+The dialog starts as the button you pressed (its shape, corners and color) and grows into place. On close it shrinks back into the same button. Opened from code, with no button to grow from, it fades in from the centre instead.
+
+## Composition
+
+```text
+Dialog
+├── DialogTrigger
+└── DialogContent
+    ├── DialogHeader
+    │   ├── DialogTitle
+    │   └── DialogDescription
+    └── DialogFooter
+        └── DialogClose
+```
+
+`DialogContent` brings its own portal, backdrop and close button, so you never compose those yourself.
+
+## Examples
+
+### Destructive
+
+A confirmation with no close button: Cancel is the way out, and focus starts there.
+
+<ComponentPreview name="dialog-destructive" />
+
+### Nested
+
+A dialog opened from inside another. The first one steps back and dims until the second closes, and each shrinks back into the button that opened it.
+
+<ComponentPreview name="dialog-nested" />
+
+### Long content
+
+The dialog never grows taller than the window. Its body scrolls; the page behind it stays put.
+
+<ComponentPreview name="dialog-scroll" />
+
+### Opened from code
+
+Controlled with `open` and `onOpenChange`, with no `DialogTrigger`. There's no button to grow from, so it fades in from the centre.
+
+<ComponentPreview name="dialog-controlled" />
+
+## API reference
+
+### DialogContent
+
+<PropsTable
+  path="src/registry/perception/ui/dialog.tsx"
+  name="DialogContentOwnProps"
+  baseUi={{ part: "Dialog.Popup", href: "https://base-ui.com/react/components/dialog#popup" }}
+/>
+
+### Other parts
+
+These add no props of their own; each accepts everything its Base UI part does.
+
+| Part | Base UI part |
+| --- | --- |
+| `Dialog` | [`Dialog.Root`](https://base-ui.com/react/components/dialog#root) |
+| `DialogTrigger` | [`Dialog.Trigger`](https://base-ui.com/react/components/dialog#trigger) |
+| `DialogTitle` | [`Dialog.Title`](https://base-ui.com/react/components/dialog#title) |
+| `DialogDescription` | [`Dialog.Description`](https://base-ui.com/react/components/dialog#description) |
+| `DialogClose` | [`Dialog.Close`](https://base-ui.com/react/components/dialog#close) |
+
+`DialogHeader` and `DialogFooter` are plain `div`s that lay out their children.
+
+## Accessibility
+
+| Key | Does |
+| --- | --- |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Opens the dialog from its trigger |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves focus between controls, staying inside the dialog |
+| <kbd>Esc</kbd> | Closes the dialog |
+
+Base UI provides:
+
+- A focus trap while the dialog is open, and focus returned to the trigger when it closes.
+- `aria-labelledby` and `aria-describedby` wired to the title and description.
+- An inert page behind the dialog, and scroll locked on it.
+
+PerceptionUI adds:
+
+- The Morph, which falls back to a fade from the centre when there's no trigger to grow from.
+- A plain fade instead of any movement when the system asks for reduced motion.
+- 44px touch targets on the close button, and a footer that stacks its buttons on narrow screens.

@@ -99,6 +99,7 @@ function DialogTrigger({ className, ...props }: BaseDialog.Trigger.Props) {
 export interface DialogContentOwnProps {
   /**
    * Width of the dialog: 24rem, 28rem or 36rem, never wider than the viewport minus 2rem.
+   * @remarks `"sm" | "default" | "lg"`
    * @defaultValue "default"
    */
   size?: "sm" | "default" | "lg";
