@@ -44,7 +44,7 @@ let all: Rule[] = [];
 beforeAll(async () => {
   const compiled = await compile(`${source}\n@tailwind utilities;`);
   const built = compiled.build(["morph", "morph-surface", "morph-content"]);
-  css = transform({ filename: "tailwind.css", code: Buffer.from(built), targets: { chrome: 100 << 16 } }).code.toString();
+  css = transform({ filename: "tailwind.css", code: Buffer.from(built), targets: { chrome: 111 << 16 } }).code.toString();
   all = rules(css);
 });
 
@@ -58,13 +58,14 @@ const exit = "var(--morph-duration-exit,.38s)";
 const ease = "var(--morph-ease,cubic-bezier(.32,.72,0,1))";
 
 describe("morph", () => {
-  test("morph transitions translate, scale and opacity with the tuned timing", () => {
+  test("morph transitions translate, transform, scale and opacity with the tuned timing", () => {
     const rest = all
       .filter((rule) => !rule.reduced && rule.selector === ".morph")
       .map((rule) => squash(rule.body))
       .find((body) => body.includes("transition"));
     expect(rest).toBeDefined();
     expect(rest).toMatch(/translate/);
+    expect(rest).toMatch(/transform/);
     expect(rest).toMatch(/scale/);
     expect(rest).toMatch(/opacity/);
     expect(rest).toContain(enter);
@@ -72,12 +73,12 @@ describe("morph", () => {
     expect(find([".morph[data-ending-style]"]).join("")).toContain(exit);
   });
 
-  test("from a trigger, the popup starts at the trigger's centre", () => {
-    const expected = squash(
-      "translate: calc(var(--tw-translate-x, 0px) + var(--morph-x)) calc(var(--tw-translate-y, 0px) + var(--morph-y))",
-    );
+  test("from a trigger, the popup starts at the trigger's centre, on top of its own translate", () => {
+    const expected = squash("transform: translate(var(--morph-x), var(--morph-y))");
     for (const state of ["[data-starting-style]", "[data-ending-style]"]) {
-      expect(find([".morph", '[data-morph="trigger"]', state]).join("")).toContain(expected);
+      const body = find([".morph", '[data-morph="trigger"]', state]).join("");
+      expect(body).toContain(expected);
+      expect(body).not.toMatch(/(^|;)translate:/);
     }
   });
 
@@ -126,6 +127,9 @@ describe("reduced motion", () => {
     const popup = find([".morph", "[data-morph]"], true).join("");
     expect(popup).toMatch(/transition-property:opacity/);
     expect(popup).toMatch(/transition-duration:\.15s|transition-duration:150ms/);
+    expect(popup).toContain("transform:initial");
+    expect(popup).toContain("scale:1");
+    expect(popup).not.toMatch(/(^|;)translate:/);
     const surface = find(["[data-morph]", ".morph-surface"], true).join("");
     expect(surface).toContain("clip-path:inset(0roundvar(--morph-surface-radius,16px))");
     expect(surface).toMatch(/transition:none/);
@@ -157,8 +161,9 @@ test("the utilities set no layout at rest", () => {
   for (const rule of rest) expect(squash(rule.body), rule.selector).not.toMatch(layout);
 });
 
-test("only morph and tw variables", () => {
+// Tailwind registers --tw-translate-* with a unitless 0, which breaks any calc() that adds a length to it.
+test("only morph variables", () => {
   const names = [...source.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]);
   expect(names.length).toBeGreaterThan(0);
-  for (const name of names) expect(name).toMatch(/^--(morph|tw)-/);
+  for (const name of names) expect(name).toMatch(/^--morph-/);
 });

@@ -28,7 +28,7 @@ The Morph has three layers, one utility each:
 
 | Class | Goes on | Styles |
 | --- | --- | --- |
-| `morph` | The popup Base UI animates: the element that gets `data-starting-style` and `data-ending-style` | Moves from the trigger's centre to its own and back, transitioning `translate`, `scale` and `opacity`. With `data-morph="none"` it scales from 0.96 and fades instead. |
+| `morph` | The popup Base UI animates: the element that gets `data-starting-style` and `data-ending-style` | Moves from the trigger's centre to its own and back with a `transform`, transitioning `translate`, `transform`, `scale` and `opacity`. With `data-morph="none"` it scales from 0.96 and fades instead. |
 | `morph-surface` | The layer inside the popup that carries its background | Clips from the trigger's size and corner radius to its own, and starts in the trigger's color with a `::before` layer that fades out. Needs `position: relative`. |
 | `morph-content` | The content, and a separate shadow layer if there is one | Fades in once the surface has room, and fades out first when it closes. |
 
@@ -65,7 +65,7 @@ Set `data-morph` and the variables on the popup:
 
 - Measure the trigger when the popup opens and again when it closes, so it shrinks back to where the trigger is now. The Dialog's `morphOrigin` in `dialog.tsx` does exactly this.
 - Use `data-morph="none"` when there is nothing to grow from: a popup opened from code, or a trigger that has left the page.
-- The offsets are relative to the popup's resting centre, and they add to Tailwind's `translate` utilities, so a centred popup stays centred.
+- The offset is a `transform` on top of the popup's own `translate`, so a popup centred with Tailwind's translate utilities, or positioned any other way, stays where it rests. Avoid your own `transform` on the popup: the Morph sets it while opening and closing.
 - Reduced motion is built in: a 150ms fade, with nothing moving or clipping.
 - The Morph sets no layout at rest, so your own classes for width, position and padding always win.
-- Only `translate`, `scale`, `clip-path` and `opacity` animate.
+- Only `transform`, `translate`, `scale`, `clip-path` and `opacity` animate.

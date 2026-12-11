@@ -23,11 +23,12 @@
  * Optional: --morph-duration-enter, --morph-duration-exit (380ms), --morph-ease, and
  * --morph-surface-radius (16px), the popup's own radius.
  *
- * Only translate, scale, clip-path and opacity animate. Reduced motion is a 150ms fade.
+ * Only transform, translate, scale, clip-path and opacity animate. The offset is a transform, so it
+ * adds to whatever translate the popup already has. Reduced motion is a 150ms fade.
  */
 
 @utility morph {
-  transition-property: translate, scale, opacity;
+  transition-property: translate, transform, scale, opacity;
   transition-duration: var(--morph-duration-enter, 380ms);
   transition-timing-function: var(--morph-ease, cubic-bezier(0.32, 0.72, 0, 1));
 
@@ -35,10 +36,10 @@
     transition-duration: var(--morph-duration-exit, 380ms);
   }
 
-  /* Composes with Tailwind's translate utilities, so a centred popup stays centred. */
+  /* A transform adds to the popup's own translate, so a centred popup stays centred. */
   &[data-morph="trigger"][data-starting-style],
   &[data-morph="trigger"][data-ending-style] {
-    translate: calc(var(--tw-translate-x, 0px) + var(--morph-x)) calc(var(--tw-translate-y, 0px) + var(--morph-y));
+    transform: translate(var(--morph-x), var(--morph-y));
   }
 
   &[data-morph="none"][data-starting-style],
@@ -56,7 +57,8 @@
     }
     &[data-morph][data-starting-style],
     &[data-morph][data-ending-style] {
-      translate: var(--tw-translate-x, 0px) var(--tw-translate-y, 0px);
+      /* "initial", not "none": lightningcss folds transform: none into scale and drops scale: 1. */
+      transform: initial;
       scale: 1;
       opacity: 0;
     }
