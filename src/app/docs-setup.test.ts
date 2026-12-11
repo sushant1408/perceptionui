@@ -137,3 +137,7 @@ describe("the Morph page", () => {
     }
   });
 });
+
+test("code in a docs table's first column never breaks mid-name", () => {
+  expect(css).toMatch(/\.prose\s+td:first-child\s+code\s*\{[^}]*white-space:\s*nowrap/);
+});

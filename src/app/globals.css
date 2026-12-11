@@ -253,3 +253,10 @@ body {
     transform: scale(0.15);
   }
 }
+
+/* A docs table's first column names things (classes, variables); a name never breaks mid-word. */
+@layer components {
+  .prose td:first-child code {
+    white-space: nowrap;
+  }
+}
