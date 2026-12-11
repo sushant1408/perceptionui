@@ -125,6 +125,13 @@ export interface DialogContentOwnProps {
 
 export type DialogContentProps = DialogContentOwnProps & BaseDialog.Popup.Props;
 
+// Plain classes, so cn lets a width in className replace them.
+const widths = {
+  sm: "w-[min(24rem,calc(100vw-2rem))]",
+  default: "w-[min(28rem,calc(100vw-2rem))]",
+  lg: "w-[min(36rem,calc(100vw-2rem))]",
+} as const;
+
 function DialogContent({
   size = "default",
   showCloseButton = true,
@@ -148,7 +155,8 @@ function DialogContent({
         style={(state) => ({ ...origin, ...(typeof style === "function" ? style(state) : style) })}
         className={(state) =>
           cn(
-            "group/dialog morph fixed top-1/2 left-1/2 z-50 w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 outline-none data-[size=lg]:w-[min(36rem,calc(100vw-2rem))] data-[size=sm]:w-[min(24rem,calc(100vw-2rem))] data-nested-dialog-open:-translate-y-[calc(50%+0.75rem)] data-nested-dialog-open:scale-96 motion-reduce:data-nested-dialog-open:-translate-y-1/2 motion-reduce:data-nested-dialog-open:scale-100",
+            "group/dialog morph fixed top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2 outline-none data-nested-dialog-open:-translate-y-[calc(50%+0.75rem)] data-nested-dialog-open:scale-96 motion-reduce:data-nested-dialog-open:-translate-y-1/2 motion-reduce:data-nested-dialog-open:scale-100",
+            widths[size],
             typeof className === "function" ? className(state) : className,
           )
         }
@@ -157,10 +165,10 @@ function DialogContent({
         {/* Depth sits outside the clipped surface, so the Morph never crops it. */}
         <div
           aria-hidden
-          className="morph-content pointer-events-none absolute inset-0 rounded-2xl shadow-[0_0_0_1px_oklch(0_0_0/0.06),0_2px_4px_oklch(0_0_0/0.04),0_12px_32px_-8px_oklch(0_0_0/0.18),0_32px_64px_-16px_oklch(0_0_0/0.16)] dark:shadow-none"
+          className="morph-content pointer-events-none absolute inset-0 rounded-[var(--morph-surface-radius,16px)] shadow-[0_0_0_1px_oklch(0_0_0/0.06),0_2px_4px_oklch(0_0_0/0.04),0_12px_32px_-8px_oklch(0_0_0/0.18),0_32px_64px_-16px_oklch(0_0_0/0.16)] dark:shadow-none"
         />
         {/* A dialog with another open on top of it dims, so the top one reads as the one to answer. */}
-        <div className="morph-surface relative overflow-hidden rounded-2xl bg-popover text-popover-foreground after:pointer-events-none after:absolute after:inset-0 after:z-2 after:bg-black/32 after:opacity-0 after:transition-opacity after:duration-380 after:ease-[cubic-bezier(0.32,0.72,0,1)] group-data-nested-dialog-open/dialog:after:opacity-100 dark:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.09),inset_0_1px_0_oklch(1_0_0/0.04)]">
+        <div className="morph-surface relative overflow-hidden rounded-[var(--morph-surface-radius,16px)] bg-popover text-popover-foreground after:pointer-events-none after:absolute after:inset-0 after:z-2 after:bg-black/32 after:opacity-0 after:transition-opacity after:duration-380 after:ease-[cubic-bezier(0.32,0.72,0,1)] group-data-nested-dialog-open/dialog:after:opacity-100 dark:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.09),inset_0_1px_0_oklch(1_0_0/0.04)]">
           <div className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain">
             <div className="morph-content p-6 pointer-coarse:p-5">{children}</div>
           </div>

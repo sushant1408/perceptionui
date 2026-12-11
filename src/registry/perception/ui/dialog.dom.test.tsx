@@ -55,3 +55,32 @@ test("a trigger deleted from inside the dialog makes it fade out, not shrink int
 
   expect(seen).toContain("none");
 });
+
+async function openWith(size: "sm" | "default" | "lg", className: string) {
+  const host = document.createElement("div");
+  document.body.append(host);
+  await act(async () => {
+    createRoot(host).render(
+      <Dialog defaultOpen>
+        <DialogContent size={size} className={className}>
+          <DialogTitle>Sized</DialogTitle>
+        </DialogContent>
+      </Dialog>,
+    );
+  });
+  const classes = document.querySelector('[data-slot="dialog-content"]')?.getAttribute("class") ?? "";
+  return classes.split(/\s+/).filter((name) => /(^|:)w-/.test(name));
+}
+
+test("a width in className replaces the size's width, whatever the size", async () => {
+  for (const size of ["sm", "default", "lg"] as const) {
+    expect(await openWith(size, "w-[50rem]"), size).toEqual(["w-[50rem]"]);
+    document.body.innerHTML = "";
+  }
+});
+
+test("each size has its own width when className sets none", async () => {
+  expect(await openWith("sm", "")).toEqual(["w-[min(24rem,calc(100vw-2rem))]"]);
+  document.body.innerHTML = "";
+  expect(await openWith("lg", "")).toEqual(["w-[min(36rem,calc(100vw-2rem))]"]);
+});

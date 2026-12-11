@@ -40,7 +40,7 @@ Set `data-morph` and the variables on the popup:
   style={origin}
   className="morph fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
 >
-  <div className="morph-surface relative rounded-2xl bg-popover">
+  <div className="morph-surface relative rounded-[var(--morph-surface-radius,16px)] bg-popover">
     <div className="morph-content p-6">{children}</div>
   </div>
 </Dialog.Popup>

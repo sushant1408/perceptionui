@@ -91,3 +91,10 @@ test("the close button fades with the content but keeps its own hover transition
   expect(close).not.toContain("morph-content");
   expect(close).toContain("transition-[background-color,color]");
 });
+
+test("the clip, the surface and its shadow share one corner radius", () => {
+  const radius = "rounded-[var(--morph-surface-radius,16px)]";
+  expect(element("aria-hidden", "/>")).toContain(radius);
+  expect(element("{/* A dialog with another", "{children}")).toContain(radius);
+  expect(source).not.toMatch(/rounded-2xl/);
+});
