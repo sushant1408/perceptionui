@@ -5,3 +5,135 @@
  *   @import "tailwindcss";
  *   @import "perceptionui/tailwind.css";
  */
+
+/*
+ * Morph: an element grows out of whatever opened it, and shrinks back into it.
+ *
+ * Three utilities, one per layer of a morphing popup:
+ *   morph          the popup Base UI animates (data-starting-style / data-ending-style)
+ *   morph-surface  the layer inside it that is clipped from the trigger's shape to its own
+ *   morph-content  the content (and a separate shadow layer), which arrives late and leaves first
+ *
+ * The component sets data-morph="trigger" when it has a trigger to grow from, or "none" for a
+ * scale-and-fade from the centre, and these variables on the popup:
+ *   --morph-x, --morph-y    offset from the popup's resting centre to the trigger's centre
+ *   --morph-w, --morph-h    the trigger's size
+ *   --morph-radius          the trigger's corner radius
+ *   --morph-from            the trigger's background color
+ * Optional: --morph-duration-enter, --morph-duration-exit (380ms), --morph-ease, and
+ * --morph-surface-radius (16px), the popup's own radius.
+ *
+ * Only translate, scale, clip-path and opacity animate. Reduced motion is a 150ms fade.
+ */
+
+@utility morph {
+  transition-property: translate, scale, opacity;
+  transition-duration: var(--morph-duration-enter, 380ms);
+  transition-timing-function: var(--morph-ease, cubic-bezier(0.32, 0.72, 0, 1));
+
+  &[data-ending-style] {
+    transition-duration: var(--morph-duration-exit, 380ms);
+  }
+
+  /* Composes with Tailwind's translate utilities, so a centred popup stays centred. */
+  &[data-morph="trigger"][data-starting-style],
+  &[data-morph="trigger"][data-ending-style] {
+    translate: calc(var(--tw-translate-x, 0px) + var(--morph-x)) calc(var(--tw-translate-y, 0px) + var(--morph-y));
+  }
+
+  &[data-morph="none"][data-starting-style],
+  &[data-morph="none"][data-ending-style] {
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-morph],
+    &[data-morph][data-starting-style],
+    &[data-morph][data-ending-style] {
+      transition-property: opacity;
+      transition-duration: 150ms;
+    }
+    &[data-morph][data-starting-style],
+    &[data-morph][data-ending-style] {
+      translate: var(--tw-translate-x, 0px) var(--tw-translate-y, 0px);
+      scale: 1;
+      opacity: 0;
+    }
+  }
+}
+
+@utility morph-surface {
+  clip-path: inset(0 round var(--morph-surface-radius, 16px));
+  transition: clip-path var(--morph-duration-enter, 380ms) var(--morph-ease, cubic-bezier(0.32, 0.72, 0, 1));
+
+  /* The surface starts in the trigger's own color and settles into its own. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--morph-from, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity calc(var(--morph-duration-enter, 380ms) * 0.7)
+      var(--morph-ease, cubic-bezier(0.32, 0.72, 0, 1));
+  }
+
+  [data-morph="trigger"][data-starting-style] &,
+  [data-morph="trigger"][data-ending-style] & {
+    clip-path: inset(calc(50% - var(--morph-h) / 2) calc(50% - var(--morph-w) / 2) round var(--morph-radius));
+  }
+  [data-morph="trigger"][data-starting-style] &::before,
+  [data-morph="trigger"][data-ending-style] &::before {
+    opacity: 1;
+  }
+
+  [data-ending-style] & {
+    transition-duration: var(--morph-duration-exit, 380ms);
+  }
+  [data-ending-style] &::before {
+    transition-duration: calc(var(--morph-duration-exit, 380ms) * 0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-morph] &,
+    [data-morph][data-starting-style] &,
+    [data-morph][data-ending-style] & {
+      clip-path: inset(0 round var(--morph-surface-radius, 16px));
+      transition: none;
+    }
+    &::before,
+    [data-morph][data-starting-style] &::before,
+    [data-morph][data-ending-style] &::before {
+      display: none;
+    }
+  }
+}
+
+@utility morph-content {
+  transition: opacity calc(var(--morph-duration-enter, 380ms) * 0.55)
+    var(--morph-ease, cubic-bezier(0.32, 0.72, 0, 1)) calc(var(--morph-duration-enter, 380ms) * 0.4);
+
+  [data-morph="trigger"][data-starting-style] &,
+  [data-morph="trigger"][data-ending-style] & {
+    opacity: 0;
+  }
+  [data-ending-style] & {
+    transition-delay: 0s;
+    transition-duration: calc(var(--morph-duration-exit, 380ms) * 0.4);
+  }
+  /* No trigger: the popup itself fades, so the content doesn't fade on top of it. */
+  [data-morph="none"] & {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-morph] &,
+    [data-morph][data-starting-style] &,
+    [data-morph][data-ending-style] & {
+      opacity: 1;
+      transition: none;
+    }
+  }
+}
