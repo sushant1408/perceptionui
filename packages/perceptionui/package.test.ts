@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 
@@ -35,4 +36,9 @@ test("the site depends on the workspace copy", () => {
   const site = json("package.json");
   expect(site.name).toBe("perceptionui-site");
   expect(site.dependencies?.perceptionui).toBe("workspace:*");
+});
+
+test("no node_modules is committed inside the package", () => {
+  const tracked = execSync("git ls-files packages", { encoding: "utf8" }).split("\n");
+  expect(tracked.filter((path) => path.split("/").includes("node_modules"))).toEqual([]);
 });
