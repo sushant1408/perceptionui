@@ -1,0 +1,20 @@
+{
+  "name": "perceptionui",
+  "version": "0.1.0",
+  "description": "Shared Tailwind CSS utilities for PerceptionUI components.",
+  "license": "MIT",
+  "homepage": "https://perceptionui.dev/docs/utilities/morph",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sushant1408/perceptionui.git",
+    "directory": "packages/perceptionui"
+  },
+  "keywords": ["tailwindcss", "tailwind", "css", "animation", "ui", "perceptionui"],
+  "exports": {
+    "./tailwind.css": "./tailwind.css"
+  },
+  "files": ["tailwind.css", "README.md", "LICENSE"],
+  "peerDependencies": {
+    "tailwindcss": ">=4.1"
+  }
+}

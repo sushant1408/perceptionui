@@ -32,6 +32,9 @@ importers:
       next:
         specifier: 16.5.1
         version: 16.5.1(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      perceptionui:
+        specifier: workspace:*
+        version: link:packages/perceptionui
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -81,6 +84,12 @@ importers:
       vitest:
         specifier: ^4.1.12
         version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(happy-dom@21.0.4)(vite@8.4.2(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))
+
+  packages/perceptionui:
+    dependencies:
+      tailwindcss:
+        specifier: '>=4.1'
+        version: 4.3.3
 
 packages:
 

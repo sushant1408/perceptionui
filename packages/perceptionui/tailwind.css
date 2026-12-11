@@ -1,0 +1,7 @@
+/*
+ * perceptionui/tailwind.css: shared utilities for PerceptionUI components.
+ * Import it once, right after Tailwind:
+ *
+ *   @import "tailwindcss";
+ *   @import "perceptionui/tailwind.css";
+ */

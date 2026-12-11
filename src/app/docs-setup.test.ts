@@ -14,7 +14,7 @@ test("docs use the shadcn bridge and no Fumadocs color preset", () => {
 
 test("Tailwind's default colors are cleared before Fumadocs registers its own", () => {
   // Clearing after Fumadocs would also wipe its --color-fd-* theme colors and break the build.
-  expect(css).toMatch(/@import "tailwindcss";\s*@import "\.\/reset-colors\.css";\s*@import "fumadocs-ui/);
+  expect(css).toMatch(/@import "tailwindcss";\s*@import "perceptionui\/tailwind\.css";\s*@import "\.\/reset-colors\.css";\s*@import "fumadocs-ui/);
   expect(readFileSync("src/app/reset-colors.css", "utf8")).toMatch(/@theme\s*\{\s*--color-\*:\s*initial;\s*\}/);
   expect(css).not.toContain("--color-*: initial");
 });

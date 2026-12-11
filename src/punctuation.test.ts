@@ -2,12 +2,15 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
 
-const ROOTS = ["src", "content", "docs", "registry.json"];
+const ROOTS = ["src", "content", "docs", "packages", "registry.json"];
 const TEXT = /\.(tsx?|css|mdx?|json)$/;
 
 function files(path: string): string[] {
   if (!statSync(path).isDirectory()) return [path];
-  return readdirSync(path).flatMap((name) => files(join(path, name))).filter((file) => TEXT.test(file));
+  return readdirSync(path)
+    .filter((name) => name !== "node_modules")
+    .flatMap((name) => files(join(path, name)))
+    .filter((file) => TEXT.test(file));
 }
 
 test("no em dash, en dash or ellipsis character anywhere: hyphens and three dots only", () => {
