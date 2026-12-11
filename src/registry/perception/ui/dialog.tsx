@@ -1,15 +1,7 @@
 "use client";
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useLayoutEffect,
-  useRef,
-  type ComponentProps,
-  type Ref,
-} from "react";
+import { createContext, useContext, useLayoutEffect, useRef, useState, type ComponentProps } from "react";
 import { cn } from "@/registry/perception/lib/utils";
 import "./dialog.css";
 
@@ -55,48 +47,43 @@ function measure(element: Element | null): MorphTrigger | null {
   };
 }
 
-/** Measures once, at the moment the dialog opens or starts closing; nothing runs per frame. */
-function applyOrigin(popup: HTMLElement, trigger: Element | null) {
-  const origin = morphOrigin(measure(trigger), { width: window.innerWidth, height: window.innerHeight });
-  popup.dataset.morph = origin ? "trigger" : "none";
-  for (const [name, value] of Object.entries(origin ?? {})) popup.style.setProperty(name, value);
+function measureOrigin(trigger: Element | null) {
+  return morphOrigin(measure(trigger), { width: window.innerWidth, height: window.innerHeight });
 }
 
-function assignRef<T>(ref: Ref<T> | undefined, value: T) {
-  if (typeof ref === "function") ref(value);
-  else if (ref) ref.current = value;
-}
-
-/** Hands the popup element to its Dialog, which measures the trigger for it. */
-const MorphContext = createContext<(popup: HTMLElement | null) => void>(() => {});
+/**
+ * Where the open dialog grows from. It reaches the popup as props, so the starting state is in
+ * place the moment the popup is inserted; measuring after insertion would restart the transition.
+ */
+const MorphContext = createContext<Record<string, string> | null>(null);
 
 function Dialog({ onOpenChange, onOpenChangeComplete, open, ...props }: BaseDialog.Root.Props) {
   const trigger = useRef<Element | null>(null);
-  const popup = useRef<HTMLElement | null>(null);
-  const attach = useCallback((element: HTMLElement | null) => {
-    popup.current = element;
-    if (element) applyOrigin(element, trigger.current);
-  }, []);
+  const [origin, setOrigin] = useState<Record<string, string> | null>(null);
 
-  // A dialog closed from code never calls onOpenChange, so measure the way back here too.
+  // Closed from code, the dialog never hears onOpenChange: measure the way back here instead.
   const wasOpen = useRef(open);
   useLayoutEffect(() => {
-    if (wasOpen.current && open === false && popup.current) applyOrigin(popup.current, trigger.current);
+    if (wasOpen.current && open === false) setOrigin(measureOrigin(trigger.current));
     wasOpen.current = open;
   }, [open]);
 
   return (
-    <MorphContext.Provider value={attach}>
+    <MorphContext.Provider value={origin}>
       <BaseDialog.Root
         open={open}
         onOpenChange={(next, details) => {
+          // Measured once on open and once on close; nothing runs per frame.
           if (next) trigger.current = details.trigger ?? null;
-          else if (popup.current) applyOrigin(popup.current, trigger.current);
+          setOrigin(measureOrigin(trigger.current));
           onOpenChange?.(next, details);
         }}
         onOpenChangeComplete={(next) => {
           // Forget the trigger once closed, so a later open from code doesn't grow from it.
-          if (!next) trigger.current = null;
+          if (!next) {
+            trigger.current = null;
+            setOrigin(null);
+          }
           onOpenChangeComplete?.(next);
         }}
         {...props}
@@ -128,26 +115,20 @@ function DialogContent({
   size = "default",
   showCloseButton = true,
   className,
+  style,
   children,
-  ref,
   ...props
 }: DialogContentProps) {
-  const attach = useContext(MorphContext);
-  const setPopup = useCallback(
-    (element: HTMLDivElement | null) => {
-      attach(element);
-      assignRef(ref, element);
-    },
-    [attach, ref],
-  );
+  const origin = useContext(MorphContext);
 
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop data-slot="dialog-backdrop" className="pui-dialog-backdrop" />
       <BaseDialog.Popup
-        ref={setPopup}
         data-slot="dialog-content"
         data-size={size}
+        data-morph={origin ? "trigger" : "none"}
+        style={(state) => ({ ...origin, ...(typeof style === "function" ? style(state) : style) })}
         className={(state) =>
           cn("pui-dialog-popup", typeof className === "function" ? className(state) : className)
         }
