@@ -1,5 +1,6 @@
 "use client";
 
+import { RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
@@ -28,10 +29,7 @@ export function PreviewStage({ children, replay = false }: { children: ReactNode
           onClick={() => setRun((n) => n + 1)}
           className="absolute top-2 right-2 inline-flex size-8 touch-manipulation items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out before:absolute before:-inset-1 hover:bg-accent hover:text-foreground active:scale-[0.97] pointer-coarse:before:-inset-1.5"
         >
-          <svg aria-hidden viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-            <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" />
-            <path d="M13.5 2.5v3h-3" />
-          </svg>
+          <RotateCcw aria-hidden className="size-4" strokeWidth={1.75} />
         </button>
       )}
     </div>

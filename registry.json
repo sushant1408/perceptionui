@@ -25,7 +25,8 @@
       "title": "Dialog",
       "description": "A window over the page that grows out of the button that opened it.",
       "dependencies": [
-        "@base-ui/react@1.9.0"
+        "@base-ui/react@1.9.0",
+        "lucide-react"
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json"

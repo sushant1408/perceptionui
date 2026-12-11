@@ -73,7 +73,7 @@ test("built items match their source files exactly", () => {
   expect(item.files?.[0].content).toBe(readFileSync("src/registry/perception/lib/utils.ts", "utf8"));
 
   const dialog = registryItemSchema.parse(JSON.parse(readFileSync(join(out, "dialog.json"), "utf8")));
-  expect(dialog.dependencies).toEqual(["@base-ui/react@1.9.0"]);
+  expect(dialog.dependencies).toEqual(["@base-ui/react@1.9.0", "lucide-react"]);
   expect(dialog.registryDependencies).toEqual(["https://perceptionui.dev/r/utils.json"]);
   const files = dialog.files ?? [];
   expect(files.map((f) => f.path)).toEqual([
