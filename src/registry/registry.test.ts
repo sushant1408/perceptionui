@@ -50,6 +50,16 @@ test("built items match their source files exactly", () => {
   const item = registryItemSchema.parse(JSON.parse(readFileSync(join(out, "utils.json"), "utf8")));
   expect(item.dependencies).toEqual(expect.arrayContaining(["clsx", "tailwind-merge"]));
   expect(item.files?.[0].content).toBe(readFileSync("src/registry/perception/lib/utils.ts", "utf8"));
+
+  const dialog = registryItemSchema.parse(JSON.parse(readFileSync(join(out, "dialog.json"), "utf8")));
+  expect(dialog.dependencies).toEqual(["@base-ui/react@1.9.0"]);
+  expect(dialog.registryDependencies).toEqual(["https://perceptionui.dev/r/utils.json"]);
+  const files = dialog.files ?? [];
+  expect(files.map((f) => f.path)).toEqual([
+    "src/registry/perception/ui/dialog.tsx",
+    "src/registry/perception/ui/dialog.css",
+  ]);
+  for (const file of files) expect(file.content, file.path).toBe(readFileSync(file.path, "utf8"));
 }, 60_000);
 
 test("built registry output is not committed", () => {

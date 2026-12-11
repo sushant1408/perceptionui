@@ -8,8 +8,38 @@
       "type": "registry:lib",
       "title": "Utils",
       "description": "The cn helper: joins class names and resolves conflicting Tailwind classes.",
-      "dependencies": ["clsx", "tailwind-merge"],
-      "files": [{ "path": "src/registry/perception/lib/utils.ts", "type": "registry:lib" }]
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A window over the page that grows out of the button that opened it.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/perception/ui/dialog.css",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
