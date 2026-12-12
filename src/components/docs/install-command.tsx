@@ -65,7 +65,12 @@ export function InstallCommand({ command }: { command: string }) {
         />
       }
     >
-      <Pre>{toManager(command, manager)}</Pre>
+      {/* The same <code> and .line structure as highlighted blocks, so Fumadocs pads it the same way. */}
+      <Pre>
+        <code>
+          <span className="line">{toManager(command, manager)}</span>
+        </code>
+      </Pre>
     </CodeBlock>
   );
 }

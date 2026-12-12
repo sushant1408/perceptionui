@@ -43,3 +43,9 @@ test("choosing pnpm changes every block on the page and is remembered", async ()
   expect(code).toEqual(["pnpm dlx shadcn@latest add https://perceptionui.dev/r/button.json", "pnpm add @base-ui/react@1.9.0"]);
   expect(localStorage.getItem("pm")).toBe("pnpm");
 });
+
+// Fumadocs pads code through `.shiki .line`, so bare text in the <pre> sits against the edge.
+test("the command sits in a padded code line, like every other code block", () => {
+  const html = renderToStaticMarkup(<InstallCommand command="npm install perceptionui" />);
+  expect(html).toMatch(/<pre[^>]*><code[^>]*><span class="line">npm install perceptionui<\/span><\/code><\/pre>/);
+});
