@@ -15,6 +15,9 @@ import InputDisabled from "@/registry/perception/examples/input-disabled";
 import InputFile from "@/registry/perception/examples/input-file";
 import InputInvalid from "@/registry/perception/examples/input-invalid";
 import LabelDemo from "@/registry/perception/examples/label-demo";
+import TextareaCounter from "@/registry/perception/examples/textarea-counter";
+import TextareaDemo from "@/registry/perception/examples/textarea-demo";
+import TextareaSubmit from "@/registry/perception/examples/textarea-submit";
 
 /** Every `registry:example` item, by name, so docs pages can render one by naming it. */
 export const registryIndex: Record<string, ComponentType> = {
@@ -34,4 +37,7 @@ export const registryIndex: Record<string, ComponentType> = {
   "input-file": InputFile,
   "input-invalid": InputInvalid,
   "label-demo": LabelDemo,
+  "textarea-counter": TextareaCounter,
+  "textarea-demo": TextareaDemo,
+  "textarea-submit": TextareaSubmit,
 };

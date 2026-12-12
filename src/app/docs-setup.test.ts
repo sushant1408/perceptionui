@@ -116,7 +116,7 @@ describe("the Morph page", () => {
 
   test("has a title, a one-line description, the demo and every section, in order", () => {
     expect(page).toMatch(/^---\ntitle: Morph\ndescription: [^\n]+\n---/);
-    expect(page).toContain('<ComponentPreview name="dialog-demo" />');
+    expect(page).toContain('<ComponentPreview name="dialog-demo" replay />');
     const headings = [...page.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
     expect(headings).toEqual(["Installation", "Usage", "Variables", "Notes"]);
   });
@@ -181,4 +181,14 @@ describe("every component page", () => {
     const nav = JSON.parse(readFileSync(`${dir}/meta.json`, "utf8")) as { pages: string[] };
     expect(nav.pages).toEqual([...pages].sort());
   });
+});
+
+test("previews offer Replay only where there is an entrance to replay: the Dialog's", () => {
+  for (const file of ["content/docs/components/dialog.mdx", "content/docs/utilities/morph.mdx"]) {
+    const previews = readFileSync(file, "utf8").match(/<ComponentPreview [^>]*\/>/g) ?? [];
+    for (const preview of previews) expect(preview, file).toContain(" replay");
+  }
+  for (const file of readdirSync("content/docs/components").filter((f) => f.endsWith(".mdx") && f !== "dialog.mdx")) {
+    expect(readFileSync(`content/docs/components/${file}`, "utf8"), file).not.toMatch(/<ComponentPreview [^>]* replay/);
+  }
 });

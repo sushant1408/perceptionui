@@ -8,10 +8,11 @@ import { getItemSource } from "./registry-source";
 /** A registry example: live on the Preview tab, its exact source on the Code tab. */
 export async function ComponentPreview({
   name,
-  replay = true,
+  replay = false,
   controls,
 }: {
   name: string;
+  /** Show a Replay button that remounts the example and presses its first button. For entrances only. */
   replay?: boolean;
   /** Name of a Customize panel; the Preview tab then renders its playground beside the controls. */
   controls?: string;
@@ -24,7 +25,7 @@ export async function ComponentPreview({
     <Tabs items={["Preview", "Code"]}>
       <Tab value="Preview" className="p-0">
         {controls ? (
-          <CustomizableStage controls={controls} />
+          <CustomizableStage controls={controls} replay={replay} />
         ) : (
           <PreviewStage replay={replay}>
             <Example />

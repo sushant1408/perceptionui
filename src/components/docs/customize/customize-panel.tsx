@@ -10,7 +10,7 @@ import { defaults } from "./defaults";
 import type { Control, ControlValues } from "./types";
 
 /** A live preview with a panel of controls beside it (under it on narrow screens). */
-export function CustomizableStage({ controls: name }: { controls: string }) {
+export function CustomizableStage({ controls: name, replay = false }: { controls: string; replay?: boolean }) {
   const def = controlsIndex[name];
   if (!def) throw new Error(`No Customize controls named "${name}".`);
   const initial = defaults(def);
@@ -20,7 +20,7 @@ export function CustomizableStage({ controls: name }: { controls: string }) {
 
   return (
     <div className="not-prose md:grid md:grid-cols-[minmax(0,1fr)_17rem]">
-      <PreviewStage replay>{def.render(values)}</PreviewStage>
+      <PreviewStage replay={replay}>{def.render(values)}</PreviewStage>
       <div className="flex flex-col gap-4 border-t border-border p-4 md:border-t-0 md:border-l">
         <div className="flex h-6 items-center justify-between">
           <p className="text-[13px] font-medium">Customize</p>

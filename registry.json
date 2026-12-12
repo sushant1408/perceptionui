@@ -353,6 +353,73 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text field that grows with its content and submits with Cmd+Enter.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea-demo",
+      "type": "registry:example",
+      "title": "Textarea demo",
+      "description": "A labeled description field.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-counter",
+      "type": "registry:example",
+      "title": "Textarea with a counter",
+      "description": "A bio field that counts toward its limit.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-counter.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-submit",
+      "type": "registry:example",
+      "title": "Submit with Cmd+Enter",
+      "description": "A comment box that posts on Cmd+Enter or Ctrl+Enter.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-submit.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

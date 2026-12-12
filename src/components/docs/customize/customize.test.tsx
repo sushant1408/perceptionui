@@ -38,3 +38,8 @@ test("the preview's example wrapper spans the stage, so a w-full field can fill 
   const html = renderToStaticMarkup(<CustomizableStage controls="input" />);
   expect(html).toMatch(/class="flex w-full flex-wrap items-center justify-center gap-3"/);
 });
+
+test("Replay shows only when asked for, since it presses the example's first button", () => {
+  expect(renderToStaticMarkup(<CustomizableStage controls="button" />)).not.toContain('aria-label="Replay"');
+  expect(renderToStaticMarkup(<CustomizableStage controls="dialog" replay />)).toContain('aria-label="Replay"');
+});
