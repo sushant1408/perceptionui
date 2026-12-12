@@ -130,6 +130,8 @@ test("built registry output is not committed", () => {
   expect(readFileSync(".gitignore", "utf8")).toMatch(/^\/public\/r$/m);
 });
 
+// Base UI also writes locale-formatted numbers into each slider thumb's aria-valuetext, so every
+// slider needs a locale, shown value or not.
 test("examples that show a formatted number pin a locale, so the server and the browser render the same text", () => {
   const files = [
     ...readdirSync("src/registry/perception/examples").map((file) => `src/registry/perception/examples/${file}`),
@@ -137,7 +139,30 @@ test("examples that show a formatted number pin a locale, so the server and the 
   ];
   const unpinned = files.filter((file) => {
     const source = readFileSync(file, "utf8");
-    return /\bformat=\{|<SliderValue/.test(source) && !/\blocale=/.test(source);
+    return /\bformat=\{|<SliderValue|<Slider\b/.test(source) && !/\blocale=/.test(source);
   });
   expect(unpinned).toEqual([]);
+});
+
+test("every registry dependency is the URL of an item in this registry", () => {
+  const names = new Set(registry().items.map((item) => item.name));
+  const bad = registry().items.flatMap((item) =>
+    (item.registryDependencies ?? [])
+      .filter((url) => {
+        const name = url.match(/^https:\/\/perceptionui\.dev\/r\/([a-z0-9-]+)\.json$/)?.[1];
+        return !name || !names.has(name);
+      })
+      .map((url) => `${item.name} -> ${url}`),
+  );
+  expect(bad).toEqual([]);
+});
+
+test("example forms handle their own submit, so they never reload the page they're shown on", () => {
+  const dir = "src/registry/perception/examples";
+  const reloads = readdirSync(dir).filter((file) => {
+    const source = readFileSync(`${dir}/${file}`, "utf8");
+    const forms = [...source.matchAll(/<(form|Form)\b[^>]*>/g)].map((match) => match[0]);
+    return forms.some((tag) => !/\bonSubmit=|\bonFormSubmit=/.test(tag));
+  });
+  expect(reloads).toEqual([]);
 });

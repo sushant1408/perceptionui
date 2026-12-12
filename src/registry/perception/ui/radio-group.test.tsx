@@ -67,3 +67,13 @@ test("in a row, the legend and description each take a full line above the optio
     expect.arrayContaining(["[&>[data-slot=field-legend]]:w-full", "[&>[data-slot=field-description]]:w-full"]),
   );
 });
+
+test("a user's gap wins in a horizontal group; only the direction is forced", () => {
+  const got = classOf(
+    renderToStaticMarkup(<RadioGroup orientation="horizontal" className="gap-x-2" aria-label="x" />),
+    "radio-group",
+  );
+  expect(got).toContain("gap-x-2");
+  expect(got).not.toContain("gap-x-6");
+  expect(got).toContain("flex-row");
+});

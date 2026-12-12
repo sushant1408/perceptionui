@@ -1561,7 +1561,7 @@
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json",
-        "https://perceptionui.dev/r/https://perceptionui.dev/r/toggle.json.json"
+        "https://perceptionui.dev/r/toggle.json"
       ],
       "files": [
         {

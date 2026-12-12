@@ -23,11 +23,11 @@ function RadioGroup({ orientation = "vertical", className, ...props }: RadioGrou
       className={(state) =>
         cn(
           "flex gap-3",
+          orientation === "horizontal" &&
+            "flex-wrap gap-x-6 [&>[data-slot=field-description]]:w-full [&>[data-slot=field-legend]]:w-full",
           typeof className === "function" ? className(state) : className,
           // Last, so the direction holds even when a FieldSet renders as the group and brings its own.
-          orientation === "vertical"
-            ? "flex-col"
-            : "flex-row flex-wrap gap-x-6 [&>[data-slot=field-description]]:w-full [&>[data-slot=field-legend]]:w-full",
+          orientation === "vertical" ? "flex-col" : "flex-row",
         )
       }
       {...props}

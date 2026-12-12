@@ -54,10 +54,10 @@ function ToggleGroup({
             // A focused item rises, so its ring isn't covered by the neighbor that overlaps it.
             "[&>*]:relative [&>*:focus-visible]:z-10",
             joined[orientation],
-            // On touch, joined small items grow to 44px themselves: invisible 44px hit areas would
-            // overlap their neighbors'.
-            "pointer-coarse:[&>[data-size=xs]]:h-11 pointer-coarse:[&>[data-size=sm]]:h-11 pointer-coarse:[&>[data-size=xs]]:min-w-11 pointer-coarse:[&>[data-size=sm]]:min-w-11 pointer-coarse:[&>*]:before:hidden",
           ],
+          // On touch, small items grow to 44px themselves at every spacing: with 8px or less between
+          // them, invisible 44px hit areas would reach over the item beside them.
+          "pointer-coarse:[&>[data-size=xs]]:h-11 pointer-coarse:[&>[data-size=sm]]:h-11 pointer-coarse:[&>[data-size=xs]]:min-w-11 pointer-coarse:[&>[data-size=sm]]:min-w-11 pointer-coarse:[&>*]:before:hidden",
           typeof className === "function" ? className(state) : className,
         )
       }

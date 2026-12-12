@@ -78,8 +78,19 @@ test("joined items are 44px on touch, with no extra hit area to overlap a neighb
       "pointer-coarse:[&>*]:before:hidden",
     ]),
   );
-  const spaced = classOf(renderToStaticMarkup(<ToggleGroup aria-label="x" />), "toggle-group");
-  expect(spaced).not.toContain("pointer-coarse:[&>*]:before:hidden");
+});
+
+test("spaced small items grow on touch too, so a hit area never covers the item beside it", () => {
+  for (const spacing of [1, 2] as const) {
+    const got = classOf(renderToStaticMarkup(<ToggleGroup spacing={spacing} aria-label="x" />), "toggle-group");
+    expect(got, `spacing ${spacing}`).toEqual(
+      expect.arrayContaining([
+        "pointer-coarse:[&>[data-size=xs]]:h-11",
+        "pointer-coarse:[&>[data-size=sm]]:min-w-11",
+        "pointer-coarse:[&>*]:before:hidden",
+      ]),
+    );
+  }
 });
 
 test("a className wins and no site-only tokens", () => {
