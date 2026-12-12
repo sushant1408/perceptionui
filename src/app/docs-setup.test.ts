@@ -83,7 +83,7 @@ describe("the Dialog page", () => {
 
   test("shows the demo with its Customize panel, the install command and the source", () => {
     expect(page).toMatch(/<ComponentPreview name="dialog-demo" controls="dialog"/);
-    expect(page).toMatch(/```npm\nnpx shadcn@latest add https:\/\/perceptionui\.dev\/r\/dialog\.json\n```/);
+    expect(page).toContain('<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/dialog.json" />');
     expect(page).toContain('<ComponentSource name="dialog"');
     expect(page).toMatch(/<PropsTable[^>]*name="DialogContentOwnProps"/);
   });
@@ -166,7 +166,7 @@ describe("every component page", () => {
   test.each(pages)("%s shows its demo, the install command and the source", (name) => {
     const page = readFileSync(`${dir}/${name}.mdx`, "utf8");
     expect(page).toContain(`<ComponentPreview name="${name}-demo"`);
-    expect(page).toContain(`npx shadcn@latest add https://perceptionui.dev/r/${name}.json`);
+    expect(page).toContain(`<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/${name}.json" />`);
     expect(page).toContain(`<ComponentSource name="${name}"`);
   });
 
@@ -191,4 +191,10 @@ test("previews offer Replay only where there is an entrance to replay: the Dialo
   for (const file of readdirSync("content/docs/components").filter((f) => f.endsWith(".mdx") && f !== "dialog.mdx")) {
     expect(readFileSync(`content/docs/components/${file}`, "utf8"), file).not.toMatch(/<ComponentPreview [^>]* replay/);
   }
+});
+
+test("pages use InstallCommand, not npm fences", () => {
+  const files = readdirSync("content/docs", { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".mdx"));
+  const fenced = files.filter((file) => readFileSync(`content/docs/${file}`, "utf8").includes("```npm"));
+  expect(fenced).toEqual([]);
 });

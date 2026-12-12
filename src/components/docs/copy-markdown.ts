@@ -14,6 +14,7 @@ export async function toCopyMarkdown(mdx: string, page: { title: string; descrip
   let body = mdx
     .replace(/<BaseUiLink\s+href="([^"]+)"\s*\/>/g, "Built on Base UI: $1")
     .replace(/^<\/?Tabs?\b[^>]*>\n?/gm, "")
+    .replace(/<InstallCommand\s+command="([^"]+)"\s*\/>/g, "```bash\n$1\n```")
     .replace(/<PropsTable\b[\s\S]*?\/>/g, (tag) => {
       const own = `\`${attr(tag, "name")}\` in \`${fileName(attr(tag, "path") ?? "")}\``;
       const part = /"?part"?:\s*"([^"]+)"/.exec(tag)?.[1];
