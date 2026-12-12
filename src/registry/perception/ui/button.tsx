@@ -1,5 +1,3 @@
-"use client";
-
 import { Button as BaseButton } from "@base-ui/react/button";
 import { cn } from "@/registry/perception/lib/utils";
 
@@ -63,7 +61,13 @@ function Button({ variant = "default", size = "default", className, ...props }: 
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={(state) => buttonVariants({ variant, size, className: typeof className === "function" ? className(state) : className })}
+      // A string stays a string, so a server component can render a Button: functions can't cross
+      // to Base UI's client Button. Only a function className is resolved against the state.
+      className={
+        typeof className === "function"
+          ? (state) => buttonVariants({ variant, size, className: className(state) })
+          : buttonVariants({ variant, size, className })
+      }
       {...props}
     />
   );

@@ -76,3 +76,10 @@ test("no site-only tokens", () => {
   const source = readFileSync("src/registry/perception/ui/button.tsx", "utf8");
   expect(source).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b|logo-/);
 });
+
+test("button.tsx isn't a client module, so server components can call buttonVariants()", () => {
+  const source = readFileSync("src/registry/perception/ui/button.tsx", "utf8");
+  expect(source).not.toMatch(/^\s*["']use client["']/);
+  // A function prop can't cross from a server component to Base UI's client Button.
+  expect(source).toContain('typeof className === "function"');
+});
