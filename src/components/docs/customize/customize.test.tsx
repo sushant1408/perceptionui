@@ -69,3 +69,9 @@ test("toggle rows sit close together: 32px rows, 44px on touch, 8px apart", () =
   expect(row).not.toContain("min-h-10");
   expect(html).toMatch(/class="flex flex-col gap-2 border-t/);
 });
+
+test("Customize toggles use the registry Switch", () => {
+  const html = renderToStaticMarkup(<CustomizableStage controls="dialog" />);
+  expect(html.match(/data-slot="switch"/g)).toHaveLength(2);
+  expect(html.match(/data-slot="switch"[^>]*data-size="default"|data-size="default"[^>]*data-slot="switch"/g)).toHaveLength(2);
+});

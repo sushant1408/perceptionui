@@ -1,0 +1,96 @@
+---
+title: Switch
+description: An on/off setting that takes effect at once.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/switch" />
+
+<ComponentPreview name="switch-demo" controls="switch" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/switch.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="switch" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Field, FieldItem, FieldLabel } from "@/components/ui/field";
+import { Switch } from "@/components/ui/switch";
+```
+
+```tsx
+<Field>
+  <FieldItem>
+    <FieldLabel>
+      <Switch name="airplane-mode" />
+      Airplane mode
+    </FieldLabel>
+  </FieldItem>
+</Field>
+```
+
+A switch applies its change right away. When a change should wait for a Save button, use a [Checkbox](/docs/components/checkbox) instead.
+
+## Examples
+
+### With a description
+
+Settings usually read best with the text on the left and the switch on the right.
+
+<ComponentPreview name="switch-description" />
+
+### Card
+
+Make the whole card the label, and style the card that's on with `has-data-checked:`.
+
+<ComponentPreview name="switch-card" />
+
+### Sizes
+
+`sm` is for dense settings lists. Both sizes get a 44px hit area on touch screens.
+
+<ComponentPreview name="switch-sizes" />
+
+### Disabled
+
+Disable the `Field`. If a setting can't be changed, say why in the label.
+
+<ComponentPreview name="switch-disabled" />
+
+### Invalid
+
+Mark it `required` inside a `Form`, for the rare setting that must be on to go further.
+
+<ComponentPreview name="switch-invalid" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/switch.tsx"
+  name="SwitchOwnProps"
+  baseUi={{ part: "Switch.Root", href: "https://base-ui.com/react/components/switch#root" }}
+/>
+
+## Accessibility
+
+- It's announced as a switch, on or off. Space toggles it.
+- The label wraps the switch, so clicking the text flips it too.
+- With reduced motion on, the thumb jumps instead of sliding.
+- An error shows a message and a red ring, so it doesn't rely on color alone.

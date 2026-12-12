@@ -4,6 +4,7 @@ import { dialogControls } from "./dialog.controls";
 import { fieldControls } from "./field.controls";
 import { inputControls } from "./input.controls";
 import { radioGroupControls } from "./radio-group.controls";
+import { switchControls } from "./switch.controls";
 import type { ControlsDef } from "./types";
 
 /** Customize panels by name. Client-side, because a definition renders its preview. */
@@ -14,4 +15,5 @@ export const controlsIndex: Record<string, ControlsDef> = {
   field: fieldControls,
   input: inputControls,
   "radio-group": radioGroupControls,
+  switch: switchControls,
 };

@@ -1235,6 +1235,121 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "An on/off setting that takes effect at once.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch-demo",
+      "type": "registry:example",
+      "title": "Switch demo",
+      "description": "An airplane mode switch.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/switch.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/switch-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "switch-description",
+      "type": "registry:example",
+      "title": "Switch with a description",
+      "description": "A setting with a line of help and the switch on the right.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/switch.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/switch-description.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "switch-card",
+      "type": "registry:example",
+      "title": "Switch card",
+      "description": "A settings card where the whole card flips the switch.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/switch.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/switch-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "switch-disabled",
+      "type": "registry:example",
+      "title": "Disabled switches",
+      "description": "Disabled switches, on and off.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/switch.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/switch-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "switch-invalid",
+      "type": "registry:example",
+      "title": "Required switch",
+      "description": "A switch that must be on before continuing.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/switch.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/switch-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "switch-sizes",
+      "type": "registry:example",
+      "title": "Switch sizes",
+      "description": "The sm and default sizes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/switch.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/switch-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

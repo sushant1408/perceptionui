@@ -50,6 +50,12 @@ import RadioGroupInvalid from "@/registry/perception/examples/radio-group-invali
 import SpinnerButton from "@/registry/perception/examples/spinner-button";
 import SpinnerDemo from "@/registry/perception/examples/spinner-demo";
 import SpinnerSizes from "@/registry/perception/examples/spinner-sizes";
+import SwitchCard from "@/registry/perception/examples/switch-card";
+import SwitchDemo from "@/registry/perception/examples/switch-demo";
+import SwitchDescription from "@/registry/perception/examples/switch-description";
+import SwitchDisabled from "@/registry/perception/examples/switch-disabled";
+import SwitchInvalid from "@/registry/perception/examples/switch-invalid";
+import SwitchSizes from "@/registry/perception/examples/switch-sizes";
 import TextareaCounter from "@/registry/perception/examples/textarea-counter";
 import TextareaDemo from "@/registry/perception/examples/textarea-demo";
 import TextareaSubmit from "@/registry/perception/examples/textarea-submit";
@@ -111,6 +117,12 @@ export const registryIndex: Record<string, ComponentType> = {
   "spinner-button": SpinnerButton,
   "spinner-demo": SpinnerDemo,
   "spinner-sizes": SpinnerSizes,
+  "switch-card": SwitchCard,
+  "switch-demo": SwitchDemo,
+  "switch-description": SwitchDescription,
+  "switch-disabled": SwitchDisabled,
+  "switch-invalid": SwitchInvalid,
+  "switch-sizes": SwitchSizes,
   "textarea-counter": TextareaCounter,
   "textarea-demo": TextareaDemo,
   "textarea-submit": TextareaSubmit,

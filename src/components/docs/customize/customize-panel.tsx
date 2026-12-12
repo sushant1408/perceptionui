@@ -1,10 +1,10 @@
 "use client";
 
-import { Switch } from "@base-ui/react/switch";
 import { RotateCcw } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { cn } from "@/registry/perception/lib/utils";
 import { Button } from "@/registry/perception/ui/button";
+import { Switch } from "@/registry/perception/ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/perception/ui/tooltip";
 import { DocsSelect } from "../docs-select";
 import { PreviewStage } from "../preview-stage";
@@ -83,13 +83,7 @@ function ControlField({
   return (
     <label className="flex min-h-8 cursor-pointer items-center justify-between gap-3 text-[13px] text-muted-foreground pointer-coarse:min-h-11">
       {control.label}
-      <Switch.Root
-        checked={Boolean(value)}
-        onCheckedChange={onChange}
-        className="relative inline-flex h-5 w-9 shrink-0 touch-manipulation items-center rounded-full bg-input p-0.5 transition-[background-color] duration-150 ease-out data-checked:bg-primary"
-      >
-        <Switch.Thumb className="block size-4 rounded-full bg-background shadow-[0_1px_2px_rgb(0_0_0/0.2)] transition-[translate] duration-150 ease-out data-checked:translate-x-4 motion-reduce:transition-none" />
-      </Switch.Root>
+      <Switch checked={Boolean(value)} onCheckedChange={onChange} />
     </label>
   );
 }
