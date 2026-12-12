@@ -1,0 +1,71 @@
+---
+title: Morph
+description: Grow an element out of whatever opened it, and shrink it back.
+---
+
+<ComponentPreview name="dialog-demo" />
+
+## Installation
+
+If you added a PerceptionUI component with the CLI, you already have it: the CLI installs the `perceptionui` package and imports it in your global CSS file.
+
+Otherwise, install the package:
+
+```npm
+npm install perceptionui
+```
+
+Then import it in your global CSS file, right after Tailwind:
+
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```
+
+## Usage
+
+The Morph has three layers, one utility each:
+
+| Class | Goes on | Styles |
+| --- | --- | --- |
+| `morph` | The popup Base UI animates: the element that gets `data-starting-style` and `data-ending-style` | Moves from the trigger's centre to its own and back with a `transform`, transitioning `translate`, `transform`, `scale` and `opacity`. With `data-morph="none"` it scales from 0.96 and fades instead. |
+| `morph-surface` | The layer inside the popup that carries its background | Clips from the trigger's size and corner radius to its own, and starts in the trigger's color with a `::before` layer that fades out. Needs `position: relative`. |
+| `morph-content` | The content, and a separate shadow layer if there is one | Fades in once the surface has room, and fades out first when it closes. |
+
+Set `data-morph` and the variables on the popup:
+
+```tsx
+<Dialog.Popup
+  data-morph={origin ? "trigger" : "none"}
+  style={origin}
+  className="morph fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+>
+  <div className="morph-surface relative rounded-[var(--morph-surface-radius,16px)] bg-popover">
+    <div className="morph-content p-6">{children}</div>
+  </div>
+</Dialog.Popup>
+```
+
+## Variables
+
+| Variable | Meaning | Default |
+| --- | --- | --- |
+| `--morph-x` | Horizontal offset from the popup's resting centre to the trigger's centre | none, set it |
+| `--morph-y` | Vertical offset from the popup's resting centre to the trigger's centre | none, set it |
+| `--morph-w` | The trigger's width | none, set it |
+| `--morph-h` | The trigger's height | none, set it |
+| `--morph-radius` | The trigger's corner radius | none, set it |
+| `--morph-from` | The trigger's background color, where the surface starts | `transparent` |
+| `--morph-duration-enter` | How long it takes to open | `380ms` |
+| `--morph-duration-exit` | How long it takes to close | `380ms` |
+| `--morph-ease` | The easing for every part | `cubic-bezier(0.32, 0.72, 0, 1)` |
+| `--morph-surface-radius` | The popup's own corner radius, where the clip ends | `16px` |
+
+## Notes
+
+- Measure the trigger when the popup opens and again when it closes, so it shrinks back to where the trigger is now. The Dialog's `morphOrigin` in `dialog.tsx` does exactly this.
+- Use `data-morph="none"` when there is nothing to grow from: a popup opened from code, or a trigger that has left the page.
+- The offset is a `transform` on top of the popup's own `translate`, so a popup centred with Tailwind's translate utilities, or positioned any other way, stays where it rests. Avoid your own `transform` on the popup: the Morph sets it while opening and closing.
+- Reduced motion is built in: a 150ms fade, with nothing moving or clipping.
+- The Morph sets no layout at rest, so your own classes for width, position and padding always win.
+- Only `transform`, `translate`, `scale`, `clip-path` and `opacity` animate.

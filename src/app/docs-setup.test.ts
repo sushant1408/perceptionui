@@ -1,0 +1,143 @@
+import { existsSync, readFileSync } from "node:fs";
+import { describe, expect, test } from "vitest";
+
+const css = readFileSync("src/app/globals.css", "utf8");
+
+test("docs use the shadcn bridge and no Fumadocs color preset", () => {
+  expect(css).toMatch(
+    /@import "tailwindcss";[\s\S]*@import "fumadocs-ui\/css\/shadcn\.css";[\s\S]*@import "fumadocs-ui\/css\/preset\.css";/,
+  );
+  expect(css).not.toMatch(
+    /fumadocs-ui\/css\/(neutral|black|vitepress|dusk|catppuccin|ocean|purple|solar|emerald|ruby|aspen)\.css/,
+  );
+});
+
+test("Tailwind's default colors are cleared before Fumadocs registers its own", () => {
+  // Clearing after Fumadocs would also wipe its --color-fd-* theme colors and break the build.
+  expect(css).toMatch(/@import "tailwindcss";\s*@import "perceptionui\/tailwind\.css";\s*@import "\.\/reset-colors\.css";\s*@import "fumadocs-ui/);
+  expect(readFileSync("src/app/reset-colors.css", "utf8")).toMatch(/@theme\s*\{\s*--color-\*:\s*initial;\s*\}/);
+  expect(css).not.toContain("--color-*: initial");
+});
+
+test("Fumadocs' theme provider is off", () => {
+  expect(readFileSync("src/app/layout.tsx", "utf8")).toMatch(/theme=\{\{\s*enabled:\s*false\s*\}\}/);
+});
+
+test.each(["index.mdx", "installation.mdx"])("%s has a title and description", (file) => {
+  const frontmatter =
+    readFileSync(`content/docs/${file}`, "utf8").match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+  expect(frontmatter).toMatch(/^title: .+/m);
+  expect(frontmatter).toMatch(/^description: .+/m);
+});
+
+test("Fumadocs' primary is the text-safe brand color, since it colors active links and the TOC", () => {
+  // shadcn's primary is a fill (pale lime in light mode, ~2:1 as text); brand passes AA as text.
+  const override = css.match(/:root,\s*\.dark\s*\{([^}]*)\}/)?.[1] ?? "";
+  expect(override).toMatch(/--color-fd-primary:\s*var\(--brand\);/);
+  expect(override).toMatch(/--color-fd-primary-foreground:\s*var\(--background\);/);
+});
+
+test("with reduced motion, Fumadocs' drawer, dialogs and popovers fade instead of sliding or scaling", () => {
+  const block = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*:root\s*\{([^}]*)\}/)?.[1] ?? "";
+  for (const name of ["sidebar", "dialog", "popover"]) {
+    expect(block).toMatch(new RegExp(`--animate-fd-${name}-in:\\s*fd-fade-in 150ms ease-out;`));
+    expect(block).toMatch(new RegExp(`--animate-fd-${name}-out:\\s*fd-fade-out 150ms ease-out;`));
+  }
+  expect(block).toMatch(/--animate-fd-roll-in:\s*fd-fade-in 150ms ease-out;/);
+});
+
+test("with reduced motion, the docs layout transitions only fade and recolor, never move", () => {
+  const media = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+  const rule = media.match(/#nd-docs-layout,\s*#nd-docs-layout \*\s*\{([^}]*)\}/)?.[1] ?? "";
+  const props = rule.match(/transition-property:\s*([^;!]+)/)?.[1].split(",").map((p) => p.trim()) ?? [];
+  expect(rule).toMatch(/!important/);
+  expect(props).toEqual(expect.arrayContaining(["opacity", "color", "background-color"]));
+  for (const moving of ["transform", "translate", "scale", "height", "width", "--fd-sidebar-col", "inset-block", "clip-path"]) {
+    expect(props).not.toContain(moving);
+  }
+});
+
+test("the global focus ring sits in the base layer, so a component's own focus style wins", () => {
+  // Unlayered, it beat every utility, e.g. Fumadocs' outline-hidden on the search field.
+  const layered = css.match(/@layer base\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+  expect(layered).toMatch(/:focus-visible\s*\{\s*outline: 2px solid var\(--ring\);/);
+  const unlayered = css.replace(/@layer base\s*\{[\s\S]*?\n\}/, "");
+  expect(unlayered).not.toMatch(/(^|\n):focus-visible\s*\{/);
+});
+
+test("a link wrapping the logo gets rounded corners, so its focus ring is not a square", () => {
+  // The docs nav title is Fumadocs' own <a>, which takes no class from us.
+  const layered = css.match(/@layer base\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+  expect(layered).toMatch(/a:has\(> \[data-logo\]\)\s*\{\s*border-radius: var\(--radius-md\);/);
+});
+
+describe("the Dialog page", () => {
+  const page = readFileSync("content/docs/components/dialog.mdx", "utf8");
+  const registry = JSON.parse(readFileSync("registry.json", "utf8")) as { items: { name: string; type: string }[] };
+
+  test("has a title and every section, in order", () => {
+    expect(page).toMatch(/^---\ntitle: Dialog\n/);
+    const headings = [...page.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
+    expect(headings).toEqual(["Installation", "Usage", "Composition", "Examples", "API reference", "Accessibility"]);
+  });
+
+  test("shows the demo with its Customize panel, the install command and the source", () => {
+    expect(page).toMatch(/<ComponentPreview name="dialog-demo" controls="dialog"/);
+    expect(page).toMatch(/```npm\nnpx shadcn@latest add https:\/\/perceptionui\.dev\/r\/dialog\.json\n```/);
+    expect(page).toContain('<ComponentSource name="dialog"');
+    expect(page).toMatch(/<PropsTable[^>]*name="DialogContentOwnProps"/);
+  });
+
+  test("previews every Dialog example", () => {
+    for (const item of registry.items.filter((entry) => entry.type === "registry:example")) {
+      expect(page).toContain(`<ComponentPreview name="${item.name}"`);
+    }
+  });
+
+  test("the docs keep processed markdown for Copy page", () => {
+    expect(readFileSync("src/lib/source.ts", "utf8")).toMatch(/includeProcessedMarkdown:\s*true/);
+  });
+});
+
+describe("the Morph page", () => {
+  const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+  const read = (path: string) => (existsSync(path) ? readFileSync(path, "utf8") : "");
+  const page = read("content/docs/utilities/morph.mdx");
+  const section = (name: string) => {
+    const start = page.indexOf(`## ${name}\n`);
+    const next = page.indexOf("\n## ", start + 1);
+    return start < 0 ? "" : page.slice(start, next < 0 ? undefined : next);
+  };
+
+  test("Utilities follows Components in the docs tree and holds the Morph", () => {
+    expect(json("content/docs/meta.json").pages).toEqual(["index", "installation", "components", "utilities"]);
+    expect(json("content/docs/utilities/meta.json")).toEqual({ title: "Utilities", pages: ["morph"] });
+  });
+
+  test("has a title, a one-line description, the demo and every section, in order", () => {
+    expect(page).toMatch(/^---\ntitle: Morph\ndescription: [^\n]+\n---/);
+    expect(page).toContain('<ComponentPreview name="dialog-demo" />');
+    const headings = [...page.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
+    expect(headings).toEqual(["Installation", "Usage", "Variables", "Notes"]);
+  });
+
+  test("Usage names the three utilities and Variables names all ten variables", () => {
+    for (const name of ["morph", "morph-surface", "morph-content"]) expect(section("Usage")).toContain(`\`${name}\``);
+    const variables = [
+      "--morph-x", "--morph-y", "--morph-w", "--morph-h", "--morph-radius", "--morph-from",
+      "--morph-duration-enter", "--morph-duration-exit", "--morph-ease", "--morph-surface-radius",
+    ];
+    for (const name of variables) expect(section("Variables")).toContain(`\`${name}\``);
+  });
+
+  test("Installation shows the package and the import, here and on the Installation page", () => {
+    for (const text of [section("Installation"), read("content/docs/installation.mdx")]) {
+      expect(text).toContain("npm install perceptionui");
+      expect(text).toContain('@import "perceptionui/tailwind.css";');
+    }
+  });
+});
+
+test("code in a docs table's first column never breaks mid-name", () => {
+  expect(css).toMatch(/\.prose\s+td:first-child\s+code\s*\{[^}]*white-space:\s*nowrap/);
+});

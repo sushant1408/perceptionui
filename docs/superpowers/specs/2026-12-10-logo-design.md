@@ -1,4 +1,4 @@
-# PerceptionUI logo — direction decided
+# PerceptionUI logo - direction decided
 
 Decided 2026-12-10 from `/proto/logo` (variant 4, "Depth"). Geometry, motion and color are **final** (see below). Implementation: [brand identity design](2026-12-10-brand-identity-design.md).
 

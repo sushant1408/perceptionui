@@ -1,0 +1,121 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "perceptionui",
+  "homepage": "https://perceptionui.dev",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "The cn helper: joins class names and resolves conflicting Tailwind classes.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A window over the page that grows out of the button that opened it.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react",
+        "perceptionui"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
+    },
+    {
+      "name": "dialog-demo",
+      "type": "registry:example",
+      "title": "Dialog demo",
+      "description": "Rename a project: the main Dialog example.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dialog-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dialog-destructive",
+      "type": "registry:example",
+      "title": "Destructive dialog",
+      "description": "A delete confirmation that starts focus on Cancel.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dialog-destructive.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dialog-nested",
+      "type": "registry:example",
+      "title": "Nested dialog",
+      "description": "A confirmation opened from inside another dialog.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dialog-nested.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dialog-scroll",
+      "type": "registry:example",
+      "title": "Scrolling dialog",
+      "description": "Content longer than the viewport scrolls inside the dialog.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dialog-scroll.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dialog-controlled",
+      "type": "registry:example",
+      "title": "Dialog opened from code",
+      "description": "Opened without a trigger, so it fades in from the centre.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dialog-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    }
+  ]
+}

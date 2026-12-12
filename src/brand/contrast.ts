@@ -9,7 +9,7 @@ export function parseOklch(value: string): Oklch {
   return { l: Number(match[1]), c: Number(match[2]), h: Number(match[3]) };
 }
 
-/** OKLCH to gamma-encoded sRGB channels, each clamped to 0–1 (Björn Ottosson's OKLab matrices). */
+/** OKLCH to gamma-encoded sRGB channels, each clamped to 0-1 (Björn Ottosson's OKLab matrices). */
 export function oklchToSrgb(l: number, c: number, h: number): [number, number, number] {
   const hue = (h * Math.PI) / 180;
   const a = c * Math.cos(hue);
@@ -31,15 +31,32 @@ export function oklchToSrgb(l: number, c: number, h: number): [number, number, n
   }) as [number, number, number];
 }
 
-function relativeLuminance({ l, c, h }: Oklch): number {
-  const [r, g, b] = oklchToSrgb(l, c, h).map((v) =>
-    v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4,
-  );
+function luminanceOfSrgb(rgb: [number, number, number]): number {
+  const [r, g, b] = rgb.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-/** WCAG 2 contrast ratio between two colors, 1–21. */
-export function contrastRatio(a: Oklch, b: Oklch): number {
-  const [hi, lo] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x);
+function relativeLuminance({ l, c, h }: Oklch): number {
+  return luminanceOfSrgb(oklchToSrgb(l, c, h));
+}
+
+function ratio(a: number, b: number): number {
+  const [hi, lo] = [a, b].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
+}
+
+/** WCAG 2 contrast ratio between two colors, 1-21. */
+export function contrastRatio(a: Oklch, b: Oklch): number {
+  return ratio(relativeLuminance(a), relativeLuminance(b));
+}
+
+/**
+ * Contrast of `fg` on a translucent `overlay` (at `alpha`, 0-1) laid over `ground`,
+ * blended in gamma-encoded sRGB the way browsers composite, e.g. `bg-primary/10`.
+ */
+export function contrastOver(fg: Oklch, overlay: Oklch, alpha: number, ground: Oklch): number {
+  const top = oklchToSrgb(overlay.l, overlay.c, overlay.h);
+  const bottom = oklchToSrgb(ground.l, ground.c, ground.h);
+  const blended = top.map((v, i) => alpha * v + (1 - alpha) * bottom[i]) as [number, number, number];
+  return ratio(relativeLuminance(fg), luminanceOfSrgb(blended));
 }

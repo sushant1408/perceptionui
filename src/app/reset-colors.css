@@ -1,0 +1,5 @@
+/* Removes Tailwind's default palette so every color comes from the brand scales.
+ * Imported before Fumadocs so its own --color-fd-* theme colors survive. */
+@theme {
+  --color-*: initial;
+}

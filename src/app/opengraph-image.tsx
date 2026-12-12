@@ -41,7 +41,8 @@ export default function OpengraphImage() {
           <img src={mark} width={200} height={200} alt="" />
           <span style={{ fontSize: 96, letterSpacing: -4.32, color: PAPER }}>perceptionui</span>
         </div>
-        <span style={{ fontSize: 48, letterSpacing: -1.44, color: ACID }}>
+        {/* No letterSpacing here: the image renderer widens some word gaps unevenly when it's set. */}
+        <span style={{ fontSize: 48, color: ACID }}>
           Components that refuse to be boring.
         </span>
       </div>

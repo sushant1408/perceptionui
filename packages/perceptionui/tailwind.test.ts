@@ -1,0 +1,169 @@
+import { readFileSync } from "node:fs";
+import { transform } from "lightningcss";
+import { compile } from "tailwindcss";
+import { beforeAll, describe, expect, test } from "vitest";
+
+const source = readFileSync("packages/perceptionui/tailwind.css", "utf8");
+
+type Rule = { selector: string; reduced: boolean; body: string };
+
+/** Splits flattened CSS into rules, noting which sit inside the reduced-motion query. */
+function rules(css: string): Rule[] {
+  const out: Rule[] = [];
+  const walk = (text: string, reduced: boolean) => {
+    let at = 0;
+    while (at < text.length) {
+      const open = text.indexOf("{", at);
+      if (open < 0) break;
+      const prelude = text.slice(at, open).replace(/\/\*[\s\S]*?\*\//g, "").trim();
+      let depth = 1;
+      let close = open + 1;
+      while (depth > 0 && close < text.length) {
+        if (text[close] === "{") depth++;
+        if (text[close] === "}") depth--;
+        close++;
+      }
+      const inner = text.slice(open + 1, close - 1);
+      if (prelude.startsWith("@media")) walk(inner, reduced || prelude.includes("prefers-reduced-motion"));
+      else if (!prelude.startsWith("@")) {
+        for (const selector of prelude.split(",")) out.push({ selector: selector.trim(), reduced, body: inner });
+      }
+      at = close;
+    }
+  };
+  walk(css, false);
+  return out;
+}
+
+const squash = (text: string) => text.replace(/\s+/g, "");
+const isState = (selector: string) => /\[data-(starting|ending)-style\]|\[data-morph/.test(selector);
+
+let css = "";
+let all: Rule[] = [];
+
+beforeAll(async () => {
+  const compiled = await compile(`${source}\n@tailwind utilities;`);
+  const built = compiled.build(["morph", "morph-surface", "morph-content"]);
+  css = transform({ filename: "tailwind.css", code: Buffer.from(built), targets: { chrome: 111 << 16 } }).code.toString();
+  all = rules(css);
+});
+
+/** Declarations (squashed) of every non-reduced rule whose selector matches all the given fragments. */
+const find = (fragments: string[], reduced = false) =>
+  all.filter((rule) => rule.reduced === reduced && fragments.every((f) => rule.selector.includes(f))).map((rule) => squash(rule.body));
+
+// lightningcss writes 380ms as .38s, the same duration.
+const enter = "var(--morph-duration-enter,.38s)";
+const exit = "var(--morph-duration-exit,.38s)";
+const ease = "var(--morph-ease,cubic-bezier(.32,.72,0,1))";
+
+describe("morph", () => {
+  test("morph transitions translate, transform, scale and opacity with the tuned timing", () => {
+    const rest = all
+      .filter((rule) => !rule.reduced && rule.selector === ".morph")
+      .map((rule) => squash(rule.body))
+      .find((body) => body.includes("transition"));
+    expect(rest).toBeDefined();
+    expect(rest).toMatch(/translate/);
+    expect(rest).toMatch(/transform/);
+    expect(rest).toMatch(/scale/);
+    expect(rest).toMatch(/opacity/);
+    expect(rest).toContain(enter);
+    expect(rest).toContain(ease);
+    expect(find([".morph[data-ending-style]"]).join("")).toContain(exit);
+  });
+
+  test("from a trigger, the popup starts at the trigger's centre, on top of its own translate", () => {
+    const expected = squash("transform: translate(var(--morph-x), var(--morph-y))");
+    for (const state of ["[data-starting-style]", "[data-ending-style]"]) {
+      const body = find([".morph", '[data-morph="trigger"]', state]).join("");
+      expect(body).toContain(expected);
+      expect(body).not.toMatch(/(^|;)translate:/);
+    }
+  });
+
+  test("without a trigger, the popup scales and fades from the centre", () => {
+    for (const state of ["[data-starting-style]", "[data-ending-style]"]) {
+      const body = find([".morph", '[data-morph="none"]', state]).join("");
+      expect(body).toContain("opacity:0");
+      expect(body).toContain("scale:.96");
+    }
+  });
+});
+
+describe("morph-surface", () => {
+  test("the surface clips from the trigger's shape to its own", () => {
+    expect(find([".morph-surface"]).join("")).toContain("clip-path:inset(0roundvar(--morph-surface-radius,16px))");
+    const clipped = squash(
+      "clip-path: inset(calc(50% - var(--morph-h) / 2) calc(50% - var(--morph-w) / 2) round var(--morph-radius))",
+    );
+    for (const state of ["[data-starting-style]", "[data-ending-style]"]) {
+      expect(find(['[data-morph="trigger"]', state, ".morph-surface"]).join("")).toContain(clipped);
+      const before = find(['[data-morph="trigger"]', state, ".morph-surface:before"]).join("");
+      expect(before).toContain("opacity:1");
+    }
+    expect(find([".morph-surface:before"]).join("")).toContain("background:var(--morph-from,transparent)");
+    expect(find(["[data-ending-style]", ".morph-surface:before"]).join("")).toContain(`calc(${exit}*.5)`);
+  });
+});
+
+describe("morph-content", () => {
+  test("content arrives late and leaves first", () => {
+    const rest = find([".morph-content"]).find((body) => body.includes("transition"));
+    expect(rest).toContain(`calc(${enter}*.55)`);
+    expect(rest).toContain(`calc(${enter}*.4)`);
+    for (const state of ["[data-starting-style]", "[data-ending-style]"]) {
+      expect(find(['[data-morph="trigger"]', state, ".morph-content"]).join("")).toContain("opacity:0");
+    }
+    const leaving = find(["[data-ending-style]", ".morph-content"]).join("");
+    expect(leaving).toMatch(/transition-delay:0s/);
+    expect(leaving).toContain(`calc(${exit}*.4)`);
+    expect(find(['[data-morph="none"]', ".morph-content"]).join("")).toMatch(/transition:none/);
+  });
+});
+
+describe("reduced motion", () => {
+  test("reduced motion is a 150ms fade with nothing moving", () => {
+    const popup = find([".morph", "[data-morph]"], true).join("");
+    expect(popup).toMatch(/transition-property:opacity/);
+    expect(popup).toMatch(/transition-duration:\.15s|transition-duration:150ms/);
+    expect(popup).toContain("transform:initial");
+    expect(popup).toContain("scale:1");
+    expect(popup).not.toMatch(/(^|;)translate:/);
+    const surface = find(["[data-morph]", ".morph-surface"], true).join("");
+    expect(surface).toContain("clip-path:inset(0roundvar(--morph-surface-radius,16px))");
+    expect(surface).toMatch(/transition:none/);
+    expect(find([".morph-surface:before"], true).join("")).toMatch(/display:none/);
+    const content = find(["[data-morph]", ".morph-content"], true).join("");
+    expect(content).toContain("opacity:1");
+    expect(content).toMatch(/transition:none/);
+  });
+
+  test("reduced motion outranks every Morph state", () => {
+    const strength = (selector: string) => (selector.match(/\[/g) ?? []).length + (selector.match(/\./g) ?? []).length;
+    const target = (selector: string) => selector.match(/\.morph(-surface|-content)?(:before)?/)?.[0];
+    const states = all.filter((rule) => !rule.reduced && /\[data-(starting|ending)-style\]/.test(rule.selector));
+    expect(states.length).toBeGreaterThan(0);
+    for (const state of states) {
+      const counterpart = all.find(
+        (rule) =>
+          rule.reduced && target(rule.selector) === target(state.selector) && strength(rule.selector) >= strength(state.selector),
+      );
+      expect(counterpart, state.selector).toBeDefined();
+    }
+  });
+});
+
+test("the utilities set no layout at rest", () => {
+  const layout = /(^|;)(position|top|left|right|bottom|inset|width|height|padding|margin|translate):/;
+  const rest = all.filter((rule) => !rule.reduced && !isState(rule.selector) && !rule.selector.includes(":before"));
+  expect(rest.length).toBeGreaterThan(0);
+  for (const rule of rest) expect(squash(rule.body), rule.selector).not.toMatch(layout);
+});
+
+// Tailwind registers --tw-translate-* with a unitless 0, which breaks any calc() that adds a length to it.
+test("only morph variables", () => {
+  const names = [...source.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]);
+  expect(names.length).toBeGreaterThan(0);
+  for (const name of names) expect(name).toMatch(/^--morph-/);
+});

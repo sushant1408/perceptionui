@@ -8,6 +8,13 @@ const PARALLAX = { front: 2.5, back: -2 }; // viewBox units at the cursor's furt
 
 type LogoAnimatedProps = { size?: number; className?: string };
 
+type PointerState = { finePointer: boolean; reducedMotion: boolean; onScreen: boolean };
+
+/** Parallax listens only for a hovering pointer, with motion allowed, while the mark is visible. */
+export function shouldTrackPointer({ finePointer, reducedMotion, onScreen }: PointerState): boolean {
+  return finePointer && !reducedMotion && onScreen;
+}
+
 /**
  * The hero mark, acting out notice → organize → interpret: the back layer arrives,
  * the front stacks on it, then the window opens onto the color. The entrance is CSS
@@ -48,8 +55,13 @@ export function LogoAnimated({ size = 160, className }: LogoAnimatedProps) {
     };
 
     let listening = false;
+    let onScreen = false;
     const sync = () => {
-      const wanted = finePointer.matches && !reducedMotion.matches;
+      const wanted = shouldTrackPointer({
+        finePointer: finePointer.matches,
+        reducedMotion: reducedMotion.matches,
+        onScreen,
+      });
       if (wanted === listening) return;
       listening = wanted;
       if (wanted) {
@@ -65,10 +77,16 @@ export function LogoAnimated({ size = 160, className }: LogoAnimatedProps) {
       }
     };
 
-    sync();
+    // Stop measuring the mark on every pointer move once the hero has scrolled away.
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      sync();
+    });
+    visibility.observe(svg);
     reducedMotion.addEventListener("change", sync);
     finePointer.addEventListener("change", sync);
     return () => {
+      visibility.disconnect();
       reducedMotion.removeEventListener("change", sync);
       finePointer.removeEventListener("change", sync);
       window.removeEventListener("pointermove", onMove);

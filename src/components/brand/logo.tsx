@@ -31,7 +31,8 @@ type LogoProps = { size?: number; className?: string };
 export function Logo({ size = 22, className }: LogoProps) {
   return (
     <span
-      className={`inline-flex items-center gap-2 font-sans text-base font-semibold tracking-[-0.045em] text-fg ${className ?? ""}`}
+      data-logo=""
+      className={`inline-flex items-center gap-2 font-sans text-base font-semibold tracking-[-0.045em] text-foreground ${className ?? ""}`}
     >
       <LogoMark size={size} />
       <span>perceptionui</span>

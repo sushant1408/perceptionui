@@ -9,7 +9,7 @@ PerceptionUI is a UI component library (later blocks, templates, backgrounds) bu
 ## Goals
 
 1. Brand color tokens in the Tailwind `@theme`, in OKLCH: an **Acid** scale and a **neutral** scale tinted to Acid's hue.
-2. Role tokens (background, surface, text, accent…) mapped for a **dark default theme** and a **light theme**, every text pair at WCAG AA or better.
+2. Role tokens (background, surface, text, accent...) mapped for a **dark default theme** and a **light theme**, every text pair at WCAG AA or better.
 3. A reusable `Logo` component: the mark, the lockup with the wordmark, and the animated hero version, with per-theme colors.
 4. Favicon, Apple touch icon and social (Open Graph) image generated from the final mark.
 5. Theme switching: dark by default, light on request, no flash on load.
@@ -59,15 +59,15 @@ Steps are named by lightness, so the brand color is `acid-200` (it's a light col
 
 | Role | Dark (default) | Light | Contrast (dark · light) |
 |---|---|---|---|
-| bg | neutral-950 | neutral-100 | — |
-| surface | neutral-900 | neutral-50 | — |
-| raised | neutral-800 | `oklch(1 0 0)` | — |
-| border | white / 9% | black / 8% | — |
+| bg | neutral-950 | neutral-100 | - |
+| surface | neutral-900 | neutral-50 | - |
+| raised | neutral-800 | `oklch(1 0 0)` | - |
+| border | white / 9% | black / 8% | - |
 | text | neutral-100 | neutral-950 | 17.3 · 17.3 |
 | muted | neutral-400 | neutral-600 | 7.8 · 6.1 |
 | subtle (placeholder, meta) | neutral-500 | neutral-500 | 4.6 · 3.8 (non-text) |
 | accent (fills, button) | acid-200 | `oklch(0.71 0.177 125)` | 15.0 · 2.2 (shapes only) |
-| accent-hover | `oklch(0.85 0.214 125)` | `oklch(0.77 0.177 125)` | — |
+| accent-hover | `oklch(0.85 0.214 125)` | `oklch(0.77 0.177 125)` | - |
 | on-accent (button label) | neutral-950 | neutral-950 | 15.0 · 7.8 |
 | accent-text (links, highlights) | acid-200 | `oklch(0.505 0.127 125)` | 15.0 · 5.1 |
 | accent-tint (chips) | `oklch(0.235 0.036 125)` | `oklch(0.945 0.045 125)` | text on it 12.9 · 4.9 |

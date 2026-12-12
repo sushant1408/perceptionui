@@ -1,0 +1,95 @@
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { registryItemSchema, registrySchema } from "shadcn/schema";
+import { expect, test } from "vitest";
+import { cn } from "./perception/lib/utils";
+
+const registry = () => registrySchema.parse(JSON.parse(readFileSync("registry.json", "utf8")));
+
+test("registry.json is a valid shadcn registry", () => {
+  expect(registry).not.toThrow();
+  expect(registry().name).toBe("perceptionui");
+  expect(registry().homepage).toBe("https://perceptionui.dev");
+});
+
+test("every registry file exists", () => {
+  const paths = registry().items.flatMap((item) => item.files?.map((file) => file.path) ?? []);
+  expect(paths.length).toBeGreaterThan(0);
+  for (const path of paths) expect(existsSync(path), path).toBe(true);
+});
+
+test("registry files live under the perception style folder", () => {
+  for (const item of registry().items)
+    for (const file of item.files ?? [])
+      expect(file.path).toMatch(/^src\/registry\/perception\/(lib|ui|examples)\/[\w.-]+$/);
+});
+
+test("registry files import only packages, siblings or perception paths", () => {
+  for (const item of registry().items)
+    for (const file of item.files ?? []) {
+      if (!/\.tsx?$/.test(file.path)) continue;
+      const source = readFileSync(file.path, "utf8");
+      const specifiers = [...source.matchAll(/from\s+["']([^"']+)["']|import\s+["']([^"']+)["']/g)].map(
+        (m) => m[1] ?? m[2],
+      );
+      for (const s of specifiers)
+        if (s.startsWith("@/")) expect(s, `${file.path}: ${s}`).toMatch(/^@\/registry\/perception\/(lib|ui)\//);
+    }
+});
+
+const EXAMPLES = ["dialog-demo", "dialog-destructive", "dialog-nested", "dialog-scroll", "dialog-controlled"];
+
+test("every Dialog example is a registry item", () => {
+  const names = registry()
+    .items.filter((item) => item.type === "registry:example")
+    .map((item) => item.name);
+  expect(names).toEqual(expect.arrayContaining(EXAMPLES));
+});
+
+test("examples are one default-exported file that uses the Dialog", () => {
+  for (const item of registry().items.filter((i) => i.type === "registry:example")) {
+    expect(item.files, item.name).toHaveLength(1);
+    const [file] = item.files ?? [];
+    expect(file.path).toBe(`src/registry/perception/examples/${item.name}.tsx`);
+    const source = readFileSync(file.path, "utf8");
+    expect(source, item.name).toMatch(/export default function \w+\(\)/);
+    expect(source, item.name).toContain('from "@/registry/perception/ui/dialog"');
+    expect(item.registryDependencies, item.name).toContain("https://perceptionui.dev/r/dialog.json");
+  }
+});
+
+test("the dialog installs one file and the perceptionui package", () => {
+  const registry = JSON.parse(readFileSync("registry.json", "utf8"));
+  const dialog = registry.items.find((item: { name: string }) => item.name === "dialog");
+  expect(dialog.files.map((file: { path: string }) => file.path)).toEqual(["src/registry/perception/ui/dialog.tsx"]);
+  expect(dialog.dependencies).toEqual(["@base-ui/react@1.9.0", "lucide-react", "perceptionui"]);
+  expect(Object.keys(dialog.css ?? {})).toContain('@import "perceptionui/tailwind.css"');
+});
+
+test("cn merges conflicting Tailwind classes and drops falsy ones", () => {
+  expect(cn("px-2", false && "hidden", "px-4", undefined)).toBe("px-4");
+  expect(cn("text-muted-foreground", "text-foreground")).toBe("text-foreground");
+});
+
+test("built items match their source files exactly", () => {
+  const out = mkdtempSync(join(tmpdir(), "registry-"));
+  execFileSync("pnpm", ["exec", "shadcn", "build", "-o", out], { stdio: "pipe" });
+  const item = registryItemSchema.parse(JSON.parse(readFileSync(join(out, "utils.json"), "utf8")));
+  expect(item.dependencies).toEqual(expect.arrayContaining(["clsx", "tailwind-merge"]));
+  expect(item.files?.[0].content).toBe(readFileSync("src/registry/perception/lib/utils.ts", "utf8"));
+
+  const dialog = registryItemSchema.parse(JSON.parse(readFileSync(join(out, "dialog.json"), "utf8")));
+  expect(dialog.dependencies).toEqual(["@base-ui/react@1.9.0", "lucide-react", "perceptionui"]);
+  expect(dialog.registryDependencies).toEqual(["https://perceptionui.dev/r/utils.json"]);
+  const files = dialog.files ?? [];
+  expect(files.map((f) => f.path)).toEqual([
+    "src/registry/perception/ui/dialog.tsx",
+  ]);
+  for (const file of files) expect(file.content, file.path).toBe(readFileSync(file.path, "utf8"));
+}, 60_000);
+
+test("built registry output is not committed", () => {
+  expect(readFileSync(".gitignore", "utf8")).toMatch(/^\/public\/r$/m);
+});
