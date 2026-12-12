@@ -1028,10 +1028,9 @@
       "name": "checkbox-invalid",
       "type": "registry:example",
       "title": "Required checkbox",
-      "description": "A required checkbox that shows its error on submit.",
+      "description": "A checkbox in its invalid state, with its error.",
       "registryDependencies": [
         "https://perceptionui.dev/r/checkbox.json",
-        "https://perceptionui.dev/r/button.json",
         "https://perceptionui.dev/r/field.json"
       ],
       "files": [
@@ -1207,10 +1206,9 @@
       "name": "radio-group-invalid",
       "type": "registry:example",
       "title": "Required radio group",
-      "description": "A required group that shows its error on submit.",
+      "description": "A radio group in its invalid state, with its error.",
       "registryDependencies": [
         "https://perceptionui.dev/r/radio-group.json",
-        "https://perceptionui.dev/r/button.json",
         "https://perceptionui.dev/r/field.json"
       ],
       "files": [
@@ -1306,10 +1304,9 @@
       "name": "switch-invalid",
       "type": "registry:example",
       "title": "Required switch",
-      "description": "A switch that must be on before continuing.",
+      "description": "A switch in its invalid state, with its error.",
       "registryDependencies": [
         "https://perceptionui.dev/r/switch.json",
-        "https://perceptionui.dev/r/button.json",
         "https://perceptionui.dev/r/field.json"
       ],
       "files": [

@@ -76,7 +76,7 @@ Disable the `Field`. If a setting can't be changed, say why in the label.
 
 ### Invalid
 
-Mark it `required` inside a `Form`, for the rare setting that must be on to go further.
+Set `invalid` on the `Field` when your own validation fails, for the rare setting that must be on to go further. For an error that waits until someone tries to submit, use `required` inside a `Form`.
 
 <ComponentPreview name="switch-invalid" />
 

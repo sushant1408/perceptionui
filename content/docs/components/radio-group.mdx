@@ -90,7 +90,7 @@ Disable one `FieldItem` and its radio, and keep the rest usable. Say why in the 
 
 ### Invalid
 
-Mark the group `required` inside a `Form`. The error appears once someone tries to submit, and clears when they pick an option.
+Set `invalid` on the `Field` when your own validation fails; every option turns red and the `FieldError` shows. For an error that waits until someone tries to submit, use `required` inside a `Form`.
 
 <ComponentPreview name="radio-group-invalid" />
 

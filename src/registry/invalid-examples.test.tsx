@@ -1,0 +1,29 @@
+// @vitest-environment happy-dom
+import { act } from "react";
+import { createRoot } from "react-dom/client";
+import { afterEach, expect, test } from "vitest";
+import CheckboxInvalid from "@/registry/perception/examples/checkbox-invalid";
+import InputInvalid from "@/registry/perception/examples/input-invalid";
+import RadioGroupInvalid from "@/registry/perception/examples/radio-group-invalid";
+import SwitchInvalid from "@/registry/perception/examples/switch-invalid";
+import TextareaInvalid from "@/registry/perception/examples/textarea-invalid";
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+afterEach(() => {
+  document.body.innerHTML = "";
+});
+
+// An "Invalid" example shows the invalid state as soon as it renders, with nothing to click first.
+test.each([
+  ["checkbox-invalid", CheckboxInvalid, "Accept the terms to create your account."],
+  ["switch-invalid", SwitchInvalid, "Turn this on to continue."],
+  ["radio-group-invalid", RadioGroupInvalid, "Pick a size to add it to your cart."],
+  ["input-invalid", InputInvalid, "Add the domain, like sam@perception.com."],
+  ["textarea-invalid", TextareaInvalid, "Write at least a sentence, so reviewers know what changed."],
+])("%s is invalid when it first renders", async (_name, Example, message) => {
+  const host = document.body.appendChild(document.createElement("div"));
+  await act(async () => createRoot(host).render(<Example />));
+  expect(host.textContent).toContain(message);
+  expect(host.querySelector("[aria-invalid='true'], [data-invalid]")).not.toBeNull();
+});

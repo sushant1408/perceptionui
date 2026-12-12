@@ -73,7 +73,7 @@ Put the description beside the label in a `FieldContent`, and align the box to t
 
 ### Invalid
 
-Mark it `required` inside a `Form`. The error appears once someone tries to submit, and clears as soon as they tick the box.
+Set `invalid` on the `Field` when your own validation fails; the box turns red and the `FieldError` shows. To have the error appear only after someone tries to submit, use `required` inside a `Form` instead, as in the Field page's validation example.
 
 <ComponentPreview name="checkbox-invalid" />
 
