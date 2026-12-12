@@ -75,3 +75,14 @@ test("Customize toggles use the registry Switch", () => {
   expect(html.match(/data-slot="switch"/g)).toHaveLength(2);
   expect(html.match(/data-slot="switch"[^>]*data-size="default"|data-size="default"[^>]*data-slot="switch"/g)).toHaveLength(2);
 });
+
+test("a number control is a labeled slider showing its value: Toggle Group's spacing", () => {
+  const html = renderToStaticMarkup(<CustomizableStage controls="toggle-group" />);
+  // Variant and Size stay selects; Spacing becomes a slider from 0 to 2.
+  expect(html.match(/role="combobox"/g)).toHaveLength(2);
+  const slider = html.match(/<input[^>]*type="range"[^>]*>/)?.[0] ?? "";
+  expect(slider).toContain('min="0"');
+  expect(slider).toContain('max="2"');
+  expect(slider).toContain('value="2"');
+  expect(html).toContain(">Spacing</");
+});

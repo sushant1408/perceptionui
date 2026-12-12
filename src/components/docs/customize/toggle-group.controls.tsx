@@ -12,7 +12,7 @@ export const toggleGroupControls: ControlsDef = {
   controls: [
     { kind: "select", prop: "variant", label: "Variant", options: ["default", "outline"], default: "outline" },
     { kind: "select", prop: "size", label: "Size", options: ["xs", "sm", "default", "lg"], default: "default" },
-    { kind: "select", prop: "spacing", label: "Spacing", options: ["0", "1", "2"], default: "2" },
+    { kind: "slider", prop: "spacing", label: "Spacing", min: 0, max: 2, default: 2 },
     { kind: "toggle", prop: "multiple", label: "Multiple", default: true },
   ],
   render: (values) => (
@@ -22,7 +22,7 @@ export const toggleGroupControls: ControlsDef = {
       multiple={values.multiple === true}
       variant={values.variant as Variant}
       size={values.size === "default" ? undefined : (values.size as Size)}
-      spacing={values.spacing === "2" ? undefined : (Number(values.spacing) as 0 | 1)}
+      spacing={values.spacing === 2 ? undefined : (values.spacing as 0 | 1)}
       aria-label="Text formatting"
     >
       <ToggleGroupItem value="bold" aria-label="Bold">

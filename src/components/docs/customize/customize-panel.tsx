@@ -4,13 +4,14 @@ import { RotateCcw } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { cn } from "@/registry/perception/lib/utils";
 import { Button } from "@/registry/perception/ui/button";
+import { Slider, SliderLabel, SliderValue } from "@/registry/perception/ui/slider";
 import { Switch } from "@/registry/perception/ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/perception/ui/tooltip";
 import { DocsSelect } from "../docs-select";
 import { PreviewStage } from "../preview-stage";
 import { controlsIndex } from "./controls-index";
 import { defaults } from "./defaults";
-import type { Control, ControlValues } from "./types";
+import type { Control, ControlValue, ControlValues } from "./types";
 
 /** A live preview with a panel of controls beside it (under it on narrow screens). */
 export function CustomizableStage({ controls: name, replay = false }: { controls: string; replay?: boolean }) {
@@ -19,7 +20,7 @@ export function CustomizableStage({ controls: name, replay = false }: { controls
   const initial = defaults(def);
   const [values, setValues] = useState<ControlValues>(initial);
   const dirty = def.controls.some((control) => values[control.prop] !== control.default);
-  const set = (prop: string, value: string | boolean) => setValues((current) => ({ ...current, [prop]: value }));
+  const set = (prop: string, value: ControlValue) => setValues((current) => ({ ...current, [prop]: value }));
   const panel = useRef<HTMLDivElement>(null);
 
   return (
@@ -64,8 +65,8 @@ function ControlField({
   onChange,
 }: {
   control: Control;
-  value: string | boolean;
-  onChange: (value: string | boolean) => void;
+  value: ControlValue;
+  onChange: (value: ControlValue) => void;
 }) {
   const id = useId();
 
@@ -77,6 +78,24 @@ function ControlField({
         </span>
         <DocsSelect label={control.label} labelId={id} value={String(value)} options={control.options} onValueChange={onChange} />
       </div>
+    );
+  }
+
+  if (control.kind === "slider") {
+    return (
+      <Slider
+        value={Number(value)}
+        onValueChange={(next) => onChange(next as number)}
+        min={control.min}
+        max={control.max}
+        step={control.step ?? 1}
+        locale="en-US"
+      >
+        <div className="flex items-center justify-between text-[13px] text-muted-foreground">
+          <SliderLabel className="text-[13px] font-normal">{control.label}</SliderLabel>
+          <SliderValue className="tabular-nums" />
+        </div>
+      </Slider>
     );
   }
 
