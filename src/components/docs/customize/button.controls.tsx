@@ -8,17 +8,15 @@ type Size = "sm" | "default" | "lg" | "icon" | "icon-sm" | "icon-lg";
 
 /** The Button demo with the panel's values applied. At defaults it renders exactly `button-demo.tsx`. */
 export const buttonControls: ControlsDef = {
-  components: ["Button"],
   controls: [
     {
-      kind: "segmented",
-      component: "Button",
+      kind: "select",
       prop: "variant",
       label: "Variant",
       options: ["default", "secondary", "outline", "ghost", "destructive", "link"],
       default: "default",
     },
-    { kind: "segmented", component: "Button", prop: "size", label: "Size", options: ["sm", "default", "lg"], default: "default" },
+    { kind: "select", prop: "size", label: "Size", options: ["sm", "default", "lg"], default: "default" },
   ],
   render: (values) => (
     <Button

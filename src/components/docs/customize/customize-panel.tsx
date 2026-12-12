@@ -1,13 +1,12 @@
 "use client";
 
-import { Radio } from "@base-ui/react/radio";
-import { RadioGroup } from "@base-ui/react/radio-group";
+import { Select } from "@base-ui/react/select";
 import { Switch } from "@base-ui/react/switch";
-import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
+import { Check, ChevronsUpDown } from "lucide-react";
 import { useId, useState } from "react";
 import { PreviewStage } from "../preview-stage";
 import { controlsIndex } from "./controls-index";
-import { defaults, snippet } from "./snippet";
+import { defaults } from "./defaults";
 import type { Control, ControlValues } from "./types";
 
 /** A live preview with a panel of controls beside it (under it on narrow screens). */
@@ -21,9 +20,7 @@ export function CustomizableStage({ controls: name }: { controls: string }) {
 
   return (
     <div className="not-prose md:grid md:grid-cols-[minmax(0,1fr)_17rem]">
-      <PreviewStage replay>
-        {def.render(values)}
-      </PreviewStage>
+      <PreviewStage replay>{def.render(values)}</PreviewStage>
       <div className="flex flex-col gap-4 border-t border-border p-4 md:border-t-0 md:border-l">
         <div className="flex h-6 items-center justify-between">
           <p className="text-[13px] font-medium">Customize</p>
@@ -40,9 +37,6 @@ export function CustomizableStage({ controls: name }: { controls: string }) {
         {def.controls.map((control) => (
           <ControlField key={control.prop} control={control} value={values[control.prop]} onChange={(v) => set(control.prop, v)} />
         ))}
-        <div className="[&_figure]:my-0 [&_pre]:text-[12.5px]">
-          <DynamicCodeBlock lang="tsx" code={snippet(def, values)} />
-        </div>
       </div>
     </div>
   );
@@ -59,31 +53,45 @@ function ControlField({
 }) {
   const id = useId();
 
-  if (control.kind === "segmented") {
+  if (control.kind === "select") {
     return (
       <div className="flex flex-col gap-2">
         <span id={id} className="text-[13px] text-muted-foreground">
           {control.label}
         </span>
-        <RadioGroup
-          aria-labelledby={id}
-          value={value}
-          onValueChange={(next) => onChange(String(next))}
-          className={`grid rounded-lg bg-foreground/[0.06] p-0.5 ${
-            // More than three options can't share one row in the narrow panel: two columns instead.
-            control.options.length > 3 ? "grid-cols-2 gap-0.5" : "auto-cols-fr grid-flow-col"
-          }`}
+        <Select.Root
+          items={control.options.map((option) => ({ value: option, label: option }))}
+          value={String(value)}
+          onValueChange={(next) => next != null && onChange(String(next))}
         >
-          {control.options.map((option) => (
-            <Radio.Root
-              key={option}
-              value={option}
-              className="inline-flex h-8 touch-manipulation items-center justify-center rounded-[6px] text-[13px] text-muted-foreground transition-[background-color,color,box-shadow] duration-150 ease-out hover:text-foreground data-checked:bg-background data-checked:text-foreground data-checked:shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.06)] dark:data-checked:bg-foreground/[0.12] dark:data-checked:shadow-none pointer-coarse:h-10"
-            >
-              {option}
-            </Radio.Root>
-          ))}
-        </RadioGroup>
+          <Select.Trigger
+            aria-labelledby={id}
+            className="flex h-8 w-full touch-manipulation items-center justify-between gap-2 rounded-lg border border-input bg-transparent px-2.5 text-base transition-[border-color] duration-150 ease-out hover:border-foreground/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-popup-open:border-foreground/25 pointer-coarse:h-11 pointer-fine:text-[13px]"
+          >
+            <Select.Value />
+            <Select.Icon className="text-muted-foreground">
+              <ChevronsUpDown aria-hidden className="size-3.5" />
+            </Select.Icon>
+          </Select.Trigger>
+          <Select.Portal>
+            <Select.Positioner sideOffset={6} alignItemWithTrigger={false} className="z-50 outline-none">
+              <Select.Popup className="max-h-[var(--available-height)] min-w-[var(--anchor-width)] overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-[0_0_0_1px_var(--border),0_10px_30px_-10px_oklch(0_0_0/0.35)] transition-opacity duration-120 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0">
+                {control.options.map((option) => (
+                  <Select.Item
+                    key={option}
+                    value={option}
+                    className="grid cursor-default grid-cols-[1rem_1fr] items-center gap-2 rounded-lg py-1.5 pr-3 pl-2 text-[13px] outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:py-3 pointer-coarse:text-base"
+                  >
+                    <Select.ItemIndicator className="col-start-1">
+                      <Check aria-hidden className="size-3.5" />
+                    </Select.ItemIndicator>
+                    <Select.ItemText className="col-start-2">{option}</Select.ItemText>
+                  </Select.Item>
+                ))}
+              </Select.Popup>
+            </Select.Positioner>
+          </Select.Portal>
+        </Select.Root>
       </div>
     );
   }
