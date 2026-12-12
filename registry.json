@@ -420,6 +420,113 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Label, description and error for a form control, wired together and validated.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field-demo",
+      "type": "registry:example",
+      "title": "Field demo",
+      "description": "A required field that shows its error after submit.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ]
+    },
+    {
+      "name": "field-validation",
+      "type": "registry:example",
+      "title": "Field validation",
+      "description": "One message per kind of problem.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-validation.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ]
+    },
+    {
+      "name": "field-horizontal",
+      "type": "registry:example",
+      "title": "Horizontal fields",
+      "description": "Settings rows with the label beside the control.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-horizontal.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-disabled",
+      "type": "registry:example",
+      "title": "Disabled field",
+      "description": "A field that can't be edited, with its label muted.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-fieldset",
+      "type": "registry:example",
+      "title": "Fieldset",
+      "description": "Related fields grouped under a legend.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-fieldset.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

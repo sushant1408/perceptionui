@@ -43,3 +43,11 @@ test("Replay shows only when asked for, since it presses the example's first but
   expect(renderToStaticMarkup(<CustomizableStage controls="button" />)).not.toContain('aria-label="Replay"');
   expect(renderToStaticMarkup(<CustomizableStage controls="dialog" replay />)).toContain('aria-label="Replay"');
 });
+
+test("the horizontal Field playground groups label and description beside the control", () => {
+  const html = renderToStaticMarkup(controlsIndex.field.render({ orientation: "horizontal" }));
+  const content = html.match(/<div data-slot="field-content"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
+  expect(content).toContain("Workspace name");
+  expect(content).toContain("Shown to everyone you invite.");
+  expect(content).not.toContain("<input");
+});
