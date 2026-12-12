@@ -1,0 +1,48 @@
+---
+title: Label
+description: A label for a control outside a Field.
+---
+
+<ComponentPreview name="label-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+```npm
+npx shadcn@latest add https://perceptionui.dev/r/label.json
+```
+
+</Tab>
+<Tab value="Manual">
+
+Copy the component into your components folder:
+
+<ComponentSource name="label" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Label } from "@/components/ui/label";
+```
+
+```tsx
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" />
+```
+
+Inside a form, prefer [`FieldLabel`](/docs/components/field) in a `Field`. It connects itself to the control, its description and its error, so you don't pass ids by hand.
+
+## API reference
+
+Label is a native `<label>` and accepts every prop one does.
+
+## Accessibility
+
+- Pass the control's `id` as `htmlFor`, or wrap the control in the label. Clicking the label then focuses or toggles the control, and screen readers announce the label with it.
+- Give the control `className="peer"` and the label dims when the control is disabled.
+- Never use a placeholder in place of a label. It disappears as soon as someone starts typing.

@@ -1,1 +1,1 @@
-{ "title": "Components", "pages": ["dialog"] }
+{"title": "Components", "pages": ["button", "button-group", "dialog", "field", "input", "input-group", "label", "textarea"]}

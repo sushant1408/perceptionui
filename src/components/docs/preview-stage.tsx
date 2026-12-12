@@ -18,7 +18,7 @@ export function PreviewStage({ children, replay = false }: { children: ReactNode
   return (
     // Fills the tab panel, which already draws the frame and its rounded corners.
     <div className="not-prose relative flex min-h-72 items-center justify-center px-6 py-12">
-      <div key={run} ref={example} className="flex flex-wrap items-center justify-center gap-3">
+      <div key={run} ref={example} className="flex w-full flex-wrap items-center justify-center gap-3">
         {children}
       </div>
       {replay && (

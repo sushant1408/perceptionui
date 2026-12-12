@@ -116,6 +116,602 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A button in six variants and six sizes, or anything styled like one.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-demo",
+      "type": "registry:example",
+      "title": "Button demo",
+      "description": "The primary action of a form.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-variants",
+      "type": "registry:example",
+      "title": "Button variants",
+      "description": "All six variants side by side.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-variants.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-sizes",
+      "type": "registry:example",
+      "title": "Button sizes",
+      "description": "Small, default and large, and the three square icon sizes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-sizes.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-with-icon",
+      "type": "registry:example",
+      "title": "Button with an icon",
+      "description": "A leading and a trailing icon, optically centered.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-with-icon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-loading",
+      "type": "registry:example",
+      "title": "Loading button",
+      "description": "A submit button that shows progress without changing width.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-loading.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-link",
+      "type": "registry:example",
+      "title": "Button as a link",
+      "description": "A link styled with buttonVariants, so it stays a link.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-link.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A label for a control outside a Field.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label-demo",
+      "type": "registry:example",
+      "title": "Label demo",
+      "description": "A label that focuses its input.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/label-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A single-line text field in the Hairline look.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-demo",
+      "type": "registry:example",
+      "title": "Input demo",
+      "description": "A labeled text field.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-disabled",
+      "type": "registry:example",
+      "title": "Disabled input",
+      "description": "A field that can't be edited.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-invalid",
+      "type": "registry:example",
+      "title": "Invalid input",
+      "description": "A field with an error message under it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-invalid.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-file",
+      "type": "registry:example",
+      "title": "File input",
+      "description": "A field that picks a file.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-file.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text field that grows with its content and submits with Cmd+Enter.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea-demo",
+      "type": "registry:example",
+      "title": "Textarea demo",
+      "description": "A labeled description field.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-counter",
+      "type": "registry:example",
+      "title": "Textarea with a counter",
+      "description": "A bio field that counts toward its limit.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-counter.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-submit",
+      "type": "registry:example",
+      "title": "Submit with Cmd+Enter",
+      "description": "A comment box that posts on Cmd+Enter or Ctrl+Enter.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-submit.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Label, description and error for a form control, wired together and validated.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field-demo",
+      "type": "registry:example",
+      "title": "Field demo",
+      "description": "A required field that shows its error after submit.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ]
+    },
+    {
+      "name": "field-validation",
+      "type": "registry:example",
+      "title": "Field validation",
+      "description": "One message per kind of problem.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-validation.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ]
+    },
+    {
+      "name": "field-horizontal",
+      "type": "registry:example",
+      "title": "Horizontal fields",
+      "description": "Settings rows with the label beside the control.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-horizontal.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-disabled",
+      "type": "registry:example",
+      "title": "Disabled field",
+      "description": "A field that can't be edited, with its label muted.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-fieldset",
+      "type": "registry:example",
+      "title": "Fieldset",
+      "description": "Related fields grouped under a legend.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-fieldset.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "A field with text, icons or buttons inside its border.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group-demo",
+      "type": "registry:example",
+      "title": "Input group demo",
+      "description": "A URL field with a fixed prefix and a copy button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-icon",
+      "type": "registry:example",
+      "title": "Search with an icon",
+      "description": "A search field with a leading icon and a clear button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-icon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-password",
+      "type": "registry:example",
+      "title": "Password with a reveal button",
+      "description": "A password field that can show what was typed.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-password.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-textarea",
+      "type": "registry:example",
+      "title": "Message box",
+      "description": "A textarea with a counter and a send button under it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-textarea.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Buttons, and inputs, joined into one control.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group-demo",
+      "type": "registry:example",
+      "title": "Button group demo",
+      "description": "Three related actions joined together.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-pagination",
+      "type": "registry:example",
+      "title": "Pagination",
+      "description": "Previous and next around the current page.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-pagination.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-input",
+      "type": "registry:example",
+      "title": "With an input",
+      "description": "A field and its action joined together.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-input.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-group-vertical",
+      "type": "registry:example",
+      "title": "Vertical",
+      "description": "Zoom controls stacked top to bottom.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-vertical.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }

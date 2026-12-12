@@ -1,0 +1,83 @@
+---
+title: Button Group
+description: Buttons, and inputs, joined into one control.
+---
+
+<ComponentPreview name="button-group-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+```npm
+npx shadcn@latest add https://perceptionui.dev/r/button-group.json
+```
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+```npm
+npm install @base-ui/react@1.9.0
+```
+
+Then copy the component into your components folder:
+
+<ComponentSource name="button-group" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
+```
+
+```tsx
+<ButtonGroup aria-label="Text alignment">
+  <Button variant="outline">Left</Button>
+  <Button variant="outline">Center</Button>
+  <Button variant="outline">Right</Button>
+</ButtonGroup>
+```
+
+Group buttons that act on the same thing. Outline buttons work best: their borders merge into one line.
+
+## Composition
+
+```text
+ButtonGroup
+├── Button, Input or any other control
+├── ButtonGroupSeparator
+└── Button
+```
+
+## Examples
+
+### Pagination
+
+<ComponentPreview name="button-group-pagination" />
+
+### With an input
+
+<ComponentPreview name="button-group-input" />
+
+### Vertical
+
+<ComponentPreview name="button-group-vertical" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/button-group.tsx" name="ButtonGroupOwnProps" />
+
+Also accepts every prop of a `div`. `ButtonGroupSeparator` is [Base UI's Separator](https://base-ui.com/react/components/separator), vertical by default. Recolor it with `className`, for example `bg-primary-foreground/20` between filled buttons.
+
+## Accessibility
+
+- The group has `role="group"`. Give it an `aria-label` that says what the buttons do together, like "Pagination".
+- Each button stays its own tab stop, and every icon-only button needs its own `aria-label`.
+- A focused button rises above its neighbors, so its focus ring is never cut off.
