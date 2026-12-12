@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import DialogDemo from "@/registry/perception/examples/dialog-demo";
@@ -7,8 +6,6 @@ import { controlsIndex } from "./controls-index";
 import { CustomizableStage } from "./customize-panel";
 import { dialogControls } from "./dialog.controls";
 import { defaults } from "./defaults";
-
-const demoSource = readFileSync("src/registry/perception/examples/dialog-demo.tsx", "utf8");
 
 test("at defaults, the Customize preview renders exactly the demo", () => {
   expect(renderToStaticMarkup(dialogControls.render(defaults(dialogControls)))).toBe(
