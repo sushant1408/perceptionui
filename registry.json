@@ -527,6 +527,99 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "A field with text, icons or buttons inside its border.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group-demo",
+      "type": "registry:example",
+      "title": "Input group demo",
+      "description": "A URL field with a fixed prefix and a copy button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-icon",
+      "type": "registry:example",
+      "title": "Search with an icon",
+      "description": "A search field with a leading icon and a clear button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-icon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-password",
+      "type": "registry:example",
+      "title": "Password with a reveal button",
+      "description": "A password field that can show what was typed.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-password.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-textarea",
+      "type": "registry:example",
+      "title": "Message box",
+      "description": "A textarea with a counter and a send button under it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-textarea.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }

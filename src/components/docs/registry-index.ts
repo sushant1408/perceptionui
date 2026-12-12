@@ -18,6 +18,10 @@ import FieldValidation from "@/registry/perception/examples/field-validation";
 import InputDemo from "@/registry/perception/examples/input-demo";
 import InputDisabled from "@/registry/perception/examples/input-disabled";
 import InputFile from "@/registry/perception/examples/input-file";
+import InputGroupDemo from "@/registry/perception/examples/input-group-demo";
+import InputGroupIcon from "@/registry/perception/examples/input-group-icon";
+import InputGroupPassword from "@/registry/perception/examples/input-group-password";
+import InputGroupTextarea from "@/registry/perception/examples/input-group-textarea";
 import InputInvalid from "@/registry/perception/examples/input-invalid";
 import LabelDemo from "@/registry/perception/examples/label-demo";
 import TextareaCounter from "@/registry/perception/examples/textarea-counter";
@@ -45,6 +49,10 @@ export const registryIndex: Record<string, ComponentType> = {
   "input-demo": InputDemo,
   "input-disabled": InputDisabled,
   "input-file": InputFile,
+  "input-group-demo": InputGroupDemo,
+  "input-group-icon": InputGroupIcon,
+  "input-group-password": InputGroupPassword,
+  "input-group-textarea": InputGroupTextarea,
   "input-invalid": InputInvalid,
   "label-demo": LabelDemo,
   "textarea-counter": TextareaCounter,
