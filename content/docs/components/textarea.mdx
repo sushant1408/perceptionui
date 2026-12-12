@@ -1,0 +1,68 @@
+---
+title: Textarea
+description: A multi-line text field that grows with its content and submits with Cmd+Enter.
+---
+
+<ComponentPreview name="textarea-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+```npm
+npx shadcn@latest add https://perceptionui.dev/r/textarea.json
+```
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+```npm
+npm install @base-ui/react@1.9.0
+```
+
+Then copy the component into your components folder:
+
+<ComponentSource name="textarea" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Textarea } from "@/components/ui/textarea";
+```
+
+```tsx
+<Textarea name="description" />
+```
+
+It starts at four lines' height, grows as you type and scrolls past 15rem. Set your own `min-h-*` or `max-h-*` to change either.
+
+## Examples
+
+### With a counter
+
+<ComponentPreview name="textarea-counter" />
+
+### Submit with Cmd+Enter
+
+<ComponentPreview name="textarea-submit" />
+
+## API reference
+
+Textarea has no props of its own. It accepts every prop of a native `<textarea>`, and inside a [`Field`](/docs/components/field) it takes part in the Field's labeling and validation, like [Base UI's Field control](https://base-ui.com/react/components/field).
+
+## Accessibility
+
+| Key | Does |
+| --- | --- |
+| <kbd>Enter</kbd> | Adds a line |
+| <kbd>Cmd</kbd> + <kbd>Enter</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd> | Submits the form the textarea sits in |
+
+- Say which shortcut submits, and show Cmd on Apple devices and Ctrl elsewhere.
+- Your own `onKeyDown` runs first. Call `event.preventDefault()` in it to keep the shortcut from submitting.
+- Text is 16px on touch screens, so iOS doesn't zoom the page on focus.

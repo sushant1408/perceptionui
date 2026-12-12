@@ -1,0 +1,117 @@
+# Form controls family: design
+
+Status: **approved by the user on 2026-12-12.** Decided from the prototype at `/proto/form-controls` on 2026-12-11.
+
+## Intent
+
+PerceptionUI needs the everyday controls people build forms and toolbars from: inputs, buttons, choices and pickers. They have to read as one set, so the shared look is decided once, here, and every control follows it. Once they exist, the other components' examples (the Dialog first) use them instead of hand-styled elements.
+
+The user's brief: "line input, input group, otp input, textarea, switch, slider, field label, buttons, button groups, select, combobox, dropdown menu, field, field description, field group, field legend, checkbox, radio, radio group etc etc. whatever shadcn or base ui offers".
+
+## The look: Hairline (chosen)
+
+Decided values, from the user: **Hairline · radius 8px · control height 32px.**
+
+- **Fields** have a 1px `border-input` border (translucent, so it works on any surface) and a transparent background. Hover strengthens the border to `foreground/25`. Invalid sets `border-destructive`.
+- **Focus** is the neutral outline used across the site: `outline-2 outline-offset-2 outline-ring`. Composite fields (input group, OTP) show it on the whole group via `has-[:focus-visible]`.
+- **Motion** is restrained: 150ms ease-out color and border transitions, buttons press to `scale(0.97)`, popups fade in 120ms. Nothing else moves. Reduced motion keeps the color and opacity changes only.
+- **Selected states** use the Acid `primary` fill with `primary-foreground` marks: checkbox, radio, switch, slider range, primary button.
+- **Hover on filled buttons** uses opacity on the token (`hover:bg-primary/90`, `hover:bg-destructive/90`), not the site-only `primary-hover`, so a copied Button works in any shadcn project.
+
+### Sizes, derived from 8px and 32px
+
+| Part | Value | Why |
+|---|---|---|
+| Control height | 32px (`h-8`) on fine pointers, 44px on coarse pointers | The user's 32px. Touch keeps the 44px minimum target. Applies to fields, default and `lg` buttons, toggles, OTP slots and popup items. |
+| Field text | 14px on fine pointers, 16px on coarse | 16px stops iOS zooming on focus. |
+| Control radius | 8px (`rounded-lg`) | The user's value. |
+| Button inside a field (copy, clear, reveal) | 24px (`size-6`), radius 4px; 32px on touch | Nested radius = 8 minus the 4px inset. At 32px it would overflow the field. |
+| Checkbox | 18px box, radius 4px | As in the prototype the user chose; 4px replaces the prototype's derived 3.6px. |
+| Radio | 18px circle, 6px dot | As in the prototype. |
+| Switch | 36 x 20px track, 16px thumb | As in the prototype. |
+| Slider | 4px track, 16px thumb with a 44px hit area | |
+| OTP slot | square, control height (32px, 44px on touch) | |
+| Popup (select, menu, combobox) | radius 12px, 4px padding, items radius 8px | Inner radius = outer minus padding. Items are 32px tall, 44px on touch. |
+| Button sizes | sm 28px, default 32px, lg 40px, plus square `icon` sizes | shadcn's size names. On touch, `default` and `lg` grow to 44px; `sm` and the `icon` sizes keep their look and get an invisible 44px hit area, so `sm` still looks smaller. |
+
+## Approaches
+
+The look came from a three-way prototype:
+
+- **Hairline (chosen).** Familiar, quiet, at home next to shadcn components. The cost: it doesn't shout. The Dialog's Morph and future components carry the "get noticed" part.
+- **Soft (rejected).** Filled fields, radio tiles, larger controls. Warm, but taller forms and lower field contrast on gray pages.
+- **Signal (rejected).** Hairline plus motion on every state change (Acid underline on focus, self-drawing checks, springing radio dot). Memorable, but busy across a long form.
+- **Depth (not prototyped).** Logo-style offset plates. Already rejected as too loud for the Dialog; louder on twenty controls.
+
+How the controls are built follows the existing component system, so there was one sensible way:
+
+- **One registry file per component**, under `src/registry/perception/ui/`, built on `@base-ui/react@1.9.0`, styled with Tailwind classes on shadcn token names, installable with `npx shadcn add`.
+- **shadcn part names**, so a component drops into a shadcn project (`Input`, `Field`, `FieldLabel`, `SelectTrigger`, `DropdownMenuItem`, and so on).
+- **One docs page per component**, using the existing preview, Code tab, Customize panel, install tabs and API tables.
+
+## Goals
+
+1. Every control on the list, in three batches (below), each with its docs page.
+2. One shared look: the values above, and nothing re-decided per component.
+3. Field anatomy that every control plugs into: label, description and error wire themselves up through Base UI's `Field`, so `aria-describedby`, `aria-invalid` and label clicks work without extra props.
+4. The Dialog's examples rebuilt with `Field`, `Input` and `Button`, so the demo copy-pastes as real PerceptionUI code.
+
+## Non-goals
+
+- No form library integration (react-hook-form, TanStack Form) in this project. Base UI's `Form` covers submit and validation.
+- No date pickers, calendars or color pickers.
+- No change to the Dialog's motion or look beyond swapping its example markup.
+
+## Anti-goals (failure even if it works)
+
+- A control that looks like it came from a different library than its neighbors.
+- A 32px control that is also 32px on a phone.
+- A label that doesn't focus its control, or an error that is only red (it needs the icon and text too).
+- Classes that a user's `className` can't override (the Dialog width bug: keep variant classes mergeable through `cn`).
+
+## The batches
+
+Base UI primitive in brackets.
+
+**Batch 1: text entry and actions**
+- `Button` [`Button`]: variants `default` (Acid), `secondary`, `outline`, `ghost`, `destructive`, `link`; sizes `sm`, `default`, `lg`, `icon`, `icon-sm`, `icon-lg`.
+- `ButtonGroup`: joins buttons and dropdown triggers, with `ButtonGroupSeparator` (the split button in the prototype).
+- `Label` [native `label`]: for controls outside a `Field`.
+- `Field` family [`Field`, `Fieldset`, `Form`]: `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldGroup`, `FieldSet`, `FieldLegend`, `FieldContent`, `FieldSeparator`. `FieldError` shows the alert icon with its text.
+- `Input` [`Input`].
+- `InputGroup`: `InputGroup`, `InputGroupInput`, `InputGroupTextarea`, `InputGroupAddon`, `InputGroupText`, `InputGroupButton`. Pressing an addon focuses the input.
+- `Textarea` [`Field.Control` as textarea]: grows with its content (`field-sizing: content`) up to a max height.
+
+**Batch 2: choices**
+- `Checkbox` [`Checkbox`, `CheckboxGroup`], including the indeterminate state.
+- `RadioGroup`, `RadioGroupItem` [`RadioGroup`, `Radio`].
+- `Switch` [`Switch`].
+- `Slider` [`Slider`], single value and range.
+- `Toggle`, `ToggleGroup` [`Toggle`, `ToggleGroup`].
+
+**Batch 3: pickers and codes**
+- `Select` family [`Select`].
+- `Combobox` family [`Combobox`], with search, empty state and clear button.
+- `DropdownMenu` family [`Menu`]: items, checkbox and radio items, submenus, separators, shortcuts.
+- `InputOTP` [`OTPField`].
+- `NumberField` [`NumberField`], with steppers.
+- `Autocomplete` [`Autocomplete`].
+
+**Then:** the Dialog demo and examples switch to `Field`, `Input` and `Button` at their default sizes. The Dialog's own surface, radius and motion stay as approved; its trigger and footer buttons become 32px, so the Morph grows from a 32px button instead of today's 40px one.
+
+## Left to the builder
+
+- Exact class strings, as long as they produce the values above.
+- Which examples each docs page shows beyond its main demo (aim for 3 to 5, built from real cases like the prototype's).
+- Customize-panel controls per component (for example variant and size for `Button`; disabled and invalid for `Input`).
+- Test shape, following the Dialog's: render tests, a DOM test for behavior, registry and docs checks.
+
+## Calls I made (for the user to check)
+
+1. The family keeps shadcn's names and Button variants, so `variant="outline"` means the bordered button and `secondary` the filled neutral one.
+2. Coarse pointers get 44px controls and 16px text automatically. The 32px height is desktop only.
+3. Popups fade only, as in Hairline (**decided by the user on 2026-12-12**). They don't use the Dialog's Morph: it suits a dialog opened once and deliberately, not a select opened over and over. Batch 3 items carry no `perceptionui` dependency.
+4. The prototype stays at `/proto/form-controls` until Batch 1 replaces it, then it is deleted.
+5. "Line input" in the brief is read as the single-line `Input` (with `Textarea` as the multi-line one), not an underline-only variant.
+6. Where the user set no value, the prototype they saw wins (checkbox 18px, switch 36 x 20). Only the in-field button changes, because 32px would overflow a 32px field.
+7. The Dialog examples use default-size buttons and inputs (see "Then").

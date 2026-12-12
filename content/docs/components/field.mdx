@@ -1,0 +1,126 @@
+---
+title: Field
+description: Label, description and error for a form control, wired together and validated.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/field" />
+
+<ComponentPreview name="field-demo" controls="field" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+```npm
+npx shadcn@latest add https://perceptionui.dev/r/field.json
+```
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+```npm
+npm install @base-ui/react@1.9.0 lucide-react
+```
+
+Then copy the component into your components folder:
+
+<ComponentSource name="field" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Form } from "@base-ui/react/form";
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+```
+
+```tsx
+<Form onFormSubmit={(values) => save(values)}>
+  <Field name="name">
+    <FieldLabel>Workspace name</FieldLabel>
+    <Input required />
+    <FieldDescription>Shown to everyone you invite.</FieldDescription>
+    <FieldError match="valueMissing">Give the workspace a name.</FieldError>
+  </Field>
+</Form>
+```
+
+The Field connects everything inside it. The label points at the control, the description and the error describe it, and no ids are passed by hand.
+
+## Composition
+
+```text
+FieldSet
+├── FieldLegend
+└── FieldGroup
+    └── Field
+        ├── FieldLabel
+        ├── Input, Textarea or another control
+        ├── FieldDescription
+        └── FieldError
+
+Field orientation="horizontal"
+├── FieldContent
+│   ├── FieldLabel
+│   └── FieldDescription
+└── a control
+```
+
+`FieldItem` wraps one choice in a group of checkboxes or radios, and `FieldSeparator` divides rows.
+
+## Examples
+
+### Validation
+
+Native constraints (`required`, `pattern`, `type="email"`, `minLength`) decide when a field is invalid. Give each kind of problem its own message with `match`.
+
+<ComponentPreview name="field-validation" />
+
+### Horizontal
+
+For settings rows: the label and description sit beside the control, and the rows stack when the space gets narrow.
+
+<ComponentPreview name="field-horizontal" />
+
+### Disabled
+
+<ComponentPreview name="field-disabled" />
+
+### Fieldset
+
+<ComponentPreview name="field-fieldset" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/field.tsx"
+  name="FieldOwnProps"
+  baseUi={{ part: "Field.Root", href: "https://base-ui.com/react/components/field" }}
+/>
+
+### Other parts
+
+| Part | Built on |
+| --- | --- |
+| `FieldLabel` | [`Field.Label`](https://base-ui.com/react/components/field) |
+| `FieldDescription` | [`Field.Description`](https://base-ui.com/react/components/field) |
+| `FieldError` | [`Field.Error`](https://base-ui.com/react/components/field), with an alert icon before the message |
+| `FieldItem` | [`Field.Item`](https://base-ui.com/react/components/field) |
+| `FieldSet` | [`Fieldset.Root`](https://base-ui.com/react/components/fieldset) |
+| `FieldLegend` | [`Fieldset.Legend`](https://base-ui.com/react/components/fieldset) |
+| `FieldSeparator` | [`Separator`](https://base-ui.com/react/components/separator) |
+| `FieldContent`, `FieldGroup` | a plain `div` |
+
+## Accessibility
+
+- Clicking a `FieldLabel` focuses its control, and screen readers read the label, then the description, then any error.
+- Errors appear only after the first submit, so nobody is told off while still typing. After that the field revalidates on every change and the error clears the moment the value is fixed.
+- An invalid field shows a red border, an icon and a written message. Color alone would be invisible to some people.
+- A `FieldSet` is announced with its legend, so "City" is read as part of "Billing address".
+- A disabled Field disables its control and mutes its label.

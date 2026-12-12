@@ -95,18 +95,10 @@ function DialogPlayground({ size, showCloseButton, dismissible }: PlaygroundProp
 }
 
 export const dialogControls: ControlsDef = {
-  components: ["Dialog", "DialogContent"],
   controls: [
-    { kind: "segmented", component: "DialogContent", prop: "size", label: "Size", options: ["sm", "default", "lg"], default: "default" },
-    { kind: "toggle", component: "DialogContent", prop: "showCloseButton", label: "Close button", default: true },
-    {
-      kind: "toggle",
-      component: "Dialog",
-      prop: "dismissible",
-      label: "Close on outside click",
-      default: true,
-      invert: "disablePointerDismissal",
-    },
+    { kind: "select", prop: "size", label: "Size", options: ["sm", "default", "lg"], default: "default" },
+    { kind: "toggle", prop: "showCloseButton", label: "Close button", default: true },
+    { kind: "toggle", prop: "dismissible", label: "Close on outside click", default: true },
   ],
   render: (values) => (
     <DialogPlayground

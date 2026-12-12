@@ -1,0 +1,113 @@
+---
+title: Input Group
+description: A field with text, icons or buttons inside its border.
+---
+
+<ComponentPreview name="input-group-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+```npm
+npx shadcn@latest add https://perceptionui.dev/r/input-group.json
+```
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI, then add the [Button](/docs/components/button) it uses:
+
+```npm
+npm install @base-ui/react@1.9.0
+```
+
+Then copy the component into your components folder:
+
+<ComponentSource name="input-group" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+} from "@/components/ui/input-group";
+```
+
+```tsx
+<InputGroup>
+  <InputGroupAddon>
+    <InputGroupText>perceptionui.dev/</InputGroupText>
+  </InputGroupAddon>
+  <InputGroupInput />
+</InputGroup>
+```
+
+## Composition
+
+```text
+InputGroup
+├── InputGroupAddon align="inline-start" | "block-start"
+│   └── InputGroupText, an icon or InputGroupButton
+├── InputGroupInput or InputGroupTextarea
+└── InputGroupAddon align="inline-end" | "block-end"
+    └── InputGroupText, an icon or InputGroupButton
+```
+
+Write addons in any order: `align` decides where they sit.
+
+## Examples
+
+### Icon and clear button
+
+The clear button empties the field and puts focus back in it.
+
+<ComponentPreview name="input-group-icon" />
+
+### Password
+
+<ComponentPreview name="input-group-password" />
+
+### Textarea
+
+Addons with `block-start` or `block-end` sit above or below a textarea. Cmd+Enter (Ctrl+Enter off Apple devices) sends.
+
+<ComponentPreview name="input-group-textarea" />
+
+## API reference
+
+### InputGroupAddon
+
+<PropsTable path="src/registry/perception/ui/input-group.tsx" name="InputGroupAddonOwnProps" />
+
+Also accepts every prop of a `div`.
+
+### InputGroupButton
+
+<PropsTable path="src/registry/perception/ui/input-group.tsx" name="InputGroupButtonOwnProps" />
+
+Also accepts every [Button](/docs/components/button) prop except `size`. The variant is `ghost` unless you pass another.
+
+### Other parts
+
+| Part | Built on |
+| --- | --- |
+| `InputGroup` | a `div` with `role="group"` |
+| `InputGroupInput` | [Base UI's Input](https://base-ui.com/react/components/input) |
+| `InputGroupTextarea` | a `textarea`, wired to a surrounding [Field](/docs/components/field) |
+| `InputGroupText` | a `span` |
+
+## Accessibility
+
+- Pressing an addon's text or icon focuses the input, so the whole field is a target. Buttons in an addon do their own job instead.
+- The focus ring wraps the group, not just the input, so it never cuts through an addon.
+- Give every icon-only `InputGroupButton` an `aria-label`, and a toggle like the password reveal an `aria-pressed`.
+- Buttons inside the field are 24px with a mouse and 32px on touch screens, where the field grows to 44px.

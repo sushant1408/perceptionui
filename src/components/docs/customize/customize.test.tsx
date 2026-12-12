@@ -1,30 +1,53 @@
-import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import DialogDemo from "@/registry/perception/examples/dialog-demo";
+import { registryIndex } from "../registry-index";
+import { controlsIndex } from "./controls-index";
+import { CustomizableStage } from "./customize-panel";
 import { dialogControls } from "./dialog.controls";
-import { defaults, snippet } from "./snippet";
-
-const demoSource = readFileSync("src/registry/perception/examples/dialog-demo.tsx", "utf8");
-
-test("at defaults, the snippet is the demo's own opening tags", () => {
-  const code = snippet(dialogControls, defaults(dialogControls));
-  expect(code).toBe("<Dialog>\n<DialogContent>");
-  for (const line of code.split("\n")) expect(demoSource).toContain(line.slice(0, -1));
-});
-
-test("the snippet prints only the props that differ from their defaults", () => {
-  // Each prop on its own line, as Prettier prints JSX, so the narrow panel never breaks a prop.
-  expect(snippet(dialogControls, { size: "lg", showCloseButton: false, dismissible: false })).toBe(
-    '<Dialog\n  disablePointerDismissal\n>\n<DialogContent\n  size="lg"\n  showCloseButton={false}\n>',
-  );
-  expect(snippet(dialogControls, { size: "sm", showCloseButton: true, dismissible: true })).toBe(
-    '<Dialog>\n<DialogContent\n  size="sm"\n>',
-  );
-});
+import { defaults } from "./defaults";
 
 test("at defaults, the Customize preview renders exactly the demo", () => {
   expect(renderToStaticMarkup(dialogControls.render(defaults(dialogControls)))).toBe(
     renderToStaticMarkup(<DialogDemo />),
   );
+});
+
+test.each(Object.keys(controlsIndex))("at defaults, the %s playground renders exactly its demo", (name) => {
+  const def = controlsIndex[name];
+  const Demo = registryIndex[`${name}-demo`];
+  expect(Demo, `${name}-demo`).toBeDefined();
+  expect(renderToStaticMarkup(def.render(defaults(def)))).toBe(renderToStaticMarkup(<Demo />));
+});
+
+test("every option control is a labeled select", () => {
+  const html = renderToStaticMarkup(<CustomizableStage controls="button" />);
+  expect(html.match(/role="combobox"/g)).toHaveLength(2);
+  expect(html).not.toContain('role="radiogroup"');
+  for (const label of ["Variant", "Size"]) expect(html).toContain(`>${label}</`);
+});
+
+test("the panel shows no code", () => {
+  for (const name of Object.keys(controlsIndex)) {
+    const html = renderToStaticMarkup(<CustomizableStage controls={name} />);
+    expect(html, name).not.toMatch(/<pre|<figure/);
+  }
+});
+
+test("the preview's example wrapper spans the stage, so a w-full field can fill it", () => {
+  const html = renderToStaticMarkup(<CustomizableStage controls="input" />);
+  expect(html).toMatch(/class="flex w-full flex-wrap items-center justify-center gap-3"/);
+});
+
+test("Replay shows only when asked for, since it presses the example's first button", () => {
+  expect(renderToStaticMarkup(<CustomizableStage controls="button" />)).not.toContain('aria-label="Replay"');
+  expect(renderToStaticMarkup(<CustomizableStage controls="dialog" replay />)).toContain('aria-label="Replay"');
+});
+
+test("the horizontal Field playground groups label and description beside the control", () => {
+  const html = renderToStaticMarkup(controlsIndex.field.render({ orientation: "horizontal" }));
+  const content = html.match(/<div data-slot="field-content"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
+  expect(content).toContain("Workspace name");
+  expect(content).toContain("Shown to everyone you invite.");
+  expect(content).not.toContain("<input");
 });
