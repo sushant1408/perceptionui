@@ -41,6 +41,12 @@ import InputInvalid from "@/registry/perception/examples/input-invalid";
 import KbdDemo from "@/registry/perception/examples/kbd-demo";
 import KbdGroup from "@/registry/perception/examples/kbd-group";
 import LabelDemo from "@/registry/perception/examples/label-demo";
+import RadioGroupCard from "@/registry/perception/examples/radio-group-card";
+import RadioGroupDemo from "@/registry/perception/examples/radio-group-demo";
+import RadioGroupDescription from "@/registry/perception/examples/radio-group-description";
+import RadioGroupDisabled from "@/registry/perception/examples/radio-group-disabled";
+import RadioGroupFieldset from "@/registry/perception/examples/radio-group-fieldset";
+import RadioGroupInvalid from "@/registry/perception/examples/radio-group-invalid";
 import SpinnerButton from "@/registry/perception/examples/spinner-button";
 import SpinnerDemo from "@/registry/perception/examples/spinner-demo";
 import SpinnerSizes from "@/registry/perception/examples/spinner-sizes";
@@ -96,6 +102,12 @@ export const registryIndex: Record<string, ComponentType> = {
   "kbd-demo": KbdDemo,
   "kbd-group": KbdGroup,
   "label-demo": LabelDemo,
+  "radio-group-card": RadioGroupCard,
+  "radio-group-demo": RadioGroupDemo,
+  "radio-group-description": RadioGroupDescription,
+  "radio-group-disabled": RadioGroupDisabled,
+  "radio-group-fieldset": RadioGroupFieldset,
+  "radio-group-invalid": RadioGroupInvalid,
   "spinner-button": SpinnerButton,
   "spinner-demo": SpinnerDemo,
   "spinner-sizes": SpinnerSizes,

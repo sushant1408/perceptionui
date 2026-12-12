@@ -1120,6 +1120,121 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "One choice out of several.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-demo",
+      "type": "registry:example",
+      "title": "Radio group demo",
+      "description": "A density setting with three options.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/radio-group.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/radio-group-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-description",
+      "type": "registry:example",
+      "title": "Radio group with descriptions",
+      "description": "Options with a line of help each.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/radio-group.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/radio-group-description.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-card",
+      "type": "registry:example",
+      "title": "Radio cards",
+      "description": "Plan cards where the whole card selects.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/radio-group.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/radio-group-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-fieldset",
+      "type": "registry:example",
+      "title": "Horizontal radio group",
+      "description": "Two options in a row inside a fieldset.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/radio-group.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/radio-group-fieldset.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-disabled",
+      "type": "registry:example",
+      "title": "Disabled option",
+      "description": "A group with one option disabled.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/radio-group.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/radio-group-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-invalid",
+      "type": "registry:example",
+      "title": "Required radio group",
+      "description": "A required group that shows its error on submit.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/radio-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/radio-group-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }
