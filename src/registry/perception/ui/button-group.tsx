@@ -33,8 +33,12 @@ function ButtonGroup({
       data-slot="button-group"
       data-orientation={orientation}
       className={cn(
-        // A focused child rises, so its ring isn't covered by the neighbor that overlaps it.
+        // A focused child rises, so its ring isn't covered by the neighbor that overlaps it. Joined
+        // buttons don't shrink on press, which would pull them off their shared borders.
         "flex w-fit items-stretch [&>*]:relative [&>*:focus-visible]:z-10 [&>*:has(:focus-visible)]:z-10 [&>*:active]:scale-100",
+        // On touch, small and icon buttons grow to 44px themselves: their invisible 44px hit areas
+        // would overlap their neighbors', and the row would stop lining up with 44px inputs.
+        "pointer-coarse:[&>[data-size=sm]]:h-11 pointer-coarse:[&>[data-size=icon]]:size-11 pointer-coarse:[&>[data-size=icon-sm]]:size-11 pointer-coarse:[&>*]:before:hidden",
         orientations[orientation],
         className,
       )}

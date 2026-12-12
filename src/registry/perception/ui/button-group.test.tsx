@@ -54,3 +54,14 @@ test("no site-only tokens", () => {
 test("joined buttons don't shrink on press, so shared borders stay joined", () => {
   expect(classOf(renderToStaticMarkup(<ButtonGroup />), "button-group").join(" ")).toContain("[&>*:active]:scale-100");
 });
+
+test("on touch, small and icon buttons grow to 44px and drop their hit areas, so neighbors never overlap", () => {
+  const got = classOf(renderToStaticMarkup(<ButtonGroup />), "button-group").join(" ");
+  for (const name of [
+    "pointer-coarse:[&>[data-size=sm]]:h-11",
+    "pointer-coarse:[&>[data-size=icon]]:size-11",
+    "pointer-coarse:[&>[data-size=icon-sm]]:size-11",
+    "pointer-coarse:[&>*]:before:hidden",
+  ])
+    expect(got, name).toContain(name);
+});
