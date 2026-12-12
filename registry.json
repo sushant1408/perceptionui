@@ -886,6 +886,92 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short hint that appears on hover and keyboard focus.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip-demo",
+      "type": "registry:example",
+      "title": "Tooltip demo",
+      "description": "A tooltip on a button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tooltip.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tooltip-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tooltip-side",
+      "type": "registry:example",
+      "title": "Tooltip sides",
+      "description": "Tooltips on all four sides.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tooltip.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tooltip-side.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tooltip-shortcut",
+      "type": "registry:example",
+      "title": "Tooltip with a shortcut",
+      "description": "An icon button whose tooltip shows its shortcut.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tooltip.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tooltip-shortcut.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "tooltip-disabled",
+      "type": "registry:example",
+      "title": "Tooltip on a disabled button",
+      "description": "Why a button is disabled, on a focusable wrapper.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tooltip.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tooltip-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

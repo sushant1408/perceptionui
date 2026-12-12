@@ -39,6 +39,10 @@ import SpinnerSizes from "@/registry/perception/examples/spinner-sizes";
 import TextareaCounter from "@/registry/perception/examples/textarea-counter";
 import TextareaDemo from "@/registry/perception/examples/textarea-demo";
 import TextareaSubmit from "@/registry/perception/examples/textarea-submit";
+import TooltipDemo from "@/registry/perception/examples/tooltip-demo";
+import TooltipDisabled from "@/registry/perception/examples/tooltip-disabled";
+import TooltipShortcut from "@/registry/perception/examples/tooltip-shortcut";
+import TooltipSide from "@/registry/perception/examples/tooltip-side";
 
 /** Every `registry:example` item, by name, so docs pages can render one by naming it. */
 export const registryIndex: Record<string, ComponentType> = {
@@ -82,4 +86,8 @@ export const registryIndex: Record<string, ComponentType> = {
   "textarea-counter": TextareaCounter,
   "textarea-demo": TextareaDemo,
   "textarea-submit": TextareaSubmit,
+  "tooltip-demo": TooltipDemo,
+  "tooltip-disabled": TooltipDisabled,
+  "tooltip-shortcut": TooltipShortcut,
+  "tooltip-side": TooltipSide,
 };
