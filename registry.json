@@ -116,6 +116,114 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A button in six variants and six sizes, or anything styled like one.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-demo",
+      "type": "registry:example",
+      "title": "Button demo",
+      "description": "The primary action of a form.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-variants",
+      "type": "registry:example",
+      "title": "Button variants",
+      "description": "All six variants side by side.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-variants.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-sizes",
+      "type": "registry:example",
+      "title": "Button sizes",
+      "description": "Small, default and large, and the three square icon sizes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-with-icon",
+      "type": "registry:example",
+      "title": "Button with an icon",
+      "description": "A leading and a trailing icon, optically centered.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-with-icon.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-loading",
+      "type": "registry:example",
+      "title": "Loading button",
+      "description": "A submit button that shows progress without changing width.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-loading.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-link",
+      "type": "registry:example",
+      "title": "Button as a link",
+      "description": "A link styled as a button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-link.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

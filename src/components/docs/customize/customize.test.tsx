@@ -4,6 +4,7 @@ import { expect, test } from "vitest";
 import DialogDemo from "@/registry/perception/examples/dialog-demo";
 import { registryIndex } from "../registry-index";
 import { controlsIndex } from "./controls-index";
+import { CustomizableStage } from "./customize-panel";
 import { dialogControls } from "./dialog.controls";
 import { defaults, snippet } from "./snippet";
 
@@ -36,4 +37,14 @@ test.each(Object.keys(controlsIndex))("at defaults, the %s playground renders ex
   const Demo = registryIndex[`${name}-demo`];
   expect(Demo, `${name}-demo`).toBeDefined();
   expect(renderToStaticMarkup(def.render(defaults(def)))).toBe(renderToStaticMarkup(<Demo />));
+});
+
+test("a control with more than three options wraps into two columns", () => {
+  const html = renderToStaticMarkup(<CustomizableStage controls="button" />);
+  const groups = [...html.matchAll(/role="radiogroup"[^>]*class="([^"]*)"|class="([^"]*)"[^>]*role="radiogroup"/g)].map(
+    (m) => m[1] ?? m[2],
+  );
+  expect(groups).toHaveLength(2);
+  expect(groups[0]).toContain("grid-cols-2");
+  expect(groups[1]).toContain("grid-flow-col");
 });

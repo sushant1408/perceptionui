@@ -69,7 +69,10 @@ function ControlField({
           aria-labelledby={id}
           value={value}
           onValueChange={(next) => onChange(String(next))}
-          className="grid auto-cols-fr grid-flow-col rounded-lg bg-foreground/[0.06] p-0.5"
+          className={`grid rounded-lg bg-foreground/[0.06] p-0.5 ${
+            // More than three options can't share one row in the narrow panel: two columns instead.
+            control.options.length > 3 ? "grid-cols-2 gap-0.5" : "auto-cols-fr grid-flow-col"
+          }`}
         >
           {control.options.map((option) => (
             <Radio.Root
