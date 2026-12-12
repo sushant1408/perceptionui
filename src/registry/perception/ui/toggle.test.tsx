@@ -36,8 +36,29 @@ test("sizes and touch rules", () => {
   expect(size("sm")).toEqual(expect.arrayContaining(["h-7", "min-w-7"]));
 });
 
+const rendered = (node: React.ReactNode) =>
+  (renderToStaticMarkup(node).match(/class="([^"]*)"/)?.[1] ?? "").replaceAll("&amp;", "&").split(" ");
+
 test("an icon-only toggle drops its side padding, so it's square at its minimum width even with a border", () => {
-  expect(toggleVariants().split(" ")).toContain("has-[>svg:only-child]:px-0");
+  const got = rendered(
+    <Toggle variant="outline" aria-label="Bold">
+      <svg />
+    </Toggle>,
+  );
+  expect(got).toContain("px-0");
+});
+
+// CSS :only-child ignores text, so the icon-only check has to look at the real children.
+test("a toggle with an icon and text keeps its side padding", () => {
+  for (const size of ["xs", "sm", "default", "lg"] as const) {
+    const got = rendered(
+      <Toggle variant="outline" size={size}>
+        <svg data-icon="inline-start" />
+        Bookmark
+      </Toggle>,
+    );
+    expect(got.filter((c) => c.endsWith("px-0")), size).toEqual([]);
+  }
 });
 
 test("outline border", () => {

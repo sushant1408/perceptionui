@@ -1,11 +1,12 @@
 "use client";
 
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
+import { Children, isValidElement, type ReactNode } from "react";
 import { cn } from "@/registry/perception/lib/utils";
 
 // No press scale: toggles sit in toolbars and get clicked again and again.
 const base =
-  "relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg text-sm font-medium whitespace-nowrap text-muted-foreground select-none touch-manipulation transition-[background-color,border-color,color] duration-150 ease-out not-data-pressed:hover:bg-accent/60 hover:text-foreground data-pressed:bg-accent data-pressed:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-disabled:pointer-events-none data-disabled:opacity-50 has-[>svg:only-child]:px-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+  "relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg text-sm font-medium whitespace-nowrap text-muted-foreground select-none touch-manipulation transition-[background-color,border-color,color] duration-150 ease-out not-data-pressed:hover:bg-accent/60 hover:text-foreground data-pressed:bg-accent data-pressed:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 
 const variants = {
   default: "bg-transparent",
@@ -48,18 +49,41 @@ function toggleVariants({
   return cn(base, variants[variant], sizes[size], className);
 }
 
+/**
+ * One element and no text, like a lone icon. CSS can't tell (`:only-child` ignores text), so this
+ * reads the children.
+ */
+function isIconOnly(children: ReactNode) {
+  const parts = Children.toArray(children);
+  return parts.length === 1 && isValidElement(parts[0]);
+}
+
 /** A button that stays pressed, like Bold in a toolbar. Give an icon-only toggle an `aria-label`. */
-function Toggle({ variant = "default", size = "default", className, ...props }: ToggleOwnProps & BaseToggle.Props) {
+function Toggle({
+  variant = "default",
+  size = "default",
+  className,
+  children,
+  ...props
+}: ToggleOwnProps & BaseToggle.Props) {
+  // An icon-only toggle drops its side padding, so it stays square at its minimum width even with a border.
+  const iconOnly = isIconOnly(children);
   return (
     <BaseToggle
       data-slot="toggle"
       data-variant={variant}
       data-size={size}
       className={(state) =>
-        toggleVariants({ variant, size, className: typeof className === "function" ? className(state) : className })
+        toggleVariants({
+          variant,
+          size,
+          className: cn(iconOnly && "px-0", typeof className === "function" ? className(state) : className),
+        })
       }
       {...props}
-    />
+    >
+      {children}
+    </BaseToggle>
   );
 }
 
