@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import DialogDemo from "@/registry/perception/examples/dialog-demo";
+import { registryIndex } from "../registry-index";
+import { controlsIndex } from "./controls-index";
 import { dialogControls } from "./dialog.controls";
 import { defaults, snippet } from "./snippet";
 
@@ -27,4 +29,11 @@ test("at defaults, the Customize preview renders exactly the demo", () => {
   expect(renderToStaticMarkup(dialogControls.render(defaults(dialogControls)))).toBe(
     renderToStaticMarkup(<DialogDemo />),
   );
+});
+
+test.each(Object.keys(controlsIndex))("at defaults, the %s playground renders exactly its demo", (name) => {
+  const def = controlsIndex[name];
+  const Demo = registryIndex[`${name}-demo`];
+  expect(Demo, `${name}-demo`).toBeDefined();
+  expect(renderToStaticMarkup(def.render(defaults(def)))).toBe(renderToStaticMarkup(<Demo />));
 });

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 
 const css = readFileSync("src/app/globals.css", "utf8");
@@ -140,4 +140,45 @@ describe("the Morph page", () => {
 
 test("code in a docs table's first column never breaks mid-name", () => {
   expect(css).toMatch(/\.prose\s+td:first-child\s+code\s*\{[^}]*white-space:\s*nowrap/);
+});
+
+describe("every component page", () => {
+  const dir = "content/docs/components";
+  const pages = readdirSync(dir)
+    .filter((file) => file.endsWith(".mdx"))
+    .map((file) => file.replace(/\.mdx$/, ""));
+  const registry = JSON.parse(readFileSync("registry.json", "utf8")) as { items: { name: string; type: string }[] };
+  const components = registry.items.filter((item) => item.type === "registry:ui").map((item) => item.name);
+  /** The component an example belongs to: the longest component name that prefixes it. */
+  const owner = (example: string) =>
+    components.filter((name) => example.startsWith(`${name}-`)).sort((a, b) => b.length - a.length)[0];
+  const ORDER = ["Installation", "Usage", "Composition", "Examples", "API reference", "Accessibility"];
+  const REQUIRED = ["Installation", "Usage", "API reference", "Accessibility"];
+
+  test.each(pages)("%s has a title, a description and its sections in order", (name) => {
+    const page = readFileSync(`${dir}/${name}.mdx`, "utf8");
+    expect(page).toMatch(/^---\ntitle: [^\n]+\ndescription: [^\n]+\n---/);
+    const headings = [...page.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
+    for (const heading of REQUIRED) expect(headings, name).toContain(heading);
+    expect(headings, name).toEqual(ORDER.filter((heading) => headings.includes(heading)));
+  });
+
+  test.each(pages)("%s shows its demo, the install command and the source", (name) => {
+    const page = readFileSync(`${dir}/${name}.mdx`, "utf8");
+    expect(page).toContain(`<ComponentPreview name="${name}-demo"`);
+    expect(page).toContain(`npx shadcn@latest add https://perceptionui.dev/r/${name}.json`);
+    expect(page).toContain(`<ComponentSource name="${name}"`);
+  });
+
+  test.each(pages)("%s previews every example it owns", (name) => {
+    const page = readFileSync(`${dir}/${name}.mdx`, "utf8");
+    const examples = registry.items.filter((item) => item.type === "registry:example" && owner(item.name) === name);
+    expect(examples.length, name).toBeGreaterThan(0);
+    for (const example of examples) expect(page).toContain(`<ComponentPreview name="${example.name}"`);
+  });
+
+  test("the Components nav lists every page alphabetically", () => {
+    const nav = JSON.parse(readFileSync(`${dir}/meta.json`, "utf8")) as { pages: string[] };
+    expect(nav.pages).toEqual([...pages].sort());
+  });
 });
