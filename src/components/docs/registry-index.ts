@@ -65,6 +65,11 @@ import SwitchSizes from "@/registry/perception/examples/switch-sizes";
 import TextareaCounter from "@/registry/perception/examples/textarea-counter";
 import TextareaDemo from "@/registry/perception/examples/textarea-demo";
 import TextareaSubmit from "@/registry/perception/examples/textarea-submit";
+import ToggleDemo from "@/registry/perception/examples/toggle-demo";
+import ToggleDisabled from "@/registry/perception/examples/toggle-disabled";
+import ToggleOutline from "@/registry/perception/examples/toggle-outline";
+import ToggleSizes from "@/registry/perception/examples/toggle-sizes";
+import ToggleWithText from "@/registry/perception/examples/toggle-with-text";
 import TooltipDemo from "@/registry/perception/examples/tooltip-demo";
 import TooltipDisabled from "@/registry/perception/examples/tooltip-disabled";
 import TooltipShortcut from "@/registry/perception/examples/tooltip-shortcut";
@@ -138,6 +143,11 @@ export const registryIndex: Record<string, ComponentType> = {
   "textarea-counter": TextareaCounter,
   "textarea-demo": TextareaDemo,
   "textarea-submit": TextareaSubmit,
+  "toggle-demo": ToggleDemo,
+  "toggle-disabled": ToggleDisabled,
+  "toggle-outline": ToggleOutline,
+  "toggle-sizes": ToggleSizes,
+  "toggle-with-text": ToggleWithText,
   "tooltip-demo": TooltipDemo,
   "tooltip-disabled": TooltipDisabled,
   "tooltip-shortcut": TooltipShortcut,
