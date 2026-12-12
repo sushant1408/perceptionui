@@ -91,7 +91,7 @@ function FieldContent({ className, ...props }: ComponentProps<"div">) {
 
 /** One choice in a group (44px tall on touch, so the whole row is the tap target) of checkboxes or radios inside a Field. */
 function FieldItem({ className, ...props }: BaseField.Item.Props) {
-  return <BaseField.Item data-slot="field-item" className={merge("flex items-center gap-2 pointer-coarse:min-h-11", className)} {...props} />;
+  return <BaseField.Item data-slot="field-item" className={merge("flex items-center gap-2 pointer-coarse:min-h-11 [&>[data-slot=field-label]]:self-stretch", className)} {...props} />;
 }
 
 /** Stacks several Fields with even spacing. */

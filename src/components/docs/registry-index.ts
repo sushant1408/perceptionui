@@ -12,6 +12,14 @@ import ButtonSizes from "@/registry/perception/examples/button-sizes";
 import ButtonSpinner from "@/registry/perception/examples/button-spinner";
 import ButtonVariants from "@/registry/perception/examples/button-variants";
 import ButtonWithIcon from "@/registry/perception/examples/button-with-icon";
+import CheckboxBasic from "@/registry/perception/examples/checkbox-basic";
+import CheckboxCard from "@/registry/perception/examples/checkbox-card";
+import CheckboxDemo from "@/registry/perception/examples/checkbox-demo";
+import CheckboxDescription from "@/registry/perception/examples/checkbox-description";
+import CheckboxDisabled from "@/registry/perception/examples/checkbox-disabled";
+import CheckboxGroupList from "@/registry/perception/examples/checkbox-group-list";
+import CheckboxInvalid from "@/registry/perception/examples/checkbox-invalid";
+import CheckboxSelectAll from "@/registry/perception/examples/checkbox-select-all";
 import DialogControlled from "@/registry/perception/examples/dialog-controlled";
 import DialogDemo from "@/registry/perception/examples/dialog-demo";
 import DialogDestructive from "@/registry/perception/examples/dialog-destructive";
@@ -59,6 +67,14 @@ export const registryIndex: Record<string, ComponentType> = {
   "button-spinner": ButtonSpinner,
   "button-variants": ButtonVariants,
   "button-with-icon": ButtonWithIcon,
+  "checkbox-basic": CheckboxBasic,
+  "checkbox-card": CheckboxCard,
+  "checkbox-demo": CheckboxDemo,
+  "checkbox-description": CheckboxDescription,
+  "checkbox-disabled": CheckboxDisabled,
+  "checkbox-group-list": CheckboxGroupList,
+  "checkbox-invalid": CheckboxInvalid,
+  "checkbox-select-all": CheckboxSelectAll,
   "dialog-controlled": DialogControlled,
   "dialog-demo": DialogDemo,
   "dialog-destructive": DialogDestructive,

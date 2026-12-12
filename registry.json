@@ -972,6 +972,154 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A checkbox, and a group of them with an optional select-all.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-demo",
+      "type": "registry:example",
+      "title": "Checkbox demo",
+      "description": "Four checkbox rows: plain, described, disabled and card.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-basic",
+      "type": "registry:example",
+      "title": "Checkbox",
+      "description": "A single labeled checkbox.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-description",
+      "type": "registry:example",
+      "title": "Checkbox with a description",
+      "description": "A checkbox with a line of help under its label.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-description.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-invalid",
+      "type": "registry:example",
+      "title": "Required checkbox",
+      "description": "A required checkbox that shows its error on submit.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-disabled",
+      "type": "registry:example",
+      "title": "Disabled checkboxes",
+      "description": "Disabled checkboxes, checked and unchecked.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group-list",
+      "type": "registry:example",
+      "title": "Checkbox group",
+      "description": "A fieldset of checkboxes sharing one value.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-group-list.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-select-all",
+      "type": "registry:example",
+      "title": "Select all",
+      "description": "A parent checkbox that checks, clears and shows a mixed state.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-select-all.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-card",
+      "type": "registry:example",
+      "title": "Checkbox cards",
+      "description": "Choice cards where the whole card toggles.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-card.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }
