@@ -1,12 +1,15 @@
 import type { ComponentType } from "react";
+import BadgeDemo from "@/registry/perception/examples/badge-demo";
+import BadgeVariants from "@/registry/perception/examples/badge-variants";
+import BadgeWithIcon from "@/registry/perception/examples/badge-with-icon";
 import ButtonDemo from "@/registry/perception/examples/button-demo";
 import ButtonGroupDemo from "@/registry/perception/examples/button-group-demo";
 import ButtonGroupInput from "@/registry/perception/examples/button-group-input";
 import ButtonGroupPagination from "@/registry/perception/examples/button-group-pagination";
 import ButtonGroupVertical from "@/registry/perception/examples/button-group-vertical";
 import ButtonLink from "@/registry/perception/examples/button-link";
-import ButtonLoading from "@/registry/perception/examples/button-loading";
 import ButtonSizes from "@/registry/perception/examples/button-sizes";
+import ButtonSpinner from "@/registry/perception/examples/button-spinner";
 import ButtonVariants from "@/registry/perception/examples/button-variants";
 import ButtonWithIcon from "@/registry/perception/examples/button-with-icon";
 import DialogControlled from "@/registry/perception/examples/dialog-controlled";
@@ -27,21 +30,29 @@ import InputGroupIcon from "@/registry/perception/examples/input-group-icon";
 import InputGroupPassword from "@/registry/perception/examples/input-group-password";
 import InputGroupTextarea from "@/registry/perception/examples/input-group-textarea";
 import InputInvalid from "@/registry/perception/examples/input-invalid";
+import KbdDemo from "@/registry/perception/examples/kbd-demo";
+import KbdGroup from "@/registry/perception/examples/kbd-group";
 import LabelDemo from "@/registry/perception/examples/label-demo";
+import SpinnerButton from "@/registry/perception/examples/spinner-button";
+import SpinnerDemo from "@/registry/perception/examples/spinner-demo";
+import SpinnerSizes from "@/registry/perception/examples/spinner-sizes";
 import TextareaCounter from "@/registry/perception/examples/textarea-counter";
 import TextareaDemo from "@/registry/perception/examples/textarea-demo";
 import TextareaSubmit from "@/registry/perception/examples/textarea-submit";
 
 /** Every `registry:example` item, by name, so docs pages can render one by naming it. */
 export const registryIndex: Record<string, ComponentType> = {
+  "badge-demo": BadgeDemo,
+  "badge-variants": BadgeVariants,
+  "badge-with-icon": BadgeWithIcon,
   "button-demo": ButtonDemo,
   "button-group-demo": ButtonGroupDemo,
   "button-group-input": ButtonGroupInput,
   "button-group-pagination": ButtonGroupPagination,
   "button-group-vertical": ButtonGroupVertical,
   "button-link": ButtonLink,
-  "button-loading": ButtonLoading,
   "button-sizes": ButtonSizes,
+  "button-spinner": ButtonSpinner,
   "button-variants": ButtonVariants,
   "button-with-icon": ButtonWithIcon,
   "dialog-controlled": DialogControlled,
@@ -62,7 +73,12 @@ export const registryIndex: Record<string, ComponentType> = {
   "input-group-password": InputGroupPassword,
   "input-group-textarea": InputGroupTextarea,
   "input-invalid": InputInvalid,
+  "kbd-demo": KbdDemo,
+  "kbd-group": KbdGroup,
   "label-demo": LabelDemo,
+  "spinner-button": SpinnerButton,
+  "spinner-demo": SpinnerDemo,
+  "spinner-sizes": SpinnerSizes,
   "textarea-counter": TextareaCounter,
   "textarea-demo": TextareaDemo,
   "textarea-submit": TextareaSubmit,

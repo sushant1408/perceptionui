@@ -202,24 +202,6 @@
       ]
     },
     {
-      "name": "button-loading",
-      "type": "registry:example",
-      "title": "Loading button",
-      "description": "A submit button that shows progress without changing width.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/button.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/button-loading.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "dependencies": [
-        "lucide-react"
-      ]
-    },
-    {
       "name": "button-link",
       "type": "registry:example",
       "title": "Button as a link",
@@ -235,6 +217,22 @@
       ],
       "dependencies": [
         "lucide-react"
+      ]
+    },
+    {
+      "name": "button-spinner",
+      "type": "registry:example",
+      "title": "Button with a spinner",
+      "description": "Disabled buttons that show a spinner while work runs.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-spinner.tsx",
+          "type": "registry:example"
+        }
       ]
     },
     {
@@ -259,8 +257,8 @@
       "title": "Label demo",
       "description": "A label that focuses its input.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/input.json",
-        "https://perceptionui.dev/r/label.json"
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/input.json"
       ],
       "files": [
         {
@@ -378,8 +376,8 @@
       "title": "Textarea demo",
       "description": "A labeled description field.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/label.json",
-        "https://perceptionui.dev/r/textarea.json"
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/label.json"
       ],
       "files": [
         {
@@ -394,8 +392,8 @@
       "title": "Textarea with a counter",
       "description": "A bio field that counts toward its limit.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/label.json",
-        "https://perceptionui.dev/r/textarea.json"
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/label.json"
       ],
       "files": [
         {
@@ -410,9 +408,9 @@
       "title": "Submit with Cmd+Enter",
       "description": "A comment box that posts on Cmd+Enter or Ctrl+Enter.",
       "registryDependencies": [
+        "https://perceptionui.dev/r/textarea.json",
         "https://perceptionui.dev/r/button.json",
-        "https://perceptionui.dev/r/label.json",
-        "https://perceptionui.dev/r/textarea.json"
+        "https://perceptionui.dev/r/label.json"
       ],
       "files": [
         {
@@ -446,8 +444,8 @@
       "title": "Field demo",
       "description": "A required field that shows its error after submit.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/button.json",
         "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/button.json",
         "https://perceptionui.dev/r/input.json"
       ],
       "files": [
@@ -466,8 +464,8 @@
       "title": "Field validation",
       "description": "One message per kind of problem.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/button.json",
         "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/button.json",
         "https://perceptionui.dev/r/input.json"
       ],
       "files": [
@@ -706,6 +704,182 @@
       "files": [
         {
           "path": "src/registry/perception/examples/button-group-vertical.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A loading indicator that announces itself.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner-demo",
+      "type": "registry:example",
+      "title": "Spinner demo",
+      "description": "A spinner beside a status line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spinner-sizes",
+      "type": "registry:example",
+      "title": "Spinner sizes",
+      "description": "Spinners from 12px to 32px.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spinner-button",
+      "type": "registry:example",
+      "title": "Spinners in buttons",
+      "description": "Disabled buttons that show their work.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-button.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key cap for keyboard shortcuts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd-demo",
+      "type": "registry:example",
+      "title": "Kbd demo",
+      "description": "A shortcut in a sentence.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/kbd-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "kbd-group",
+      "type": "registry:example",
+      "title": "Kbd group",
+      "description": "A list of shortcuts.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/kbd-group.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short status or category label.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge-demo",
+      "type": "registry:example",
+      "title": "Badge demo",
+      "description": "A New badge.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/badge-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "badge-variants",
+      "type": "registry:example",
+      "title": "Badge variants",
+      "description": "The four variants.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/badge-variants.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "badge-with-icon",
+      "type": "registry:example",
+      "title": "Badges with icons",
+      "description": "Badges with icons, and one as a link.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/badge-with-icon.tsx",
           "type": "registry:example"
         }
       ],
