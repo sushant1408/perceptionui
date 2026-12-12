@@ -82,3 +82,18 @@ test("a disabled Field disables its control and mutes its label", async () => {
   expect(label.hasAttribute("data-disabled")).toBe(true);
   expect(label.className).toContain("data-disabled:text-muted-foreground");
 });
+
+test("a FieldError without children shows the form's message with its icon", async () => {
+  const host = await render(
+    <Form errors={{ name: "That name is taken." }}>
+      <Field name="name">
+        <FieldLabel>Workspace name</FieldLabel>
+        <Input defaultValue="Perception Labs" />
+        <FieldError />
+      </Field>
+    </Form>,
+  );
+  const error = host.querySelector("[data-slot=field-error]")!;
+  expect(error.textContent).toBe("That name is taken.");
+  expect(error.querySelector("svg")).not.toBeNull();
+});

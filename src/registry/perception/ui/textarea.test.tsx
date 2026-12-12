@@ -37,3 +37,9 @@ test("no site-only tokens", () => {
   const source = readFileSync("src/registry/perception/ui/textarea.tsx", "utf8");
   expect(source).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b|logo-/);
 });
+
+test("hover never hides the red border of an invalid textarea", () => {
+  const got = classes(renderToStaticMarkup(<Textarea aria-invalid />));
+  expect(got).toContain("enabled:not-aria-invalid:not-data-invalid:hover:border-foreground/25");
+  expect(got).not.toContain("enabled:hover:border-foreground/25");
+});

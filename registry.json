@@ -223,7 +223,7 @@
       "name": "button-link",
       "type": "registry:example",
       "title": "Button as a link",
-      "description": "A link styled as a button.",
+      "description": "A link styled with buttonVariants, so it stays a link.",
       "registryDependencies": [
         "https://perceptionui.dev/r/button.json"
       ],

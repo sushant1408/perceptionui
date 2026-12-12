@@ -19,7 +19,7 @@ function InputGroup({ className, ...props }: ComponentProps<"div">) {
       role="group"
       className={cn(
         "relative flex h-8 w-full min-w-0 items-center rounded-lg border border-input bg-transparent transition-[border-color] duration-150 ease-out pointer-coarse:h-11",
-        "hover:border-foreground/25",
+        "not-has-[[data-slot=input-group-control]:disabled]:hover:border-foreground/25",
         // The ring sits on the group whenever the input inside it has keyboard focus.
         "has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-2 has-[[data-slot=input-group-control]:focus-visible]:outline-ring",
         "has-[[data-slot=input-group-control][aria-invalid=true]]:border-destructive has-[[data-slot=input-group-control][data-invalid]]:border-destructive",

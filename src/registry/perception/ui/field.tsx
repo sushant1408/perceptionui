@@ -66,16 +66,21 @@ function FieldDescription({ className, ...props }: BaseField.Description.Props) 
 }
 
 /** The message for an invalid field. Pass `match` to show it only for one kind of problem. */
-function FieldError({ className, children, ...props }: BaseField.Error.Props) {
+function FieldError({ className, ...props }: BaseField.Error.Props) {
   return (
     <BaseField.Error
       data-slot="field-error"
       className={merge("flex items-start gap-1.5 text-[13px] leading-5 text-destructive", className)}
+      // Without children, Base UI fills in the message (a Form's errors, or the browser's), so the
+      // icon wraps whatever it renders rather than replacing it.
+      render={({ children: message, ...errorProps }) => (
+        <div {...errorProps}>
+          <CircleAlert aria-hidden className="mt-[3px] size-3.5 shrink-0" />
+          <span>{message}</span>
+        </div>
+      )}
       {...props}
-    >
-      <CircleAlert aria-hidden className="mt-[3px] size-3.5 shrink-0" />
-      <span>{children}</span>
-    </BaseField.Error>
+    />
   );
 }
 

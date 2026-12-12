@@ -40,3 +40,11 @@ test("a disabled button ignores clicks", async () => {
   expect(onClick).not.toHaveBeenCalled();
   expect(button.hasAttribute("data-disabled")).toBe(true);
 });
+
+test("the link example stays a link: no button role", async () => {
+  const { default: ButtonLink } = await import("@/registry/perception/examples/button-link");
+  const host = await render(<ButtonLink />);
+  const link = host.querySelector("a")!;
+  expect(link.getAttribute("role")).toBeNull();
+  expect(link.className).toContain("border-input");
+});

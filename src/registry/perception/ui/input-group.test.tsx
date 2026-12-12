@@ -26,7 +26,6 @@ test("the group carries the field look and the control carries none", () => {
   // The group is a div: the field look minus the states only a control can have, which it reads with has-[].
   const controlOnly = /^(placeholder:|data-invalid|aria-invalid|disabled:|enabled:|text-base|pointer-fine)/;
   for (const name of FIELD_LOOK.filter((n) => !controlOnly.test(n))) expect(outer, name).toContain(name);
-  expect(outer).toContain("hover:border-foreground/25");
   expect(outer).not.toContain("enabled:hover:border-foreground/25");
   expect(outer).toEqual(expect.arrayContaining(["h-8", "pointer-coarse:h-11"]));
   expect(outer.join(" ")).toContain("has-[[data-slot=input-group-control]:focus-visible]:outline-2");
@@ -63,4 +62,10 @@ test("addons align to either side or above and below", () => {
 test("no site-only tokens", () => {
   const source = readFileSync("src/registry/perception/ui/input-group.tsx", "utf8");
   expect(source).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b|logo-/);
+});
+
+test("a disabled group doesn't tint on hover", () => {
+  const outer = classOf(renderToStaticMarkup(<InputGroup />), "input-group");
+  expect(outer).toContain("not-has-[[data-slot=input-group-control]:disabled]:hover:border-foreground/25");
+  expect(outer).not.toContain("hover:border-foreground/25");
 });

@@ -4,7 +4,7 @@ export const FIELD_LOOK = [
   "border-input",
   "bg-transparent",
   "rounded-lg",
-  "enabled:hover:border-foreground/25",
+  "enabled:not-aria-invalid:not-data-invalid:hover:border-foreground/25",
   "transition-[border-color]",
   "duration-150",
   "ease-out",

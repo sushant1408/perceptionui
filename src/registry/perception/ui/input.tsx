@@ -11,7 +11,7 @@ function Input({ className, ...props }: BaseInput.Props) {
         cn(
           // 32px with 14px text for a mouse; 44px with 16px text on touch, so iOS doesn't zoom.
           "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 text-base transition-[border-color] duration-150 ease-out pointer-coarse:h-11 pointer-fine:text-sm",
-          "placeholder:text-muted-foreground enabled:hover:border-foreground/25",
+          "placeholder:text-muted-foreground enabled:not-aria-invalid:not-data-invalid:hover:border-foreground/25",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           "data-invalid:border-destructive aria-invalid:border-destructive",
           "disabled:cursor-not-allowed disabled:opacity-50",

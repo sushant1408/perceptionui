@@ -45,3 +45,9 @@ test("no site-only tokens", () => {
     expect(source, file).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b|logo-/);
   }
 });
+
+test("hover never hides the red border of an invalid field", () => {
+  const got = classes(renderToStaticMarkup(<Input aria-invalid />));
+  expect(got).toContain("enabled:not-aria-invalid:not-data-invalid:hover:border-foreground/25");
+  expect(got).not.toContain("enabled:hover:border-foreground/25");
+});
