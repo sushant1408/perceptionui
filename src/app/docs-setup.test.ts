@@ -222,6 +222,32 @@ const requiredExamples: Record<string, string[]> = {
     "button-group-input",
     "button-group-input-group",
   ],
+  input: [
+    "input-demo",
+    "input-basic",
+    "input-field",
+    "input-field-group",
+    "input-disabled",
+    "input-invalid",
+    "input-file",
+    "input-inline",
+    "input-grid",
+    "input-required",
+    "input-badge",
+    "input-group-tooltip",
+    "input-button-group",
+  ],
+  "input-group": [
+    "input-group-demo",
+    "input-group-icon",
+    "input-group-align",
+    "input-group-text",
+    "input-group-button",
+    "input-group-kbd",
+    "input-group-spinner",
+    "input-group-textarea",
+    "input-group-code",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {

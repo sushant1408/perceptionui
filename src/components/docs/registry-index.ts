@@ -37,14 +37,29 @@ import FieldDisabled from "@/registry/perception/examples/field-disabled";
 import FieldFieldset from "@/registry/perception/examples/field-fieldset";
 import FieldHorizontal from "@/registry/perception/examples/field-horizontal";
 import FieldValidation from "@/registry/perception/examples/field-validation";
+import InputBadge from "@/registry/perception/examples/input-badge";
+import InputBasic from "@/registry/perception/examples/input-basic";
+import InputButtonGroup from "@/registry/perception/examples/input-button-group";
 import InputDemo from "@/registry/perception/examples/input-demo";
 import InputDisabled from "@/registry/perception/examples/input-disabled";
+import InputField from "@/registry/perception/examples/input-field";
+import InputFieldGroup from "@/registry/perception/examples/input-field-group";
 import InputFile from "@/registry/perception/examples/input-file";
+import InputGrid from "@/registry/perception/examples/input-grid";
+import InputGroupAlign from "@/registry/perception/examples/input-group-align";
+import InputGroupButton from "@/registry/perception/examples/input-group-button";
+import InputGroupCode from "@/registry/perception/examples/input-group-code";
 import InputGroupDemo from "@/registry/perception/examples/input-group-demo";
 import InputGroupIcon from "@/registry/perception/examples/input-group-icon";
+import InputGroupKbd from "@/registry/perception/examples/input-group-kbd";
 import InputGroupPassword from "@/registry/perception/examples/input-group-password";
+import InputGroupSpinner from "@/registry/perception/examples/input-group-spinner";
+import InputGroupText from "@/registry/perception/examples/input-group-text";
 import InputGroupTextarea from "@/registry/perception/examples/input-group-textarea";
+import InputGroupTooltip from "@/registry/perception/examples/input-group-tooltip";
+import InputInline from "@/registry/perception/examples/input-inline";
 import InputInvalid from "@/registry/perception/examples/input-invalid";
+import InputRequired from "@/registry/perception/examples/input-required";
 import KbdDemo from "@/registry/perception/examples/kbd-demo";
 import KbdGroup from "@/registry/perception/examples/kbd-group";
 import LabelDemo from "@/registry/perception/examples/label-demo";
@@ -129,14 +144,29 @@ export const registryIndex: Record<string, ComponentType> = {
   "field-fieldset": FieldFieldset,
   "field-horizontal": FieldHorizontal,
   "field-validation": FieldValidation,
+  "input-badge": InputBadge,
+  "input-basic": InputBasic,
+  "input-button-group": InputButtonGroup,
   "input-demo": InputDemo,
   "input-disabled": InputDisabled,
+  "input-field": InputField,
+  "input-field-group": InputFieldGroup,
   "input-file": InputFile,
+  "input-grid": InputGrid,
+  "input-group-align": InputGroupAlign,
+  "input-group-button": InputGroupButton,
+  "input-group-code": InputGroupCode,
   "input-group-demo": InputGroupDemo,
   "input-group-icon": InputGroupIcon,
+  "input-group-kbd": InputGroupKbd,
   "input-group-password": InputGroupPassword,
+  "input-group-spinner": InputGroupSpinner,
+  "input-group-text": InputGroupText,
   "input-group-textarea": InputGroupTextarea,
+  "input-group-tooltip": InputGroupTooltip,
+  "input-inline": InputInline,
   "input-invalid": InputInvalid,
+  "input-required": InputRequired,
   "kbd-demo": KbdDemo,
   "kbd-group": KbdGroup,
   "label-demo": LabelDemo,

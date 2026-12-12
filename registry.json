@@ -1835,6 +1835,261 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "input-basic",
+      "type": "registry:example",
+      "title": "Basic input",
+      "description": "An input with no visible label.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-field",
+      "type": "registry:example",
+      "title": "Input in a field",
+      "description": "A label, an input and a description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-field.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-field-group",
+      "type": "registry:example",
+      "title": "Input field group",
+      "description": "Name and email with Reset and Submit.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-field-group.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-inline",
+      "type": "registry:example",
+      "title": "Inline input",
+      "description": "A search input beside its button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-inline.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-grid",
+      "type": "registry:example",
+      "title": "Inputs in a grid",
+      "description": "First and last name side by side.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-grid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-required",
+      "type": "registry:example",
+      "title": "Required input",
+      "description": "A required field marked with an asterisk.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-required.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-badge",
+      "type": "registry:example",
+      "title": "Input with a badge",
+      "description": "A Beta badge in the label.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/badge.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-badge.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-button-group",
+      "type": "registry:example",
+      "title": "Input in a button group",
+      "description": "A search input joined to its button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/button-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-button-group.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-group-align",
+      "type": "registry:example",
+      "title": "Input group alignment",
+      "description": "Addons before, after, above and below.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-align.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-text",
+      "type": "registry:example",
+      "title": "Input group text",
+      "description": "Currency, domain and email affixes, and a character count.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-text.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-group-button",
+      "type": "registry:example",
+      "title": "Input group buttons",
+      "description": "Copy, favorite and search buttons inside the field.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-button.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-kbd",
+      "type": "registry:example",
+      "title": "Input group with a shortcut",
+      "description": "A search field showing Cmd K.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-kbd.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-spinner",
+      "type": "registry:example",
+      "title": "Input group spinners",
+      "description": "Fields that are searching, checking, saving or loading.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-spinner.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-group-code",
+      "type": "registry:example",
+      "title": "Code editor",
+      "description": "A textarea with a file header and a Run button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-code.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-tooltip",
+      "type": "registry:example",
+      "title": "Input group with a tooltip",
+      "description": "An https:// prefix and an info tooltip.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-tooltip.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }
