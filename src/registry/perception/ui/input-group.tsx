@@ -161,7 +161,7 @@ function InputGroupButton({
     <Button
       data-slot="input-group-button"
       variant={variant}
-      size={size === "xs" ? "sm" : "icon-sm"}
+      size={size}
       className={(state) =>
         cn(buttonSizes[size], "text-[13px]", typeof className === "function" ? className(state) : className)
       }

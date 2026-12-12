@@ -4,7 +4,7 @@ import { Button } from "@/registry/perception/ui/button";
 import type { ControlsDef } from "./types";
 
 type Variant = "default" | "secondary" | "outline" | "ghost" | "destructive" | "link";
-type Size = "sm" | "default" | "lg" | "icon" | "icon-sm" | "icon-lg";
+type Size = "xs" | "sm" | "default" | "lg";
 
 /** The Button demo with the panel's values applied. At defaults it renders exactly `button-demo.tsx`. */
 export const buttonControls: ControlsDef = {
@@ -16,7 +16,7 @@ export const buttonControls: ControlsDef = {
       options: ["default", "secondary", "outline", "ghost", "destructive", "link"],
       default: "default",
     },
-    { kind: "select", prop: "size", label: "Size", options: ["sm", "default", "lg"], default: "default" },
+    { kind: "select", prop: "size", label: "Size", options: ["xs", "sm", "default", "lg"], default: "default" },
   ],
   render: (values) => (
     <Button

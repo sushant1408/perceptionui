@@ -83,3 +83,26 @@ test("button.tsx isn't a client module, so server components can call buttonVari
   // A function prop can't cross from a server component to Base UI's client Button.
   expect(source).toContain('typeof className === "function"');
 });
+
+test("xs is 24px with a 44px touch hit area", () => {
+  const got = buttonVariants({ size: "xs" }).split(" ");
+  expect(got).toEqual(expect.arrayContaining(["h-6", "px-2", "text-xs", "rounded-md", "pointer-coarse:before:h-11"]));
+  expect(got).not.toContain("pointer-coarse:h-11");
+});
+
+test("icon-xs is a 24px square", () => {
+  const got = buttonVariants({ size: "icon-xs" }).split(" ");
+  expect(got).toEqual(expect.arrayContaining(["size-6", "rounded-md", "pointer-coarse:before:h-11"]));
+});
+
+test("an icon marked inline-start or inline-end trims that side's padding", () => {
+  const expected = {
+    xs: ["has-data-[icon=inline-start]:pl-1.5", "has-data-[icon=inline-end]:pr-1.5"],
+    sm: ["has-data-[icon=inline-start]:pl-2", "has-data-[icon=inline-end]:pr-2"],
+    default: ["has-data-[icon=inline-start]:pl-2.5", "has-data-[icon=inline-end]:pr-2.5"],
+    lg: ["has-data-[icon=inline-start]:pl-3.5", "has-data-[icon=inline-end]:pr-3.5"],
+  } as const;
+  for (const [size, list] of Object.entries(expected)) {
+    expect(buttonVariants({ size: size as never }).split(" "), size).toEqual(expect.arrayContaining([...list]));
+  }
+});

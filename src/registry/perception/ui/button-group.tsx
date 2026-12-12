@@ -38,7 +38,7 @@ function ButtonGroup({
         "flex w-fit items-stretch [&>*]:relative [&>*:focus-visible]:z-10 [&>*:has(:focus-visible)]:z-10 [&>*:active]:scale-100",
         // On touch, small and icon buttons grow to 44px themselves: their invisible 44px hit areas
         // would overlap their neighbors', and the row would stop lining up with 44px inputs.
-        "pointer-coarse:[&>[data-size=sm]]:h-11 pointer-coarse:[&>[data-size=icon]]:size-11 pointer-coarse:[&>[data-size=icon-sm]]:size-11 pointer-coarse:[&>*]:before:hidden",
+        "pointer-coarse:[&>[data-size=xs]]:h-11 pointer-coarse:[&>[data-size=sm]]:h-11 pointer-coarse:[&>[data-size=icon]]:size-11 pointer-coarse:[&>[data-size=icon-xs]]:size-11 pointer-coarse:[&>[data-size=icon-sm]]:size-11 pointer-coarse:[&>*]:before:hidden",
         orientations[orientation],
         className,
       )}

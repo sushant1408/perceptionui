@@ -18,11 +18,15 @@ const variants = {
 const touchTarget =
   "pointer-coarse:before:absolute pointer-coarse:before:top-1/2 pointer-coarse:before:left-1/2 pointer-coarse:before:h-11 pointer-coarse:before:w-[max(100%,2.75rem)] pointer-coarse:before:-translate-1/2";
 
+// An icon marked data-icon="inline-start" or "inline-end" trims the padding on its side, so the
+// button looks centered.
 const sizes = {
-  sm: `h-7 gap-1 px-2.5 text-[13px] ${touchTarget}`,
-  default: "h-8 px-3 pointer-coarse:h-11",
-  lg: "h-10 px-4 pointer-coarse:h-11",
+  xs: `h-6 gap-1 rounded-md px-2 text-xs has-data-[icon=inline-start]:pl-1.5 has-data-[icon=inline-end]:pr-1.5 [&_svg:not([class*='size-'])]:size-3.5 ${touchTarget}`,
+  sm: `h-7 gap-1 px-2.5 text-[13px] has-data-[icon=inline-start]:pl-2 has-data-[icon=inline-end]:pr-2 ${touchTarget}`,
+  default: "h-8 px-3 has-data-[icon=inline-start]:pl-2.5 has-data-[icon=inline-end]:pr-2.5 pointer-coarse:h-11",
+  lg: "h-10 px-4 has-data-[icon=inline-start]:pl-3.5 has-data-[icon=inline-end]:pr-3.5 pointer-coarse:h-11",
   icon: `size-8 ${touchTarget}`,
+  "icon-xs": `size-6 rounded-md [&_svg:not([class*='size-'])]:size-3.5 ${touchTarget}`,
   "icon-sm": `size-7 ${touchTarget}`,
   "icon-lg": "size-10 pointer-coarse:size-11",
 } as const;
@@ -36,9 +40,9 @@ export interface ButtonOwnProps {
    */
   variant?: keyof typeof variants;
   /**
-   * Height: 28px, 32px or 40px; the `icon` sizes are square. On touch screens `default` and `lg`
-   * grow to 44px, and the smaller sizes get a 44px hit area without changing how they look.
-   * @remarks `"sm" | "default" | "lg" | "icon" | "icon-sm" | "icon-lg"`
+   * Height: 24px, 28px, 32px or 40px; the `icon` sizes are square. On touch screens `default` and
+   * `lg` grow to 44px, and the smaller sizes get a 44px hit area without changing how they look.
+   * @remarks `"xs" | "sm" | "default" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"`
    * @defaultValue "default"
    */
   size?: keyof typeof sizes;

@@ -69,3 +69,8 @@ test("on touch, small and icon buttons grow to 44px and drop their hit areas, so
 test("the separator paints above the button that overlaps it", () => {
   expect(classOf(renderToStaticMarkup(<ButtonGroupSeparator />), "button-group-separator")).toContain("z-10");
 });
+
+test("grouped xs buttons grow to 44px on touch", () => {
+  const group = classOf(renderToStaticMarkup(<ButtonGroup />), "button-group");
+  expect(group).toEqual(expect.arrayContaining(["pointer-coarse:[&>[data-size=xs]]:h-11", "pointer-coarse:[&>[data-size=icon-xs]]:size-11"]));
+});

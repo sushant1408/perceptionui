@@ -1,29 +1,26 @@
-import { Settings } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/registry/perception/ui/button";
+
+const rows = [
+  { size: "xs", icon: "icon-xs", label: "Extra small" },
+  { size: "sm", icon: "icon-sm", label: "Small" },
+  { size: "default", icon: "icon", label: "Default" },
+  { size: "lg", icon: "icon-lg", label: "Large" },
+] as const;
 
 export default function ButtonSizes() {
   return (
-    <div className="flex flex-col items-center gap-4">
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button size="sm" variant="outline">
-          Small
-        </Button>
-        <Button variant="outline">Default</Button>
-        <Button size="lg" variant="outline">
-          Large
-        </Button>
-      </div>
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button size="icon-sm" variant="outline" aria-label="Settings">
-          <Settings aria-hidden />
-        </Button>
-        <Button size="icon" variant="outline" aria-label="Settings">
-          <Settings aria-hidden />
-        </Button>
-        <Button size="icon-lg" variant="outline" aria-label="Settings">
-          <Settings aria-hidden />
-        </Button>
-      </div>
+    <div className="flex flex-col items-start gap-3">
+      {rows.map((row) => (
+        <div key={row.size} className="flex items-center gap-2">
+          <Button size={row.size} variant="outline">
+            {row.label}
+          </Button>
+          <Button size={row.icon} variant="outline" aria-label="Open in a new tab">
+            <ArrowUpRight aria-hidden />
+          </Button>
+        </div>
+      ))}
     </div>
   );
 }
