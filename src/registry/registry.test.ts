@@ -73,13 +73,18 @@ test("every example is one default-exported file that imports its own component"
     expect(source, item.name).toMatch(/export default function \w+\(\)/);
     expect(source, item.name).toContain(`from "@/registry/perception/ui/${component}"`);
     expect(item.registryDependencies, item.name).toContain(`https://perceptionui.dev/r/${component}.json`);
+    const lucide = (item.dependencies ?? []).includes("lucide-react");
+    expect(lucide, `${item.name} lists lucide-react only if it imports it`).toBe(source.includes('from "lucide-react"'));
   }
 });
 
-test("every component pins Base UI and depends on utils", () => {
+test("every component pins Base UI if it imports it, and depends on utils", () => {
   for (const item of registry().items.filter((i) => i.type === "registry:ui")) {
+    const source = (item.files ?? []).map((file) => readFileSync(file.path, "utf8")).join("\n");
     const baseUi = (item.dependencies ?? []).filter((dep) => dep.startsWith("@base-ui/react"));
-    expect(baseUi, item.name).toEqual(["@base-ui/react@1.9.0"]);
+    expect(baseUi, item.name).toEqual(source.includes('from "@base-ui/react/') ? ["@base-ui/react@1.9.0"] : []);
+    const lucide = (item.dependencies ?? []).includes("lucide-react");
+    expect(lucide, `${item.name} lists lucide-react only if it imports it`).toBe(source.includes('from "lucide-react"'));
     expect(item.registryDependencies, item.name).toContain("https://perceptionui.dev/r/utils.json");
   }
 });

@@ -10,6 +10,11 @@ import DialogDemo from "@/registry/perception/examples/dialog-demo";
 import DialogDestructive from "@/registry/perception/examples/dialog-destructive";
 import DialogNested from "@/registry/perception/examples/dialog-nested";
 import DialogScroll from "@/registry/perception/examples/dialog-scroll";
+import InputDemo from "@/registry/perception/examples/input-demo";
+import InputDisabled from "@/registry/perception/examples/input-disabled";
+import InputFile from "@/registry/perception/examples/input-file";
+import InputInvalid from "@/registry/perception/examples/input-invalid";
+import LabelDemo from "@/registry/perception/examples/label-demo";
 
 /** Every `registry:example` item, by name, so docs pages can render one by naming it. */
 export const registryIndex: Record<string, ComponentType> = {
@@ -24,4 +29,9 @@ export const registryIndex: Record<string, ComponentType> = {
   "dialog-destructive": DialogDestructive,
   "dialog-nested": DialogNested,
   "dialog-scroll": DialogScroll,
+  "input-demo": InputDemo,
+  "input-disabled": InputDisabled,
+  "input-file": InputFile,
+  "input-invalid": InputInvalid,
+  "label-demo": LabelDemo,
 };

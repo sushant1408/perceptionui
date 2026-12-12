@@ -178,6 +178,9 @@
           "path": "src/registry/perception/examples/button-sizes.tsx",
           "type": "registry:example"
         }
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     },
     {
@@ -193,6 +196,9 @@
           "path": "src/registry/perception/examples/button-with-icon.tsx",
           "type": "registry:example"
         }
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     },
     {
@@ -208,6 +214,9 @@
           "path": "src/registry/perception/examples/button-loading.tsx",
           "type": "registry:example"
         }
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     },
     {
@@ -221,6 +230,126 @@
       "files": [
         {
           "path": "src/registry/perception/examples/button-link.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A label for a control outside a Field.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label-demo",
+      "type": "registry:example",
+      "title": "Label demo",
+      "description": "A label that focuses its input.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/label-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A single-line text field in the Hairline look.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-demo",
+      "type": "registry:example",
+      "title": "Input demo",
+      "description": "A labeled text field.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-disabled",
+      "type": "registry:example",
+      "title": "Disabled input",
+      "description": "A field that can't be edited.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-invalid",
+      "type": "registry:example",
+      "title": "Invalid input",
+      "description": "A field with an error message under it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-invalid.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-file",
+      "type": "registry:example",
+      "title": "File input",
+      "description": "A field that picks a file.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-file.tsx",
           "type": "registry:example"
         }
       ]

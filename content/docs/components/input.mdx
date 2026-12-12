@@ -1,0 +1,72 @@
+---
+title: Input
+description: A single-line text field in the Hairline look.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/input" />
+
+<ComponentPreview name="input-demo" controls="input" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+```npm
+npx shadcn@latest add https://perceptionui.dev/r/input.json
+```
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+```npm
+npm install @base-ui/react@1.9.0
+```
+
+Then copy the component into your components folder:
+
+<ComponentSource name="input" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input";
+```
+
+```tsx
+<Input type="email" autoComplete="email" />
+```
+
+Give every field the right `type` and `autoComplete`. They pick the phone keyboard and let password managers and autofill do their job.
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="input-disabled" />
+
+### Invalid
+
+Mark the field with `aria-invalid` and point `aria-describedby` at a message that says how to fix it. Inside a [`Field`](/docs/components/field), validation does both for you.
+
+<ComponentPreview name="input-invalid" />
+
+### File
+
+<ComponentPreview name="input-file" />
+
+## API reference
+
+Input has no props of its own. It accepts every prop of [Base UI's Input](https://base-ui.com/react/components/input) and of a native `<input>`.
+
+## Accessibility
+
+- Label every field, with a [`Label`](/docs/components/label) outside a form or a `FieldLabel` inside one.
+- Text is 14px with a mouse and 16px on touch screens, so iOS doesn't zoom the page when the field is focused. On touch the field also grows from 32px to 44px tall.
+- The focus ring shows on keyboard focus only.
+- An invalid field turns its border red. Always pair that with a message: color alone is invisible to some people.

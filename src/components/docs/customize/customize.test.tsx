@@ -33,3 +33,8 @@ test("the panel shows no code", () => {
     expect(html, name).not.toMatch(/<pre|<figure/);
   }
 });
+
+test("the preview's example wrapper spans the stage, so a w-full field can fill it", () => {
+  const html = renderToStaticMarkup(<CustomizableStage controls="input" />);
+  expect(html).toMatch(/class="flex w-full flex-wrap items-center justify-center gap-3"/);
+});
