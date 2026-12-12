@@ -35,6 +35,14 @@ import { Label } from "@/components/ui/label";
 
 Inside a form, prefer [`FieldLabel`](/docs/components/field) in a `Field`. It connects itself to the control, its description and its error, so you don't pass ids by hand.
 
+## Examples
+
+### With an input
+
+Pass the input's `id` as `htmlFor`. Inside a [`Field`](/docs/components/field), use `FieldLabel` instead: it finds its input for you.
+
+<ComponentPreview name="label-field" />
+
 ## API reference
 
 Label is a native `<label>` and accepts every prop one does.

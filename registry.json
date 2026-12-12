@@ -258,7 +258,7 @@
       "description": "A label that focuses its input.",
       "registryDependencies": [
         "https://perceptionui.dev/r/label.json",
-        "https://perceptionui.dev/r/input.json"
+        "https://perceptionui.dev/r/checkbox.json"
       ],
       "files": [
         {
@@ -476,22 +476,6 @@
       ],
       "dependencies": [
         "@base-ui/react@1.9.0"
-      ]
-    },
-    {
-      "name": "field-horizontal",
-      "type": "registry:example",
-      "title": "Horizontal fields",
-      "description": "Settings rows with the label beside the control.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/field.json",
-        "https://perceptionui.dev/r/input.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/field-horizontal.tsx",
-          "type": "registry:example"
-        }
       ]
     },
     {
@@ -2089,6 +2073,230 @@
       ],
       "dependencies": [
         "lucide-react"
+      ]
+    },
+    {
+      "name": "field-responsive",
+      "type": "registry:example",
+      "title": "Responsive fields",
+      "description": "Settings rows that stack when their container is narrow.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-responsive.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-input",
+      "type": "registry:example",
+      "title": "Field with an input",
+      "description": "A label, an email input and a description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-input.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-textarea",
+      "type": "registry:example",
+      "title": "Field with a textarea",
+      "description": "A feedback textarea.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-textarea.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-slider",
+      "type": "registry:example",
+      "title": "Field with a slider",
+      "description": "A price range whose values show in the description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-slider.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-checkbox",
+      "type": "registry:example",
+      "title": "Field with checkboxes",
+      "description": "A checkbox group and a checkbox with a description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/checkbox.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-checkbox.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-radio",
+      "type": "registry:example",
+      "title": "Field with radios",
+      "description": "Billing plans with descriptions.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/radio-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-radio.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-switch",
+      "type": "registry:example",
+      "title": "Field with a switch",
+      "description": "A multi-factor authentication setting.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-switch.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-choice-card",
+      "type": "registry:example",
+      "title": "Choice cards",
+      "description": "Cards that each hold a radio.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/radio-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-choice-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-group",
+      "type": "registry:example",
+      "title": "Field group",
+      "description": "Two sets of checkboxes split by a separator.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/checkbox.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-group.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-field",
+      "type": "registry:example",
+      "title": "Textarea in a field",
+      "description": "A bio textarea with a description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-field.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-disabled",
+      "type": "registry:example",
+      "title": "Disabled textarea",
+      "description": "A textarea locked while something publishes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-invalid",
+      "type": "registry:example",
+      "title": "Invalid textarea",
+      "description": "A textarea with an error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-button",
+      "type": "registry:example",
+      "title": "Textarea with a button",
+      "description": "A message and its Send button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-button.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "label-field",
+      "type": "registry:example",
+      "title": "Label in a field",
+      "description": "A label tied to its input with htmlFor and id.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/label-field.tsx",
+          "type": "registry:example"
+        }
       ]
     }
   ]

@@ -44,3 +44,27 @@ test("range thumbs can't cross", async () => {
   expect(high.getAttribute("aria-valuenow")).toBe("25");
   expect(low.getAttribute("aria-valuenow")).toBe("25");
 });
+
+test("Page Up moves ten steps, whatever the step", async () => {
+  const host = await render(
+    <>
+      <Slider defaultValue={200} max={1000} step={10} thumbLabels={["Price"]} />
+      <Slider defaultValue={0.3} min={0} max={10} step={0.1} thumbLabels={["Temperature"]} />
+    </>,
+  );
+  const [price, temperature] = inputs(host);
+  price.focus();
+  await press(price, "PageUp");
+  expect(price.getAttribute("aria-valuenow")).toBe("300");
+  temperature.focus();
+  await press(temperature, "PageUp");
+  expect(Number(temperature.getAttribute("aria-valuenow"))).toBeCloseTo(1.3);
+});
+
+test("an explicit largeStep still wins", async () => {
+  const host = await render(<Slider defaultValue={50} largeStep={5} thumbLabels={["Volume"]} />);
+  const [thumb] = inputs(host);
+  thumb.focus();
+  await press(thumb, "PageUp");
+  expect(thumb.getAttribute("aria-valuenow")).toBe("55");
+});

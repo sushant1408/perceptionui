@@ -19,6 +19,8 @@ function Slider({
   thumbLabels,
   value,
   defaultValue,
+  step = 1,
+  largeStep,
   className,
   children,
   ...props
@@ -28,6 +30,10 @@ function Slider({
 
   return (
     <BaseSlider.Root
+      step={step}
+      // Page Up and Page Down move ten steps. Base UI's default is ten units, which is one step on a
+      // slider counting in tens and the whole track on one running from 0 to 1.
+      largeStep={largeStep ?? step * 10}
       data-slot="slider"
       value={value}
       defaultValue={defaultValue}

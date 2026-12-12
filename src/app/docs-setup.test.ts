@@ -248,6 +248,20 @@ const requiredExamples: Record<string, string[]> = {
     "input-group-textarea",
     "input-group-code",
   ],
+  field: [
+    "field-demo",
+    "field-input",
+    "field-textarea",
+    "field-slider",
+    "field-checkbox",
+    "field-radio",
+    "field-switch",
+    "field-choice-card",
+    "field-group",
+    "field-responsive",
+  ],
+  textarea: ["textarea-demo", "textarea-field", "textarea-disabled", "textarea-invalid", "textarea-button"],
+  label: ["label-demo", "label-field"],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {

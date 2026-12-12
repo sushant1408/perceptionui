@@ -1,7 +1,7 @@
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from "@/registry/perception/ui/field";
 import { Input } from "@/registry/perception/ui/input";
 
-export default function FieldHorizontal() {
+export default function FieldResponsive() {
   return (
     // A container, so the rows stack when the space is narrow rather than when the screen is.
     <FieldGroup className="@container w-full max-w-xl">

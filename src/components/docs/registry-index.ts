@@ -32,10 +32,18 @@ import DialogDemo from "@/registry/perception/examples/dialog-demo";
 import DialogDestructive from "@/registry/perception/examples/dialog-destructive";
 import DialogNested from "@/registry/perception/examples/dialog-nested";
 import DialogScroll from "@/registry/perception/examples/dialog-scroll";
+import FieldCheckbox from "@/registry/perception/examples/field-checkbox";
+import FieldChoiceCard from "@/registry/perception/examples/field-choice-card";
 import FieldDemo from "@/registry/perception/examples/field-demo";
 import FieldDisabled from "@/registry/perception/examples/field-disabled";
 import FieldFieldset from "@/registry/perception/examples/field-fieldset";
-import FieldHorizontal from "@/registry/perception/examples/field-horizontal";
+import FieldGroup from "@/registry/perception/examples/field-group";
+import FieldInput from "@/registry/perception/examples/field-input";
+import FieldRadio from "@/registry/perception/examples/field-radio";
+import FieldResponsive from "@/registry/perception/examples/field-responsive";
+import FieldSlider from "@/registry/perception/examples/field-slider";
+import FieldSwitch from "@/registry/perception/examples/field-switch";
+import FieldTextarea from "@/registry/perception/examples/field-textarea";
 import FieldValidation from "@/registry/perception/examples/field-validation";
 import InputBadge from "@/registry/perception/examples/input-badge";
 import InputBasic from "@/registry/perception/examples/input-basic";
@@ -63,6 +71,7 @@ import InputRequired from "@/registry/perception/examples/input-required";
 import KbdDemo from "@/registry/perception/examples/kbd-demo";
 import KbdGroup from "@/registry/perception/examples/kbd-group";
 import LabelDemo from "@/registry/perception/examples/label-demo";
+import LabelField from "@/registry/perception/examples/label-field";
 import RadioGroupCard from "@/registry/perception/examples/radio-group-card";
 import RadioGroupDemo from "@/registry/perception/examples/radio-group-demo";
 import RadioGroupDescription from "@/registry/perception/examples/radio-group-description";
@@ -84,8 +93,12 @@ import SwitchDescription from "@/registry/perception/examples/switch-description
 import SwitchDisabled from "@/registry/perception/examples/switch-disabled";
 import SwitchInvalid from "@/registry/perception/examples/switch-invalid";
 import SwitchSizes from "@/registry/perception/examples/switch-sizes";
+import TextareaButton from "@/registry/perception/examples/textarea-button";
 import TextareaCounter from "@/registry/perception/examples/textarea-counter";
 import TextareaDemo from "@/registry/perception/examples/textarea-demo";
+import TextareaDisabled from "@/registry/perception/examples/textarea-disabled";
+import TextareaField from "@/registry/perception/examples/textarea-field";
+import TextareaInvalid from "@/registry/perception/examples/textarea-invalid";
 import TextareaSubmit from "@/registry/perception/examples/textarea-submit";
 import ToggleDemo from "@/registry/perception/examples/toggle-demo";
 import ToggleDisabled from "@/registry/perception/examples/toggle-disabled";
@@ -139,10 +152,18 @@ export const registryIndex: Record<string, ComponentType> = {
   "dialog-destructive": DialogDestructive,
   "dialog-nested": DialogNested,
   "dialog-scroll": DialogScroll,
+  "field-checkbox": FieldCheckbox,
+  "field-choice-card": FieldChoiceCard,
   "field-demo": FieldDemo,
   "field-disabled": FieldDisabled,
   "field-fieldset": FieldFieldset,
-  "field-horizontal": FieldHorizontal,
+  "field-group": FieldGroup,
+  "field-input": FieldInput,
+  "field-radio": FieldRadio,
+  "field-responsive": FieldResponsive,
+  "field-slider": FieldSlider,
+  "field-switch": FieldSwitch,
+  "field-textarea": FieldTextarea,
   "field-validation": FieldValidation,
   "input-badge": InputBadge,
   "input-basic": InputBasic,
@@ -170,6 +191,7 @@ export const registryIndex: Record<string, ComponentType> = {
   "kbd-demo": KbdDemo,
   "kbd-group": KbdGroup,
   "label-demo": LabelDemo,
+  "label-field": LabelField,
   "radio-group-card": RadioGroupCard,
   "radio-group-demo": RadioGroupDemo,
   "radio-group-description": RadioGroupDescription,
@@ -191,8 +213,12 @@ export const registryIndex: Record<string, ComponentType> = {
   "switch-disabled": SwitchDisabled,
   "switch-invalid": SwitchInvalid,
   "switch-sizes": SwitchSizes,
+  "textarea-button": TextareaButton,
   "textarea-counter": TextareaCounter,
   "textarea-demo": TextareaDemo,
+  "textarea-disabled": TextareaDisabled,
+  "textarea-field": TextareaField,
+  "textarea-invalid": TextareaInvalid,
   "textarea-submit": TextareaSubmit,
   "toggle-demo": ToggleDemo,
   "toggle-disabled": ToggleDisabled,
