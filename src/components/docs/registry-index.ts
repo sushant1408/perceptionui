@@ -1,5 +1,9 @@
 import type { ComponentType } from "react";
 import ButtonDemo from "@/registry/perception/examples/button-demo";
+import ButtonGroupDemo from "@/registry/perception/examples/button-group-demo";
+import ButtonGroupInput from "@/registry/perception/examples/button-group-input";
+import ButtonGroupPagination from "@/registry/perception/examples/button-group-pagination";
+import ButtonGroupVertical from "@/registry/perception/examples/button-group-vertical";
 import ButtonLink from "@/registry/perception/examples/button-link";
 import ButtonLoading from "@/registry/perception/examples/button-loading";
 import ButtonSizes from "@/registry/perception/examples/button-sizes";
@@ -31,6 +35,10 @@ import TextareaSubmit from "@/registry/perception/examples/textarea-submit";
 /** Every `registry:example` item, by name, so docs pages can render one by naming it. */
 export const registryIndex: Record<string, ComponentType> = {
   "button-demo": ButtonDemo,
+  "button-group-demo": ButtonGroupDemo,
+  "button-group-input": ButtonGroupInput,
+  "button-group-pagination": ButtonGroupPagination,
+  "button-group-vertical": ButtonGroupVertical,
   "button-link": ButtonLink,
   "button-loading": ButtonLoading,
   "button-sizes": ButtonSizes,

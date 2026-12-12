@@ -620,6 +620,98 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Buttons, and inputs, joined into one control.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group-demo",
+      "type": "registry:example",
+      "title": "Button group demo",
+      "description": "Three related actions joined together.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-pagination",
+      "type": "registry:example",
+      "title": "Pagination",
+      "description": "Previous and next around the current page.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-pagination.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-input",
+      "type": "registry:example",
+      "title": "With an input",
+      "description": "A field and its action joined together.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-input.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-group-vertical",
+      "type": "registry:example",
+      "title": "Vertical",
+      "description": "Zoom controls stacked top to bottom.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-vertical.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }
