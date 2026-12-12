@@ -89,7 +89,7 @@ describe("the Dialog page", () => {
   });
 
   test("previews every Dialog example", () => {
-    for (const item of registry.items.filter((entry) => entry.type === "registry:example")) {
+    for (const item of registry.items.filter((entry) => entry.type === "registry:example" && entry.name.startsWith("dialog-"))) {
       expect(page).toContain(`<ComponentPreview name="${item.name}"`);
     }
   });
