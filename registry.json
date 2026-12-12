@@ -1350,6 +1350,114 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "One value or a range, picked by dragging or with the keyboard.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider-demo",
+      "type": "registry:example",
+      "title": "Slider demo",
+      "description": "A volume slider with its label and value.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slider-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slider-range",
+      "type": "registry:example",
+      "title": "Range slider",
+      "description": "A price range with two thumbs.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slider-range.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slider-multiple",
+      "type": "registry:example",
+      "title": "Slider with three thumbs",
+      "description": "Three gradient stops that keep their distance.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slider-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slider-vertical",
+      "type": "registry:example",
+      "title": "Vertical sliders",
+      "description": "Two vertical sliders side by side.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slider-vertical.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slider-controlled",
+      "type": "registry:example",
+      "title": "Controlled slider",
+      "description": "A temperature slider whose value drives the text below it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slider-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slider-disabled",
+      "type": "registry:example",
+      "title": "Disabled slider",
+      "description": "A slider that can't be changed.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slider-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

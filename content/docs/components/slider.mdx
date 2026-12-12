@@ -1,0 +1,105 @@
+---
+title: Slider
+description: One value or a range, picked by dragging or with the keyboard.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/slider" />
+
+<ComponentPreview name="slider-demo" controls="slider" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/slider.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="slider" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Slider, SliderLabel, SliderValue } from "@/components/ui/slider";
+```
+
+```tsx
+<Slider defaultValue={75} locale="en-US">
+  <SliderLabel>Volume</SliderLabel>
+  <SliderValue />
+</Slider>
+```
+
+The slider draws one thumb per value: pass a number for one, or an array for a range.
+
+Set `locale` whenever the page shows the value. Without it the server formats numbers in its own locale and the browser in the visitor's, so "0.3" can become "0,3" between the two and break hydration.
+
+## Composition
+
+```text
+Slider
+├── SliderLabel
+└── SliderValue
+```
+
+The track, its filled range and the thumbs are built in.
+
+## Examples
+
+### Range
+
+Give each thumb a name with `thumbLabels`, and `format` the values. `SliderValue` reads a range as "$25 - $50".
+
+<ComponentPreview name="slider-range" />
+
+### Several thumbs
+
+`minStepsBetweenValues` keeps thumbs apart, so they never sit on top of each other.
+
+<ComponentPreview name="slider-multiple" />
+
+### Vertical
+
+Set `orientation="vertical"` and give the parent a height.
+
+<ComponentPreview name="slider-vertical" />
+
+### Controlled
+
+Hold the value in state when other parts of the page react to it. The value updates live while dragging.
+
+<ComponentPreview name="slider-controlled" />
+
+### Disabled
+
+Say why in the label, so nobody keeps trying to drag it.
+
+<ComponentPreview name="slider-disabled" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/slider.tsx"
+  name="SliderOwnProps"
+  baseUi={{ part: "Slider.Root", href: "https://base-ui.com/react/components/slider#root" }}
+/>
+
+`SliderLabel` and `SliderValue` take every prop of Base UI's `Slider.Label` and `Slider.Value`.
+
+## Accessibility
+
+- Each thumb is a slider for screen readers, named by `SliderLabel` or by its entry in `thumbLabels`.
+- Arrow keys move a step, Page Up and Page Down move ten, and Home and End jump to the ends.
+- Range thumbs can't pass each other.
+- On touch screens the track is 44px tall and each thumb has a 44px hit area, and vertical scrolling still works over a horizontal slider.

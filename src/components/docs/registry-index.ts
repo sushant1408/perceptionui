@@ -47,6 +47,12 @@ import RadioGroupDescription from "@/registry/perception/examples/radio-group-de
 import RadioGroupDisabled from "@/registry/perception/examples/radio-group-disabled";
 import RadioGroupFieldset from "@/registry/perception/examples/radio-group-fieldset";
 import RadioGroupInvalid from "@/registry/perception/examples/radio-group-invalid";
+import SliderControlled from "@/registry/perception/examples/slider-controlled";
+import SliderDemo from "@/registry/perception/examples/slider-demo";
+import SliderDisabled from "@/registry/perception/examples/slider-disabled";
+import SliderMultiple from "@/registry/perception/examples/slider-multiple";
+import SliderRange from "@/registry/perception/examples/slider-range";
+import SliderVertical from "@/registry/perception/examples/slider-vertical";
 import SpinnerButton from "@/registry/perception/examples/spinner-button";
 import SpinnerDemo from "@/registry/perception/examples/spinner-demo";
 import SpinnerSizes from "@/registry/perception/examples/spinner-sizes";
@@ -114,6 +120,12 @@ export const registryIndex: Record<string, ComponentType> = {
   "radio-group-disabled": RadioGroupDisabled,
   "radio-group-fieldset": RadioGroupFieldset,
   "radio-group-invalid": RadioGroupInvalid,
+  "slider-controlled": SliderControlled,
+  "slider-demo": SliderDemo,
+  "slider-disabled": SliderDisabled,
+  "slider-multiple": SliderMultiple,
+  "slider-range": SliderRange,
+  "slider-vertical": SliderVertical,
   "spinner-button": SpinnerButton,
   "spinner-demo": SpinnerDemo,
   "spinner-sizes": SpinnerSizes,

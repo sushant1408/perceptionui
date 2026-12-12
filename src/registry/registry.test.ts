@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
@@ -128,4 +128,16 @@ test("built items match their source files exactly", () => {
 
 test("built registry output is not committed", () => {
   expect(readFileSync(".gitignore", "utf8")).toMatch(/^\/public\/r$/m);
+});
+
+test("examples that show a formatted number pin a locale, so the server and the browser render the same text", () => {
+  const files = [
+    ...readdirSync("src/registry/perception/examples").map((file) => `src/registry/perception/examples/${file}`),
+    ...readdirSync("src/components/docs/customize").map((file) => `src/components/docs/customize/${file}`),
+  ];
+  const unpinned = files.filter((file) => {
+    const source = readFileSync(file, "utf8");
+    return /\bformat=\{|<SliderValue/.test(source) && !/\blocale=/.test(source);
+  });
+  expect(unpinned).toEqual([]);
 });
