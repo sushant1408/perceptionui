@@ -198,3 +198,34 @@ test("pages use InstallCommand, not npm fences", () => {
   const fenced = files.filter((file) => readFileSync(`content/docs/${file}`, "utf8").includes("```npm"));
   expect(fenced).toEqual([]);
 });
+
+// shadcn's examples for each component, as far as the parts they need exist. Batch 3 adds the
+// ones that need Select, Combobox, DropdownMenu or Popover.
+const requiredExamples: Record<string, string[]> = {
+  button: [
+    "button-demo",
+    "button-variants",
+    "button-sizes",
+    "button-with-icon",
+    "button-icon",
+    "button-rounded",
+    "button-spinner",
+    "button-as-link",
+  ],
+  "button-group": [
+    "button-group-demo",
+    "button-group-orientation",
+    "button-group-sizes",
+    "button-group-nested",
+    "button-group-separator",
+    "button-group-split",
+    "button-group-input",
+    "button-group-input-group",
+  ],
+};
+
+test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {
+  const mdx = readFileSync(`content/docs/components/${page}.mdx`, "utf8");
+  const shown = [...mdx.matchAll(/<ComponentPreview name="([^"]+)"/g)].map((match) => match[1]);
+  expect(names.filter((name) => !shown.includes(name))).toEqual([]);
+});

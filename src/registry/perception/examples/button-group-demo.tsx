@@ -5,16 +5,16 @@ import { ButtonGroup } from "@/registry/perception/ui/button-group";
 export default function ButtonGroupDemo() {
   return (
     <ButtonGroup aria-label="Message actions">
-      <Button variant="outline" className="pl-2.5">
-        <Archive aria-hidden />
+      <Button variant="outline">
+        <Archive aria-hidden data-icon="inline-start" />
         Archive
       </Button>
-      <Button variant="outline" className="pl-2.5">
-        <Flag aria-hidden />
+      <Button variant="outline">
+        <Flag aria-hidden data-icon="inline-start" />
         Report
       </Button>
-      <Button variant="outline" className="pl-2.5">
-        <Clock aria-hidden />
+      <Button variant="outline">
+        <Clock aria-hidden data-icon="inline-start" />
         Snooze
       </Button>
     </ButtonGroup>

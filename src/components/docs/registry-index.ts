@@ -2,12 +2,19 @@ import type { ComponentType } from "react";
 import BadgeDemo from "@/registry/perception/examples/badge-demo";
 import BadgeVariants from "@/registry/perception/examples/badge-variants";
 import BadgeWithIcon from "@/registry/perception/examples/badge-with-icon";
+import ButtonAsLink from "@/registry/perception/examples/button-as-link";
 import ButtonDemo from "@/registry/perception/examples/button-demo";
 import ButtonGroupDemo from "@/registry/perception/examples/button-group-demo";
 import ButtonGroupInput from "@/registry/perception/examples/button-group-input";
+import ButtonGroupInputGroup from "@/registry/perception/examples/button-group-input-group";
+import ButtonGroupNested from "@/registry/perception/examples/button-group-nested";
+import ButtonGroupOrientation from "@/registry/perception/examples/button-group-orientation";
 import ButtonGroupPagination from "@/registry/perception/examples/button-group-pagination";
-import ButtonGroupVertical from "@/registry/perception/examples/button-group-vertical";
-import ButtonLink from "@/registry/perception/examples/button-link";
+import ButtonGroupSeparator from "@/registry/perception/examples/button-group-separator";
+import ButtonGroupSizes from "@/registry/perception/examples/button-group-sizes";
+import ButtonGroupSplit from "@/registry/perception/examples/button-group-split";
+import ButtonIcon from "@/registry/perception/examples/button-icon";
+import ButtonRounded from "@/registry/perception/examples/button-rounded";
 import ButtonSizes from "@/registry/perception/examples/button-sizes";
 import ButtonSpinner from "@/registry/perception/examples/button-spinner";
 import ButtonVariants from "@/registry/perception/examples/button-variants";
@@ -87,12 +94,19 @@ export const registryIndex: Record<string, ComponentType> = {
   "badge-demo": BadgeDemo,
   "badge-variants": BadgeVariants,
   "badge-with-icon": BadgeWithIcon,
+  "button-as-link": ButtonAsLink,
   "button-demo": ButtonDemo,
   "button-group-demo": ButtonGroupDemo,
   "button-group-input": ButtonGroupInput,
+  "button-group-input-group": ButtonGroupInputGroup,
+  "button-group-nested": ButtonGroupNested,
+  "button-group-orientation": ButtonGroupOrientation,
   "button-group-pagination": ButtonGroupPagination,
-  "button-group-vertical": ButtonGroupVertical,
-  "button-link": ButtonLink,
+  "button-group-separator": ButtonGroupSeparator,
+  "button-group-sizes": ButtonGroupSizes,
+  "button-group-split": ButtonGroupSplit,
+  "button-icon": ButtonIcon,
+  "button-rounded": ButtonRounded,
   "button-sizes": ButtonSizes,
   "button-spinner": ButtonSpinner,
   "button-variants": ButtonVariants,

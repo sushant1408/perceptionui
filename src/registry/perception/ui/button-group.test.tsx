@@ -15,9 +15,17 @@ test("horizontal groups square the inner corners and collapse borders", () => {
   for (const name of [
     "[&>*:not(:first-child)]:rounded-l-none",
     "[&>*:not(:last-child)]:rounded-r-none",
-    "[&>*:not(:first-child)]:-ml-px",
+    "[&>*:not(:first-child):not([data-slot=button-group])]:-ml-px",
   ])
     expect(got, name).toContain(name);
+});
+
+test("groups inside a group are spaced apart, not overlapped", () => {
+  const got = classOf(renderToStaticMarkup(<ButtonGroup />), "button-group");
+  expect(got).toContain("has-[>[data-slot=button-group]]:gap-2");
+  expect(got).not.toContain("[&>*:not(:first-child)]:-ml-px");
+  const vertical = classOf(renderToStaticMarkup(<ButtonGroup orientation="vertical" />), "button-group");
+  expect(vertical).toContain("[&>*:not(:first-child):not([data-slot=button-group])]:-mt-px");
 });
 
 test("vertical groups do the same top to bottom", () => {
@@ -26,7 +34,7 @@ test("vertical groups do the same top to bottom", () => {
     "flex-col",
     "[&>*:not(:first-child)]:rounded-t-none",
     "[&>*:not(:last-child)]:rounded-b-none",
-    "[&>*:not(:first-child)]:-mt-px",
+    "[&>*:not(:first-child):not([data-slot=button-group])]:-mt-px",
   ])
     expect(got, name).toContain(name);
   expect(got).not.toContain("rounded-l-none");

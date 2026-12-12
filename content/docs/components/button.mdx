@@ -52,6 +52,18 @@ Use one `default` button per view for the main action, and `outline` or `ghost` 
 
 <ComponentPreview name="button-sizes" />
 
+### Icon
+
+Square buttons for an icon alone, in `icon-xs`, `icon-sm`, `icon` and `icon-lg`. Each needs an `aria-label` naming what it does.
+
+<ComponentPreview name="button-icon" />
+
+### Rounded
+
+`rounded-full` makes a pill, or a circle from an icon button.
+
+<ComponentPreview name="button-rounded" />
+
 ### With an icon
 
 Icons are sized for you unless they carry their own `size-*` class. Mark an icon `data-icon="inline-start"` or `data-icon="inline-end"` and that side gets less padding, so the button looks centered.
@@ -68,7 +80,7 @@ Disable the button while the work runs and put a [Spinner](/docs/components/spin
 
 For a link that looks like a button, put `buttonVariants()` on the link itself. It stays a real link: screen readers announce it as one, and Cmd+click opens a new tab. (Rendering a Button as an `<a>` would give it a button role.)
 
-<ComponentPreview name="button-link" />
+<ComponentPreview name="button-as-link" />
 
 ## API reference
 

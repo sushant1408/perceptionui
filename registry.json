@@ -202,7 +202,7 @@
       ]
     },
     {
-      "name": "button-link",
+      "name": "button-as-link",
       "type": "registry:example",
       "title": "Button as a link",
       "description": "A link styled with buttonVariants, so it stays a link.",
@@ -211,7 +211,7 @@
       ],
       "files": [
         {
-          "path": "src/registry/perception/examples/button-link.tsx",
+          "path": "src/registry/perception/examples/button-as-link.tsx",
           "type": "registry:example"
         }
       ],
@@ -693,9 +693,9 @@
       ]
     },
     {
-      "name": "button-group-vertical",
+      "name": "button-group-orientation",
       "type": "registry:example",
-      "title": "Vertical",
+      "title": "Vertical button group",
       "description": "Zoom controls stacked top to bottom.",
       "registryDependencies": [
         "https://perceptionui.dev/r/button-group.json",
@@ -703,7 +703,7 @@
       ],
       "files": [
         {
-          "path": "src/registry/perception/examples/button-group-vertical.tsx",
+          "path": "src/registry/perception/examples/button-group-orientation.tsx",
           "type": "registry:example"
         }
       ],
@@ -1702,6 +1702,138 @@
           "path": "src/registry/perception/examples/toggle-group-custom.tsx",
           "type": "registry:example"
         }
+      ]
+    },
+    {
+      "name": "button-icon",
+      "type": "registry:example",
+      "title": "Icon buttons",
+      "description": "Icon-only buttons in four sizes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-icon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-rounded",
+      "type": "registry:example",
+      "title": "Rounded buttons",
+      "description": "Fully rounded buttons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-rounded.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-sizes",
+      "type": "registry:example",
+      "title": "Button group sizes",
+      "description": "Small, default and large groups.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-sizes.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-separator",
+      "type": "registry:example",
+      "title": "Button group with a separator",
+      "description": "Filled buttons split by a line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-separator.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-group-split",
+      "type": "registry:example",
+      "title": "Split button",
+      "description": "A main action and a related icon action.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-split.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-nested",
+      "type": "registry:example",
+      "title": "Nested button groups",
+      "description": "An attachment button next to a message field with a voice mode toggle.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-nested.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-input-group",
+      "type": "registry:example",
+      "title": "Button group with an input group",
+      "description": "A search field with a match-case toggle and a Search button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-input-group.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     }
   ]
