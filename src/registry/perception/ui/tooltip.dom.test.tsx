@@ -49,3 +49,18 @@ test("the trigger keeps its own label: the tooltip is a hint, not the name", asy
   expect(trigger.getAttribute("aria-label")).toBe("Save");
   expect(trigger.tagName).toBe("BUTTON");
 });
+
+test("an arrow points at the trigger, from whichever side the tooltip opens on", async () => {
+  const trigger = await render();
+  await act(async () => {
+    trigger.focus();
+    trigger.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+  });
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
+  const arrow = content()?.querySelector("[data-slot=tooltip-arrow]");
+  expect(arrow).not.toBeNull();
+  expect(arrow?.getAttribute("data-side")).toBe("top");
+  expect(arrow?.getAttribute("aria-hidden")).toBe("true");
+  // It adds nothing to what the tooltip says.
+  expect(content()?.textContent).toBe("Save the draft");
+});

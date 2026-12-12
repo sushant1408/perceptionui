@@ -28,8 +28,8 @@ export interface TooltipContentOwnProps {
    */
   side?: BaseTooltip.Positioner.Props["side"];
   /**
-   * Distance from the trigger, in pixels.
-   * @defaultValue 6
+   * Distance from the trigger, in pixels. The arrow sits inside this gap.
+   * @defaultValue 8
    */
   sideOffset?: number;
   /**
@@ -40,12 +40,13 @@ export interface TooltipContentOwnProps {
   align?: BaseTooltip.Positioner.Props["align"];
 }
 
-/** The hint itself: a small inverted label that fades in. */
+/** The hint itself: a small inverted label with an arrow toward its trigger, that fades in. */
 function TooltipContent({
   side = "top",
-  sideOffset = 6,
+  sideOffset = 8,
   align = "center",
   className,
+  children,
   ...props
 }: TooltipContentOwnProps & BaseTooltip.Popup.Props) {
   return (
@@ -60,7 +61,15 @@ function TooltipContent({
             )
           }
           {...props}
-        />
+        >
+          {children}
+          {/* A square turned 45 degrees, half of it outside the label, so a 4px point shows on the trigger's side. */}
+          <BaseTooltip.Arrow
+            data-slot="tooltip-arrow"
+            aria-hidden
+            className="size-2 rotate-45 rounded-[2px] bg-foreground data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1 data-[side=top]:-bottom-1"
+          />
+        </BaseTooltip.Popup>
       </BaseTooltip.Positioner>
     </BaseTooltip.Portal>
   );
