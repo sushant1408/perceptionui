@@ -73,3 +73,9 @@ test("no site-only tokens", () => {
   const source = readFileSync("src/registry/perception/ui/field.tsx", "utf8");
   expect(source).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b|logo-/);
 });
+
+test("a choice row is 44px tall on touch", () => {
+  const html = renderToStaticMarkup(<Field><FieldItem /></Field>);
+  const row = html.match(/<div[^>]*data-slot="field-item"[^>]*>/)?.[0] ?? "";
+  expect(classes(row)).toContain("pointer-coarse:min-h-11");
+});

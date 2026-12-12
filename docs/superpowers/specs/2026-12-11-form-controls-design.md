@@ -115,3 +115,23 @@ Base UI primitive in brackets.
 5. "Line input" in the brief is read as the single-line `Input` (with `Textarea` as the multi-line one), not an underline-only variant.
 6. Where the user set no value, the prototype they saw wins (checkbox 18px, switch 36 x 20). Only the in-field button changes, because 32px would overflow a 32px field.
 7. The Dialog examples use default-size buttons and inputs (see "Then").
+
+## Changes after approval (from the user, 2026-12-12)
+
+The user asked for these after Batch 1 shipped. They extend the batches; nothing above is reversed.
+
+1. **Shadcn parity for examples.** Every component page shows the examples shadcn's page for that component shows (same cases, PerceptionUI look). Examples that need a component we don't have yet arrive with that component's batch. A Field page shows every control in a Field: textarea, input, slider, switch, checkbox, radio, select, combobox, dropdown menu and popover, each as it becomes available.
+2. **Button `xs` and `icon-xs` sizes**, as in shadcn: 24px, and on touch the same 44px hit area as `sm`. ButtonGroup handles them.
+3. **Install commands use a package-manager select**, not tabs: the CLI and Manual tabs stay, and the npm, pnpm, yarn and bun choice inside them is a select that every block on the page shares.
+4. **Loading examples render their loading state from the start**, without a click.
+5. **ButtonGroup examples** include a dropdown, a popover, a nested group and an input group.
+6. **The Customize panel** packs its rows closer, and Reset becomes an icon button with a tooltip.
+7. **New small components** that the examples need: Spinner, Kbd, Badge and Tooltip join Batch 2; Popover joins Batch 3.
+
+### Calls I made (for the user to check)
+
+8. RTL examples are left out: the site is left-to-right only and shadcn's RTL examples depend on its own translation helper.
+9. Examples that need a component outside this family (shadcn's checkbox Table example) are replaced by the closest case with what exists (the select-all list).
+10. ToggleGroup's default `spacing` is 2 (separate items), matching shadcn's current default; `spacing={0}` joins them like a ButtonGroup.
+11. Switch gets shadcn's `size` prop: `sm` is a 28 x 16px track with a 12px thumb.
+12. Buttons adopt shadcn's `data-icon="inline-start" | "inline-end"` on icons, which trims the padding on that side.
