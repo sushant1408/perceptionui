@@ -7,6 +7,7 @@ import { radioGroupControls } from "./radio-group.controls";
 import { sliderControls } from "./slider.controls";
 import { switchControls } from "./switch.controls";
 import { toggleControls } from "./toggle.controls";
+import { toggleGroupControls } from "./toggle-group.controls";
 import type { ControlsDef } from "./types";
 
 /** Customize panels by name. Client-side, because a definition renders its preview. */
@@ -20,4 +21,5 @@ export const controlsIndex: Record<string, ControlsDef> = {
   slider: sliderControls,
   switch: switchControls,
   toggle: toggleControls,
+  "toggle-group": toggleGroupControls,
 };

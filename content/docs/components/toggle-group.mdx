@@ -1,0 +1,103 @@
+---
+title: Toggle Group
+description: A set of toggles - one pressed at a time, or several.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/toggle-group" />
+
+<ComponentPreview name="toggle-group-demo" controls="toggle-group" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/toggle-group.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI, and add the [Toggle](/docs/components/toggle) first:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="toggle-group" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+```
+
+```tsx
+<ToggleGroup multiple aria-label="Text formatting">
+  <ToggleGroupItem value="bold" aria-label="Bold">
+    <Bold />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="italic" aria-label="Italic">
+    <Italic />
+  </ToggleGroupItem>
+</ToggleGroup>
+```
+
+Without `multiple`, pressing one item releases the others. Items take the group's `variant` and `size`, and an item's own props win.
+
+## Composition
+
+```text
+ToggleGroup
+└── ToggleGroupItem
+```
+
+## Examples
+
+### Joined
+
+`spacing={0}` joins the items into one control, like a [Button Group](/docs/components/button-group).
+
+<ComponentPreview name="toggle-group-outline" />
+
+### Sizes
+
+<ComponentPreview name="toggle-group-sizes" />
+
+### Spacing
+
+0 joins the items, 1 puts 4px between them and 2, the default, 8px.
+
+<ComponentPreview name="toggle-group-spacing" />
+
+### Vertical
+
+<ComponentPreview name="toggle-group-vertical" />
+
+### Disabled
+
+<ComponentPreview name="toggle-group-disabled" />
+
+### Custom
+
+Items can hold any content. Here each one previews a font weight, and the group is named by a `FieldLabel` and described by a `FieldDescription`.
+
+<ComponentPreview name="toggle-group-custom" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/toggle-group.tsx"
+  name="ToggleGroupOwnProps"
+  baseUi={{ part: "ToggleGroup", href: "https://base-ui.com/react/components/toggle-group#api-reference" }}
+/>
+
+`ToggleGroupItem` takes the [Toggle's](/docs/components/toggle) `variant` and `size`, plus every prop of Base UI's `Toggle`.
+
+## Accessibility
+
+- The group is one stop in the tab order. Arrow keys move between items, and Enter or Space presses one.
+- Give the group an `aria-label`, or point `aria-labelledby` at a visible label, and give icon-only items their own `aria-label`.
+- Joined small items grow to 44px on touch screens, so their hit areas never overlap; spaced items keep their size and get a 44px hit area.

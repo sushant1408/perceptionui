@@ -36,6 +36,10 @@ test("sizes and touch rules", () => {
   expect(size("sm")).toEqual(expect.arrayContaining(["h-7", "min-w-7"]));
 });
 
+test("an icon-only toggle drops its side padding, so it's square at its minimum width even with a border", () => {
+  expect(toggleVariants().split(" ")).toContain("has-[>svg:only-child]:px-0");
+});
+
 test("outline border", () => {
   expect(toggleVariants({ variant: "outline" }).split(" ")).toEqual(expect.arrayContaining(["border", "border-input"]));
 });

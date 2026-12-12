@@ -1566,6 +1566,143 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A set of toggles: one pressed at a time, or several.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/https://perceptionui.dev/r/toggle.json.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-demo",
+      "type": "registry:example",
+      "title": "Toggle group demo",
+      "description": "Bold, Italic and Underline, any of them pressed.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle-group-outline",
+      "type": "registry:example",
+      "title": "Joined toggle group",
+      "description": "All or Missed, joined into one control.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-outline.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-sizes",
+      "type": "registry:example",
+      "title": "Toggle group sizes",
+      "description": "The four sizes, joined.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-sizes.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle-group-spacing",
+      "type": "registry:example",
+      "title": "Toggle group spacing",
+      "description": "Joined, 4px apart and 8px apart.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-spacing.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-vertical",
+      "type": "registry:example",
+      "title": "Vertical toggle group",
+      "description": "Text alignment, top to bottom.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-vertical.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle-group-disabled",
+      "type": "registry:example",
+      "title": "Disabled toggle group",
+      "description": "A group that can't be changed.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-disabled.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle-group-custom",
+      "type": "registry:example",
+      "title": "Custom toggle group",
+      "description": "Font weight tiles with a label and description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-custom.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

@@ -67,6 +67,13 @@ import TextareaDemo from "@/registry/perception/examples/textarea-demo";
 import TextareaSubmit from "@/registry/perception/examples/textarea-submit";
 import ToggleDemo from "@/registry/perception/examples/toggle-demo";
 import ToggleDisabled from "@/registry/perception/examples/toggle-disabled";
+import ToggleGroupCustom from "@/registry/perception/examples/toggle-group-custom";
+import ToggleGroupDemo from "@/registry/perception/examples/toggle-group-demo";
+import ToggleGroupDisabled from "@/registry/perception/examples/toggle-group-disabled";
+import ToggleGroupOutline from "@/registry/perception/examples/toggle-group-outline";
+import ToggleGroupSizes from "@/registry/perception/examples/toggle-group-sizes";
+import ToggleGroupSpacing from "@/registry/perception/examples/toggle-group-spacing";
+import ToggleGroupVertical from "@/registry/perception/examples/toggle-group-vertical";
 import ToggleOutline from "@/registry/perception/examples/toggle-outline";
 import ToggleSizes from "@/registry/perception/examples/toggle-sizes";
 import ToggleWithText from "@/registry/perception/examples/toggle-with-text";
@@ -145,6 +152,13 @@ export const registryIndex: Record<string, ComponentType> = {
   "textarea-submit": TextareaSubmit,
   "toggle-demo": ToggleDemo,
   "toggle-disabled": ToggleDisabled,
+  "toggle-group-custom": ToggleGroupCustom,
+  "toggle-group-demo": ToggleGroupDemo,
+  "toggle-group-disabled": ToggleGroupDisabled,
+  "toggle-group-outline": ToggleGroupOutline,
+  "toggle-group-sizes": ToggleGroupSizes,
+  "toggle-group-spacing": ToggleGroupSpacing,
+  "toggle-group-vertical": ToggleGroupVertical,
   "toggle-outline": ToggleOutline,
   "toggle-sizes": ToggleSizes,
   "toggle-with-text": ToggleWithText,
