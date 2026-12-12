@@ -55,7 +55,8 @@ function ButtonGroupSeparator({ orientation = "vertical", className, ...props }:
       orientation={orientation}
       className={(state) =>
         cn(
-          "relative shrink-0 bg-input",
+          // z-10: the button after it overlaps it by 1px to join borders, and would hide it.
+          "relative z-10 shrink-0 bg-input",
           orientation === "vertical" ? "w-px self-stretch" : "h-px w-full",
           typeof className === "function" ? className(state) : className,
         )

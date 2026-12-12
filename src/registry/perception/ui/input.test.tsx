@@ -3,7 +3,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { Input } from "./input";
 import { FIELD_LOOK } from "../../field-look";
+import { InputGroupInput } from "./input-group";
 import { Label } from "./label";
+import { Textarea } from "./textarea";
 
 const classes = (html: string) => (html.match(/class="([^"]*)"/)?.[1] ?? "").split(" ");
 
@@ -50,4 +52,17 @@ test("hover never hides the red border of an invalid field", () => {
   const got = classes(renderToStaticMarkup(<Input aria-invalid />));
   expect(got).toContain("enabled:not-aria-invalid:not-data-invalid:hover:border-foreground/25");
   expect(got).not.toContain("enabled:hover:border-foreground/25");
+});
+
+test("a className text size wins on every pointer", () => {
+  for (const html of [
+    renderToStaticMarkup(<Input className="text-lg" />),
+    renderToStaticMarkup(<Textarea className="text-lg" />),
+    renderToStaticMarkup(<InputGroupInput className="text-lg" />),
+  ]) {
+    const got = classes(html);
+    expect(got).toContain("text-lg");
+    expect(got).not.toContain("text-[length:var(--field-text,1rem)]");
+    expect(got).not.toContain("pointer-fine:text-sm");
+  }
 });

@@ -24,7 +24,7 @@ function Textarea({ className, onKeyDown, ...props }: ComponentProps<"textarea">
       onKeyDown={submitOnModEnter as unknown as Field.Control.Props["onKeyDown"]}
       className={cn(
         // 14px with a mouse, 16px on touch so iOS doesn't zoom. Grows with its text up to 15rem.
-        "field-sizing-content min-h-16 max-h-60 w-full min-w-0 resize-none rounded-lg border border-input bg-transparent px-2.5 py-1.5 text-base transition-[border-color] duration-150 ease-out pointer-fine:text-sm",
+        "field-sizing-content min-h-16 max-h-60 w-full min-w-0 resize-none rounded-lg border border-input bg-transparent px-2.5 py-1.5 text-[length:var(--field-text,1rem)] pointer-fine:[--field-text:0.875rem] leading-[var(--field-leading,1.5rem)] pointer-fine:[--field-leading:1.25rem] transition-[border-color] duration-150 ease-out",
         "placeholder:text-muted-foreground enabled:not-aria-invalid:not-data-invalid:hover:border-foreground/25",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "data-invalid:border-destructive aria-invalid:border-destructive",

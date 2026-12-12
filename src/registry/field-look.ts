@@ -13,6 +13,6 @@ export const FIELD_LOOK = [
   "aria-invalid:border-destructive",
   "disabled:cursor-not-allowed",
   "disabled:opacity-50",
-  "text-base",
-  "pointer-fine:text-sm",
+  "text-[length:var(--field-text,1rem)]",
+  "pointer-fine:[--field-text:0.875rem]",
 ];

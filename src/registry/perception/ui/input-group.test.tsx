@@ -4,8 +4,9 @@ import { expect, test } from "vitest";
 import { FIELD_LOOK } from "../../field-look";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText } from "./input-group";
 
+const unescape = (text: string) => text.replace(/&amp;/g, "&").replace(/&gt;/g, ">").replace(/&lt;/g, "<");
 const classOf = (html: string, slot: string) =>
-  (html.match(new RegExp(`<[^>]*data-slot="${slot}"[^>]*>`))?.[0].match(/class="([^"]*)"/)?.[1] ?? "").split(" ");
+  unescape(html.match(new RegExp(`<[^>]*data-slot="${slot}"[^>]*>`))?.[0].match(/class="([^"]*)"/)?.[1] ?? "").split(" ");
 
 const group = renderToStaticMarkup(
   <InputGroup>
@@ -24,7 +25,7 @@ const group = renderToStaticMarkup(
 test("the group carries the field look and the control carries none", () => {
   const outer = classOf(group, "input-group");
   // The group is a div: the field look minus the states only a control can have, which it reads with has-[].
-  const controlOnly = /^(placeholder:|data-invalid|aria-invalid|disabled:|enabled:|text-base|pointer-fine)/;
+  const controlOnly = /^(placeholder:|data-invalid|aria-invalid|disabled:|enabled:|text-\[length|pointer-fine)/;
   for (const name of FIELD_LOOK.filter((n) => !controlOnly.test(n))) expect(outer, name).toContain(name);
   expect(outer).not.toContain("enabled:hover:border-foreground/25");
   expect(outer).toEqual(expect.arrayContaining(["h-8", "pointer-coarse:h-11"]));
@@ -32,7 +33,9 @@ test("the group carries the field look and the control carries none", () => {
   expect(outer.join(" ")).toContain("border-destructive");
   expect(group).toContain('role="group"');
   const control = classOf(group, "input-group-control");
-  expect(control).toEqual(expect.arrayContaining(["border-0", "bg-transparent", "outline-none", "text-base", "pointer-fine:text-sm"]));
+  expect(control).toEqual(
+    expect.arrayContaining(["border-0", "bg-transparent", "outline-none", "text-[length:var(--field-text,1rem)]", "pointer-fine:[--field-text:0.875rem]"]),
+  );
   expect(control).not.toContain("border-input");
   expect(control.join(" ")).not.toContain("focus-visible:outline-2");
 });
@@ -68,4 +71,19 @@ test("a disabled group doesn't tint on hover", () => {
   const outer = classOf(renderToStaticMarkup(<InputGroup />), "input-group");
   expect(outer).toContain("not-has-[[data-slot=input-group-control]:disabled]:hover:border-foreground/25");
   expect(outer).not.toContain("hover:border-foreground/25");
+});
+
+test("addons set the input's padding from the group, in any order", () => {
+  const outer = classOf(renderToStaticMarkup(<InputGroup />), "input-group").join(" ");
+  expect(outer).toContain("has-[>[data-align=inline-start]]:[--input-group-pl:0px]");
+  expect(outer).toContain("has-[>[data-align=inline-end]]:[--input-group-pr:0.25rem]");
+  const control = classOf(renderToStaticMarkup(<InputGroupInput />), "input-group-control");
+  expect(control).toEqual(expect.arrayContaining(["pl-[var(--input-group-pl,0.625rem)]", "pr-[var(--input-group-pr,0.625rem)]"]));
+  expect(control.join(" ")).not.toContain("~");
+});
+
+test("a className padding on the input wins", () => {
+  const control = classOf(renderToStaticMarkup(<InputGroupInput className="pl-4" />), "input-group-control");
+  expect(control).toContain("pl-4");
+  expect(control.join(" ")).not.toContain("pl-[var(");
 });

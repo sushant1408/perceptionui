@@ -24,6 +24,9 @@ function InputGroup({ className, ...props }: ComponentProps<"div">) {
         "has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-2 has-[[data-slot=input-group-control]:focus-visible]:outline-ring",
         "has-[[data-slot=input-group-control][aria-invalid=true]]:border-destructive has-[[data-slot=input-group-control][data-invalid]]:border-destructive",
         "has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:opacity-50",
+        // Addons set the input's padding, wherever they sit in the markup: a text addon reads as part
+        // of the value ("perceptionui.dev/" then the slug), so the input drops its own.
+        "has-[>[data-align=inline-start]]:[--input-group-pl:0px] has-[>[data-align=inline-end]]:[--input-group-pr:0.25rem]",
         // With a textarea, the group grows and addons stack above or below it.
         "has-[textarea]:h-auto has-[textarea]:flex-col has-[textarea]:items-stretch",
         className,
@@ -86,7 +89,7 @@ function InputGroupText({ className, ...props }: ComponentProps<"span">) {
     <span
       data-slot="input-group-text"
       className={cn(
-        "flex items-center gap-1.5 text-base whitespace-nowrap text-muted-foreground pointer-fine:text-sm [&_svg:not([class*='size-'])]:size-4",
+        "flex items-center gap-1.5 text-[length:var(--field-text,1rem)] pointer-fine:[--field-text:0.875rem] whitespace-nowrap text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
@@ -95,7 +98,7 @@ function InputGroupText({ className, ...props }: ComponentProps<"span">) {
 }
 
 const controlBase =
-  "min-w-0 flex-1 border-0 bg-transparent text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed pointer-fine:text-sm";
+  "min-w-0 flex-1 border-0 bg-transparent text-[length:var(--field-text,1rem)] pointer-fine:[--field-text:0.875rem] outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed";
 
 function InputGroupInput({ className, ...props }: BaseInput.Props) {
   return (
@@ -104,9 +107,7 @@ function InputGroupInput({ className, ...props }: BaseInput.Props) {
       className={(state) =>
         cn(
           controlBase,
-          "h-full px-2.5",
-          // Text addons read as part of the value ("perceptionui.dev/" then the slug), so no gap.
-          "[[data-align=inline-start]~&]:pl-0 has-[~[data-align=inline-end]]:pr-1",
+          "h-full pl-[var(--input-group-pl,0.625rem)] pr-[var(--input-group-pr,0.625rem)]",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -129,7 +130,7 @@ function InputGroupTextarea({ className, onKeyDown, ...props }: ComponentProps<"
       render={<textarea />}
       data-slot="input-group-control"
       onKeyDown={submitOnModEnter as unknown as Field.Control.Props["onKeyDown"]}
-      className={cn(controlBase, "field-sizing-content min-h-16 max-h-60 resize-none px-2.5 py-2", className)}
+      className={cn(controlBase, "field-sizing-content min-h-16 max-h-60 resize-none px-2.5 py-2 leading-[var(--field-leading,1.5rem)] pointer-fine:[--field-leading:1.25rem]", className)}
       {...(props as Field.Control.Props)}
     />
   );

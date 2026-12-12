@@ -65,3 +65,7 @@ test("on touch, small and icon buttons grow to 44px and drop their hit areas, so
   ])
     expect(got, name).toContain(name);
 });
+
+test("the separator paints above the button that overlaps it", () => {
+  expect(classOf(renderToStaticMarkup(<ButtonGroupSeparator />), "button-group-separator")).toContain("z-10");
+});
