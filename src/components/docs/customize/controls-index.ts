@@ -3,6 +3,7 @@ import { checkboxControls } from "./checkbox.controls";
 import { dialogControls } from "./dialog.controls";
 import { fieldControls } from "./field.controls";
 import { inputControls } from "./input.controls";
+import { popoverControls } from "./popover.controls";
 import { radioGroupControls } from "./radio-group.controls";
 import { sliderControls } from "./slider.controls";
 import { switchControls } from "./switch.controls";
@@ -17,6 +18,7 @@ export const controlsIndex: Record<string, ControlsDef> = {
   dialog: dialogControls,
   field: fieldControls,
   input: inputControls,
+  popover: popoverControls,
   "radio-group": radioGroupControls,
   slider: sliderControls,
   switch: switchControls,

@@ -2295,6 +2295,76 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A floating panel for a few fields or a short note, anchored to its trigger.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover-demo",
+      "type": "registry:example",
+      "title": "Popover demo",
+      "description": "A popover with a small dimensions form.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/popover-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "popover-align",
+      "type": "registry:example",
+      "title": "Popover align",
+      "description": "Popovers aligned to the start, center and end of their trigger.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/popover-align.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "popover-form",
+      "type": "registry:example",
+      "title": "Popover with a form",
+      "description": "A feedback form in a popover that closes when sent.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/popover-form.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

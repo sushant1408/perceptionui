@@ -72,6 +72,9 @@ import KbdDemo from "@/registry/perception/examples/kbd-demo";
 import KbdGroup from "@/registry/perception/examples/kbd-group";
 import LabelDemo from "@/registry/perception/examples/label-demo";
 import LabelField from "@/registry/perception/examples/label-field";
+import PopoverAlign from "@/registry/perception/examples/popover-align";
+import PopoverDemo from "@/registry/perception/examples/popover-demo";
+import PopoverForm from "@/registry/perception/examples/popover-form";
 import RadioGroupCard from "@/registry/perception/examples/radio-group-card";
 import RadioGroupDemo from "@/registry/perception/examples/radio-group-demo";
 import RadioGroupDescription from "@/registry/perception/examples/radio-group-description";
@@ -192,6 +195,9 @@ export const registryIndex: Record<string, ComponentType> = {
   "kbd-group": KbdGroup,
   "label-demo": LabelDemo,
   "label-field": LabelField,
+  "popover-align": PopoverAlign,
+  "popover-demo": PopoverDemo,
+  "popover-form": PopoverForm,
   "radio-group-card": RadioGroupCard,
   "radio-group-demo": RadioGroupDemo,
   "radio-group-description": RadioGroupDescription,
