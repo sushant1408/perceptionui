@@ -234,7 +234,7 @@ function ComboboxChips({ className, children, ...props }: BaseCombobox.InputGrou
       className={merge(cn(field, "min-h-8 cursor-text py-1 pr-1 pl-1 pointer-coarse:min-h-11"), className)}
       {...props}
     >
-      <BaseCombobox.Chips data-slot="combobox-chips" className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+      <BaseCombobox.Chips data-slot="combobox-chips" className="flex min-w-0 flex-1 flex-wrap items-center gap-1 pointer-coarse:gap-3">
         {children}
       </BaseCombobox.Chips>
     </BaseCombobox.InputGroup>
@@ -265,7 +265,7 @@ function ComboboxChip({ showRemove = true, className, children, ...props }: Comb
         <BaseCombobox.ChipRemove
           data-slot="combobox-chip-remove"
           aria-label="Remove"
-          className="flex size-5 shrink-0 items-center justify-center rounded-[4px] text-muted-foreground hover:bg-foreground/10 hover:text-foreground pointer-coarse:size-7 [&_svg]:size-3"
+          className="flex size-5 shrink-0 items-center justify-center rounded-[4px] text-muted-foreground hover:bg-foreground/10 hover:text-foreground pointer-coarse:relative pointer-coarse:size-7 pointer-coarse:before:absolute pointer-coarse:before:-inset-2 [&_svg]:size-3"
         >
           <XIcon aria-hidden />
         </BaseCombobox.ChipRemove>

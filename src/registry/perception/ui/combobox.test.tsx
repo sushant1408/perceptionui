@@ -45,3 +45,10 @@ test("the empty text stays in the accessibility tree when it has nothing to say,
   expect(source).not.toMatch(/(?<!data-)empty:hidden/);
   expect(source).toMatch(/(?<!data-)empty:p-0/);
 });
+
+test("on touch the chip remove button has a 44px tap area, and chips sit far enough apart that tap areas don't overlap", () => {
+  // A 28px button with 8px on every side is 44px.
+  expect(source).toMatch(/data-slot="combobox-chip-remove"[\s\S]*?pointer-coarse:size-7[^"]*pointer-coarse:before:absolute[^"]*pointer-coarse:before:-inset-2/);
+  // The area reaches 6px past a 32px chip on each side, so rows and neighbors need 12px between them.
+  expect(source).toMatch(/data-slot="combobox-chips"[^>]*pointer-coarse:gap-3/);
+});
