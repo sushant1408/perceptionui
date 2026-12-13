@@ -180,3 +180,23 @@ test("examples that pass a function to a component are client components, since 
   });
   expect(offenders).toEqual([]);
 });
+
+test("Dialog examples use the family's Button, Field and Input, not raw elements", () => {
+  const files = [
+    ...readdirSync("src/registry/perception/examples")
+      .filter((file) => file.startsWith("dialog-"))
+      .map((file) => `src/registry/perception/examples/${file}`),
+    "src/components/docs/customize/dialog.controls.tsx",
+  ];
+  const raw = files.filter((file) => /<(button|input|label)\b/.test(readFileSync(file, "utf8")));
+  expect(raw).toEqual([]);
+  const unimported = files.filter((file) => {
+    const source = readFileSync(file, "utf8");
+    return (
+      (/<Button\b/.test(source) && !/from "@\/registry\/perception\/ui\/button"/.test(source)) ||
+      (/<Input\b/.test(source) && !/from "@\/registry\/perception\/ui\/input"/.test(source)) ||
+      (/<Field\b/.test(source) && !/from "@\/registry\/perception\/ui\/field"/.test(source))
+    );
+  });
+  expect(unimported).toEqual([]);
+});

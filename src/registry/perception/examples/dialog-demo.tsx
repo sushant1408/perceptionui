@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { Button } from "@/registry/perception/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -11,12 +12,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/registry/perception/ui/dialog";
-
-const button =
-  "inline-flex h-10 items-center justify-center rounded-[10px] px-4 text-sm font-medium whitespace-nowrap select-none touch-manipulation transition-[background-color,scale] duration-150 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:h-11";
+import { Field, FieldError, FieldLabel } from "@/registry/perception/ui/field";
+import { Input } from "@/registry/perception/ui/input";
 
 export default function DialogDemo() {
-  const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("Quarterly retention analysis");
@@ -33,9 +32,7 @@ export default function DialogDemo() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className={`${button} bg-primary text-primary-foreground hover:bg-primary/90`}>
-        Rename project
-      </DialogTrigger>
+      <DialogTrigger render={<Button />}>Rename project</DialogTrigger>
       <DialogContent
         initialFocus={() => {
           // Select the current name so it can be retyped. On touch, focus the dialog itself
@@ -52,32 +49,21 @@ export default function DialogDemo() {
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={save} noValidate className="mt-5">
-          <label htmlFor={id} className="text-sm font-medium">
-            Project name
-          </label>
-          <input
-            ref={input}
-            id={id}
-            name="name"
-            defaultValue={name}
-            autoComplete="off"
-            spellCheck={false}
-            maxLength={80}
-            aria-invalid={error || undefined}
-            aria-describedby={error ? `${id}-error` : undefined}
-            onChange={() => error && setError(false)}
-            className="mt-2 h-10 w-full rounded-[10px] border border-input bg-transparent px-3 text-base transition-[border-color] duration-150 ease-out placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:border-destructive pointer-coarse:h-11 pointer-fine:text-sm"
-          />
-          {error && (
-            <p id={`${id}-error`} className="mt-2 text-[13px] text-destructive">
-              Give the project a name.
-            </p>
-          )}
+          <Field name="name" invalid={error}>
+            <FieldLabel>Project name</FieldLabel>
+            <Input
+              ref={input}
+              defaultValue={name}
+              autoComplete="off"
+              spellCheck={false}
+              maxLength={80}
+              onChange={() => error && setError(false)}
+            />
+            {error && <FieldError match>Give the project a name.</FieldError>}
+          </Field>
           <DialogFooter>
-            <DialogClose className={`${button} text-foreground hover:bg-accent`}>Cancel</DialogClose>
-            <button type="submit" className={`${button} bg-primary text-primary-foreground hover:bg-primary/90`}>
-              Save changes
-            </button>
+            <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
+            <Button type="submit">Save changes</Button>
           </DialogFooter>
         </form>
       </DialogContent>
