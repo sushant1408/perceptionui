@@ -18,7 +18,6 @@ function NumberField({ className, ...props }: BaseNumberField.Root.Props) {
   return <BaseNumberField.Root data-slot="number-field" className={merge("flex flex-col gap-2", className)} {...props} />;
 }
 
-const INPUT = "[data-slot=number-field-input]";
 
 /** The field: decrement, the number, increment, joined in one border like an Input. */
 function NumberFieldGroup({ className, ...props }: BaseNumberField.Group.Props) {
@@ -29,7 +28,7 @@ function NumberFieldGroup({ className, ...props }: BaseNumberField.Group.Props) 
         cn(
           "flex h-8 w-full min-w-0 items-center rounded-lg border border-input bg-transparent transition-[border-color] duration-150 ease-out pointer-coarse:h-11",
           "not-data-disabled:not-data-invalid:hover:border-foreground/25",
-          `has-[${INPUT}:focus-visible]:outline-2 has-[${INPUT}:focus-visible]:outline-offset-2 has-[${INPUT}:focus-visible]:outline-ring`,
+          "has-[[data-slot=number-field-input]:focus-visible]:outline-2 has-[[data-slot=number-field-input]:focus-visible]:outline-offset-2 has-[[data-slot=number-field-input]:focus-visible]:outline-ring",
           "data-invalid:border-destructive data-disabled:cursor-not-allowed data-disabled:opacity-50",
         ),
         className,

@@ -7,7 +7,10 @@ const combobox = readFileSync("src/registry/perception/ui/combobox.tsx", "utf8")
 const block = (text: string, start: string) => text.slice(text.indexOf(start), text.indexOf(");\n", text.indexOf(start)));
 
 test("the input looks like an Input: the same field classes as Combobox", () => {
-  expect(block(source, "const field = cn(")).toBe(block(combobox, "const field = cn("));
+  // The same classes, each pointing at its own input.
+  expect(block(source, "const field = cn(").replaceAll("autocomplete-input", "combobox-input")).toBe(
+    block(combobox, "const field = cn("),
+  );
   expect(source).toContain("h-8 pointer-coarse:h-11");
 });
 

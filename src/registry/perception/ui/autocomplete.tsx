@@ -18,15 +18,13 @@ function merge<State>(base: string, className: ClassName<State>) {
 // Base UI's Root, as is: its typing changes with flat or grouped items, which a wrapper would lose.
 const Autocomplete = BaseAutocomplete.Root;
 
-const CONTROL = "[data-slot=autocomplete-input]";
-
 /** The field look, the same as Combobox's. */
 const field = cn(
   "relative flex w-full min-w-0 items-center rounded-lg border border-input bg-transparent transition-[border-color] duration-150 ease-out",
-  `not-has-[${CONTROL}:disabled]:not-has-[${CONTROL}[aria-invalid=true]]:hover:border-foreground/25`,
-  `has-[${CONTROL}:focus-visible]:outline-2 has-[${CONTROL}:focus-visible]:outline-offset-2 has-[${CONTROL}:focus-visible]:outline-ring`,
-  `has-[${CONTROL}[aria-invalid=true]]:border-destructive has-[${CONTROL}[data-invalid]]:border-destructive`,
-  `has-[${CONTROL}:disabled]:cursor-not-allowed has-[${CONTROL}:disabled]:opacity-50`,
+  "not-has-[[data-slot=autocomplete-input]:disabled]:not-has-[[data-slot=autocomplete-input][aria-invalid=true]]:hover:border-foreground/25",
+  "has-[[data-slot=autocomplete-input]:focus-visible]:outline-2 has-[[data-slot=autocomplete-input]:focus-visible]:outline-offset-2 has-[[data-slot=autocomplete-input]:focus-visible]:outline-ring",
+  "has-[[data-slot=autocomplete-input][aria-invalid=true]]:border-destructive has-[[data-slot=autocomplete-input][data-invalid]]:border-destructive",
+  "has-[[data-slot=autocomplete-input]:disabled]:cursor-not-allowed has-[[data-slot=autocomplete-input]:disabled]:opacity-50",
 );
 
 export interface AutocompleteInputOwnProps {

@@ -200,3 +200,12 @@ test("Dialog examples use the family's Button, Field and Input, not raw elements
   });
   expect(unimported).toEqual([]);
 });
+
+test("component classes are written out in full, since Tailwind only generates classes it can read in the source", () => {
+  const files = readdirSync("src/registry/perception/ui")
+    .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
+    .map((file) => `src/registry/perception/ui/${file}`);
+  // An interpolation inside an arbitrary variant or value, like `has-[${INPUT}:focus-visible]:...`.
+  const built = files.filter((file) => /\[[^\]`\n]*\$\{/.test(readFileSync(file, "utf8")));
+  expect(built).toEqual([]);
+});
