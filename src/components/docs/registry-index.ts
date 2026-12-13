@@ -108,6 +108,13 @@ import KbdDemo from "@/registry/perception/examples/kbd-demo";
 import KbdGroup from "@/registry/perception/examples/kbd-group";
 import LabelDemo from "@/registry/perception/examples/label-demo";
 import LabelField from "@/registry/perception/examples/label-field";
+import NumberFieldCurrency from "@/registry/perception/examples/number-field-currency";
+import NumberFieldDemo from "@/registry/perception/examples/number-field-demo";
+import NumberFieldDisabled from "@/registry/perception/examples/number-field-disabled";
+import NumberFieldInvalid from "@/registry/perception/examples/number-field-invalid";
+import NumberFieldMinMax from "@/registry/perception/examples/number-field-min-max";
+import NumberFieldPercent from "@/registry/perception/examples/number-field-percent";
+import NumberFieldScrub from "@/registry/perception/examples/number-field-scrub";
 import PopoverAlign from "@/registry/perception/examples/popover-align";
 import PopoverDemo from "@/registry/perception/examples/popover-demo";
 import PopoverForm from "@/registry/perception/examples/popover-form";
@@ -273,6 +280,13 @@ export const registryIndex: Record<string, ComponentType> = {
   "kbd-group": KbdGroup,
   "label-demo": LabelDemo,
   "label-field": LabelField,
+  "number-field-currency": NumberFieldCurrency,
+  "number-field-demo": NumberFieldDemo,
+  "number-field-disabled": NumberFieldDisabled,
+  "number-field-invalid": NumberFieldInvalid,
+  "number-field-min-max": NumberFieldMinMax,
+  "number-field-percent": NumberFieldPercent,
+  "number-field-scrub": NumberFieldScrub,
   "popover-align": PopoverAlign,
   "popover-demo": PopoverDemo,
   "popover-form": PopoverForm,

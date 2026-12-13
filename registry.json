@@ -3165,6 +3165,137 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A number with steppers, stepped by keyboard, buttons or dragging.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field-demo",
+      "type": "registry:example",
+      "title": "Number field demo",
+      "description": "A quantity from 1 to 99.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-field-currency",
+      "type": "registry:example",
+      "title": "Number field currency",
+      "description": "A price in US dollars, stepped by cents.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-currency.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-field-percent",
+      "type": "registry:example",
+      "title": "Number field percent",
+      "description": "A discount shown as a percentage.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-percent.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-field-min-max",
+      "type": "registry:example",
+      "title": "Number field min and max",
+      "description": "Steppers that stop at each end.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-min-max.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-field-scrub",
+      "type": "registry:example",
+      "title": "Number field scrub",
+      "description": "Dragging the label changes the value.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-scrub.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-field-disabled",
+      "type": "registry:example",
+      "title": "Number field disabled",
+      "description": "A disabled number field.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-field-invalid",
+      "type": "registry:example",
+      "title": "Number field invalid",
+      "description": "A number field in its invalid state, with its error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

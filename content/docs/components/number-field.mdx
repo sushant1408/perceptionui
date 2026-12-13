@@ -1,0 +1,108 @@
+---
+title: Number Field
+description: A number with steppers, stepped by keyboard, buttons or dragging.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/number-field" />
+
+<ComponentPreview name="number-field-demo" controls="number-field" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/number-field.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="number-field" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+} from "@/components/ui/number-field";
+```
+
+```tsx
+<Field>
+  <FieldLabel>Quantity</FieldLabel>
+  <NumberField defaultValue={1} min={1} max={99} locale="en-US">
+    <NumberFieldGroup>
+      <NumberFieldDecrement />
+      <NumberFieldInput />
+      <NumberFieldIncrement />
+    </NumberFieldGroup>
+  </NumberField>
+</Field>
+```
+
+The value is formatted with `Intl`, which follows the reader's language. Pin `locale` so the page your server renders shows the same text as the browser, with no flicker when it loads.
+
+## Composition
+
+```text
+NumberField
+├── NumberFieldScrubArea
+└── NumberFieldGroup
+    ├── NumberFieldDecrement
+    ├── NumberFieldInput
+    └── NumberFieldIncrement
+```
+
+## Examples
+
+### Currency
+
+`format` takes the same options as `Intl.NumberFormat`.
+
+<ComponentPreview name="number-field-currency" />
+
+### Percent
+
+<ComponentPreview name="number-field-percent" />
+
+### Min and max
+
+<ComponentPreview name="number-field-min-max" />
+
+### Scrub
+
+Wrap the label in `NumberFieldScrubArea`, and dragging it left or right changes the value, like the number fields in design tools.
+
+<ComponentPreview name="number-field-scrub" />
+
+### Disabled
+
+<ComponentPreview name="number-field-disabled" />
+
+### Invalid
+
+<ComponentPreview name="number-field-invalid" />
+
+## API reference
+
+`NumberField` takes every prop of Base UI's `NumberField.Root`: `min`, `max`, `step`, `largeStep`, `format`, `locale` and more. The other parts take every prop of their Base UI `NumberField` part.
+
+## Accessibility
+
+- In a `Field`, the `FieldLabel` names the input, and the description and error are read with it.
+- Arrow Up and Down step the value, Shift steps by `largeStep`, and Home and End jump to `min` and `max`.
+- The steppers are labeled "Decrease" and "Increase", and are disabled at each end.
+- The steppers are 44px wide on touch screens, and the text is 16px so iOS doesn't zoom.

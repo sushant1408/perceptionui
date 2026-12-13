@@ -5,6 +5,7 @@ import { dialogControls } from "./dialog.controls";
 import { fieldControls } from "./field.controls";
 import { inputControls } from "./input.controls";
 import { inputOTPControls } from "./input-otp.controls";
+import { numberFieldControls } from "./number-field.controls";
 import { popoverControls } from "./popover.controls";
 import { radioGroupControls } from "./radio-group.controls";
 import { selectControls } from "./select.controls";
@@ -23,6 +24,7 @@ export const controlsIndex: Record<string, ControlsDef> = {
   field: fieldControls,
   input: inputControls,
   "input-otp": inputOTPControls,
+  "number-field": numberFieldControls,
   popover: popoverControls,
   "radio-group": radioGroupControls,
   select: selectControls,

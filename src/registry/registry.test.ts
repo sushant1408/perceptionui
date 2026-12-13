@@ -139,7 +139,10 @@ test("examples that show a formatted number pin a locale, so the server and the 
   ];
   const unpinned = files.filter((file) => {
     const source = readFileSync(file, "utf8");
-    return /\bformat=\{|<SliderValue|<Slider\b/.test(source) && !/\blocale=/.test(source);
+    const sliderUnpinned = /\bformat=\{|<SliderValue|<Slider\b/.test(source) && !/\blocale=/.test(source);
+    // A NumberField formats every value it shows, so each one pins its own locale.
+    const numberFieldUnpinned = [...source.matchAll(/<NumberField\b[^>]*>/g)].some((tag) => !/\blocale=/.test(tag[0]));
+    return sliderUnpinned || numberFieldUnpinned;
   });
   expect(unpinned).toEqual([]);
 });
