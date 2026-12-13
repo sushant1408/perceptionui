@@ -199,8 +199,8 @@ test("pages use InstallCommand, not npm fences", () => {
   expect(fenced).toEqual([]);
 });
 
-// shadcn's examples for each component, as far as the parts they need exist. Batch 3 adds the
-// ones that need Select, Combobox, DropdownMenu or Popover.
+// shadcn's examples for each component, plus Base UI's for the two shadcn doesn't document
+// (Number Field and Autocomplete).
 const requiredExamples: Record<string, string[]> = {
   button: [
     "button-demo",
@@ -221,6 +221,9 @@ const requiredExamples: Record<string, string[]> = {
     "button-group-split",
     "button-group-input",
     "button-group-input-group",
+    "button-group-dropdown",
+    "button-group-select",
+    "button-group-popover",
   ],
   input: [
     "input-demo",
@@ -247,6 +250,7 @@ const requiredExamples: Record<string, string[]> = {
     "input-group-spinner",
     "input-group-textarea",
     "input-group-code",
+    "input-group-dropdown",
   ],
   field: [
     "field-demo",
@@ -259,9 +263,68 @@ const requiredExamples: Record<string, string[]> = {
     "field-choice-card",
     "field-group",
     "field-responsive",
+    "field-select",
+    "field-combobox",
+    "field-dropdown",
+    "field-popover",
   ],
   textarea: ["textarea-demo", "textarea-field", "textarea-disabled", "textarea-invalid", "textarea-button"],
   label: ["label-demo", "label-field"],
+  popover: ["popover-demo", "popover-align", "popover-form"],
+  select: ["select-demo", "select-align-item", "select-groups", "select-scrollable", "select-disabled", "select-invalid"],
+  "dropdown-menu": [
+    "dropdown-menu-demo",
+    "dropdown-menu-submenu",
+    "dropdown-menu-shortcuts",
+    "dropdown-menu-icons",
+    "dropdown-menu-checkboxes",
+    "dropdown-menu-checkboxes-icons",
+    "dropdown-menu-radio-group",
+    "dropdown-menu-radio-icons",
+    "dropdown-menu-destructive",
+    "dropdown-menu-account",
+    "dropdown-menu-complex",
+  ],
+  combobox: [
+    "combobox-demo",
+    "combobox-multiple",
+    "combobox-clear",
+    "combobox-groups",
+    "combobox-custom-items",
+    "combobox-invalid",
+    "combobox-disabled",
+    "combobox-auto-highlight",
+    "combobox-popup",
+    "combobox-input-group",
+  ],
+  autocomplete: [
+    "autocomplete-demo",
+    "autocomplete-async",
+    "autocomplete-inline",
+    "autocomplete-grouped",
+    "autocomplete-limit",
+    "autocomplete-auto-highlight",
+  ],
+  "input-otp": [
+    "input-otp-demo",
+    "input-otp-pattern",
+    "input-otp-separator",
+    "input-otp-disabled",
+    "input-otp-controlled",
+    "input-otp-invalid",
+    "input-otp-four-digits",
+    "input-otp-alphanumeric",
+    "input-otp-form",
+  ],
+  "number-field": [
+    "number-field-demo",
+    "number-field-currency",
+    "number-field-percent",
+    "number-field-min-max",
+    "number-field-scrub",
+    "number-field-disabled",
+    "number-field-invalid",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {

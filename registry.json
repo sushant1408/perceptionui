@@ -1763,7 +1763,8 @@
       "description": "A main action and a related icon action.",
       "registryDependencies": [
         "https://perceptionui.dev/r/button-group.json",
-        "https://perceptionui.dev/r/button.json"
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
       ],
       "files": [
         {
@@ -3295,6 +3296,161 @@
           "path": "src/registry/perception/examples/number-field-invalid.tsx",
           "type": "registry:example"
         }
+      ]
+    },
+    {
+      "name": "button-group-dropdown",
+      "type": "registry:example",
+      "title": "Button group with a dropdown",
+      "description": "A button joined to a menu of related actions.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-dropdown.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-select",
+      "type": "registry:example",
+      "title": "Button group with a select",
+      "description": "A currency select joined to an amount input.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-select.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-popover",
+      "type": "registry:example",
+      "title": "Button group with a popover",
+      "description": "A button joined to a popover with a short form.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-popover.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-dropdown",
+      "type": "registry:example",
+      "title": "Input group with a dropdown",
+      "description": "A search field with a menu of search scopes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-dropdown.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "field-select",
+      "type": "registry:example",
+      "title": "Field with a select",
+      "description": "A select with its label and description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-select.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-combobox",
+      "type": "registry:example",
+      "title": "Field with a combobox",
+      "description": "A combobox with its label and description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/combobox.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-combobox.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-dropdown",
+      "type": "registry:example",
+      "title": "Field with a dropdown menu",
+      "description": "A label naming a menu trigger that shows the choice.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-dropdown.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "field-popover",
+      "type": "registry:example",
+      "title": "Field with a popover",
+      "description": "A button that opens a popover form, with its label and description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/popover.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-popover.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     }
   ]

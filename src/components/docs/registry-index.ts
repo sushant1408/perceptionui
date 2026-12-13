@@ -11,11 +11,14 @@ import BadgeWithIcon from "@/registry/perception/examples/badge-with-icon";
 import ButtonAsLink from "@/registry/perception/examples/button-as-link";
 import ButtonDemo from "@/registry/perception/examples/button-demo";
 import ButtonGroupDemo from "@/registry/perception/examples/button-group-demo";
+import ButtonGroupDropdown from "@/registry/perception/examples/button-group-dropdown";
 import ButtonGroupInput from "@/registry/perception/examples/button-group-input";
 import ButtonGroupInputGroup from "@/registry/perception/examples/button-group-input-group";
 import ButtonGroupNested from "@/registry/perception/examples/button-group-nested";
 import ButtonGroupOrientation from "@/registry/perception/examples/button-group-orientation";
 import ButtonGroupPagination from "@/registry/perception/examples/button-group-pagination";
+import ButtonGroupPopover from "@/registry/perception/examples/button-group-popover";
+import ButtonGroupSelect from "@/registry/perception/examples/button-group-select";
 import ButtonGroupSeparator from "@/registry/perception/examples/button-group-separator";
 import ButtonGroupSizes from "@/registry/perception/examples/button-group-sizes";
 import ButtonGroupSplit from "@/registry/perception/examples/button-group-split";
@@ -61,13 +64,17 @@ import DropdownMenuShortcuts from "@/registry/perception/examples/dropdown-menu-
 import DropdownMenuSubmenu from "@/registry/perception/examples/dropdown-menu-submenu";
 import FieldCheckbox from "@/registry/perception/examples/field-checkbox";
 import FieldChoiceCard from "@/registry/perception/examples/field-choice-card";
+import FieldCombobox from "@/registry/perception/examples/field-combobox";
 import FieldDemo from "@/registry/perception/examples/field-demo";
 import FieldDisabled from "@/registry/perception/examples/field-disabled";
+import FieldDropdown from "@/registry/perception/examples/field-dropdown";
 import FieldFieldset from "@/registry/perception/examples/field-fieldset";
 import FieldGroup from "@/registry/perception/examples/field-group";
 import FieldInput from "@/registry/perception/examples/field-input";
+import FieldPopover from "@/registry/perception/examples/field-popover";
 import FieldRadio from "@/registry/perception/examples/field-radio";
 import FieldResponsive from "@/registry/perception/examples/field-responsive";
+import FieldSelect from "@/registry/perception/examples/field-select";
 import FieldSlider from "@/registry/perception/examples/field-slider";
 import FieldSwitch from "@/registry/perception/examples/field-switch";
 import FieldTextarea from "@/registry/perception/examples/field-textarea";
@@ -85,6 +92,7 @@ import InputGroupAlign from "@/registry/perception/examples/input-group-align";
 import InputGroupButton from "@/registry/perception/examples/input-group-button";
 import InputGroupCode from "@/registry/perception/examples/input-group-code";
 import InputGroupDemo from "@/registry/perception/examples/input-group-demo";
+import InputGroupDropdown from "@/registry/perception/examples/input-group-dropdown";
 import InputGroupIcon from "@/registry/perception/examples/input-group-icon";
 import InputGroupKbd from "@/registry/perception/examples/input-group-kbd";
 import InputGroupPassword from "@/registry/perception/examples/input-group-password";
@@ -183,11 +191,14 @@ export const registryIndex: Record<string, ComponentType> = {
   "button-as-link": ButtonAsLink,
   "button-demo": ButtonDemo,
   "button-group-demo": ButtonGroupDemo,
+  "button-group-dropdown": ButtonGroupDropdown,
   "button-group-input": ButtonGroupInput,
   "button-group-input-group": ButtonGroupInputGroup,
   "button-group-nested": ButtonGroupNested,
   "button-group-orientation": ButtonGroupOrientation,
   "button-group-pagination": ButtonGroupPagination,
+  "button-group-popover": ButtonGroupPopover,
+  "button-group-select": ButtonGroupSelect,
   "button-group-separator": ButtonGroupSeparator,
   "button-group-sizes": ButtonGroupSizes,
   "button-group-split": ButtonGroupSplit,
@@ -233,13 +244,17 @@ export const registryIndex: Record<string, ComponentType> = {
   "dropdown-menu-submenu": DropdownMenuSubmenu,
   "field-checkbox": FieldCheckbox,
   "field-choice-card": FieldChoiceCard,
+  "field-combobox": FieldCombobox,
   "field-demo": FieldDemo,
   "field-disabled": FieldDisabled,
+  "field-dropdown": FieldDropdown,
   "field-fieldset": FieldFieldset,
   "field-group": FieldGroup,
   "field-input": FieldInput,
+  "field-popover": FieldPopover,
   "field-radio": FieldRadio,
   "field-responsive": FieldResponsive,
+  "field-select": FieldSelect,
   "field-slider": FieldSlider,
   "field-switch": FieldSwitch,
   "field-textarea": FieldTextarea,
@@ -257,6 +272,7 @@ export const registryIndex: Record<string, ComponentType> = {
   "input-group-button": InputGroupButton,
   "input-group-code": InputGroupCode,
   "input-group-demo": InputGroupDemo,
+  "input-group-dropdown": InputGroupDropdown,
   "input-group-icon": InputGroupIcon,
   "input-group-kbd": InputGroupKbd,
   "input-group-password": InputGroupPassword,
