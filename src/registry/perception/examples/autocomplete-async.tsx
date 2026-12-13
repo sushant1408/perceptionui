@@ -1,7 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import {
   Autocomplete,
   AutocompleteContent,
@@ -53,24 +53,25 @@ export default function AutocompleteAsync() {
   const [results, setResults] = useState<string[]>([]);
   const [searching, setSearching] = useState(false);
 
-  useEffect(() => {
-    const trimmed = query.trim();
+  // Each search gets a number, so a slow answer to an older query never replaces a newer one.
+  const latest = useRef(0);
+
+  function change(next: string) {
+    setQuery(next);
+    const request = ++latest.current;
+    const trimmed = next.trim();
     if (!trimmed) {
       setResults([]);
       setSearching(false);
       return;
     }
-    let current = true;
     setSearching(true);
     search(trimmed).then((found) => {
-      if (!current) return;
+      if (request !== latest.current) return;
       setResults(found);
       setSearching(false);
     });
-    return () => {
-      current = false;
-    };
-  }, [query]);
+  }
 
   const status = searching
     ? "Searching..."
@@ -83,7 +84,7 @@ export default function AutocompleteAsync() {
   return (
     <Field className="w-full max-w-64">
       <FieldLabel>Component</FieldLabel>
-      <Autocomplete items={results} value={query} onValueChange={setQuery} filter={null}>
+      <Autocomplete items={results} value={query} onValueChange={change} filter={null}>
         <AutocompleteInput placeholder="Search components">{searching ? <Spinner /> : <Search aria-hidden />}</AutocompleteInput>
         <AutocompleteContent hidden={!status} aria-busy={searching || undefined}>
           <AutocompleteStatus>{status}</AutocompleteStatus>
