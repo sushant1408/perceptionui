@@ -5,6 +5,7 @@ import { afterEach, expect, test } from "vitest";
 import CheckboxInvalid from "@/registry/perception/examples/checkbox-invalid";
 import ComboboxInvalid from "@/registry/perception/examples/combobox-invalid";
 import InputInvalid from "@/registry/perception/examples/input-invalid";
+import InputOTPInvalid from "@/registry/perception/examples/input-otp-invalid";
 import RadioGroupInvalid from "@/registry/perception/examples/radio-group-invalid";
 import SelectInvalid from "@/registry/perception/examples/select-invalid";
 import SwitchInvalid from "@/registry/perception/examples/switch-invalid";
@@ -24,6 +25,7 @@ test.each([
   ["combobox-invalid", ComboboxInvalid, "Pick the framework this project deploys with."],
   ["input-invalid", InputInvalid, "Add the domain, like sam@perception.com."],
   ["select-invalid", SelectInvalid, "Choose a role for the new member."],
+  ["input-otp-invalid", InputOTPInvalid, "That code didn't match."],
   ["textarea-invalid", TextareaInvalid, "Write at least a sentence, so reviewers know what changed."],
 ])("%s is invalid when it first renders", async (_name, Example, message) => {
   const host = document.body.appendChild(document.createElement("div"));

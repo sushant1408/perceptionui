@@ -1,0 +1,121 @@
+---
+title: Input OTP
+description: A one-time code, one character per slot.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/otp-field" />
+
+<ComponentPreview name="input-otp-demo" controls="input-otp" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/input-otp.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="input-otp" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/ui/input-otp";
+```
+
+```tsx
+<Field name="code">
+  <FieldLabel>Verification code</FieldLabel>
+  <InputOTP length={6}>
+    <InputOTPGroup>
+      <InputOTPSlot index={0} />
+      <InputOTPSlot index={1} />
+      <InputOTPSlot index={2} />
+    </InputOTPGroup>
+    <InputOTPSeparator />
+    <InputOTPGroup>
+      <InputOTPSlot index={3} />
+      <InputOTPSlot index={4} />
+      <InputOTPSlot index={5} />
+    </InputOTPGroup>
+  </InputOTP>
+</Field>
+```
+
+## Composition
+
+```text
+InputOTP
+├── InputOTPGroup
+│   └── InputOTPSlot
+└── InputOTPSeparator
+```
+
+## Examples
+
+### Pattern
+
+Codes are digits by default. `onValueInvalid` runs when a character is refused, so you can say why.
+
+<ComponentPreview name="input-otp-pattern" />
+
+### Separator
+
+<ComponentPreview name="input-otp-separator" />
+
+### Disabled
+
+<ComponentPreview name="input-otp-disabled" />
+
+### Controlled
+
+<ComponentPreview name="input-otp-controlled" />
+
+### Invalid
+
+<ComponentPreview name="input-otp-invalid" />
+
+### Four digits
+
+`mask` hides each character as it's typed, like a password.
+
+<ComponentPreview name="input-otp-four-digits" />
+
+### Alphanumeric
+
+`validationType="alphanumeric"` takes letters too, for invite and recovery codes.
+
+<ComponentPreview name="input-otp-alphanumeric" />
+
+### Form
+
+<ComponentPreview name="input-otp-form" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/input-otp.tsx"
+  name="InputOTPSlotOwnProps"
+  baseUi={{ part: "OTPField.Input", href: "https://base-ui.com/react/components/otp-field#input" }}
+/>
+
+`InputOTP` and `InputOTPSeparator` take every prop of Base UI's `OTPField.Root` and `OTPField.Separator`: `length`, `validationType`, `mask`, `autoSubmit` and more. `InputOTPGroup` is a `div`.
+
+## Accessibility
+
+- In a `Field`, the `FieldLabel` names the first slot, and each slot after it is announced as "Character 2 of 6" and so on.
+- The first slot has `autocomplete="one-time-code"`, so phones and password managers can fill the code from a text message.
+- Numeric codes bring up the number keyboard on phones.
+- Typing moves to the next slot, Backspace in an empty slot goes back, and pasting a full code fills every slot.
+- Slots grow to 44px on touch screens, with 16px text so iOS doesn't zoom.

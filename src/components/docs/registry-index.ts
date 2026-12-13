@@ -94,6 +94,15 @@ import InputGroupTextarea from "@/registry/perception/examples/input-group-texta
 import InputGroupTooltip from "@/registry/perception/examples/input-group-tooltip";
 import InputInline from "@/registry/perception/examples/input-inline";
 import InputInvalid from "@/registry/perception/examples/input-invalid";
+import InputOtpAlphanumeric from "@/registry/perception/examples/input-otp-alphanumeric";
+import InputOtpControlled from "@/registry/perception/examples/input-otp-controlled";
+import InputOtpDemo from "@/registry/perception/examples/input-otp-demo";
+import InputOtpDisabled from "@/registry/perception/examples/input-otp-disabled";
+import InputOtpForm from "@/registry/perception/examples/input-otp-form";
+import InputOtpFourDigits from "@/registry/perception/examples/input-otp-four-digits";
+import InputOtpInvalid from "@/registry/perception/examples/input-otp-invalid";
+import InputOtpPattern from "@/registry/perception/examples/input-otp-pattern";
+import InputOtpSeparator from "@/registry/perception/examples/input-otp-separator";
 import InputRequired from "@/registry/perception/examples/input-required";
 import KbdDemo from "@/registry/perception/examples/kbd-demo";
 import KbdGroup from "@/registry/perception/examples/kbd-group";
@@ -250,6 +259,15 @@ export const registryIndex: Record<string, ComponentType> = {
   "input-group-tooltip": InputGroupTooltip,
   "input-inline": InputInline,
   "input-invalid": InputInvalid,
+  "input-otp-alphanumeric": InputOtpAlphanumeric,
+  "input-otp-controlled": InputOtpControlled,
+  "input-otp-demo": InputOtpDemo,
+  "input-otp-disabled": InputOtpDisabled,
+  "input-otp-form": InputOtpForm,
+  "input-otp-four-digits": InputOtpFourDigits,
+  "input-otp-invalid": InputOtpInvalid,
+  "input-otp-pattern": InputOtpPattern,
+  "input-otp-separator": InputOtpSeparator,
   "input-required": InputRequired,
   "kbd-demo": KbdDemo,
   "kbd-group": KbdGroup,

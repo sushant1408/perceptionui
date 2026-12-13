@@ -3001,6 +3001,170 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "A one-time code, one character per slot.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-demo",
+      "type": "registry:example",
+      "title": "Input OTP demo",
+      "description": "A 6-digit code in two groups of three.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-pattern",
+      "type": "registry:example",
+      "title": "Input OTP pattern",
+      "description": "A digits-only PIN that says when a letter is refused.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-pattern.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-separator",
+      "type": "registry:example",
+      "title": "Input OTP separator",
+      "description": "A code in three groups of two.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-separator.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-disabled",
+      "type": "registry:example",
+      "title": "Input OTP disabled",
+      "description": "A filled, disabled code.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-controlled",
+      "type": "registry:example",
+      "title": "Input OTP controlled",
+      "description": "A controlled code that shows its value as it fills.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-invalid",
+      "type": "registry:example",
+      "title": "Input OTP invalid",
+      "description": "A code in its invalid state, with its error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-four-digits",
+      "type": "registry:example",
+      "title": "Input OTP four digits",
+      "description": "A 4-digit PIN, hidden as you type.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-four-digits.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-alphanumeric",
+      "type": "registry:example",
+      "title": "Input OTP alphanumeric",
+      "description": "An invite code of letters and digits.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-alphanumeric.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-form",
+      "type": "registry:example",
+      "title": "Input OTP form",
+      "description": "A verification form with a Verify button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-form.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }
