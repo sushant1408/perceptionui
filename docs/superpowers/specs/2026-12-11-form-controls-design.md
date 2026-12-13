@@ -135,3 +135,16 @@ The user asked for these after Batch 1 shipped. They extend the batches; nothing
 10. ToggleGroup's default `spacing` is 2 (separate items), matching shadcn's current default; `spacing={0}` joins them like a ButtonGroup.
 11. Switch gets shadcn's `size` prop: `sm` is a 28 x 16px track with a 12px thumb.
 12. Buttons adopt shadcn's `data-icon="inline-start" | "inline-end"` on icons, which trims the padding on that side.
+
+## Changes after approval, second round (from the user, 2026-12-12)
+
+13. **Invalid examples are invalid when they render**, with nothing to click first: the control is red and its `FieldError` shows. Errors that wait for submit belong in validation examples that use `Form` and `required`.
+14. **Number controls in Customize panels are sliders** showing their value (Toggle Group's spacing first); named options stay selects.
+15. **Tooltips have an arrow** pointing at the trigger, on whichever side they open.
+16. **Batch 3 lands on `feat/form-controls-2`**, the Batch 2 branch, as one pull request.
+
+### Calls I made (for the user to check)
+
+17. Shadcn has no Number Field or Autocomplete pages, so those two pages show Base UI's example cases (minus virtualized lists, grids and command palettes, which need components outside this family).
+18. Shadcn's Dropdown Menu "Avatar" example needs an Avatar component this family doesn't have, so it becomes an account menu with the person's name and email as its header (rule 9).
+19. Popover has no arrow: it holds forms and content, and the arrow is the tooltip's signal for "this explains that".
