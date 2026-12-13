@@ -81,6 +81,12 @@ import RadioGroupDescription from "@/registry/perception/examples/radio-group-de
 import RadioGroupDisabled from "@/registry/perception/examples/radio-group-disabled";
 import RadioGroupFieldset from "@/registry/perception/examples/radio-group-fieldset";
 import RadioGroupInvalid from "@/registry/perception/examples/radio-group-invalid";
+import SelectAlignItem from "@/registry/perception/examples/select-align-item";
+import SelectDemo from "@/registry/perception/examples/select-demo";
+import SelectDisabled from "@/registry/perception/examples/select-disabled";
+import SelectGroups from "@/registry/perception/examples/select-groups";
+import SelectInvalid from "@/registry/perception/examples/select-invalid";
+import SelectScrollable from "@/registry/perception/examples/select-scrollable";
 import SliderControlled from "@/registry/perception/examples/slider-controlled";
 import SliderDemo from "@/registry/perception/examples/slider-demo";
 import SliderDisabled from "@/registry/perception/examples/slider-disabled";
@@ -204,6 +210,12 @@ export const registryIndex: Record<string, ComponentType> = {
   "radio-group-disabled": RadioGroupDisabled,
   "radio-group-fieldset": RadioGroupFieldset,
   "radio-group-invalid": RadioGroupInvalid,
+  "select-align-item": SelectAlignItem,
+  "select-demo": SelectDemo,
+  "select-disabled": SelectDisabled,
+  "select-groups": SelectGroups,
+  "select-invalid": SelectInvalid,
+  "select-scrollable": SelectScrollable,
   "slider-controlled": SliderControlled,
   "slider-demo": SliderDemo,
   "slider-disabled": SliderDisabled,

@@ -2365,6 +2365,122 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A field that opens a list of choices to pick one from.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select-demo",
+      "type": "registry:example",
+      "title": "Select demo",
+      "description": "A fruit select with a label.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/select-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "select-align-item",
+      "type": "registry:example",
+      "title": "Select align item",
+      "description": "A switch that opens the list over the field or below it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/select-align-item.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "select-groups",
+      "type": "registry:example",
+      "title": "Select with groups",
+      "description": "Choices in labeled groups with a separator.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/select-groups.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "select-scrollable",
+      "type": "registry:example",
+      "title": "Select scrollable",
+      "description": "A long list of timezones that scrolls, with scroll arrows.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/select-scrollable.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "select-disabled",
+      "type": "registry:example",
+      "title": "Select disabled",
+      "description": "A disabled choice, and a disabled select.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/select-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "select-invalid",
+      "type": "registry:example",
+      "title": "Select invalid",
+      "description": "A select in its invalid state, with its error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/select-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

@@ -5,6 +5,7 @@ import { afterEach, expect, test } from "vitest";
 import CheckboxInvalid from "@/registry/perception/examples/checkbox-invalid";
 import InputInvalid from "@/registry/perception/examples/input-invalid";
 import RadioGroupInvalid from "@/registry/perception/examples/radio-group-invalid";
+import SelectInvalid from "@/registry/perception/examples/select-invalid";
 import SwitchInvalid from "@/registry/perception/examples/switch-invalid";
 import TextareaInvalid from "@/registry/perception/examples/textarea-invalid";
 
@@ -20,6 +21,7 @@ test.each([
   ["switch-invalid", SwitchInvalid, "Turn this on to continue."],
   ["radio-group-invalid", RadioGroupInvalid, "Pick a size to add it to your cart."],
   ["input-invalid", InputInvalid, "Add the domain, like sam@perception.com."],
+  ["select-invalid", SelectInvalid, "Choose a role for the new member."],
   ["textarea-invalid", TextareaInvalid, "Write at least a sentence, so reviewers know what changed."],
 ])("%s is invalid when it first renders", async (_name, Example, message) => {
   const host = document.body.appendChild(document.createElement("div"));
