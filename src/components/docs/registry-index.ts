@@ -1,4 +1,10 @@
 import type { ComponentType } from "react";
+import AutocompleteAsync from "@/registry/perception/examples/autocomplete-async";
+import AutocompleteAutoHighlight from "@/registry/perception/examples/autocomplete-auto-highlight";
+import AutocompleteDemo from "@/registry/perception/examples/autocomplete-demo";
+import AutocompleteGrouped from "@/registry/perception/examples/autocomplete-grouped";
+import AutocompleteInline from "@/registry/perception/examples/autocomplete-inline";
+import AutocompleteLimit from "@/registry/perception/examples/autocomplete-limit";
 import BadgeDemo from "@/registry/perception/examples/badge-demo";
 import BadgeVariants from "@/registry/perception/examples/badge-variants";
 import BadgeWithIcon from "@/registry/perception/examples/badge-with-icon";
@@ -149,6 +155,12 @@ import TooltipSide from "@/registry/perception/examples/tooltip-side";
 
 /** Every `registry:example` item, by name, so docs pages can render one by naming it. */
 export const registryIndex: Record<string, ComponentType> = {
+  "autocomplete-async": AutocompleteAsync,
+  "autocomplete-auto-highlight": AutocompleteAutoHighlight,
+  "autocomplete-demo": AutocompleteDemo,
+  "autocomplete-grouped": AutocompleteGrouped,
+  "autocomplete-inline": AutocompleteInline,
+  "autocomplete-limit": AutocompleteLimit,
   "badge-demo": BadgeDemo,
   "badge-variants": BadgeVariants,
   "badge-with-icon": BadgeWithIcon,

@@ -2882,6 +2882,125 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A text field that suggests values as you type, and keeps whatever you type.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-demo",
+      "type": "registry:example",
+      "title": "Autocomplete demo",
+      "description": "A tag field with suggestions that keeps free text.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/autocomplete.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/autocomplete-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-async",
+      "type": "registry:example",
+      "title": "Autocomplete async",
+      "description": "Suggestions that arrive from a search, with a spinner and a status line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/autocomplete.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/autocomplete-async.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "autocomplete-inline",
+      "type": "registry:example",
+      "title": "Autocomplete inline",
+      "description": "The arrow keys fill the input with the highlighted suggestion.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/autocomplete.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/autocomplete-inline.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-grouped",
+      "type": "registry:example",
+      "title": "Autocomplete grouped",
+      "description": "Suggestions in labeled groups.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/autocomplete.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/autocomplete-grouped.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-limit",
+      "type": "registry:example",
+      "title": "Autocomplete limit",
+      "description": "The first eight matches, and how many more there are.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/autocomplete.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/autocomplete-limit.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-auto-highlight",
+      "type": "registry:example",
+      "title": "Autocomplete auto highlight",
+      "description": "The first suggestion is highlighted as you type.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/autocomplete.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/autocomplete-auto-highlight.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

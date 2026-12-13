@@ -1,0 +1,25 @@
+import { readFileSync } from "node:fs";
+import { expect, test } from "vitest";
+import { popupItemClasses, popupSurfaceClasses } from "../../popup-look";
+
+const source = readFileSync("src/registry/perception/ui/autocomplete.tsx", "utf8");
+const combobox = readFileSync("src/registry/perception/ui/combobox.tsx", "utf8");
+const block = (text: string, start: string) => text.slice(text.indexOf(start), text.indexOf(");\n", text.indexOf(start)));
+
+test("the input looks like an Input: the same field classes as Combobox", () => {
+  expect(block(source, "const field = cn(")).toBe(block(combobox, "const field = cn("));
+  expect(source).toContain("h-8 pointer-coarse:h-11");
+});
+
+test("items have no selected mark: an autocomplete suggests, it doesn't select", () => {
+  expect(source).not.toMatch(/ItemIndicator|CheckIcon/);
+  for (const name of popupItemClasses) expect(source, name).toContain(name);
+});
+
+test("the popup has the shared surface, at least the field's width", () => {
+  for (const name of [...popupSurfaceClasses, "p-1", "min-w-(--anchor-width)"]) expect(source, name).toContain(name);
+});
+
+test("no site-only tokens", () => {
+  expect(source).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b/);
+});

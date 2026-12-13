@@ -1,0 +1,130 @@
+---
+title: Autocomplete
+description: A text field that suggests values as you type, and keeps whatever you type.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/autocomplete" />
+
+<ComponentPreview name="autocomplete-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/autocomplete.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="autocomplete" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from "@/components/ui/autocomplete";
+```
+
+```tsx
+const tags = ["bug", "feature", "docs", "design"];
+
+<Autocomplete items={tags}>
+  <AutocompleteInput placeholder="Search tags" />
+  <AutocompleteContent>
+    <AutocompleteEmpty>No tags match.</AutocompleteEmpty>
+    <AutocompleteList>
+      {(tag: string) => (
+        <AutocompleteItem key={tag} value={tag}>
+          {tag}
+        </AutocompleteItem>
+      )}
+    </AutocompleteList>
+  </AutocompleteContent>
+</Autocomplete>
+```
+
+The text is the value: a suggestion fills it in, and whatever is typed is kept. To limit the value to a list, use [Combobox](/docs/components/combobox).
+
+## Composition
+
+```text
+Autocomplete
+├── AutocompleteInput
+└── AutocompleteContent
+    ├── AutocompleteStatus
+    ├── AutocompleteEmpty
+    └── AutocompleteList
+        ├── AutocompleteItem
+        └── AutocompleteGroup
+            ├── AutocompleteLabel
+            ├── AutocompleteCollection
+            │   └── AutocompleteItem
+            └── AutocompleteSeparator
+```
+
+## Examples
+
+### Async
+
+Filter on the server: pass the results as `items`, set `filter={null}`, and say what's happening in `AutocompleteStatus`, which screen readers announce as it changes.
+
+<ComponentPreview name="autocomplete-async" />
+
+### Inline
+
+`mode="both"` fills the input with the highlighted suggestion as you move through the list.
+
+<ComponentPreview name="autocomplete-inline" />
+
+### Grouped
+
+<ComponentPreview name="autocomplete-grouped" />
+
+### Limit
+
+`limit` shows only the first matches. Say how many more there are, so nobody thinks the list is complete.
+
+<ComponentPreview name="autocomplete-limit" />
+
+### Auto highlight
+
+<ComponentPreview name="autocomplete-auto-highlight" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/autocomplete.tsx"
+  name="AutocompleteInputOwnProps"
+  baseUi={{ part: "Autocomplete.Input", href: "https://base-ui.com/react/components/autocomplete#input" }}
+/>
+
+<PropsTable
+  path="src/registry/perception/ui/autocomplete.tsx"
+  name="AutocompleteContentOwnProps"
+  baseUi={{ part: "Autocomplete.Popup", href: "https://base-ui.com/react/components/autocomplete#popup" }}
+/>
+
+`Autocomplete` is Base UI's `Autocomplete.Root`. The other parts take every prop of their Base UI `Autocomplete` part.
+
+## Accessibility
+
+- In a `Field`, the `FieldLabel` names the input, and the description and error are read with it.
+- Suggestions appear as you type; the arrows move through them, Enter takes one, and Escape closes the list and keeps the text.
+- `AutocompleteStatus` and `AutocompleteEmpty` are announced, so screen reader users hear when results load or none match.
+- Suggestions grow to 44px on touch screens, with 16px text.
