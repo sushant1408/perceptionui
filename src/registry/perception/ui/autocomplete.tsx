@@ -189,7 +189,7 @@ function AutocompleteEmpty({ className, ...props }: BaseAutocomplete.Empty.Props
   return (
     <BaseAutocomplete.Empty
       data-slot="autocomplete-empty"
-      className={merge("py-6 text-center text-sm text-muted-foreground empty:hidden", className)}
+      className={merge("py-6 text-center text-sm text-muted-foreground empty:p-0", className)}
       {...props}
     />
   );
@@ -200,7 +200,7 @@ function AutocompleteStatus({ className, ...props }: BaseAutocomplete.Status.Pro
   return (
     <BaseAutocomplete.Status
       data-slot="autocomplete-status"
-      className={merge("flex items-center gap-2 px-2 py-1.5 text-xs text-muted-foreground empty:hidden", className)}
+      className={merge("flex items-center gap-2 px-2 py-1.5 text-xs text-muted-foreground empty:p-0", className)}
       {...props}
     />
   );

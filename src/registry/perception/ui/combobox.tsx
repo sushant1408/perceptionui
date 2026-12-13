@@ -220,7 +220,7 @@ function ComboboxEmpty({ className, ...props }: BaseCombobox.Empty.Props) {
   return (
     <BaseCombobox.Empty
       data-slot="combobox-empty"
-      className={merge("py-6 text-center text-sm text-muted-foreground empty:hidden", className)}
+      className={merge("py-6 text-center text-sm text-muted-foreground empty:p-0", className)}
       {...props}
     />
   );

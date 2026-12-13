@@ -40,3 +40,8 @@ test("the popup and items use the shared popup look, at least the field's width"
 test("no site-only tokens", () => {
   expect(source).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b/);
 });
+
+test("the empty text stays in the accessibility tree when it has nothing to say, so it's announced when it appears", () => {
+  expect(source).not.toMatch(/(?<!data-)empty:hidden/);
+  expect(source).toMatch(/(?<!data-)empty:p-0/);
+});

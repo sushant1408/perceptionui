@@ -26,3 +26,8 @@ test("the popup has the shared surface, at least the field's width", () => {
 test("no site-only tokens", () => {
   expect(source).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b/);
 });
+
+test("the empty and status text stay in the accessibility tree, so they're announced when they appear", () => {
+  expect(source).not.toMatch(/(?<!data-)empty:hidden/);
+  expect(source.match(/(?<!data-)empty:p-0/g)?.length).toBe(2);
+});
