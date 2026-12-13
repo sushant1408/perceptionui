@@ -166,3 +166,14 @@ test("example forms handle their own submit, so they never reload the page they'
   });
   expect(reloads).toEqual([]);
 });
+
+test("examples that pass a function to a component are client components, since a server file can't pass one", () => {
+  const dir = "src/registry/perception/examples";
+  // A render function as children (`{(item) => ...}`) or as a prop (`prop={(x) => ...}`).
+  const passesFunction = /\{\([^\n]{0,80}?\)\s*=>/;
+  const offenders = readdirSync(dir).filter((file) => {
+    const source = readFileSync(`${dir}/${file}`, "utf8");
+    return passesFunction.test(source) && !source.startsWith('"use client";');
+  });
+  expect(offenders).toEqual([]);
+});

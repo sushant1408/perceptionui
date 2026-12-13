@@ -3,6 +3,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
 import CheckboxInvalid from "@/registry/perception/examples/checkbox-invalid";
+import ComboboxInvalid from "@/registry/perception/examples/combobox-invalid";
 import InputInvalid from "@/registry/perception/examples/input-invalid";
 import RadioGroupInvalid from "@/registry/perception/examples/radio-group-invalid";
 import SelectInvalid from "@/registry/perception/examples/select-invalid";
@@ -20,6 +21,7 @@ test.each([
   ["checkbox-invalid", CheckboxInvalid, "Accept the terms to create your account."],
   ["switch-invalid", SwitchInvalid, "Turn this on to continue."],
   ["radio-group-invalid", RadioGroupInvalid, "Pick a size to add it to your cart."],
+  ["combobox-invalid", ComboboxInvalid, "Pick the framework this project deploys with."],
   ["input-invalid", InputInvalid, "Add the domain, like sam@perception.com."],
   ["select-invalid", SelectInvalid, "Choose a role for the new member."],
   ["textarea-invalid", TextareaInvalid, "Write at least a sentence, so reviewers know what changed."],

@@ -1,0 +1,164 @@
+---
+title: Combobox
+description: A text field that filters a list as you type and picks from it.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/combobox" />
+
+<ComponentPreview name="combobox-demo" controls="combobox" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/combobox.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="combobox" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox";
+```
+
+```tsx
+const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];
+
+<Combobox items={frameworks}>
+  <ComboboxInput placeholder="Select a framework" />
+  <ComboboxContent>
+    <ComboboxEmpty>No frameworks found.</ComboboxEmpty>
+    <ComboboxList>
+      {(item: string) => (
+        <ComboboxItem key={item} value={item}>
+          {item}
+        </ComboboxItem>
+      )}
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
+```
+
+A combobox only accepts values from its list. For free text with suggestions, like a search field or tags, use [Autocomplete](/docs/components/autocomplete).
+
+## Composition
+
+```text
+Combobox
+├── ComboboxInput
+│   (or ComboboxChips
+│    ├── ComboboxValue
+│    │   └── ComboboxChip
+│    └── ComboboxChipsInput)
+└── ComboboxContent
+    ├── ComboboxEmpty
+    └── ComboboxList
+        ├── ComboboxItem
+        └── ComboboxGroup
+            ├── ComboboxLabel
+            ├── ComboboxCollection
+            │   └── ComboboxItem
+            └── ComboboxSeparator
+```
+
+## Examples
+
+### Multiple
+
+Pass `multiple` and render the chosen values as chips. Backspace in the empty input removes the last one.
+
+<ComponentPreview name="combobox-multiple" />
+
+### Clear button
+
+`showClear` adds a button that empties the choice. It appears once there is one.
+
+<ComponentPreview name="combobox-clear" />
+
+### Groups
+
+Pass groups as `items`, each with its own `items`, and render them with `ComboboxGroup` and `ComboboxCollection`.
+
+<ComponentPreview name="combobox-groups" />
+
+### Custom items
+
+Items can hold anything. Pass objects as `items`, and `itemToStringLabel` to say what the input shows once one is chosen.
+
+<ComponentPreview name="combobox-custom-items" />
+
+### Invalid
+
+<ComponentPreview name="combobox-invalid" />
+
+### Disabled
+
+<ComponentPreview name="combobox-disabled" />
+
+### Auto highlight
+
+`autoHighlight` highlights the first match as you type, so Enter picks it.
+
+<ComponentPreview name="combobox-auto-highlight" />
+
+### Popup
+
+A button opens the list, with the search input inside the popup. Give the popup an `aria-label`, since it has no field label.
+
+<ComponentPreview name="combobox-popup" />
+
+### Input group
+
+Children of `ComboboxInput` sit before the text, like a search icon.
+
+<ComponentPreview name="combobox-input-group" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/combobox.tsx"
+  name="ComboboxInputOwnProps"
+  baseUi={{ part: "Combobox.Input", href: "https://base-ui.com/react/components/combobox#input" }}
+/>
+
+<PropsTable
+  path="src/registry/perception/ui/combobox.tsx"
+  name="ComboboxContentOwnProps"
+  baseUi={{ part: "Combobox.Popup", href: "https://base-ui.com/react/components/combobox#popup" }}
+/>
+
+<PropsTable
+  path="src/registry/perception/ui/combobox.tsx"
+  name="ComboboxChipOwnProps"
+  baseUi={{ part: "Combobox.Chip", href: "https://base-ui.com/react/components/combobox#chip" }}
+/>
+
+The other parts take every prop of their Base UI `Combobox` part.
+
+## Accessibility
+
+- In a `Field`, the `FieldLabel` names the input, and the description and error are read with it.
+- Typing filters the list; the arrows move through the matches and Enter picks one. Escape closes the list.
+- When nothing matches, `ComboboxEmpty` is announced, so screen reader users hear why the list is empty.
+- The open and clear buttons have labels, and are 44px tall to a finger.
+- Chips can be reached with the Left arrow from the start of the input, and Backspace or Delete removes one.

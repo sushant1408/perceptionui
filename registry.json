@@ -2694,6 +2694,194 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A text field that filters a list as you type and picks from it.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox-demo",
+      "type": "registry:example",
+      "title": "Combobox demo",
+      "description": "A framework combobox with a label.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-multiple",
+      "type": "registry:example",
+      "title": "Combobox multiple",
+      "description": "Several choices shown as chips.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-clear",
+      "type": "registry:example",
+      "title": "Combobox clear",
+      "description": "A clear button that empties the choice.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-clear.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-groups",
+      "type": "registry:example",
+      "title": "Combobox groups",
+      "description": "Choices in labeled groups.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-groups.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-custom-items",
+      "type": "registry:example",
+      "title": "Combobox custom items",
+      "description": "Items with an icon and a second line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-custom-items.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "combobox-invalid",
+      "type": "registry:example",
+      "title": "Combobox invalid",
+      "description": "A combobox in its invalid state, with its error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-disabled",
+      "type": "registry:example",
+      "title": "Combobox disabled",
+      "description": "A disabled combobox.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-auto-highlight",
+      "type": "registry:example",
+      "title": "Combobox auto highlight",
+      "description": "The first match is highlighted as you type.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-auto-highlight.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-popup",
+      "type": "registry:example",
+      "title": "Combobox popup",
+      "description": "A button that opens a list with its search input inside.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-popup.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "combobox-input-group",
+      "type": "registry:example",
+      "title": "Combobox input group",
+      "description": "A search icon before the input.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-input-group.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }

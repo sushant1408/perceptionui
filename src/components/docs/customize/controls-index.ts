@@ -1,5 +1,6 @@
 import { buttonControls } from "./button.controls";
 import { checkboxControls } from "./checkbox.controls";
+import { comboboxControls } from "./combobox.controls";
 import { dialogControls } from "./dialog.controls";
 import { fieldControls } from "./field.controls";
 import { inputControls } from "./input.controls";
@@ -16,6 +17,7 @@ import type { ControlsDef } from "./types";
 export const controlsIndex: Record<string, ControlsDef> = {
   button: buttonControls,
   checkbox: checkboxControls,
+  combobox: comboboxControls,
   dialog: dialogControls,
   field: fieldControls,
   input: inputControls,

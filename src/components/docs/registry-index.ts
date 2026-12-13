@@ -27,6 +27,16 @@ import CheckboxDisabled from "@/registry/perception/examples/checkbox-disabled";
 import CheckboxGroupList from "@/registry/perception/examples/checkbox-group-list";
 import CheckboxInvalid from "@/registry/perception/examples/checkbox-invalid";
 import CheckboxSelectAll from "@/registry/perception/examples/checkbox-select-all";
+import ComboboxAutoHighlight from "@/registry/perception/examples/combobox-auto-highlight";
+import ComboboxClear from "@/registry/perception/examples/combobox-clear";
+import ComboboxCustomItems from "@/registry/perception/examples/combobox-custom-items";
+import ComboboxDemo from "@/registry/perception/examples/combobox-demo";
+import ComboboxDisabled from "@/registry/perception/examples/combobox-disabled";
+import ComboboxGroups from "@/registry/perception/examples/combobox-groups";
+import ComboboxInputGroup from "@/registry/perception/examples/combobox-input-group";
+import ComboboxInvalid from "@/registry/perception/examples/combobox-invalid";
+import ComboboxMultiple from "@/registry/perception/examples/combobox-multiple";
+import ComboboxPopup from "@/registry/perception/examples/combobox-popup";
 import DialogControlled from "@/registry/perception/examples/dialog-controlled";
 import DialogDemo from "@/registry/perception/examples/dialog-demo";
 import DialogDestructive from "@/registry/perception/examples/dialog-destructive";
@@ -167,6 +177,16 @@ export const registryIndex: Record<string, ComponentType> = {
   "checkbox-group-list": CheckboxGroupList,
   "checkbox-invalid": CheckboxInvalid,
   "checkbox-select-all": CheckboxSelectAll,
+  "combobox-auto-highlight": ComboboxAutoHighlight,
+  "combobox-clear": ComboboxClear,
+  "combobox-custom-items": ComboboxCustomItems,
+  "combobox-demo": ComboboxDemo,
+  "combobox-disabled": ComboboxDisabled,
+  "combobox-groups": ComboboxGroups,
+  "combobox-input-group": ComboboxInputGroup,
+  "combobox-invalid": ComboboxInvalid,
+  "combobox-multiple": ComboboxMultiple,
+  "combobox-popup": ComboboxPopup,
   "dialog-controlled": DialogControlled,
   "dialog-demo": DialogDemo,
   "dialog-destructive": DialogDestructive,

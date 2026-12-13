@@ -1,0 +1,42 @@
+import { readFileSync } from "node:fs";
+import { expect, test } from "vitest";
+import { popupItemClasses, popupSurfaceClasses } from "../../popup-look";
+
+const source = readFileSync("src/registry/perception/ui/combobox.tsx", "utf8");
+
+test("the input looks like an Input and grows to 16px text on touch", () => {
+  for (const name of [
+    "h-8",
+    "rounded-lg",
+    "border-input",
+    "bg-transparent",
+    "pointer-coarse:h-11",
+    "text-[length:var(--field-text,1rem)]",
+    "pointer-fine:[--field-text:0.875rem]",
+    "hover:border-foreground/25",
+    "outline-ring",
+    "border-destructive",
+  ]) {
+    expect(source, name).toContain(name);
+  }
+});
+
+test("chips are 24px with a remove button", () => {
+  expect(source).toMatch(/data-slot="combobox-chip"[\s\S]*h-6 [^"]*rounded-md bg-secondary/);
+  expect(source).toMatch(/<BaseCombobox\.ChipRemove/);
+});
+
+test("the trigger and clear buttons are labeled for screen readers", () => {
+  expect(source).toMatch(/aria-label="Open list"/);
+  expect(source).toMatch(/aria-label="Clear"/);
+});
+
+test("the popup and items use the shared popup look, at least the field's width", () => {
+  for (const name of [...popupSurfaceClasses, ...popupItemClasses, "p-1", "min-w-(--anchor-width)"]) {
+    expect(source, name).toContain(name);
+  }
+});
+
+test("no site-only tokens", () => {
+  expect(source).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b/);
+});
