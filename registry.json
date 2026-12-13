@@ -2481,6 +2481,219 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A menu of actions and settings that opens from a button.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-demo",
+      "type": "registry:example",
+      "title": "Dropdown menu demo",
+      "description": "An account menu with a labeled group and a separator.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-submenu",
+      "type": "registry:example",
+      "title": "Dropdown menu submenu",
+      "description": "A menu item that opens a submenu.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-submenu.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-shortcuts",
+      "type": "registry:example",
+      "title": "Dropdown menu shortcuts",
+      "description": "Menu items with their keyboard shortcuts.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-shortcuts.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-icons",
+      "type": "registry:example",
+      "title": "Dropdown menu icons",
+      "description": "Menu items with icons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-icons.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "dropdown-menu-checkboxes",
+      "type": "registry:example",
+      "title": "Dropdown menu checkboxes",
+      "description": "Settings that turn on and off, with the menu staying open.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-checkboxes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-checkboxes-icons",
+      "type": "registry:example",
+      "title": "Dropdown menu checkboxes with icons",
+      "description": "Checkbox items with icons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-checkboxes-icons.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "dropdown-menu-radio-group",
+      "type": "registry:example",
+      "title": "Dropdown menu radio group",
+      "description": "Choices where one is on at a time.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-radio-group.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-radio-icons",
+      "type": "registry:example",
+      "title": "Dropdown menu radio icons",
+      "description": "Radio items with icons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-radio-icons.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "dropdown-menu-destructive",
+      "type": "registry:example",
+      "title": "Dropdown menu destructive",
+      "description": "A red item for an action that can't be undone.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-destructive.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "dropdown-menu-account",
+      "type": "registry:example",
+      "title": "Dropdown menu account",
+      "description": "An account switcher with the person's name and email as the header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-account.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "dropdown-menu-complex",
+      "type": "registry:example",
+      "title": "Dropdown menu complex",
+      "description": "Groups, a submenu, a checkbox item and shortcuts together.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-complex.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }

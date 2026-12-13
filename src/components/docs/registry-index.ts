@@ -32,6 +32,17 @@ import DialogDemo from "@/registry/perception/examples/dialog-demo";
 import DialogDestructive from "@/registry/perception/examples/dialog-destructive";
 import DialogNested from "@/registry/perception/examples/dialog-nested";
 import DialogScroll from "@/registry/perception/examples/dialog-scroll";
+import DropdownMenuAccount from "@/registry/perception/examples/dropdown-menu-account";
+import DropdownMenuCheckboxes from "@/registry/perception/examples/dropdown-menu-checkboxes";
+import DropdownMenuCheckboxesIcons from "@/registry/perception/examples/dropdown-menu-checkboxes-icons";
+import DropdownMenuComplex from "@/registry/perception/examples/dropdown-menu-complex";
+import DropdownMenuDemo from "@/registry/perception/examples/dropdown-menu-demo";
+import DropdownMenuDestructive from "@/registry/perception/examples/dropdown-menu-destructive";
+import DropdownMenuIcons from "@/registry/perception/examples/dropdown-menu-icons";
+import DropdownMenuRadioGroup from "@/registry/perception/examples/dropdown-menu-radio-group";
+import DropdownMenuRadioIcons from "@/registry/perception/examples/dropdown-menu-radio-icons";
+import DropdownMenuShortcuts from "@/registry/perception/examples/dropdown-menu-shortcuts";
+import DropdownMenuSubmenu from "@/registry/perception/examples/dropdown-menu-submenu";
 import FieldCheckbox from "@/registry/perception/examples/field-checkbox";
 import FieldChoiceCard from "@/registry/perception/examples/field-choice-card";
 import FieldDemo from "@/registry/perception/examples/field-demo";
@@ -161,6 +172,17 @@ export const registryIndex: Record<string, ComponentType> = {
   "dialog-destructive": DialogDestructive,
   "dialog-nested": DialogNested,
   "dialog-scroll": DialogScroll,
+  "dropdown-menu-account": DropdownMenuAccount,
+  "dropdown-menu-checkboxes": DropdownMenuCheckboxes,
+  "dropdown-menu-checkboxes-icons": DropdownMenuCheckboxesIcons,
+  "dropdown-menu-complex": DropdownMenuComplex,
+  "dropdown-menu-demo": DropdownMenuDemo,
+  "dropdown-menu-destructive": DropdownMenuDestructive,
+  "dropdown-menu-icons": DropdownMenuIcons,
+  "dropdown-menu-radio-group": DropdownMenuRadioGroup,
+  "dropdown-menu-radio-icons": DropdownMenuRadioIcons,
+  "dropdown-menu-shortcuts": DropdownMenuShortcuts,
+  "dropdown-menu-submenu": DropdownMenuSubmenu,
   "field-checkbox": FieldCheckbox,
   "field-choice-card": FieldChoiceCard,
   "field-demo": FieldDemo,
