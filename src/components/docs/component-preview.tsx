@@ -2,7 +2,7 @@ import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import { CodeBlock } from "./code-block";
 import { CustomizableStage } from "./customize/customize-panel";
 import { PreviewStage } from "./preview-stage";
-import { registryIndex } from "./registry-index";
+import { RegistryExample } from "./registry-index";
 import { getItemSource } from "./registry-source";
 
 /** A registry example: live on the Preview tab, its exact source on the Code tab. */
@@ -17,8 +17,6 @@ export async function ComponentPreview({
   /** Name of a Customize panel; the Preview tab then renders its playground beside the controls. */
   controls?: string;
 }) {
-  const Example = registryIndex[name];
-  if (!Example) throw new Error(`No example named "${name}" in the registry index.`);
   const [file] = await getItemSource(name);
 
   return (
@@ -28,7 +26,7 @@ export async function ComponentPreview({
           <CustomizableStage controls={controls} replay={replay} />
         ) : (
           <PreviewStage replay={replay}>
-            <Example />
+            <RegistryExample name={name} />
           </PreviewStage>
         )}
       </Tab>

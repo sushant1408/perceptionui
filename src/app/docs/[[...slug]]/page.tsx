@@ -3,27 +3,20 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { toCopyMarkdown } from "@/components/docs/copy-markdown";
 import { CopyPageButton } from "@/components/docs/copy-page";
 import { getMDXComponents } from "@/components/mdx";
 import { source } from "@/lib/source";
 
-type Params = PageProps<"/docs/[[...slug]]">["params"];
-
 /**
- * The sidebar and nav (the layout) form the shared instant shell; only this page's
- * content depends on the URL, so it reads `params` inside its own Suspense boundary.
+ * Every docs page is built ahead of time, so its content goes straight into the HTML: a loading
+ * boundary here would only hold back content the page already has. The cost is per-link
+ * prefetches (each page is a few KB) instead of one shared shell, so navigations wait for the
+ * page's own prefetch rather than showing a skeleton.
  */
-export default function Page({ params }: PageProps<"/docs/[[...slug]]">) {
-  return (
-    <Suspense fallback={<DocsPageSkeleton />}>
-      <DocsContent params={params} />
-    </Suspense>
-  );
-}
+export const instant = false;
 
-async function DocsContent({ params }: { params: Params }) {
+export default async function Page({ params }: PageProps<"/docs/[[...slug]]">) {
   const { slug } = await params;
   const page = source.getPage(slug);
   if (!page) notFound();
@@ -51,19 +44,6 @@ async function copyMarkdown(slug: string[] | undefined) {
   const page = source.getPage(slug);
   if (!page) return "";
   return toCopyMarkdown(await page.data.getText("processed"), page.data);
-}
-
-/** Holds the page's shape while content streams in, so nothing shifts when it arrives. */
-function DocsPageSkeleton() {
-  return (
-    <DocsPage>
-      <div aria-hidden="true" className="flex flex-col gap-4">
-        <div className="h-9 w-56 rounded-md bg-muted" />
-        <div className="h-6 w-full max-w-xl rounded-md bg-muted" />
-        <div className="mt-6 h-40 w-full rounded-md bg-muted" />
-      </div>
-    </DocsPage>
-  );
 }
 
 export function generateStaticParams() {

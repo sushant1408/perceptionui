@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { toCopyMarkdown } from "./copy-markdown";
-import { registryIndex } from "./registry-index";
+import { exampleLoaders } from "./registry-index";
 import { readItemSource } from "./registry-source";
 
 const registry = JSON.parse(readFileSync("registry.json", "utf8")) as {
@@ -10,7 +10,7 @@ const registry = JSON.parse(readFileSync("registry.json", "utf8")) as {
 
 test("every example in the registry has a preview, and nothing else does", () => {
   const examples = registry.items.filter((item) => item.type === "registry:example").map((item) => item.name);
-  expect(Object.keys(registryIndex).sort()).toEqual(examples.sort());
+  expect(Object.keys(exampleLoaders).sort()).toEqual(examples.sort());
 });
 
 test("an item's source is its files' exact text", async () => {
@@ -83,4 +83,18 @@ describe("Copy page Markdown", () => {
     expect(md).toContain("```bash\nnpm install perceptionui\n```");
     expect(md).not.toContain("<InstallCommand");
   });
+});
+
+test("each example loads on its own, so a page downloads only the examples it shows", () => {
+  const index = readFileSync("src/components/docs/registry-index.tsx", "utf8");
+  expect(index).not.toMatch(/^import [^;]*from "@\/registry\/perception\/examples\//m);
+  const examples = registry.items.filter((item) => item.type === "registry:example").map((item) => item.name);
+  const lazy = examples.filter((name) => !index.includes(`"${name}": () => import("@/registry/perception/examples/${name}")`));
+  expect(lazy).toEqual([]);
+});
+
+test("each Customize panel loads on its own", () => {
+  const index = readFileSync("src/components/docs/customize/controls-index.ts", "utf8");
+  expect(index).not.toMatch(/^import [^;]*from "\.\/[a-z-]+\.controls"/m);
+  expect(index).toMatch(/\(\) => import\("\.\/button\.controls"\)/);
 });
