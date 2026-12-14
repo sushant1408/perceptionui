@@ -6,7 +6,7 @@ import { cn } from "@/registry/perception/lib/utils";
 
 // No press scale: toggles sit in toolbars and get clicked again and again.
 const base =
-  "relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg text-sm font-medium whitespace-nowrap text-muted-foreground select-none touch-manipulation transition-[background-color,border-color,color] duration-150 ease-out not-data-pressed:hover:bg-accent/60 hover:text-foreground data-pressed:bg-accent data-pressed:text-accent-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+  "relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg text-sm font-medium whitespace-nowrap text-muted-foreground select-none touch-manipulation transition-[background-color,border-color,color,outline-color,box-shadow] duration-150 ease-out not-data-pressed:hover:bg-accent/60 hover:text-foreground data-pressed:bg-accent data-pressed:text-accent-foreground outline-1 -outline-offset-1 outline-transparent focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 
 const variants = {
   default: "bg-transparent",

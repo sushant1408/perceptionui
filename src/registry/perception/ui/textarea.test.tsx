@@ -13,8 +13,8 @@ test("Textarea carries the field look and grows with its content", () => {
   const got = classes(html);
   for (const name of [
     ...FIELD_LOOK,
-    "focus-visible:outline-1",
-    "focus-visible:-outline-offset-1",
+    "outline-1",
+    "-outline-offset-1",
     "focus-visible:outline-ring",
     "field-sizing-content",
     "min-h-16",

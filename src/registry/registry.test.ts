@@ -221,7 +221,7 @@ test("a focus ring lights the control's own edge with a faint glow, never a ring
   const offenders = ringed.flatMap(({ file, source }) => {
     const problems = [];
     if (/(?<![\w-])outline-(2|offset-1|offset-2)\b/.test(source)) problems.push("thick or offset outline");
-    for (const part of ["outline-1", "-outline-offset-1", "ring-2", "ring-ring/20"]) {
+    for (const part of ["ring-2", "ring-ring/20"]) {
       if (!new RegExp(`focus-visible\\]?:${part.replace(/[/-]/g, "\\$&")}(?![\\w/-])`).test(source)) problems.push(`missing ${part}`);
     }
     return problems.map((problem) => `${file}: ${problem}`);
@@ -242,5 +242,34 @@ test("the focus glow is 2px: no component draws a 3px one", () => {
   const offenders = uiSources()
     .filter(({ source }) => /focus-visible\]?:ring-3(?![\w-])/.test(source))
     .map(({ file }) => file);
+  expect(offenders).toEqual([]);
+});
+
+// The class group (one cn(), className or const) that holds a control's focus ring.
+function focusGroups(source: string) {
+  const groups: string[] = [];
+  for (let at = source.indexOf("outline-ring"); at !== -1; at = source.indexOf("outline-ring", at + 1)) {
+    const start = Math.max(...["cn(", "merge(", "className=", "const "].map((marker) => source.lastIndexOf(marker, at)));
+    const end = source.indexOf("\n", at);
+    groups.push(source.slice(start, end === -1 ? undefined : end));
+  }
+  return groups;
+}
+
+test("focus blooms: the edge rests invisible, then the edge and glow fade and grow in", () => {
+  const offenders = uiSources().flatMap(({ file, source }) =>
+    focusGroups(source).flatMap((group) => {
+      const problems = [];
+      for (const part of ["outline-1", "-outline-offset-1", "outline-transparent"]) {
+        if (!new RegExp(`(?<![\\w:-])${part}(?![\\w/-])`).test(group)) problems.push(`no resting ${part}`);
+      }
+      const transition = group.match(/transition-\[([^\]]*)\]/)?.[1].split(",") ?? [];
+      for (const property of ["outline-color", "box-shadow"]) {
+        if (!transition.includes(property)) problems.push(`does not transition ${property}`);
+      }
+      if (/(?<![\w:-])outline-none(?![\w-])/.test(group)) problems.push("outline-none at rest");
+      return problems.map((problem) => `${file}: ${problem} in ${group.slice(0, 60)}`);
+    }),
+  );
   expect(offenders).toEqual([]);
 });

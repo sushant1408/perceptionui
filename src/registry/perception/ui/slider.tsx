@@ -66,8 +66,8 @@ function Slider({
               index={Array.isArray(current) ? index : undefined}
               aria-label={thumbLabels?.[index]}
               className={cn(
-                "block size-4 rounded-full border border-primary bg-background shadow-sm transition-[scale,box-shadow] duration-150 ease-out",
-                "has-[:focus-visible]:outline-1 has-[:focus-visible]:-outline-offset-1 has-[:focus-visible]:outline-ring has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/20",
+                "block size-4 rounded-full border border-primary bg-background shadow-sm transition-[scale,box-shadow,outline-color] duration-150 ease-out",
+                "outline-1 -outline-offset-1 outline-transparent has-[:focus-visible]:outline-ring has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/20",
                 "data-dragging:scale-110 motion-reduce:transition-none motion-reduce:data-dragging:scale-100",
                 // On touch an invisible 44px circle takes the drag; the thumb itself stays small.
                 "pointer-coarse:before:absolute pointer-coarse:before:top-1/2 pointer-coarse:before:left-1/2 pointer-coarse:before:size-11 pointer-coarse:before:-translate-1/2 pointer-coarse:before:rounded-full",

@@ -30,7 +30,7 @@ test("invalid border, focus ring, disabled dim", () => {
     expect.arrayContaining([
       "data-invalid:border-destructive",
       "aria-invalid:border-destructive",
-      "focus-visible:outline-1",
+      "outline-1",
       "focus-visible:outline-ring",
       "data-disabled:opacity-50",
     ]),

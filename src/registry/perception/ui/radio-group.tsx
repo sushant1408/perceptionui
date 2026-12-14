@@ -42,9 +42,9 @@ function RadioGroupItem({ className, ...props }: Radio.Root.Props) {
       data-slot="radio-group-item"
       className={(state) =>
         cn(
-          "peer relative inline-flex size-[18px] shrink-0 touch-manipulation items-center justify-center rounded-full border border-input bg-transparent transition-[background-color,border-color] duration-150 ease-out",
+          "peer relative inline-flex size-[18px] shrink-0 touch-manipulation items-center justify-center rounded-full border border-input bg-transparent transition-[background-color,border-color,outline-color,box-shadow] duration-150 ease-out",
           "not-data-disabled:not-data-checked:hover:border-foreground/25",
-          "focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
+          "outline-1 -outline-offset-1 outline-transparent focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
           "data-checked:border-primary data-checked:bg-primary",
           "data-invalid:border-destructive aria-invalid:border-destructive data-invalid:focus-visible:outline-destructive data-invalid:focus-visible:ring-destructive/20 aria-invalid:focus-visible:outline-destructive aria-invalid:focus-visible:ring-destructive/20",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",

@@ -89,7 +89,7 @@ test("the close button fades with the content but keeps its own hover transition
   const close = source.match(/data-slot="dialog-close-button"[\s\S]*?className="([^"]+)"/)?.[1] ?? "";
   // The fade lives on a wrapper; a fade rule on the button itself would replace its hover transition.
   expect(close).not.toContain("morph-content");
-  expect(close).toContain("transition-[background-color,color]");
+  expect(close).toContain("transition-[background-color,color,outline-color,box-shadow]");
 });
 
 test("the clip, the surface and its shadow share one corner radius", () => {

@@ -148,3 +148,16 @@ The user asked for these after Batch 1 shipped. They extend the batches; nothing
 17. Shadcn has no Number Field or Autocomplete pages, so those two pages show Base UI's example cases (minus virtualized lists, grids and command palettes, which need components outside this family).
 18. Shadcn's Dropdown Menu "Avatar" example needs an Avatar component this family doesn't have, so it becomes an account menu with the person's name and email as its header (rule 9).
 19. Popover has no arrow: it holds forms and content, and the arrow is the tooltip's signal for "this explains that".
+
+## Focus motion (decided 2026-12-14, from the /proto/focus prototype)
+
+- **Direction: Bloom.** On keyboard focus the 1px edge fades in and the 2px glow grows out of it, instead of both appearing at once. On blur it reverses.
+- **At rest** every focusable control carries an invisible edge (`outline-1 -outline-offset-1 outline-transparent`), so the edge fades rather than popping and its width and offset never animate.
+- **Timing:** `outline-color` and `box-shadow` join the control's existing transition list, so they run at its 150ms ease-out in both directions. The prototype ran 140ms in and 90ms out on `cubic-bezier(0.32, 0.72, 0, 1)`. Folding it into the control's own timing keeps one duration and one easing per component, and the difference is not visible at full speed.
+- **Reduced motion:** no override. Only the edge's color and the glow's shadow change; the control itself never moves or scales, and a 150ms shadow and color change is within what reduced motion allows.
+- **Cost:** in Windows forced-colors mode the transparent resting edge is drawn as a 1px line on the control's own edge, where a bordered control already has its border.
+- **Not picked:**
+  - Instant (the behavior before this): no moment of arrival at all.
+  - Fade: the glow fades in at full width. At full speed it looks the same as Bloom.
+  - Lock-on: the glow starts 8px out and tightens onto the edge. The loudest of the four; it pulses on every Tab press, which works against the subtle ring.
+- At full speed the four are hard to tell apart; Bloom's growth is visible at 0.25x.

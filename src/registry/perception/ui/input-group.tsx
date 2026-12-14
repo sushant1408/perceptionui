@@ -18,10 +18,10 @@ function InputGroup({ className, ...props }: ComponentProps<"div">) {
       data-slot="input-group"
       role="group"
       className={cn(
-        "relative flex h-8 w-full min-w-0 items-center rounded-lg border border-input bg-transparent transition-[border-color] duration-150 ease-out pointer-coarse:h-11",
+        "relative flex h-8 w-full min-w-0 items-center rounded-lg border border-input bg-transparent transition-[border-color,outline-color,box-shadow] duration-150 ease-out pointer-coarse:h-11",
         "not-has-[[data-slot=input-group-control]:disabled]:hover:border-foreground/25",
         // The ring sits on the group whenever the input inside it has keyboard focus.
-        "has-[[data-slot=input-group-control]:focus-visible]:outline-1 has-[[data-slot=input-group-control]:focus-visible]:-outline-offset-1 has-[[data-slot=input-group-control]:focus-visible]:outline-ring has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring/20",
+        "outline-1 -outline-offset-1 outline-transparent has-[[data-slot=input-group-control]:focus-visible]:outline-ring has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring/20",
         "has-[[data-slot=input-group-control][aria-invalid=true]]:border-destructive has-[[data-slot=input-group-control][data-invalid]]:border-destructive has-[[data-slot=input-group-control][aria-invalid=true]:focus-visible]:outline-destructive has-[[data-slot=input-group-control][aria-invalid=true]:focus-visible]:ring-destructive/20 has-[[data-slot=input-group-control][data-invalid]:focus-visible]:outline-destructive has-[[data-slot=input-group-control][data-invalid]:focus-visible]:ring-destructive/20",
         "has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:opacity-50",
         // Addons set the input's padding, wherever they sit in the markup: a text addon reads as part

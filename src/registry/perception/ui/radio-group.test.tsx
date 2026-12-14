@@ -27,7 +27,7 @@ test("checked fills with primary; invalid, focus and disabled match the checkbox
       "data-checked:bg-primary",
       "data-checked:border-primary",
       "data-invalid:border-destructive",
-      "focus-visible:outline-1",
+      "outline-1",
       "data-disabled:opacity-50",
     ]),
   );

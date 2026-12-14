@@ -16,8 +16,8 @@ test("the trigger looks like an Input", () => {
     "text-[length:var(--field-text,1rem)]",
     "pointer-fine:[--field-text:0.875rem]",
     "hover:border-foreground/25",
-    "focus-visible:outline-1",
-    "focus-visible:-outline-offset-1",
+    "outline-1",
+    "-outline-offset-1",
     "focus-visible:outline-ring",
   ]) {
     expect(trigger, name).toContain(name);
