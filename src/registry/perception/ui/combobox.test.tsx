@@ -52,3 +52,11 @@ test("on touch the chip remove button has a 44px tap area, and chips sit far eno
   // The area reaches 6px past a 32px chip on each side, so rows and neighbors need 12px between them.
   expect(source).toMatch(/data-slot="combobox-chips"[^>]*pointer-coarse:gap-3/);
 });
+
+test("the list reaches the popup's edges, so full-width separators don't make it scroll sideways", () => {
+  expect(source).toMatch(/data-slot="combobox-list"[\s\S]{0,400}?"-mx-1 [^"]*\spx-1[\s"]/);
+});
+
+test("the empty text wraps to the field's width instead of stretching the popup", () => {
+  expect(source).toMatch(/data-slot="combobox-empty"[\s\S]{0,300}?max-w-\[calc\(var\(--anchor-width\)-0\.5rem\)\][^"]*text-balance/);
+});

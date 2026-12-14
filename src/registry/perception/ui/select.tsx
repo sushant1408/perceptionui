@@ -129,7 +129,7 @@ function SelectContent({
           </BaseSelect.ScrollUpArrow>
           <BaseSelect.List
             data-slot="select-list"
-            className="max-h-[calc(var(--available-height)-0.5rem)] scroll-py-6 overflow-y-auto overscroll-contain"
+            className="-mx-1 max-h-[calc(var(--available-height)-0.5rem)] scroll-py-6 overflow-y-auto overscroll-contain px-1"
           >
             {children}
           </BaseSelect.List>
