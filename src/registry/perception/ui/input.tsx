@@ -13,8 +13,8 @@ function Input({ className, ...props }: BaseInput.Props) {
           // variable, so a className text size replaces it on every pointer.
           "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 text-[length:var(--field-text,1rem)] pointer-fine:[--field-text:0.875rem] transition-[border-color] duration-150 ease-out pointer-coarse:h-11",
           "placeholder:text-muted-foreground enabled:not-aria-invalid:not-data-invalid:hover:border-foreground/25",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-          "data-invalid:border-destructive aria-invalid:border-destructive",
+          "focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/20",
+          "data-invalid:border-destructive aria-invalid:border-destructive data-invalid:focus-visible:outline-destructive data-invalid:focus-visible:ring-destructive/20 aria-invalid:focus-visible:outline-destructive aria-invalid:focus-visible:ring-destructive/20",
           "disabled:cursor-not-allowed disabled:opacity-50",
           "file:mr-3 file:h-full file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground",
           typeof className === "function" ? className(state) : className,

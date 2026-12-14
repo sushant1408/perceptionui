@@ -61,8 +61,8 @@ function InputOTPSlot({ index, className, ...props }: InputOTPSlotOwnProps & OTP
         cn(
           "relative size-8 rounded-lg border border-input bg-transparent p-0 text-center text-[length:var(--field-text,1rem)] tabular-nums caret-foreground outline-none pointer-fine:[--field-text:0.875rem] pointer-coarse:size-11",
           "transition-[border-color] duration-150 ease-out not-data-disabled:not-data-invalid:hover:z-10 not-data-disabled:not-data-invalid:hover:border-foreground/25",
-          "focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-          "data-invalid:border-destructive disabled:cursor-not-allowed",
+          "focus-visible:z-10 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/20",
+          "data-invalid:border-destructive data-invalid:focus-visible:outline-destructive data-invalid:focus-visible:ring-destructive/20 disabled:cursor-not-allowed",
           typeof className === "function" ? className(state) : className,
         )
       }

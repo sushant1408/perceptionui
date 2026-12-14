@@ -29,7 +29,7 @@ test("44px hit area on touch", () => {
 
 test("invalid ring and focus outline", () => {
   expect(classOf(renderToStaticMarkup(<Switch />), "switch")).toEqual(
-    expect.arrayContaining(["data-invalid:ring-1", "data-invalid:ring-destructive", "focus-visible:outline-2", "focus-visible:outline-ring"]),
+    expect.arrayContaining(["data-invalid:ring-1", "data-invalid:ring-destructive", "focus-visible:outline-1", "focus-visible:outline-ring"]),
   );
 });
 

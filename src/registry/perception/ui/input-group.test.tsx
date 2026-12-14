@@ -29,7 +29,7 @@ test("the group carries the field look and the control carries none", () => {
   for (const name of FIELD_LOOK.filter((n) => !controlOnly.test(n))) expect(outer, name).toContain(name);
   expect(outer).not.toContain("enabled:hover:border-foreground/25");
   expect(outer).toEqual(expect.arrayContaining(["h-8", "pointer-coarse:h-11"]));
-  expect(outer.join(" ")).toContain("has-[[data-slot=input-group-control]:focus-visible]:outline-2");
+  expect(outer.join(" ")).toContain("has-[[data-slot=input-group-control]:focus-visible]:outline-1");
   expect(outer.join(" ")).toContain("border-destructive");
   expect(group).toContain('role="group"');
   const control = classOf(group, "input-group-control");
@@ -37,7 +37,7 @@ test("the group carries the field look and the control carries none", () => {
     expect.arrayContaining(["border-0", "bg-transparent", "outline-none", "text-[length:var(--field-text,1rem)]", "pointer-fine:[--field-text:0.875rem]"]),
   );
   expect(control).not.toContain("border-input");
-  expect(control.join(" ")).not.toContain("focus-visible:outline-2");
+  expect(control.join(" ")).not.toContain("focus-visible:outline-1");
 });
 
 test("a className height on the group replaces h-8", () => {
