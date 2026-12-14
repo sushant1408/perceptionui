@@ -203,10 +203,23 @@ function load(name: string): Promise<ExampleModule> {
   });
 }
 
-// The server builds every page, so it starts loading every example up front; by the time a page
-// renders its previews they're ready and go straight into the HTML. Browsers load only what a
-// page shows.
-if (typeof window === "undefined") for (const name of Object.keys(exampleLoaders)) void load(name);
+/** Starts loading an example's code ahead of the page that shows it, e.g. when its link is hovered. */
+export function preloadExample(name: string) {
+  if (exampleLoaders[name] && !loaded.has(name)) void load(name).catch(() => {});
+}
+
+let serverWarm = false;
+
+/**
+ * The server builds every page, so its first render starts loading every example; by the time
+ * later pages render their previews, they're ready and go straight into the HTML. Browsers load
+ * only what a page shows. It starts on render, not import, so importing this file does no work.
+ */
+function warmServer() {
+  if (serverWarm || typeof window !== "undefined") return;
+  serverWarm = true;
+  for (const name of Object.keys(exampleLoaders)) void load(name).catch(() => {});
+}
 
 // lazy() loads nothing until the example renders, so wrapping every example up front is free.
 const examples = Object.fromEntries(Object.keys(exampleLoaders).map((name) => [name, lazy(() => load(name))]));
@@ -218,6 +231,7 @@ const examples = Object.fromEntries(Object.keys(exampleLoaders).map((name) => [n
  * hasn't arrived pauses hydration (its HTML stays on screen) or holds the navigation until it has.
  */
 export function RegistryExample({ name }: { name: string }) {
+  warmServer();
   const Example = examples[name];
   if (!Example) throw new Error(`No example named "${name}" in the registry index.`);
   return <Example />;

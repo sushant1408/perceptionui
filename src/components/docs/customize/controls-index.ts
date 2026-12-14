@@ -21,3 +21,36 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "toggle": () => import("./toggle.controls").then((m) => m.toggleControls),
   "toggle-group": () => import("./toggle-group.controls").then((m) => m.toggleGroupControls),
 };
+
+const panels = new Map<string, Promise<ControlsDef>>();
+
+/**
+ * Loads a panel once. When it resolves, the promise is marked fulfilled, so later renders read it
+ * synchronously instead of suspending.
+ */
+export function loadPanel(name: string) {
+  let panel = panels.get(name);
+  if (!panel) {
+    const load = controlsLoaders[name];
+    if (!load) throw new Error(`No Customize controls named "${name}".`);
+    const pending = load();
+    // React's use() reads a promise marked this way without suspending.
+    void pending.then((def) => Object.assign(pending, { status: "fulfilled", value: def }));
+    panel = pending;
+    panels.set(name, panel);
+  }
+  return panel;
+}
+
+let serverWarm = false;
+
+/**
+ * The server builds every page, so its first panel render loads every panel, and later pages
+ * render theirs straight into the HTML. It starts on render, not import, so importing this file
+ * does no work. Browsers load only the panel a page shows.
+ */
+export function warmPanelsOnServer() {
+  if (serverWarm || typeof window !== "undefined") return;
+  serverWarm = true;
+  for (const name of Object.keys(controlsLoaders)) void loadPanel(name).catch(() => {});
+}

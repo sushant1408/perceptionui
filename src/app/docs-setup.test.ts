@@ -340,3 +340,8 @@ test("a docs page renders its content in the first paint, with no loading skelet
   expect(page).not.toMatch(/<Suspense|Skeleton/);
   expect(page).toMatch(/^export const instant = false;$/m);
 });
+
+test("every Fumadocs link is a DocsLink, which warms a page when it's pointed at", () => {
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  expect(layout).toMatch(/<RootProvider[^>]*components=\{\{ Link: DocsLink \}\}/);
+});
