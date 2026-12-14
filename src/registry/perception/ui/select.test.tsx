@@ -46,3 +46,7 @@ test("the popup and items use the shared popup look, at least the trigger's widt
 test("no site-only tokens", () => {
   expect(source).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b/);
 });
+
+test("the list reaches the popup's edges, so full-width separators don't make it scroll sideways", () => {
+  expect(source).toMatch(/data-slot="select-list"[\s\S]{0,400}?"-mx-1 [^"]*\spx-1[\s"]/);
+});

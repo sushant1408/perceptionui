@@ -166,7 +166,7 @@ function ComboboxList({ className, ...props }: BaseCombobox.List.Props) {
   return (
     <BaseCombobox.List
       data-slot="combobox-list"
-      className={merge("min-h-0 flex-1 scroll-py-1 overflow-y-auto overscroll-contain data-empty:hidden", className)}
+      className={merge("-mx-1 min-h-0 flex-1 scroll-py-1 overflow-y-auto overscroll-contain px-1 data-empty:hidden", className)}
       {...props}
     />
   );
@@ -220,7 +220,7 @@ function ComboboxEmpty({ className, ...props }: BaseCombobox.Empty.Props) {
   return (
     <BaseCombobox.Empty
       data-slot="combobox-empty"
-      className={merge("py-6 text-center text-sm text-muted-foreground empty:p-0", className)}
+      className={merge("mx-auto max-w-[calc(var(--anchor-width)-0.5rem)] px-3 py-4 text-center text-sm text-balance text-muted-foreground empty:p-0", className)}
       {...props}
     />
   );

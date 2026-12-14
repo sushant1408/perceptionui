@@ -31,3 +31,13 @@ test("the empty and status text stay in the accessibility tree, so they're annou
   expect(source).not.toMatch(/(?<!data-)empty:hidden/);
   expect(source.match(/(?<!data-)empty:p-0/g)?.length).toBe(2);
 });
+
+test("the list reaches the popup's edges, so full-width separators don't make it scroll sideways", () => {
+  expect(source).toMatch(/data-slot="autocomplete-list"[\s\S]{0,400}?"-mx-1 [^"]*\spx-1[\s"]/);
+});
+
+test("the empty and status text wrap to the field's width instead of stretching the popup", () => {
+  for (const slot of ["autocomplete-empty", "autocomplete-status"]) {
+    expect(source).toMatch(new RegExp(`data-slot="${slot}"[\\s\\S]{0,300}?max-w-\\[calc\\(var\\(--anchor-width\\)-0\\.5rem\\)\\][^"]*text-balance`));
+  }
+});
