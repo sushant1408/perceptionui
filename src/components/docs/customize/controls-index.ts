@@ -1,35 +1,23 @@
-import { buttonControls } from "./button.controls";
-import { checkboxControls } from "./checkbox.controls";
-import { comboboxControls } from "./combobox.controls";
-import { dialogControls } from "./dialog.controls";
-import { fieldControls } from "./field.controls";
-import { inputControls } from "./input.controls";
-import { inputOTPControls } from "./input-otp.controls";
-import { numberFieldControls } from "./number-field.controls";
-import { popoverControls } from "./popover.controls";
-import { radioGroupControls } from "./radio-group.controls";
-import { selectControls } from "./select.controls";
-import { sliderControls } from "./slider.controls";
-import { switchControls } from "./switch.controls";
-import { toggleControls } from "./toggle.controls";
-import { toggleGroupControls } from "./toggle-group.controls";
 import type { ControlsDef } from "./types";
 
-/** Customize panels by name. Client-side, because a definition renders its preview. */
-export const controlsIndex: Record<string, ControlsDef> = {
-  button: buttonControls,
-  checkbox: checkboxControls,
-  combobox: comboboxControls,
-  dialog: dialogControls,
-  field: fieldControls,
-  input: inputControls,
-  "input-otp": inputOTPControls,
-  "number-field": numberFieldControls,
-  popover: popoverControls,
-  "radio-group": radioGroupControls,
-  select: selectControls,
-  slider: sliderControls,
-  switch: switchControls,
-  toggle: toggleControls,
-  "toggle-group": toggleGroupControls,
+/**
+ * Every Customize panel, each loaded on its own, so a page downloads only the panel it shows and
+ * the components that panel renders.
+ */
+export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
+  "button": () => import("./button.controls").then((m) => m.buttonControls),
+  "checkbox": () => import("./checkbox.controls").then((m) => m.checkboxControls),
+  "combobox": () => import("./combobox.controls").then((m) => m.comboboxControls),
+  "dialog": () => import("./dialog.controls").then((m) => m.dialogControls),
+  "field": () => import("./field.controls").then((m) => m.fieldControls),
+  "input": () => import("./input.controls").then((m) => m.inputControls),
+  "input-otp": () => import("./input-otp.controls").then((m) => m.inputOTPControls),
+  "number-field": () => import("./number-field.controls").then((m) => m.numberFieldControls),
+  "popover": () => import("./popover.controls").then((m) => m.popoverControls),
+  "radio-group": () => import("./radio-group.controls").then((m) => m.radioGroupControls),
+  "select": () => import("./select.controls").then((m) => m.selectControls),
+  "slider": () => import("./slider.controls").then((m) => m.sliderControls),
+  "switch": () => import("./switch.controls").then((m) => m.switchControls),
+  "toggle": () => import("./toggle.controls").then((m) => m.toggleControls),
+  "toggle-group": () => import("./toggle-group.controls").then((m) => m.toggleGroupControls),
 };

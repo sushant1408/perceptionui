@@ -1,7 +1,7 @@
 "use client";
 
 import { RotateCcw } from "lucide-react";
-import { useId, useRef, useState } from "react";
+import { use, useId, useRef, useState } from "react";
 import { cn } from "@/registry/perception/lib/utils";
 import { Button } from "@/registry/perception/ui/button";
 import { Slider, SliderLabel, SliderValue } from "@/registry/perception/ui/slider";
@@ -9,14 +9,45 @@ import { Switch } from "@/registry/perception/ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/perception/ui/tooltip";
 import { DocsSelect } from "../docs-select";
 import { PreviewStage } from "../preview-stage";
-import { controlsIndex } from "./controls-index";
+import { controlsLoaders } from "./controls-index";
 import { defaults } from "./defaults";
-import type { Control, ControlValue, ControlValues } from "./types";
+import type { Control, ControlsDef, ControlValue, ControlValues } from "./types";
 
-/** A live preview with a panel of controls beside it (under it on narrow screens). */
-export function CustomizableStage({ controls: name, replay = false }: { controls: string; replay?: boolean }) {
-  const def = controlsIndex[name];
-  if (!def) throw new Error(`No Customize controls named "${name}".`);
+const panels = new Map<string, Promise<ControlsDef>>();
+
+/**
+ * Loads a panel once. When it resolves, the promise is marked fulfilled, so later renders read it
+ * synchronously instead of suspending.
+ */
+function loadPanel(name: string) {
+  let panel = panels.get(name);
+  if (!panel) {
+    const load = controlsLoaders[name];
+    if (!load) throw new Error(`No Customize controls named "${name}".`);
+    const pending = load();
+    // React's use() reads a promise marked this way without suspending.
+    void pending.then((def) => Object.assign(pending, { status: "fulfilled", value: def }));
+    panel = pending;
+    panels.set(name, panel);
+  }
+  return panel;
+}
+
+// The server builds every page, so it loads every panel up front and renders each straight into
+// the HTML. Browsers load only the panel a page shows.
+if (typeof window === "undefined") for (const name of Object.keys(controlsLoaders)) void loadPanel(name);
+
+/**
+ * A live preview with a panel of controls beside it (under it on narrow screens). The panel's
+ * code loads on its own. Like the examples, it has no Suspense boundary, so the server renders it
+ * straight into the HTML instead of streaming it in later.
+ */
+export function CustomizableStage({ controls, replay = false }: { controls: string; replay?: boolean }) {
+  return <CustomizeStage def={use(loadPanel(controls))} replay={replay} />;
+}
+
+/** The stage and its panel for one set of controls. */
+export function CustomizeStage({ def, replay = false }: { def: ControlsDef; replay?: boolean }) {
   const initial = defaults(def);
   const [values, setValues] = useState<ControlValues>(initial);
   const dirty = def.controls.some((control) => values[control.prop] !== control.default);

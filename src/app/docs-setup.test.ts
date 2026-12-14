@@ -332,3 +332,11 @@ test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples
   const shown = [...mdx.matchAll(/<ComponentPreview name="([^"]+)"/g)].map((match) => match[1]);
   expect(names.filter((name) => !shown.includes(name))).toEqual([]);
 });
+
+test("a docs page renders its content in the first paint, with no loading skeleton", () => {
+  // Every docs page is built ahead of time, so a Suspense fallback only delays content that is
+  // already in the HTML: React reveals streamed boundaries no sooner than 300ms after first paint.
+  const page = readFileSync("src/app/docs/[[...slug]]/page.tsx", "utf8");
+  expect(page).not.toMatch(/<Suspense|Skeleton/);
+  expect(page).toMatch(/^export const instant = false;$/m);
+});
