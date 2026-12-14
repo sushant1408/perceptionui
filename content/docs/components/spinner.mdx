@@ -1,0 +1,61 @@
+---
+title: Spinner
+description: A loading indicator that announces itself.
+---
+
+<ComponentPreview name="spinner-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/spinner.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Lucide:
+
+<InstallCommand command="npm install lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="spinner" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Spinner } from "@/components/ui/spinner";
+```
+
+```tsx
+<Spinner />
+```
+
+## Examples
+
+### Sizes
+
+16px by default. Give it a `size-*` class for anything else.
+
+<ComponentPreview name="spinner-sizes" />
+
+### In a button
+
+Disable the button while the work runs. In a Button, mark the spinner `data-icon="inline-start"` or `"inline-end"` so the padding stays balanced; an icon-only button keeps its `aria-label`.
+
+<ComponentPreview name="spinner-button" />
+
+## API reference
+
+Spinner is a Lucide `LoaderCircle` icon and accepts every prop an SVG does.
+
+## Accessibility
+
+- It has `role="status"` and is announced as "Loading". Pass your own `aria-label`, like "Saving", when it says more.
+- With reduced motion on, it stops turning and stays visible, so the state still reads.
+- A spinner is for waits of a few seconds. For longer ones, say what's happening in text next to it.

@@ -83,7 +83,7 @@ describe("the Dialog page", () => {
 
   test("shows the demo with its Customize panel, the install command and the source", () => {
     expect(page).toMatch(/<ComponentPreview name="dialog-demo" controls="dialog"/);
-    expect(page).toMatch(/```npm\nnpx shadcn@latest add https:\/\/perceptionui\.dev\/r\/dialog\.json\n```/);
+    expect(page).toContain('<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/dialog.json" />');
     expect(page).toContain('<ComponentSource name="dialog"');
     expect(page).toMatch(/<PropsTable[^>]*name="DialogContentOwnProps"/);
   });
@@ -166,7 +166,7 @@ describe("every component page", () => {
   test.each(pages)("%s shows its demo, the install command and the source", (name) => {
     const page = readFileSync(`${dir}/${name}.mdx`, "utf8");
     expect(page).toContain(`<ComponentPreview name="${name}-demo"`);
-    expect(page).toContain(`npx shadcn@latest add https://perceptionui.dev/r/${name}.json`);
+    expect(page).toContain(`<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/${name}.json" />`);
     expect(page).toContain(`<ComponentSource name="${name}"`);
   });
 
@@ -191,4 +191,144 @@ test("previews offer Replay only where there is an entrance to replay: the Dialo
   for (const file of readdirSync("content/docs/components").filter((f) => f.endsWith(".mdx") && f !== "dialog.mdx")) {
     expect(readFileSync(`content/docs/components/${file}`, "utf8"), file).not.toMatch(/<ComponentPreview [^>]* replay/);
   }
+});
+
+test("pages use InstallCommand, not npm fences", () => {
+  const files = readdirSync("content/docs", { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".mdx"));
+  const fenced = files.filter((file) => readFileSync(`content/docs/${file}`, "utf8").includes("```npm"));
+  expect(fenced).toEqual([]);
+});
+
+// shadcn's examples for each component, plus Base UI's for the two shadcn doesn't document
+// (Number Field and Autocomplete).
+const requiredExamples: Record<string, string[]> = {
+  button: [
+    "button-demo",
+    "button-variants",
+    "button-sizes",
+    "button-with-icon",
+    "button-icon",
+    "button-rounded",
+    "button-spinner",
+    "button-as-link",
+  ],
+  "button-group": [
+    "button-group-demo",
+    "button-group-orientation",
+    "button-group-sizes",
+    "button-group-nested",
+    "button-group-separator",
+    "button-group-split",
+    "button-group-input",
+    "button-group-input-group",
+    "button-group-dropdown",
+    "button-group-select",
+    "button-group-popover",
+  ],
+  input: [
+    "input-demo",
+    "input-basic",
+    "input-field",
+    "input-field-group",
+    "input-disabled",
+    "input-invalid",
+    "input-file",
+    "input-inline",
+    "input-grid",
+    "input-required",
+    "input-badge",
+    "input-group-tooltip",
+    "input-button-group",
+  ],
+  "input-group": [
+    "input-group-demo",
+    "input-group-icon",
+    "input-group-align",
+    "input-group-text",
+    "input-group-button",
+    "input-group-kbd",
+    "input-group-spinner",
+    "input-group-textarea",
+    "input-group-code",
+    "input-group-dropdown",
+  ],
+  field: [
+    "field-demo",
+    "field-input",
+    "field-textarea",
+    "field-slider",
+    "field-checkbox",
+    "field-radio",
+    "field-switch",
+    "field-choice-card",
+    "field-group",
+    "field-responsive",
+    "field-select",
+    "field-combobox",
+    "field-dropdown",
+    "field-popover",
+  ],
+  textarea: ["textarea-demo", "textarea-field", "textarea-disabled", "textarea-invalid", "textarea-button"],
+  label: ["label-demo", "label-field"],
+  popover: ["popover-demo", "popover-align", "popover-form"],
+  select: ["select-demo", "select-align-item", "select-groups", "select-scrollable", "select-disabled", "select-invalid"],
+  "dropdown-menu": [
+    "dropdown-menu-demo",
+    "dropdown-menu-submenu",
+    "dropdown-menu-shortcuts",
+    "dropdown-menu-icons",
+    "dropdown-menu-checkboxes",
+    "dropdown-menu-checkboxes-icons",
+    "dropdown-menu-radio-group",
+    "dropdown-menu-radio-icons",
+    "dropdown-menu-destructive",
+    "dropdown-menu-account",
+    "dropdown-menu-complex",
+  ],
+  combobox: [
+    "combobox-demo",
+    "combobox-multiple",
+    "combobox-clear",
+    "combobox-groups",
+    "combobox-custom-items",
+    "combobox-invalid",
+    "combobox-disabled",
+    "combobox-auto-highlight",
+    "combobox-popup",
+    "combobox-input-group",
+  ],
+  autocomplete: [
+    "autocomplete-demo",
+    "autocomplete-async",
+    "autocomplete-inline",
+    "autocomplete-grouped",
+    "autocomplete-limit",
+    "autocomplete-auto-highlight",
+  ],
+  "input-otp": [
+    "input-otp-demo",
+    "input-otp-pattern",
+    "input-otp-separator",
+    "input-otp-disabled",
+    "input-otp-controlled",
+    "input-otp-invalid",
+    "input-otp-four-digits",
+    "input-otp-alphanumeric",
+    "input-otp-form",
+  ],
+  "number-field": [
+    "number-field-demo",
+    "number-field-currency",
+    "number-field-percent",
+    "number-field-min-max",
+    "number-field-scrub",
+    "number-field-disabled",
+    "number-field-invalid",
+  ],
+};
+
+test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {
+  const mdx = readFileSync(`content/docs/components/${page}.mdx`, "utf8");
+  const shown = [...mdx.matchAll(/<ComponentPreview name="([^"]+)"/g)].map((match) => match[1]);
+  expect(names.filter((name) => !shown.includes(name))).toEqual([]);
 });

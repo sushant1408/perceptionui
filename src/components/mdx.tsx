@@ -4,6 +4,7 @@ import type { MDXComponents } from "mdx/types";
 import { ComponentPreview } from "@/components/docs/component-preview";
 import { BaseUiLink } from "@/components/docs/base-ui-link";
 import { ComponentSource } from "@/components/docs/component-source";
+import { InstallCommand } from "@/components/docs/install-command";
 import { PropsTable } from "@/components/docs/props-table";
 
 /** Components available inside docs MDX. */
@@ -16,6 +17,7 @@ export function getMDXComponents(components?: MDXComponents) {
     ComponentSource,
     PropsTable,
     BaseUiLink,
+    InstallCommand,
     ...components,
   } satisfies MDXComponents;
 }

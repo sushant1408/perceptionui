@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/registry/perception/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -10,9 +11,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/registry/perception/ui/dialog";
-
-const button =
-  "inline-flex h-10 items-center justify-center rounded-[10px] px-4 text-sm font-medium whitespace-nowrap select-none touch-manipulation transition-[background-color,scale] duration-150 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:h-11";
 
 const changes = [
   "Dialogs grow out of the button that opened them.",
@@ -26,14 +24,9 @@ export default function DialogControlled() {
   return (
     <>
       {/* Not a DialogTrigger: the dialog is opened from code, so it fades in from the centre. */}
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        onClick={() => setOpen(true)}
-        className={`${button} text-foreground shadow-[0_0_0_1px_var(--border)] hover:bg-accent`}
-      >
+      <Button variant="outline" aria-haspopup="dialog" onClick={() => setOpen(true)}>
         What’s new
-      </button>
+      </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent size="sm">
           <DialogHeader>
@@ -46,7 +39,7 @@ export default function DialogControlled() {
             ))}
           </ul>
           <DialogFooter>
-            <DialogClose className={`${button} bg-primary text-primary-foreground hover:bg-primary/90`}>
+            <DialogClose render={<Button />}>
               Got it
             </DialogClose>
           </DialogFooter>

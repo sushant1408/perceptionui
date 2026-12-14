@@ -42,9 +42,20 @@ test("a disabled button ignores clicks", async () => {
 });
 
 test("the link example stays a link: no button role", async () => {
-  const { default: ButtonLink } = await import("@/registry/perception/examples/button-link");
-  const host = await render(<ButtonLink />);
+  const { default: ButtonAsLink } = await import("@/registry/perception/examples/button-as-link");
+  const host = await render(<ButtonAsLink />);
   const link = host.querySelector("a")!;
   expect(link.getAttribute("role")).toBeNull();
   expect(link.className).toContain("border-input");
+});
+
+test("the spinner example shows its loading state on first render", async () => {
+  const { default: ButtonSpinner } = await import("@/registry/perception/examples/button-spinner");
+  const host = await render(<ButtonSpinner />);
+  const buttons = [...host.querySelectorAll("[data-slot=button]")];
+  expect(buttons.length).toBeGreaterThan(0);
+  for (const button of buttons) {
+    expect(button.hasAttribute("data-disabled")).toBe(true);
+    expect(button.querySelector("[data-slot=spinner]")).not.toBeNull();
+  }
 });

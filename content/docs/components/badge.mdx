@@ -1,0 +1,65 @@
+---
+title: Badge
+description: A short status or category label.
+---
+
+<BaseUiLink href="https://base-ui.com/react/utils/use-render" />
+
+<ComponentPreview name="badge-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/badge.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="badge" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+```
+
+```tsx
+<Badge variant="secondary">Draft</Badge>
+```
+
+## Examples
+
+### Variants
+
+`default` is the Acid fill, for something new or important. Keep it to one per view; `secondary` and `outline` carry the rest, and `destructive` flags a problem.
+
+<ComponentPreview name="badge-variants" />
+
+### With an icon
+
+Icons are sized for you. Pass a link to `render` and the badge becomes that link.
+
+<ComponentPreview name="badge-with-icon" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/badge.tsx" name="BadgeOwnProps" />
+
+Plus every prop of a `<span>`, and `render` to swap the element.
+
+## Accessibility
+
+- A badge is text, so screen readers read it in place. Give an icon-only badge visible text or an `aria-label`.
+- Don't rely on color alone: "Failed" says what the red means.
+- A badge rendered as a link is a real link, with the focus ring and keyboard access that brings.

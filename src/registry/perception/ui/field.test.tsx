@@ -73,3 +73,16 @@ test("no site-only tokens", () => {
   const source = readFileSync("src/registry/perception/ui/field.tsx", "utf8");
   expect(source).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b|logo-/);
 });
+
+test("a choice row is 44px tall on touch", () => {
+  const html = renderToStaticMarkup(<Field><FieldItem /></Field>);
+  const row = html.match(/<div[^>]*data-slot="field-item"[^>]*>/)?.[0] ?? "";
+  expect(classes(row)).toContain("pointer-coarse:min-h-11");
+});
+
+test("a label inside a choice row stretches to the row's height, so the whole row is tappable", () => {
+  const html = renderToStaticMarkup(<Field><FieldItem /></Field>);
+  const row = html.match(/<div[^>]*data-slot="field-item"[^>]*>/)?.[0] ?? "";
+  const decoded = row.replaceAll("&amp;", "&").replaceAll("&gt;", ">");
+  expect(classes(decoded)).toContain("[&>[data-slot=field-label]]:self-stretch");
+});

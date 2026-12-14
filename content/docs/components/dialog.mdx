@@ -12,18 +12,14 @@ description: A window over the page that grows out of the button that opened it.
 <Tabs items={["CLI", "Manual"]}>
 <Tab value="CLI">
 
-```npm
-npx shadcn@latest add https://perceptionui.dev/r/dialog.json
-```
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/dialog.json" />
 
 </Tab>
 <Tab value="Manual">
 
 Install Base UI, Lucide and PerceptionUI's shared utilities:
 
-```npm
-npm install @base-ui/react@1.9.0 lucide-react perceptionui
-```
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react perceptionui" />
 
 Import the utilities in your global CSS file, right after Tailwind. They carry the [Morph](/docs/utilities/morph).
 

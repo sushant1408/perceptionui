@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
@@ -128,4 +128,84 @@ test("built items match their source files exactly", () => {
 
 test("built registry output is not committed", () => {
   expect(readFileSync(".gitignore", "utf8")).toMatch(/^\/public\/r$/m);
+});
+
+// Base UI also writes locale-formatted numbers into each slider thumb's aria-valuetext, so every
+// slider needs a locale, shown value or not.
+test("examples that show a formatted number pin a locale, so the server and the browser render the same text", () => {
+  const files = [
+    ...readdirSync("src/registry/perception/examples").map((file) => `src/registry/perception/examples/${file}`),
+    ...readdirSync("src/components/docs/customize").map((file) => `src/components/docs/customize/${file}`),
+  ];
+  const unpinned = files.filter((file) => {
+    const source = readFileSync(file, "utf8");
+    const sliderUnpinned = /\bformat=\{|<SliderValue|<Slider\b/.test(source) && !/\blocale=/.test(source);
+    // A NumberField formats every value it shows, so each one pins its own locale.
+    const numberFieldUnpinned = [...source.matchAll(/<NumberField\b[^>]*>/g)].some((tag) => !/\blocale=/.test(tag[0]));
+    return sliderUnpinned || numberFieldUnpinned;
+  });
+  expect(unpinned).toEqual([]);
+});
+
+test("every registry dependency is the URL of an item in this registry", () => {
+  const names = new Set(registry().items.map((item) => item.name));
+  const bad = registry().items.flatMap((item) =>
+    (item.registryDependencies ?? [])
+      .filter((url) => {
+        const name = url.match(/^https:\/\/perceptionui\.dev\/r\/([a-z0-9-]+)\.json$/)?.[1];
+        return !name || !names.has(name);
+      })
+      .map((url) => `${item.name} -> ${url}`),
+  );
+  expect(bad).toEqual([]);
+});
+
+test("example forms handle their own submit, so they never reload the page they're shown on", () => {
+  const dir = "src/registry/perception/examples";
+  const reloads = readdirSync(dir).filter((file) => {
+    const source = readFileSync(`${dir}/${file}`, "utf8");
+    const forms = [...source.matchAll(/<(form|Form)\b[^>]*>/g)].map((match) => match[0]);
+    return forms.some((tag) => !/\bonSubmit=|\bonFormSubmit=/.test(tag));
+  });
+  expect(reloads).toEqual([]);
+});
+
+test("examples that pass a function to a component are client components, since a server file can't pass one", () => {
+  const dir = "src/registry/perception/examples";
+  // A render function as children (`{(item) => ...}`) or as a prop (`prop={(x) => ...}`).
+  const passesFunction = /\{\([^\n]{0,80}?\)\s*=>/;
+  const offenders = readdirSync(dir).filter((file) => {
+    const source = readFileSync(`${dir}/${file}`, "utf8");
+    return passesFunction.test(source) && !source.startsWith('"use client";');
+  });
+  expect(offenders).toEqual([]);
+});
+
+test("Dialog examples use the family's Button, Field and Input, not raw elements", () => {
+  const files = [
+    ...readdirSync("src/registry/perception/examples")
+      .filter((file) => file.startsWith("dialog-"))
+      .map((file) => `src/registry/perception/examples/${file}`),
+    "src/components/docs/customize/dialog.controls.tsx",
+  ];
+  const raw = files.filter((file) => /<(button|input|label)\b/.test(readFileSync(file, "utf8")));
+  expect(raw).toEqual([]);
+  const unimported = files.filter((file) => {
+    const source = readFileSync(file, "utf8");
+    return (
+      (/<Button\b/.test(source) && !/from "@\/registry\/perception\/ui\/button"/.test(source)) ||
+      (/<Input\b/.test(source) && !/from "@\/registry\/perception\/ui\/input"/.test(source)) ||
+      (/<Field\b/.test(source) && !/from "@\/registry\/perception\/ui\/field"/.test(source))
+    );
+  });
+  expect(unimported).toEqual([]);
+});
+
+test("component classes are written out in full, since Tailwind only generates classes it can read in the source", () => {
+  const files = readdirSync("src/registry/perception/ui")
+    .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
+    .map((file) => `src/registry/perception/ui/${file}`);
+  // An interpolation inside an arbitrary variant or value, like `has-[${INPUT}:focus-visible]:...`.
+  const built = files.filter((file) => /\[[^\]`\n]*\$\{/.test(readFileSync(file, "utf8")));
+  expect(built).toEqual([]);
 });

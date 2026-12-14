@@ -1,0 +1,60 @@
+---
+title: Kbd
+description: A key cap for keyboard shortcuts.
+---
+
+<ComponentPreview name="kbd-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/kbd.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Copy the component into your components folder:
+
+<ComponentSource name="kbd" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
+```
+
+```tsx
+<KbdGroup>
+  <Kbd>Cmd</Kbd>
+  <Kbd>K</Kbd>
+</KbdGroup>
+```
+
+## Composition
+
+```text
+KbdGroup
+└── Kbd
+```
+
+## Examples
+
+### Group
+
+A `KbdGroup` holds keys pressed together. Each shortcut gets its own group.
+
+<ComponentPreview name="kbd-group" />
+
+## API reference
+
+`Kbd` and `KbdGroup` are native `<kbd>` elements and accept every prop one does.
+
+## Accessibility
+
+- `<kbd>` tells screen readers the text is a key. Write the key name out ("Cmd", "Esc") so it reads clearly.
+- Show `Cmd` on macOS and `Ctrl` elsewhere, and bind the matching key.

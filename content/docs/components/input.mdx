@@ -12,18 +12,14 @@ description: A single-line text field in the Hairline look.
 <Tabs items={["CLI", "Manual"]}>
 <Tab value="CLI">
 
-```npm
-npx shadcn@latest add https://perceptionui.dev/r/input.json
-```
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/input.json" />
 
 </Tab>
 <Tab value="Manual">
 
 Install Base UI:
 
-```npm
-npm install @base-ui/react@1.9.0
-```
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
 
 Then copy the component into your components folder:
 
@@ -46,6 +42,24 @@ Give every field the right `type` and `autoComplete`. They pick the phone keyboa
 
 ## Examples
 
+### Basic
+
+An input without a visible label still needs a name: give it an `aria-label`.
+
+<ComponentPreview name="input-basic" />
+
+### Field
+
+Inside a [`Field`](/docs/components/field), the label, description and error are wired to the input for you.
+
+<ComponentPreview name="input-field" />
+
+### Field group
+
+Stack several fields in a `FieldGroup`. Reset clears the form, and Enter submits it from any field.
+
+<ComponentPreview name="input-field-group" />
+
 ### Disabled
 
 <ComponentPreview name="input-disabled" />
@@ -56,9 +70,41 @@ Mark the field with `aria-invalid` and point `aria-describedby` at a message tha
 
 <ComponentPreview name="input-invalid" />
 
+### Required
+
+The asterisk is hidden from screen readers, which announce `required` instead. Submit the form empty to see the error.
+
+<ComponentPreview name="input-required" />
+
 ### File
 
 <ComponentPreview name="input-file" />
+
+### Inline
+
+<ComponentPreview name="input-inline" />
+
+### Grid
+
+<ComponentPreview name="input-grid" />
+
+### Badge
+
+A [Badge](/docs/components/badge) in the label flags a field that's new or in beta.
+
+<ComponentPreview name="input-badge" />
+
+### Input group
+
+Text, icons and buttons inside the border come from an [Input Group](/docs/components/input-group).
+
+<ComponentPreview name="input-group-tooltip" />
+
+### Button group
+
+Join an input to its button with a [Button Group](/docs/components/button-group).
+
+<ComponentPreview name="input-button-group" />
 
 ## API reference
 

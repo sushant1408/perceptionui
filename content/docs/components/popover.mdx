@@ -1,0 +1,97 @@
+---
+title: Popover
+description: A floating panel for a few fields or a short note, anchored to its trigger.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/popover" />
+
+<ComponentPreview name="popover-demo" controls="popover" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/popover.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="popover" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+```
+
+```tsx
+<Popover>
+  <PopoverTrigger render={<Button variant="outline" />}>Open popover</PopoverTrigger>
+  <PopoverContent>
+    <PopoverHeader>
+      <PopoverTitle>Dimensions</PopoverTitle>
+      <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+    </PopoverHeader>
+  </PopoverContent>
+</Popover>
+```
+
+## Composition
+
+```text
+Popover
+├── PopoverTrigger
+└── PopoverContent
+    ├── PopoverHeader
+    │   ├── PopoverTitle
+    │   └── PopoverDescription
+    └── PopoverClose
+```
+
+## Examples
+
+### Align
+
+It centers on its trigger by default. `align` lines up its start or end edge with the trigger's instead.
+
+<ComponentPreview name="popover-align" />
+
+### With a form
+
+Control `open` to close the popover once the form is sent. `PopoverClose` closes it without sending.
+
+<ComponentPreview name="popover-form" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/popover.tsx"
+  name="PopoverContentOwnProps"
+  baseUi={{ part: "Popover.Popup", href: "https://base-ui.com/react/components/popover#popup" }}
+/>
+
+`Popover`, `PopoverTrigger`, `PopoverTitle`, `PopoverDescription` and `PopoverClose` take every prop of Base UI's `Popover.Root`, `Popover.Trigger`, `Popover.Title`, `Popover.Description` and `Popover.Close`. `PopoverHeader` is a `div`.
+
+## Accessibility
+
+- `PopoverTitle` names the popover and `PopoverDescription` describes it, so screen readers announce both when it opens.
+- Opening it moves focus to the first field inside. Opened by touch, focus stays on the popover itself, so the keyboard doesn't pop up uninvited.
+- Escape or a click outside closes it, and focus returns to the trigger.
+- For a short hint with nothing to click, use a tooltip instead.

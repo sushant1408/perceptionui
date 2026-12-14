@@ -1,0 +1,82 @@
+---
+title: Toggle
+description: A button that stays pressed, like Bold in a toolbar.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/toggle" />
+
+<ComponentPreview name="toggle-demo" controls="toggle" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/toggle.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="toggle" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Toggle } from "@/components/ui/toggle";
+```
+
+```tsx
+<Toggle aria-label="Bold">
+  <Bold />
+</Toggle>
+```
+
+A pressed toggle takes the neutral accent fill rather than Acid, so a toolbar full of them stays calm. For a setting that turns on or off, use a [Switch](/docs/components/switch).
+
+## Examples
+
+### Outline
+
+A hairline border, for a toggle that stands on its own.
+
+<ComponentPreview name="toggle-outline" />
+
+### With text
+
+<ComponentPreview name="toggle-with-text" />
+
+### Sizes
+
+24px, 28px, 32px and 40px, the same heights as the [Button](/docs/components/button).
+
+<ComponentPreview name="toggle-sizes" />
+
+### Disabled
+
+<ComponentPreview name="toggle-disabled" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/toggle.tsx"
+  name="ToggleOwnProps"
+  baseUi={{ part: "Toggle", href: "https://base-ui.com/react/components/toggle" }}
+/>
+
+`toggleVariants({ variant, size, className })` returns the same classes, for elements that should look like a toggle.
+
+## Accessibility
+
+- It's a button announced as pressed or not pressed. Enter and Space toggle it.
+- Give an icon-only toggle an `aria-label` that names the action, like "Bold", not the state.
+- It doesn't shrink when pressed, unlike a Button: toggles get clicked again and again.
+- On touch screens `default` and `lg` grow to 44px, and the smaller sizes get a 44px hit area.

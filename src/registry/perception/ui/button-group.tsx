@@ -6,10 +6,11 @@ import { cn } from "@/registry/perception/lib/utils";
 
 const orientations = {
   // Inner corners go square and touching borders overlap, so outline buttons share one line.
+  // Groups nested inside keep their own joins and sit apart instead.
   horizontal:
-    "flex-row [&>*:not(:first-child)]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none",
+    "flex-row [&>*:not(:first-child):not([data-slot=button-group])]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none",
   vertical:
-    "flex-col [&>*:not(:first-child)]:-mt-px [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none",
+    "flex-col [&>*:not(:first-child):not([data-slot=button-group])]:-mt-px [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none",
 } as const;
 
 export interface ButtonGroupOwnProps {
@@ -35,10 +36,10 @@ function ButtonGroup({
       className={cn(
         // A focused child rises, so its ring isn't covered by the neighbor that overlaps it. Joined
         // buttons don't shrink on press, which would pull them off their shared borders.
-        "flex w-fit items-stretch [&>*]:relative [&>*:focus-visible]:z-10 [&>*:has(:focus-visible)]:z-10 [&>*:active]:scale-100",
+        "flex w-fit items-stretch has-[>[data-slot=button-group]]:gap-2 [&>*]:relative [&>*:focus-visible]:z-10 [&>*:has(:focus-visible)]:z-10 [&>*:active]:scale-100",
         // On touch, small and icon buttons grow to 44px themselves: their invisible 44px hit areas
         // would overlap their neighbors', and the row would stop lining up with 44px inputs.
-        "pointer-coarse:[&>[data-size=sm]]:h-11 pointer-coarse:[&>[data-size=icon]]:size-11 pointer-coarse:[&>[data-size=icon-sm]]:size-11 pointer-coarse:[&>*]:before:hidden",
+        "pointer-coarse:[&>[data-size=xs]]:h-11 pointer-coarse:[&>[data-size=sm]]:h-11 pointer-coarse:[&>[data-size=icon]]:size-11 pointer-coarse:[&>[data-size=icon-xs]]:size-11 pointer-coarse:[&>[data-size=icon-sm]]:size-11 pointer-coarse:[&>*]:before:hidden",
         orientations[orientation],
         className,
       )}

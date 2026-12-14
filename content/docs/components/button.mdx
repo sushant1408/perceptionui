@@ -1,6 +1,6 @@
 ---
 title: Button
-description: A button in six variants and six sizes, or anything styled like one.
+description: A button in six variants and eight sizes, or anything styled like one.
 ---
 
 <BaseUiLink href="https://base-ui.com/react/components/button" />
@@ -12,18 +12,14 @@ description: A button in six variants and six sizes, or anything styled like one
 <Tabs items={["CLI", "Manual"]}>
 <Tab value="CLI">
 
-```npm
-npx shadcn@latest add https://perceptionui.dev/r/button.json
-```
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/button.json" />
 
 </Tab>
 <Tab value="Manual">
 
 Install Base UI:
 
-```npm
-npm install @base-ui/react@1.9.0
-```
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
 
 Then copy the component into your components folder:
 
@@ -52,27 +48,39 @@ Use one `default` button per view for the main action, and `outline` or `ghost` 
 
 ### Sizes
 
-32px by default, 28px for dense toolbars and 40px for a hero action. The `icon` sizes are square and need an `aria-label`.
+32px by default, 28px and 24px for dense toolbars and 40px for a hero action. Each has a square `icon` size, which needs an `aria-label`.
 
 <ComponentPreview name="button-sizes" />
 
+### Icon
+
+Square buttons for an icon alone, in `icon-xs`, `icon-sm`, `icon` and `icon-lg`. Each needs an `aria-label` naming what it does.
+
+<ComponentPreview name="button-icon" />
+
+### Rounded
+
+`rounded-full` makes a pill, or a circle from an icon button.
+
+<ComponentPreview name="button-rounded" />
+
 ### With an icon
 
-Icons are sized for you unless they carry their own `size-*` class. The side with the icon gets 2px less padding, so the button looks centered.
+Icons are sized for you unless they carry their own `size-*` class. Mark an icon `data-icon="inline-start"` or `data-icon="inline-end"` and that side gets less padding, so the button looks centered.
 
 <ComponentPreview name="button-with-icon" />
 
-### Loading
+### With a spinner
 
-Disable the button while the request runs and say what's happening. A minimum width keeps the label change from resizing it.
+Disable the button while the work runs and put a [Spinner](/docs/components/spinner) on the side that reads best. Mark it with `data-icon` so the padding stays balanced.
 
-<ComponentPreview name="button-loading" />
+<ComponentPreview name="button-spinner" />
 
 ### As a link
 
 For a link that looks like a button, put `buttonVariants()` on the link itself. It stays a real link: screen readers announce it as one, and Cmd+click opens a new tab. (Rendering a Button as an `<a>` would give it a button role.)
 
-<ComponentPreview name="button-link" />
+<ComponentPreview name="button-as-link" />
 
 ## API reference
 
@@ -94,4 +102,4 @@ For a link that looks like a button, put `buttonVariants()` on the link itself. 
 - The focus ring shows on keyboard focus only, never on click.
 - A disabled button ignores clicks and leaves the tab order. Pass `focusableWhenDisabled` to keep it focusable while a request runs, as in the loading example.
 - Use a Button for actions and a link with `buttonVariants()` for navigation, so each is announced for what it does.
-- On touch screens, `default` and `lg` grow to 44px tall. `sm` and the `icon` sizes keep their look and get an invisible 44px hit area.
+- On touch screens, `default` and `lg` grow to 44px tall. `xs`, `sm` and the smaller `icon` sizes keep their look and get an invisible 44px hit area.

@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/registry/perception/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -10,9 +11,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/registry/perception/ui/dialog";
-
-const button =
-  "inline-flex h-10 items-center justify-center rounded-[10px] px-4 text-sm font-medium whitespace-nowrap select-none touch-manipulation transition-[background-color,scale] duration-150 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:h-11";
 
 const sections = [
   ["Your account", "You’re responsible for what happens under your account. Keep your sign-in details to yourself, and tell us straight away if you think someone else has used them."],
@@ -29,9 +27,7 @@ const sections = [
 export default function DialogScroll() {
   return (
     <Dialog>
-      <DialogTrigger className={`${button} text-foreground shadow-[0_0_0_1px_var(--border)] hover:bg-accent`}>
-        Read the terms
-      </DialogTrigger>
+      <DialogTrigger render={<Button variant="outline" />}>Read the terms</DialogTrigger>
       <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle>Terms of service</DialogTitle>
@@ -46,8 +42,8 @@ export default function DialogScroll() {
           ))}
         </div>
         <DialogFooter>
-          <DialogClose className={`${button} text-foreground hover:bg-accent`}>Decline</DialogClose>
-          <DialogClose className={`${button} bg-primary text-primary-foreground hover:bg-primary/90`}>Accept</DialogClose>
+          <DialogClose render={<Button variant="ghost" />}>Decline</DialogClose>
+          <DialogClose render={<Button />}>Accept</DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>

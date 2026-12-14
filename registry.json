@@ -48,7 +48,10 @@
       "title": "Dialog demo",
       "description": "Rename a project: the main Dialog example.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/dialog.json"
+        "https://perceptionui.dev/r/dialog.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
       ],
       "files": [
         {
@@ -63,7 +66,8 @@
       "title": "Destructive dialog",
       "description": "A delete confirmation that starts focus on Cancel.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/dialog.json"
+        "https://perceptionui.dev/r/dialog.json",
+        "https://perceptionui.dev/r/button.json"
       ],
       "files": [
         {
@@ -78,7 +82,8 @@
       "title": "Nested dialog",
       "description": "A confirmation opened from inside another dialog.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/dialog.json"
+        "https://perceptionui.dev/r/dialog.json",
+        "https://perceptionui.dev/r/button.json"
       ],
       "files": [
         {
@@ -93,7 +98,8 @@
       "title": "Scrolling dialog",
       "description": "Content longer than the viewport scrolls inside the dialog.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/dialog.json"
+        "https://perceptionui.dev/r/dialog.json",
+        "https://perceptionui.dev/r/button.json"
       ],
       "files": [
         {
@@ -108,7 +114,8 @@
       "title": "Dialog opened from code",
       "description": "Opened without a trigger, so it fades in from the centre.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/dialog.json"
+        "https://perceptionui.dev/r/dialog.json",
+        "https://perceptionui.dev/r/button.json"
       ],
       "files": [
         {
@@ -202,25 +209,7 @@
       ]
     },
     {
-      "name": "button-loading",
-      "type": "registry:example",
-      "title": "Loading button",
-      "description": "A submit button that shows progress without changing width.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/button.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/button-loading.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "dependencies": [
-        "lucide-react"
-      ]
-    },
-    {
-      "name": "button-link",
+      "name": "button-as-link",
       "type": "registry:example",
       "title": "Button as a link",
       "description": "A link styled with buttonVariants, so it stays a link.",
@@ -229,12 +218,28 @@
       ],
       "files": [
         {
-          "path": "src/registry/perception/examples/button-link.tsx",
+          "path": "src/registry/perception/examples/button-as-link.tsx",
           "type": "registry:example"
         }
       ],
       "dependencies": [
         "lucide-react"
+      ]
+    },
+    {
+      "name": "button-spinner",
+      "type": "registry:example",
+      "title": "Button with a spinner",
+      "description": "Disabled buttons that show a spinner while work runs.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-spinner.tsx",
+          "type": "registry:example"
+        }
       ]
     },
     {
@@ -259,8 +264,8 @@
       "title": "Label demo",
       "description": "A label that focuses its input.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/input.json",
-        "https://perceptionui.dev/r/label.json"
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/checkbox.json"
       ],
       "files": [
         {
@@ -378,8 +383,8 @@
       "title": "Textarea demo",
       "description": "A labeled description field.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/label.json",
-        "https://perceptionui.dev/r/textarea.json"
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/label.json"
       ],
       "files": [
         {
@@ -394,8 +399,8 @@
       "title": "Textarea with a counter",
       "description": "A bio field that counts toward its limit.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/label.json",
-        "https://perceptionui.dev/r/textarea.json"
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/label.json"
       ],
       "files": [
         {
@@ -410,9 +415,9 @@
       "title": "Submit with Cmd+Enter",
       "description": "A comment box that posts on Cmd+Enter or Ctrl+Enter.",
       "registryDependencies": [
+        "https://perceptionui.dev/r/textarea.json",
         "https://perceptionui.dev/r/button.json",
-        "https://perceptionui.dev/r/label.json",
-        "https://perceptionui.dev/r/textarea.json"
+        "https://perceptionui.dev/r/label.json"
       ],
       "files": [
         {
@@ -446,8 +451,8 @@
       "title": "Field demo",
       "description": "A required field that shows its error after submit.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/button.json",
         "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/button.json",
         "https://perceptionui.dev/r/input.json"
       ],
       "files": [
@@ -466,8 +471,8 @@
       "title": "Field validation",
       "description": "One message per kind of problem.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/button.json",
         "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/button.json",
         "https://perceptionui.dev/r/input.json"
       ],
       "files": [
@@ -478,22 +483,6 @@
       ],
       "dependencies": [
         "@base-ui/react@1.9.0"
-      ]
-    },
-    {
-      "name": "field-horizontal",
-      "type": "registry:example",
-      "title": "Horizontal fields",
-      "description": "Settings rows with the label beside the control.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/field.json",
-        "https://perceptionui.dev/r/input.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/field-horizontal.tsx",
-          "type": "registry:example"
-        }
       ]
     },
     {
@@ -695,9 +684,9 @@
       ]
     },
     {
-      "name": "button-group-vertical",
+      "name": "button-group-orientation",
       "type": "registry:example",
-      "title": "Vertical",
+      "title": "Vertical button group",
       "description": "Zoom controls stacked top to bottom.",
       "registryDependencies": [
         "https://perceptionui.dev/r/button-group.json",
@@ -705,7 +694,2765 @@
       ],
       "files": [
         {
-          "path": "src/registry/perception/examples/button-group-vertical.tsx",
+          "path": "src/registry/perception/examples/button-group-orientation.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A loading indicator that announces itself.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner-demo",
+      "type": "registry:example",
+      "title": "Spinner demo",
+      "description": "A spinner beside a status line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spinner-sizes",
+      "type": "registry:example",
+      "title": "Spinner sizes",
+      "description": "Spinners from 12px to 32px.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spinner-button",
+      "type": "registry:example",
+      "title": "Spinners in buttons",
+      "description": "Disabled buttons that show their work.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-button.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key cap for keyboard shortcuts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd-demo",
+      "type": "registry:example",
+      "title": "Kbd demo",
+      "description": "A shortcut in a sentence.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/kbd-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "kbd-group",
+      "type": "registry:example",
+      "title": "Kbd group",
+      "description": "A list of shortcuts.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/kbd-group.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short status or category label.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge-demo",
+      "type": "registry:example",
+      "title": "Badge demo",
+      "description": "A New badge.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/badge-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "badge-variants",
+      "type": "registry:example",
+      "title": "Badge variants",
+      "description": "The four variants.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/badge-variants.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "badge-with-icon",
+      "type": "registry:example",
+      "title": "Badges with icons",
+      "description": "Badges with icons, and one as a link.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/badge-with-icon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short hint that appears on hover and keyboard focus.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip-demo",
+      "type": "registry:example",
+      "title": "Tooltip demo",
+      "description": "A tooltip on a button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tooltip.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tooltip-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tooltip-side",
+      "type": "registry:example",
+      "title": "Tooltip sides",
+      "description": "Tooltips on all four sides.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tooltip.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tooltip-side.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tooltip-shortcut",
+      "type": "registry:example",
+      "title": "Tooltip with a shortcut",
+      "description": "An icon button whose tooltip shows its shortcut.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tooltip.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tooltip-shortcut.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "tooltip-disabled",
+      "type": "registry:example",
+      "title": "Tooltip on a disabled button",
+      "description": "Why a button is disabled, on a focusable wrapper.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tooltip.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tooltip-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A checkbox, and a group of them with an optional select-all.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-demo",
+      "type": "registry:example",
+      "title": "Checkbox demo",
+      "description": "Four checkbox rows: plain, described, disabled and card.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-basic",
+      "type": "registry:example",
+      "title": "Checkbox",
+      "description": "A single labeled checkbox.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-description",
+      "type": "registry:example",
+      "title": "Checkbox with a description",
+      "description": "A checkbox with a line of help under its label.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-description.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-invalid",
+      "type": "registry:example",
+      "title": "Required checkbox",
+      "description": "A checkbox in its invalid state, with its error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-disabled",
+      "type": "registry:example",
+      "title": "Disabled checkboxes",
+      "description": "Disabled checkboxes, checked and unchecked.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group-list",
+      "type": "registry:example",
+      "title": "Checkbox group",
+      "description": "A fieldset of checkboxes sharing one value.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-group-list.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-select-all",
+      "type": "registry:example",
+      "title": "Select all",
+      "description": "A parent checkbox that checks, clears and shows a mixed state.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-select-all.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-card",
+      "type": "registry:example",
+      "title": "Checkbox cards",
+      "description": "Choice cards where the whole card toggles.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/checkbox-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "One choice out of several.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-demo",
+      "type": "registry:example",
+      "title": "Radio group demo",
+      "description": "A density setting with three options.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/radio-group.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/radio-group-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-description",
+      "type": "registry:example",
+      "title": "Radio group with descriptions",
+      "description": "Options with a line of help each.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/radio-group.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/radio-group-description.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-card",
+      "type": "registry:example",
+      "title": "Radio cards",
+      "description": "Plan cards where the whole card selects.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/radio-group.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/radio-group-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-fieldset",
+      "type": "registry:example",
+      "title": "Horizontal radio group",
+      "description": "Two options in a row inside a fieldset.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/radio-group.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/radio-group-fieldset.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-disabled",
+      "type": "registry:example",
+      "title": "Disabled option",
+      "description": "A group with one option disabled.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/radio-group.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/radio-group-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-invalid",
+      "type": "registry:example",
+      "title": "Required radio group",
+      "description": "A radio group in its invalid state, with its error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/radio-group.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/radio-group-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "An on/off setting that takes effect at once.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch-demo",
+      "type": "registry:example",
+      "title": "Switch demo",
+      "description": "An airplane mode switch.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/switch.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/switch-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "switch-description",
+      "type": "registry:example",
+      "title": "Switch with a description",
+      "description": "A setting with a line of help and the switch on the right.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/switch.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/switch-description.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "switch-card",
+      "type": "registry:example",
+      "title": "Switch card",
+      "description": "A settings card where the whole card flips the switch.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/switch.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/switch-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "switch-disabled",
+      "type": "registry:example",
+      "title": "Disabled switches",
+      "description": "Disabled switches, on and off.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/switch.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/switch-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "switch-invalid",
+      "type": "registry:example",
+      "title": "Required switch",
+      "description": "A switch in its invalid state, with its error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/switch.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/switch-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "switch-sizes",
+      "type": "registry:example",
+      "title": "Switch sizes",
+      "description": "The sm and default sizes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/switch.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/switch-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "One value or a range, picked by dragging or with the keyboard.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider-demo",
+      "type": "registry:example",
+      "title": "Slider demo",
+      "description": "A volume slider with its label and value.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slider-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slider-range",
+      "type": "registry:example",
+      "title": "Range slider",
+      "description": "A price range with two thumbs.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slider-range.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slider-multiple",
+      "type": "registry:example",
+      "title": "Slider with three thumbs",
+      "description": "Three gradient stops that keep their distance.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slider-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slider-vertical",
+      "type": "registry:example",
+      "title": "Vertical sliders",
+      "description": "Two vertical sliders side by side.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slider-vertical.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slider-controlled",
+      "type": "registry:example",
+      "title": "Controlled slider",
+      "description": "A temperature slider whose value drives the text below it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slider-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slider-disabled",
+      "type": "registry:example",
+      "title": "Disabled slider",
+      "description": "A slider that can't be changed.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slider-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed, like Bold in a toolbar.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-demo",
+      "type": "registry:example",
+      "title": "Toggle demo",
+      "description": "A bookmark toggle whose icon fills when pressed.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle-outline",
+      "type": "registry:example",
+      "title": "Outline toggles",
+      "description": "Italic and Bold with a hairline border.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-outline.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle-with-text",
+      "type": "registry:example",
+      "title": "Toggle with text",
+      "description": "An icon and a label.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-with-text.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle-sizes",
+      "type": "registry:example",
+      "title": "Toggle sizes",
+      "description": "The four sizes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-sizes.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle-disabled",
+      "type": "registry:example",
+      "title": "Disabled toggles",
+      "description": "Disabled toggles, pressed and not.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-disabled.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A set of toggles: one pressed at a time, or several.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-demo",
+      "type": "registry:example",
+      "title": "Toggle group demo",
+      "description": "Bold, Italic and Underline, any of them pressed.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle-group-outline",
+      "type": "registry:example",
+      "title": "Joined toggle group",
+      "description": "All or Missed, joined into one control.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-outline.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-sizes",
+      "type": "registry:example",
+      "title": "Toggle group sizes",
+      "description": "The four sizes, joined.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-sizes.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle-group-spacing",
+      "type": "registry:example",
+      "title": "Toggle group spacing",
+      "description": "Joined, 4px apart and 8px apart.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-spacing.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-vertical",
+      "type": "registry:example",
+      "title": "Vertical toggle group",
+      "description": "Text alignment, top to bottom.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-vertical.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle-group-disabled",
+      "type": "registry:example",
+      "title": "Disabled toggle group",
+      "description": "A group that can't be changed.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-disabled.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "toggle-group-custom",
+      "type": "registry:example",
+      "title": "Custom toggle group",
+      "description": "Font weight tiles with a label and description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toggle-group.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toggle-group-custom.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-icon",
+      "type": "registry:example",
+      "title": "Icon buttons",
+      "description": "Icon-only buttons in four sizes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-icon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-rounded",
+      "type": "registry:example",
+      "title": "Rounded buttons",
+      "description": "Fully rounded buttons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-rounded.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-sizes",
+      "type": "registry:example",
+      "title": "Button group sizes",
+      "description": "Small, default and large groups.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-sizes.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-separator",
+      "type": "registry:example",
+      "title": "Button group with a separator",
+      "description": "Filled buttons split by a line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-separator.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-group-split",
+      "type": "registry:example",
+      "title": "Split button",
+      "description": "A main action and a related icon action.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-split.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-nested",
+      "type": "registry:example",
+      "title": "Nested button groups",
+      "description": "An attachment button next to a message field with a voice mode toggle.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-nested.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-input-group",
+      "type": "registry:example",
+      "title": "Button group with an input group",
+      "description": "A search field with a match-case toggle and a Search button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-input-group.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-basic",
+      "type": "registry:example",
+      "title": "Basic input",
+      "description": "An input with no visible label.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-field",
+      "type": "registry:example",
+      "title": "Input in a field",
+      "description": "A label, an input and a description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-field.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-field-group",
+      "type": "registry:example",
+      "title": "Input field group",
+      "description": "Name and email with Reset and Submit.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-field-group.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-inline",
+      "type": "registry:example",
+      "title": "Inline input",
+      "description": "A search input beside its button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-inline.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-grid",
+      "type": "registry:example",
+      "title": "Inputs in a grid",
+      "description": "First and last name side by side.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-grid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-required",
+      "type": "registry:example",
+      "title": "Required input",
+      "description": "A required field marked with an asterisk.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-required.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-badge",
+      "type": "registry:example",
+      "title": "Input with a badge",
+      "description": "A Beta badge in the label.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/badge.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-badge.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-button-group",
+      "type": "registry:example",
+      "title": "Input in a button group",
+      "description": "A search input joined to its button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/button-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-button-group.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-group-align",
+      "type": "registry:example",
+      "title": "Input group alignment",
+      "description": "Addons before, after, above and below.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-align.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-text",
+      "type": "registry:example",
+      "title": "Input group text",
+      "description": "Currency, domain and email affixes, and a character count.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-text.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-group-button",
+      "type": "registry:example",
+      "title": "Input group buttons",
+      "description": "Copy, favorite and search buttons inside the field.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-button.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-kbd",
+      "type": "registry:example",
+      "title": "Input group with a shortcut",
+      "description": "A search field showing Cmd K.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-kbd.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-spinner",
+      "type": "registry:example",
+      "title": "Input group spinners",
+      "description": "Fields that are searching, checking, saving or loading.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-spinner.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-group-code",
+      "type": "registry:example",
+      "title": "Code editor",
+      "description": "A textarea with a file header and a Run button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-code.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-tooltip",
+      "type": "registry:example",
+      "title": "Input group with a tooltip",
+      "description": "An https:// prefix and an info tooltip.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-tooltip.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "field-responsive",
+      "type": "registry:example",
+      "title": "Responsive fields",
+      "description": "Settings rows that stack when their container is narrow.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-responsive.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-input",
+      "type": "registry:example",
+      "title": "Field with an input",
+      "description": "A label, an email input and a description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-input.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-textarea",
+      "type": "registry:example",
+      "title": "Field with a textarea",
+      "description": "A feedback textarea.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-textarea.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-slider",
+      "type": "registry:example",
+      "title": "Field with a slider",
+      "description": "A price range whose values show in the description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-slider.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-checkbox",
+      "type": "registry:example",
+      "title": "Field with checkboxes",
+      "description": "A checkbox group and a checkbox with a description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/checkbox.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-checkbox.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-radio",
+      "type": "registry:example",
+      "title": "Field with radios",
+      "description": "Billing plans with descriptions.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/radio-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-radio.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-switch",
+      "type": "registry:example",
+      "title": "Field with a switch",
+      "description": "A multi-factor authentication setting.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-switch.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-choice-card",
+      "type": "registry:example",
+      "title": "Choice cards",
+      "description": "Cards that each hold a radio.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/radio-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-choice-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-group",
+      "type": "registry:example",
+      "title": "Field group",
+      "description": "Two sets of checkboxes split by a separator.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/checkbox.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-group.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-field",
+      "type": "registry:example",
+      "title": "Textarea in a field",
+      "description": "A bio textarea with a description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-field.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-disabled",
+      "type": "registry:example",
+      "title": "Disabled textarea",
+      "description": "A textarea locked while something publishes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-invalid",
+      "type": "registry:example",
+      "title": "Invalid textarea",
+      "description": "A textarea with an error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-button",
+      "type": "registry:example",
+      "title": "Textarea with a button",
+      "description": "A message and its Send button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-button.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "label-field",
+      "type": "registry:example",
+      "title": "Label in a field",
+      "description": "A label tied to its input with htmlFor and id.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/label-field.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A floating panel for a few fields or a short note, anchored to its trigger.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover-demo",
+      "type": "registry:example",
+      "title": "Popover demo",
+      "description": "A popover with a small dimensions form.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/popover-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "popover-align",
+      "type": "registry:example",
+      "title": "Popover align",
+      "description": "Popovers aligned to the start, center and end of their trigger.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/popover-align.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "popover-form",
+      "type": "registry:example",
+      "title": "Popover with a form",
+      "description": "A feedback form in a popover that closes when sent.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/popover-form.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A field that opens a list of choices to pick one from.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select-demo",
+      "type": "registry:example",
+      "title": "Select demo",
+      "description": "A fruit select with a label.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/select-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "select-align-item",
+      "type": "registry:example",
+      "title": "Select align item",
+      "description": "A switch that opens the list over the field or below it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/select-align-item.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "select-groups",
+      "type": "registry:example",
+      "title": "Select with groups",
+      "description": "Choices in labeled groups with a separator.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/select-groups.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "select-scrollable",
+      "type": "registry:example",
+      "title": "Select scrollable",
+      "description": "A long list of timezones that scrolls, with scroll arrows.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/select-scrollable.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "select-disabled",
+      "type": "registry:example",
+      "title": "Select disabled",
+      "description": "A disabled choice, and a disabled select.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/select-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "select-invalid",
+      "type": "registry:example",
+      "title": "Select invalid",
+      "description": "A select in its invalid state, with its error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/select-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A menu of actions and settings that opens from a button.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-demo",
+      "type": "registry:example",
+      "title": "Dropdown menu demo",
+      "description": "An account menu with a labeled group and a separator.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-submenu",
+      "type": "registry:example",
+      "title": "Dropdown menu submenu",
+      "description": "A menu item that opens a submenu.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-submenu.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-shortcuts",
+      "type": "registry:example",
+      "title": "Dropdown menu shortcuts",
+      "description": "Menu items with their keyboard shortcuts.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-shortcuts.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-icons",
+      "type": "registry:example",
+      "title": "Dropdown menu icons",
+      "description": "Menu items with icons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-icons.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "dropdown-menu-checkboxes",
+      "type": "registry:example",
+      "title": "Dropdown menu checkboxes",
+      "description": "Settings that turn on and off, with the menu staying open.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-checkboxes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-checkboxes-icons",
+      "type": "registry:example",
+      "title": "Dropdown menu checkboxes with icons",
+      "description": "Checkbox items with icons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-checkboxes-icons.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "dropdown-menu-radio-group",
+      "type": "registry:example",
+      "title": "Dropdown menu radio group",
+      "description": "Choices where one is on at a time.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-radio-group.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-radio-icons",
+      "type": "registry:example",
+      "title": "Dropdown menu radio icons",
+      "description": "Radio items with icons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-radio-icons.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "dropdown-menu-destructive",
+      "type": "registry:example",
+      "title": "Dropdown menu destructive",
+      "description": "A red item for an action that can't be undone.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-destructive.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "dropdown-menu-account",
+      "type": "registry:example",
+      "title": "Dropdown menu account",
+      "description": "An account switcher with the person's name and email as the header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-account.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "dropdown-menu-complex",
+      "type": "registry:example",
+      "title": "Dropdown menu complex",
+      "description": "Groups, a submenu, a checkbox item and shortcuts together.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dropdown-menu-complex.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A text field that filters a list as you type and picks from it.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox-demo",
+      "type": "registry:example",
+      "title": "Combobox demo",
+      "description": "A framework combobox with a label.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-multiple",
+      "type": "registry:example",
+      "title": "Combobox multiple",
+      "description": "Several choices shown as chips.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-clear",
+      "type": "registry:example",
+      "title": "Combobox clear",
+      "description": "A clear button that empties the choice.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-clear.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-groups",
+      "type": "registry:example",
+      "title": "Combobox groups",
+      "description": "Choices in labeled groups.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-groups.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-custom-items",
+      "type": "registry:example",
+      "title": "Combobox custom items",
+      "description": "Items with an icon and a second line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-custom-items.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "combobox-invalid",
+      "type": "registry:example",
+      "title": "Combobox invalid",
+      "description": "A combobox in its invalid state, with its error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-disabled",
+      "type": "registry:example",
+      "title": "Combobox disabled",
+      "description": "A disabled combobox.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-auto-highlight",
+      "type": "registry:example",
+      "title": "Combobox auto highlight",
+      "description": "The first match is highlighted as you type.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-auto-highlight.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-popup",
+      "type": "registry:example",
+      "title": "Combobox popup",
+      "description": "A button that opens a list with its search input inside.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-popup.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "combobox-input-group",
+      "type": "registry:example",
+      "title": "Combobox input group",
+      "description": "A search icon before the input.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/combobox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/combobox-input-group.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A text field that suggests values as you type, and keeps whatever you type.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-demo",
+      "type": "registry:example",
+      "title": "Autocomplete demo",
+      "description": "A tag field with suggestions that keeps free text.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/autocomplete.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/autocomplete-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-async",
+      "type": "registry:example",
+      "title": "Autocomplete async",
+      "description": "Suggestions that arrive from a search, with a spinner and a status line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/autocomplete.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/autocomplete-async.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "autocomplete-inline",
+      "type": "registry:example",
+      "title": "Autocomplete inline",
+      "description": "The arrow keys fill the input with the highlighted suggestion.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/autocomplete.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/autocomplete-inline.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-grouped",
+      "type": "registry:example",
+      "title": "Autocomplete grouped",
+      "description": "Suggestions in labeled groups.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/autocomplete.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/autocomplete-grouped.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-limit",
+      "type": "registry:example",
+      "title": "Autocomplete limit",
+      "description": "The first eight matches, and how many more there are.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/autocomplete.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/autocomplete-limit.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-auto-highlight",
+      "type": "registry:example",
+      "title": "Autocomplete auto highlight",
+      "description": "The first suggestion is highlighted as you type.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/autocomplete.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/autocomplete-auto-highlight.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "A one-time code, one character per slot.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-demo",
+      "type": "registry:example",
+      "title": "Input OTP demo",
+      "description": "A 6-digit code in two groups of three.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-pattern",
+      "type": "registry:example",
+      "title": "Input OTP pattern",
+      "description": "A digits-only PIN that says when a letter is refused.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-pattern.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-separator",
+      "type": "registry:example",
+      "title": "Input OTP separator",
+      "description": "A code in three groups of two.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-separator.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-disabled",
+      "type": "registry:example",
+      "title": "Input OTP disabled",
+      "description": "A filled, disabled code.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-controlled",
+      "type": "registry:example",
+      "title": "Input OTP controlled",
+      "description": "A controlled code that shows its value as it fills.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-invalid",
+      "type": "registry:example",
+      "title": "Input OTP invalid",
+      "description": "A code in its invalid state, with its error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-four-digits",
+      "type": "registry:example",
+      "title": "Input OTP four digits",
+      "description": "A 4-digit PIN, hidden as you type.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-four-digits.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-alphanumeric",
+      "type": "registry:example",
+      "title": "Input OTP alphanumeric",
+      "description": "An invite code of letters and digits.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-alphanumeric.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-form",
+      "type": "registry:example",
+      "title": "Input OTP form",
+      "description": "A verification form with a Verify button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-otp.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-otp-form.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A number with steppers, stepped by keyboard, buttons or dragging.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field-demo",
+      "type": "registry:example",
+      "title": "Number field demo",
+      "description": "A quantity from 1 to 99.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-field-currency",
+      "type": "registry:example",
+      "title": "Number field currency",
+      "description": "A price in US dollars, stepped by cents.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-currency.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-field-percent",
+      "type": "registry:example",
+      "title": "Number field percent",
+      "description": "A discount shown as a percentage.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-percent.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-field-min-max",
+      "type": "registry:example",
+      "title": "Number field min and max",
+      "description": "Steppers that stop at each end.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-min-max.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-field-scrub",
+      "type": "registry:example",
+      "title": "Number field scrub",
+      "description": "Dragging the label changes the value.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-scrub.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-field-disabled",
+      "type": "registry:example",
+      "title": "Number field disabled",
+      "description": "A disabled number field.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-field-invalid",
+      "type": "registry:example",
+      "title": "Number field invalid",
+      "description": "A number field in its invalid state, with its error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-field-invalid.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-group-dropdown",
+      "type": "registry:example",
+      "title": "Button group with a dropdown",
+      "description": "A button joined to a menu of related actions.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-dropdown.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-select",
+      "type": "registry:example",
+      "title": "Button group with a select",
+      "description": "A currency select joined to an amount input.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-select.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "button-group-popover",
+      "type": "registry:example",
+      "title": "Button group with a popover",
+      "description": "A button joined to a popover with a short form.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/button-group.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/button-group-popover.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "input-group-dropdown",
+      "type": "registry:example",
+      "title": "Input group with a dropdown",
+      "description": "A search field with a menu of search scopes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/input-group-dropdown.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "field-select",
+      "type": "registry:example",
+      "title": "Field with a select",
+      "description": "A select with its label and description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-select.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-combobox",
+      "type": "registry:example",
+      "title": "Field with a combobox",
+      "description": "A combobox with its label and description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/combobox.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-combobox.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-dropdown",
+      "type": "registry:example",
+      "title": "Field with a dropdown menu",
+      "description": "A label naming a menu trigger that shows the choice.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-dropdown.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "field-popover",
+      "type": "registry:example",
+      "title": "Field with a popover",
+      "description": "A button that opens a popover form, with its label and description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/popover.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-popover.tsx",
           "type": "registry:example"
         }
       ],

@@ -77,4 +77,10 @@ describe("Copy page Markdown", () => {
     const tag = '<PropsTable path="src/registry/perception/ui/dialog.tsx" name="DialogContentOwnProps" baseUi={{"part":"Dialog.Popup","href":"x"}} />';
     expect(await toCopyMarkdown(tag, { title: "Dialog" })).toContain("plus every prop of Base UI's `Dialog.Popup`");
   });
+
+  test("turns InstallCommand into a bash block", async () => {
+    const md = await toCopyMarkdown('<InstallCommand command="npm install perceptionui" />', { title: "Morph" });
+    expect(md).toContain("```bash\nnpm install perceptionui\n```");
+    expect(md).not.toContain("<InstallCommand");
+  });
 });

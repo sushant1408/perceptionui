@@ -10,9 +10,7 @@ description: A label for a control outside a Field.
 <Tabs items={["CLI", "Manual"]}>
 <Tab value="CLI">
 
-```npm
-npx shadcn@latest add https://perceptionui.dev/r/label.json
-```
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/label.json" />
 
 </Tab>
 <Tab value="Manual">
@@ -36,6 +34,14 @@ import { Label } from "@/components/ui/label";
 ```
 
 Inside a form, prefer [`FieldLabel`](/docs/components/field) in a `Field`. It connects itself to the control, its description and its error, so you don't pass ids by hand.
+
+## Examples
+
+### With an input
+
+Pass the input's `id` as `htmlFor`. Inside a [`Field`](/docs/components/field), use `FieldLabel` instead: it finds its input for you.
+
+<ComponentPreview name="label-field" />
 
 ## API reference
 

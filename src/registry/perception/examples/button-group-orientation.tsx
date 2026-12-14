@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button } from "@/registry/perception/ui/button";
 import { ButtonGroup } from "@/registry/perception/ui/button-group";
 
-export default function ButtonGroupVertical() {
+export default function ButtonGroupOrientation() {
   const [zoom, setZoom] = useState(100);
 
   return (

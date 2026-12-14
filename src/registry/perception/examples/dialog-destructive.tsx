@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/registry/perception/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -11,13 +12,10 @@ import {
   DialogTrigger,
 } from "@/registry/perception/ui/dialog";
 
-const button =
-  "inline-flex h-10 items-center justify-center rounded-[10px] px-4 text-sm font-medium whitespace-nowrap select-none touch-manipulation transition-[background-color,scale] duration-150 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:h-11";
-
 export default function DialogDestructive() {
   return (
     <Dialog>
-      <DialogTrigger className={`${button} text-destructive hover:bg-destructive/10`}>Delete project...</DialogTrigger>
+      <DialogTrigger render={<Button variant="destructive" />}>Delete project...</DialogTrigger>
       {/* A confirmation has one way out besides its buttons: Esc. Focus starts on Cancel. */}
       <DialogContent size="sm" showCloseButton={false}>
         <DialogHeader className="pr-0">
@@ -28,8 +26,8 @@ export default function DialogDestructive() {
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <DialogClose className={`${button} text-foreground hover:bg-accent`}>Cancel</DialogClose>
-          <DialogClose className={`${button} bg-destructive/15 text-destructive hover:bg-destructive/25`}>
+          <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
+          <DialogClose render={<Button variant="destructive" />}>
             Delete project
           </DialogClose>
         </DialogFooter>

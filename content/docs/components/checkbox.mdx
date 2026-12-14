@@ -1,0 +1,113 @@
+---
+title: Checkbox
+description: A checkbox, and a group of them with an optional select-all.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/checkbox" />
+
+<ComponentPreview name="checkbox-demo" controls="checkbox" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/checkbox.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="checkbox" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FieldItem, FieldLabel } from "@/components/ui/field";
+```
+
+```tsx
+<Field>
+  <FieldItem>
+    <FieldLabel>
+      <Checkbox name="terms" />
+      Accept terms and conditions
+    </FieldLabel>
+  </FieldItem>
+</Field>
+```
+
+Wrap the checkbox and its text in one label, so the text, the box and the gap between them all toggle it.
+
+## Composition
+
+```text
+Field
+└── FieldSet (render={<CheckboxGroup />})
+    ├── FieldLegend
+    └── FieldItem
+        └── FieldLabel
+            └── Checkbox
+```
+
+## Examples
+
+### Basic
+
+<ComponentPreview name="checkbox-basic" />
+
+### With a description
+
+Put the description beside the label in a `FieldContent`, and align the box to the first line.
+
+<ComponentPreview name="checkbox-description" />
+
+### Invalid
+
+Set `invalid` on the `Field` when your own validation fails; the box turns red and the `FieldError` shows. To have the error appear only after someone tries to submit, use `required` inside a `Form` instead, as in the Field page's validation example.
+
+<ComponentPreview name="checkbox-invalid" />
+
+### Disabled
+
+Disable the `Field`, and the box and its label dim together.
+
+<ComponentPreview name="checkbox-disabled" />
+
+### Group
+
+A `CheckboxGroup` holds one array value for all its boxes. Render the `FieldSet` as the group, so the legend names it.
+
+<ComponentPreview name="checkbox-group-list" />
+
+### Select all
+
+Give the group `allValues` and mark one checkbox `parent`. It shows a dash when only some are ticked; clicking it then ticks them all, and once more clears them.
+
+<ComponentPreview name="checkbox-select-all" />
+
+### Cards
+
+Make the whole card the label, and style the checked card with `has-data-checked:`.
+
+<ComponentPreview name="checkbox-card" />
+
+## API reference
+
+`Checkbox` takes every prop of Base UI's [`Checkbox.Root`](https://base-ui.com/react/components/checkbox#root), and `CheckboxGroup` every prop of [`CheckboxGroup`](https://base-ui.com/react/components/checkbox-group). Neither adds props of its own.
+
+## Accessibility
+
+- It's announced as a checkbox, with "mixed" for a parent that's partly ticked. Space toggles it.
+- The label wraps the box, so clicking anywhere on the row toggles it. On touch screens the row is 44px tall.
+- An error shows a message as well as a red border, so it doesn't rely on color alone.
+- In a group, the legend is read with each box, so "Email" is heard as "Notify me by, Email".

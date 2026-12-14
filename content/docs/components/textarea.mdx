@@ -10,18 +10,14 @@ description: A multi-line text field that grows with its content and submits wit
 <Tabs items={["CLI", "Manual"]}>
 <Tab value="CLI">
 
-```npm
-npx shadcn@latest add https://perceptionui.dev/r/textarea.json
-```
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/textarea.json" />
 
 </Tab>
 <Tab value="Manual">
 
 Install Base UI:
 
-```npm
-npm install @base-ui/react@1.9.0
-```
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
 
 Then copy the component into your components folder:
 
@@ -43,6 +39,26 @@ import { Textarea } from "@/components/ui/textarea";
 It starts at four lines' height, grows as you type and scrolls past 15rem. Set your own `min-h-*` or `max-h-*` to change either.
 
 ## Examples
+
+### Field
+
+Inside a [`Field`](/docs/components/field), the label and description are wired to the textarea for you.
+
+<ComponentPreview name="textarea-field" />
+
+### Disabled
+
+Say why it's locked and when it won't be.
+
+<ComponentPreview name="textarea-disabled" />
+
+### Invalid
+
+<ComponentPreview name="textarea-invalid" />
+
+### With a button
+
+<ComponentPreview name="textarea-button" />
 
 ### With a counter
 

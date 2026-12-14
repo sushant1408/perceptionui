@@ -51,3 +51,38 @@ test("the horizontal Field playground groups label and description beside the co
   expect(content).toContain("Shown to everyone you invite.");
   expect(content).not.toContain("<input");
 });
+
+test("Reset is an icon button with a tooltip, mounted even when nothing changed", () => {
+  const html = renderToStaticMarkup(<CustomizableStage controls="dialog" />);
+  const reset = html.match(/<button[^>]*aria-label="Reset"[^>]*>/)?.[0] ?? "";
+  expect(reset).toContain('data-slot="tooltip-trigger"');
+  expect(reset).toContain('data-size="icon-xs"');
+  expect(reset).toContain('data-variant="ghost"');
+  expect(reset).toContain("invisible");
+  expect(html).toContain("lucide-rotate-ccw");
+});
+
+test("toggle rows sit close together: 32px rows, 44px on touch, 8px apart", () => {
+  const html = renderToStaticMarkup(<CustomizableStage controls="dialog" />);
+  const row = html.match(/<label class="([^"]*)"/)?.[1].split(" ") ?? [];
+  expect(row).toEqual(expect.arrayContaining(["min-h-8", "pointer-coarse:min-h-11"]));
+  expect(row).not.toContain("min-h-10");
+  expect(html).toMatch(/class="flex flex-col gap-2 border-t/);
+});
+
+test("Customize toggles use the registry Switch", () => {
+  const html = renderToStaticMarkup(<CustomizableStage controls="dialog" />);
+  expect(html.match(/data-slot="switch"/g)).toHaveLength(2);
+  expect(html.match(/data-slot="switch"[^>]*data-size="default"|data-size="default"[^>]*data-slot="switch"/g)).toHaveLength(2);
+});
+
+test("a number control is a labeled slider showing its value: Toggle Group's spacing", () => {
+  const html = renderToStaticMarkup(<CustomizableStage controls="toggle-group" />);
+  // Variant and Size stay selects; Spacing becomes a slider from 0 to 2.
+  expect(html.match(/role="combobox"/g)).toHaveLength(2);
+  const slider = html.match(/<input[^>]*type="range"[^>]*>/)?.[0] ?? "";
+  expect(slider).toContain('min="0"');
+  expect(slider).toContain('max="2"');
+  expect(slider).toContain('value="2"');
+  expect(html).toContain(">Spacing</");
+});

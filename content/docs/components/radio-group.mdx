@@ -1,0 +1,112 @@
+---
+title: Radio Group
+description: One choice out of several.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/radio" />
+
+<ComponentPreview name="radio-group-demo" controls="radio-group" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/radio-group.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="radio-group" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Field, FieldItem, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+```
+
+```tsx
+<Field name="density">
+  <FieldSet render={<RadioGroup defaultValue="comfortable" />}>
+    <FieldLegend>Density</FieldLegend>
+    <FieldItem>
+      <FieldLabel>
+        <RadioGroupItem value="comfortable" />
+        Comfortable
+      </FieldLabel>
+    </FieldItem>
+  </FieldSet>
+</Field>
+```
+
+Render the `FieldSet` as the group, so its legend names it, and wrap each option and its text in one label.
+
+## Composition
+
+```text
+Field
+└── FieldSet (render={<RadioGroup />})
+    ├── FieldLegend
+    └── FieldItem
+        └── FieldLabel
+            └── RadioGroupItem
+```
+
+## Examples
+
+### With descriptions
+
+Put each description beside its label in a `FieldContent`, and align the circle to the first line.
+
+<ComponentPreview name="radio-group-description" />
+
+### Cards
+
+Make the whole card the label, and style the selected card with `has-data-checked:`.
+
+<ComponentPreview name="radio-group-card" />
+
+### Horizontal
+
+Two or three short options fit in a row. Arrow keys still move the selection.
+
+<ComponentPreview name="radio-group-fieldset" />
+
+### Disabled option
+
+Disable one `FieldItem` and its radio, and keep the rest usable. Say why in the label.
+
+<ComponentPreview name="radio-group-disabled" />
+
+### Invalid
+
+Set `invalid` on the `Field` when your own validation fails; every option turns red and the `FieldError` shows. For an error that waits until someone tries to submit, use `required` inside a `Form`.
+
+<ComponentPreview name="radio-group-invalid" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/radio-group.tsx"
+  name="RadioGroupOwnProps"
+  baseUi={{ part: "RadioGroup", href: "https://base-ui.com/react/components/radio-group" }}
+/>
+
+`RadioGroupItem` takes every prop of Base UI's [`Radio.Root`](https://base-ui.com/react/components/radio#root).
+
+## Accessibility
+
+- The group is announced as a radio group, named by its legend. Tab moves into it once, on the selected option.
+- Arrow keys move the selection and the focus together, and wrap at the ends.
+- The label wraps each circle, so clicking anywhere on the row picks it. On touch screens each row is 44px tall.
+- An error shows a message as well as red borders, so it doesn't rely on color alone.

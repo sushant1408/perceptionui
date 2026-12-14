@@ -1,0 +1,149 @@
+---
+title: Dropdown Menu
+description: A menu of actions and settings that opens from a button.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/menu" />
+
+<ComponentPreview name="dropdown-menu-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/dropdown-menu.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="dropdown-menu" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+```
+
+```tsx
+<DropdownMenu>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>Open</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>My account</DropdownMenuLabel>
+      <DropdownMenuItem>Profile</DropdownMenuItem>
+      <DropdownMenuItem>Billing</DropdownMenuItem>
+    </DropdownMenuGroup>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem>Log out</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+## Composition
+
+```text
+DropdownMenu
+├── DropdownMenuTrigger
+└── DropdownMenuContent
+    ├── DropdownMenuGroup
+    │   ├── DropdownMenuLabel
+    │   └── DropdownMenuItem
+    │       └── DropdownMenuShortcut
+    ├── DropdownMenuCheckboxItem
+    ├── DropdownMenuRadioGroup
+    │   └── DropdownMenuRadioItem
+    ├── DropdownMenuSub
+    │   ├── DropdownMenuSubTrigger
+    │   └── DropdownMenuSubContent
+    └── DropdownMenuSeparator
+```
+
+A `DropdownMenuLabel` names a group, so it goes inside a `DropdownMenuGroup`.
+
+## Examples
+
+### Submenu
+
+<ComponentPreview name="dropdown-menu-submenu" />
+
+### Shortcuts
+
+<ComponentPreview name="dropdown-menu-shortcuts" />
+
+### Icons
+
+<ComponentPreview name="dropdown-menu-icons" />
+
+### Checkboxes
+
+Checkbox items stay open when changed, so several settings can be changed in a row.
+
+<ComponentPreview name="dropdown-menu-checkboxes" />
+
+### Checkboxes with icons
+
+<ComponentPreview name="dropdown-menu-checkboxes-icons" />
+
+### Radio group
+
+<ComponentPreview name="dropdown-menu-radio-group" />
+
+### Radio with icons
+
+<ComponentPreview name="dropdown-menu-radio-icons" />
+
+### Destructive
+
+Use `variant="destructive"` for an action that deletes or can't be undone, and set it apart with a separator.
+
+<ComponentPreview name="dropdown-menu-destructive" />
+
+### Account
+
+<ComponentPreview name="dropdown-menu-account" />
+
+### Complex
+
+<ComponentPreview name="dropdown-menu-complex" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/dropdown-menu.tsx"
+  name="DropdownMenuContentOwnProps"
+  baseUi={{ part: "Menu.Popup", href: "https://base-ui.com/react/components/menu#popup" }}
+/>
+
+<PropsTable
+  path="src/registry/perception/ui/dropdown-menu.tsx"
+  name="DropdownMenuItemOwnProps"
+  baseUi={{ part: "Menu.Item", href: "https://base-ui.com/react/components/menu#item" }}
+/>
+
+The other parts take every prop of their Base UI `Menu` part: `Root`, `Trigger`, `Group`, `GroupLabel`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Separator`, `SubmenuRoot` and `SubmenuTrigger`. `DropdownMenuShortcut` is a `span`.
+
+## Accessibility
+
+- Enter, Space or ArrowDown opens the menu with the first item highlighted; the arrows move, typing a letter jumps to an item, and Enter chooses it.
+- Escape closes the menu and focus returns to the trigger. ArrowRight opens a submenu and ArrowLeft closes it.
+- Checkbox and radio items are announced with their state, and stay open when changed.
+- Shortcuts are shown for reference; bind the keys in your app.
+- Items grow to 44px on touch screens, with 16px text.

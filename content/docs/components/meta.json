@@ -1,1 +1,1 @@
-{"title": "Components", "pages": ["button", "button-group", "dialog", "field", "input", "input-group", "label", "textarea"]}
+{"title": "Components", "pages": ["autocomplete", "badge", "button", "button-group", "checkbox", "combobox", "dialog", "dropdown-menu", "field", "input", "input-group", "input-otp", "kbd", "label", "number-field", "popover", "radio-group", "select", "slider", "spinner", "switch", "textarea", "toggle", "toggle-group", "tooltip"]}

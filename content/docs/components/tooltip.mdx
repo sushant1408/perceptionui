@@ -1,0 +1,96 @@
+---
+title: Tooltip
+description: A short hint that appears on hover and keyboard focus.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/tooltip" />
+
+<ComponentPreview name="tooltip-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/tooltip.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="tooltip" />
+
+</Tab>
+</Tabs>
+
+Wrap your app in one `TooltipProvider`, so tooltips share their timing: the first one waits 500ms, and once one is open its neighbors open at once.
+
+```tsx title="app/layout.tsx"
+import { TooltipProvider } from "@/components/ui/tooltip";
+
+<TooltipProvider>{children}</TooltipProvider>
+```
+
+## Usage
+
+```tsx
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+```
+
+```tsx
+<Tooltip>
+  <TooltipTrigger render={<Button variant="outline" />}>Hover</TooltipTrigger>
+  <TooltipContent>Add to library</TooltipContent>
+</Tooltip>
+```
+
+## Composition
+
+```text
+TooltipProvider
+└── Tooltip
+    ├── TooltipTrigger
+    └── TooltipContent
+```
+
+## Examples
+
+### Side
+
+It opens on top by default, and flips when there isn't room.
+
+<ComponentPreview name="tooltip-side" />
+
+### With a shortcut
+
+When an action has a shortcut, the tooltip is the place to show it.
+
+<ComponentPreview name="tooltip-shortcut" />
+
+### On a disabled button
+
+A disabled button gets no hover or focus, so put the trigger on a focusable wrapper. Use it to say why the button is disabled.
+
+<ComponentPreview name="tooltip-disabled" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/tooltip.tsx"
+  name="TooltipContentOwnProps"
+  baseUi={{ part: "Tooltip.Popup", href: "https://base-ui.com/react/components/tooltip#popup" }}
+/>
+
+`TooltipProvider`, `Tooltip` and `TooltipTrigger` take every prop of Base UI's `Tooltip.Provider`, `Tooltip.Root` and `Tooltip.Trigger`.
+
+## Accessibility
+
+- Tooltips are hints for sighted mouse and keyboard users, never the only label. An icon button keeps its `aria-label`, and anything important goes in the page as text.
+- They open on keyboard focus as well as hover, and Escape closes them.
+- They don't open on touch screens, where there's no hover to reveal them first.
+- Nothing inside a tooltip can be clicked. For a link or a button, use a popover.

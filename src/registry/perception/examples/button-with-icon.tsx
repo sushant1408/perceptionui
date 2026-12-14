@@ -4,14 +4,14 @@ import { Button } from "@/registry/perception/ui/button";
 export default function ButtonWithIcon() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
-      {/* The icon side gets 2px less padding, so the button looks centered. */}
-      <Button className="pl-2.5">
-        <Plus aria-hidden />
+      {/* data-icon trims the padding on the icon's side, so the button looks centered. */}
+      <Button>
+        <Plus data-icon="inline-start" aria-hidden />
         New project
       </Button>
-      <Button variant="outline" className="pr-2.5">
+      <Button variant="outline">
         Continue
-        <ArrowRight aria-hidden />
+        <ArrowRight data-icon="inline-end" aria-hidden />
       </Button>
     </div>
   );

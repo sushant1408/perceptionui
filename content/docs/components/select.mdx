@@ -1,0 +1,124 @@
+---
+title: Select
+description: A field that opens a list of choices to pick one from.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/select" />
+
+<ComponentPreview name="select-demo" controls="select" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/select.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="select" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+```
+
+```tsx
+const fruits = [
+  { value: "apple", label: "Apple" },
+  { value: "banana", label: "Banana" },
+];
+
+<Select items={fruits}>
+  <SelectTrigger>
+    <SelectValue placeholder="Select a fruit" />
+  </SelectTrigger>
+  <SelectContent>
+    {fruits.map((fruit) => (
+      <SelectItem key={fruit.value} value={fruit.value}>
+        {fruit.label}
+      </SelectItem>
+    ))}
+  </SelectContent>
+</Select>
+```
+
+Pass `items` to `Select` so the trigger shows the chosen item's label rather than its value.
+
+## Composition
+
+```text
+Select
+├── SelectTrigger
+│   └── SelectValue
+└── SelectContent
+    ├── SelectGroup
+    │   ├── SelectLabel
+    │   └── SelectItem
+    ├── SelectSeparator
+    └── SelectItem
+```
+
+## Examples
+
+### Align item with trigger
+
+By default the list opens over the field with the chosen item sitting on it, like a native select. Set `alignItemWithTrigger={false}` on `SelectContent` to open it below the field instead. On touch screens it always opens below.
+
+<ComponentPreview name="select-align-item" />
+
+### Groups
+
+<ComponentPreview name="select-groups" />
+
+### Scrollable
+
+A list taller than the space around it scrolls, with arrows at the top and bottom that scroll it on hover.
+
+<ComponentPreview name="select-scrollable" />
+
+### Disabled
+
+Disable one choice with `disabled` on its `SelectItem`, or the whole select with `disabled` on its `Field`.
+
+<ComponentPreview name="select-disabled" />
+
+### Invalid
+
+Set `invalid` on the `Field` to show the error at once. Inside a `Form`, a `required` select shows it after a submit instead.
+
+<ComponentPreview name="select-invalid" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/select.tsx"
+  name="SelectTriggerOwnProps"
+  baseUi={{ part: "Select.Trigger", href: "https://base-ui.com/react/components/select#trigger" }}
+/>
+
+<PropsTable
+  path="src/registry/perception/ui/select.tsx"
+  name="SelectContentOwnProps"
+  baseUi={{ part: "Select.Popup", href: "https://base-ui.com/react/components/select#popup" }}
+/>
+
+`Select`, `SelectValue`, `SelectItem`, `SelectGroup`, `SelectLabel` and `SelectSeparator` take every prop of Base UI's `Select.Root`, `Select.Value`, `Select.Item`, `Select.Group`, `Select.GroupLabel` and `Select.Separator`.
+
+## Accessibility
+
+- In a `Field`, the `FieldLabel` names the trigger, and the field's description and error are read with it.
+- Enter, Space or the arrow keys open the list; the arrows move through it, Enter picks, and typing a letter jumps to the first choice that starts with it.
+- Escape closes the list without changing the choice, and focus returns to the trigger. Inside a dialog, it closes only the list.
+- The trigger and every choice grow to 44px on touch screens, with 16px text so iOS doesn't zoom.
