@@ -22,7 +22,7 @@ const Autocomplete = BaseAutocomplete.Root;
 const field = cn(
   "relative flex w-full min-w-0 items-center rounded-lg border border-input bg-transparent transition-[border-color] duration-150 ease-out",
   "not-has-[[data-slot=autocomplete-input]:disabled]:not-has-[[data-slot=autocomplete-input][aria-invalid=true]]:hover:border-foreground/25",
-  "has-[[data-slot=autocomplete-input]:focus-visible]:outline-1 has-[[data-slot=autocomplete-input]:focus-visible]:-outline-offset-1 has-[[data-slot=autocomplete-input]:focus-visible]:outline-ring has-[[data-slot=autocomplete-input]:focus-visible]:ring-3 has-[[data-slot=autocomplete-input]:focus-visible]:ring-ring/20",
+  "has-[[data-slot=autocomplete-input]:focus-visible]:outline-1 has-[[data-slot=autocomplete-input]:focus-visible]:-outline-offset-1 has-[[data-slot=autocomplete-input]:focus-visible]:outline-ring has-[[data-slot=autocomplete-input]:focus-visible]:ring-2 has-[[data-slot=autocomplete-input]:focus-visible]:ring-ring/20",
   "has-[[data-slot=autocomplete-input][aria-invalid=true]]:border-destructive has-[[data-slot=autocomplete-input][data-invalid]]:border-destructive has-[[data-slot=autocomplete-input][aria-invalid=true]:focus-visible]:outline-destructive has-[[data-slot=autocomplete-input][aria-invalid=true]:focus-visible]:ring-destructive/20 has-[[data-slot=autocomplete-input][data-invalid]:focus-visible]:outline-destructive has-[[data-slot=autocomplete-input][data-invalid]:focus-visible]:ring-destructive/20",
   "has-[[data-slot=autocomplete-input]:disabled]:cursor-not-allowed has-[[data-slot=autocomplete-input]:disabled]:opacity-50",
 );
@@ -71,7 +71,7 @@ function AutocompleteInput({
           <BaseAutocomplete.Clear
             data-slot="autocomplete-clear"
             aria-label="Clear"
-            className="relative flex size-6 shrink-0 touch-manipulation items-center justify-center rounded-[4px] text-muted-foreground transition-[background-color,color] duration-150 ease-out before:absolute before:inset-x-0 before:-inset-y-1.5 hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/20 pointer-coarse:size-8 [&_svg]:size-4"
+            className="relative flex size-6 shrink-0 touch-manipulation items-center justify-center rounded-[4px] text-muted-foreground transition-[background-color,color] duration-150 ease-out before:absolute before:inset-x-0 before:-inset-y-1.5 hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20 pointer-coarse:size-8 [&_svg]:size-4"
           >
             <XIcon aria-hidden />
           </BaseAutocomplete.Clear>

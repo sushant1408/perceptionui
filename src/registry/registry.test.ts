@@ -221,7 +221,7 @@ test("a focus ring lights the control's own edge with a faint glow, never a ring
   const offenders = ringed.flatMap(({ file, source }) => {
     const problems = [];
     if (/(?<![\w-])outline-(2|offset-1|offset-2)\b/.test(source)) problems.push("thick or offset outline");
-    for (const part of ["outline-1", "-outline-offset-1", "ring-3", "ring-ring/20"]) {
+    for (const part of ["outline-1", "-outline-offset-1", "ring-2", "ring-ring/20"]) {
       if (!new RegExp(`focus-visible\\]?:${part.replace(/[/-]/g, "\\$&")}(?![\\w/-])`).test(source)) problems.push(`missing ${part}`);
     }
     return problems.map((problem) => `${file}: ${problem}`);
@@ -235,5 +235,12 @@ test("an invalid control keeps its red edge while focused", () => {
     .filter(({ source }) => !/focus-visible\]?:outline-destructive/.test(source) || !/focus-visible\]?:ring-destructive\/20/.test(source))
     .map(({ file }) => file);
   expect(invalid.length).toBeGreaterThan(8);
+  expect(offenders).toEqual([]);
+});
+
+test("the focus glow is 2px: no component draws a 3px one", () => {
+  const offenders = uiSources()
+    .filter(({ source }) => /focus-visible\]?:ring-3(?![\w-])/.test(source))
+    .map(({ file }) => file);
   expect(offenders).toEqual([]);
 });

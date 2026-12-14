@@ -26,7 +26,7 @@ function Textarea({ className, onKeyDown, ...props }: ComponentProps<"textarea">
         // 14px with a mouse, 16px on touch so iOS doesn't zoom. Grows with its text up to 15rem.
         "field-sizing-content min-h-16 max-h-60 w-full min-w-0 resize-none rounded-lg border border-input bg-transparent px-2.5 py-1.5 text-[length:var(--field-text,1rem)] pointer-fine:[--field-text:0.875rem] leading-[var(--field-leading,1.5rem)] pointer-fine:[--field-leading:1.25rem] transition-[border-color] duration-150 ease-out",
         "placeholder:text-muted-foreground enabled:not-aria-invalid:not-data-invalid:hover:border-foreground/25",
-        "focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/20",
+        "focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
         "data-invalid:border-destructive aria-invalid:border-destructive data-invalid:focus-visible:outline-destructive data-invalid:focus-visible:ring-destructive/20 aria-invalid:focus-visible:outline-destructive aria-invalid:focus-visible:ring-destructive/20",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className,

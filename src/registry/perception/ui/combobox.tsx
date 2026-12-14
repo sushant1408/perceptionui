@@ -23,7 +23,7 @@ function Combobox<Value, Multiple extends boolean | undefined = false>(props: Ba
 const field = cn(
   "relative flex w-full min-w-0 items-center rounded-lg border border-input bg-transparent transition-[border-color] duration-150 ease-out",
   "not-has-[[data-slot=combobox-input]:disabled]:not-has-[[data-slot=combobox-input][aria-invalid=true]]:hover:border-foreground/25",
-  "has-[[data-slot=combobox-input]:focus-visible]:outline-1 has-[[data-slot=combobox-input]:focus-visible]:-outline-offset-1 has-[[data-slot=combobox-input]:focus-visible]:outline-ring has-[[data-slot=combobox-input]:focus-visible]:ring-3 has-[[data-slot=combobox-input]:focus-visible]:ring-ring/20",
+  "has-[[data-slot=combobox-input]:focus-visible]:outline-1 has-[[data-slot=combobox-input]:focus-visible]:-outline-offset-1 has-[[data-slot=combobox-input]:focus-visible]:outline-ring has-[[data-slot=combobox-input]:focus-visible]:ring-2 has-[[data-slot=combobox-input]:focus-visible]:ring-ring/20",
   "has-[[data-slot=combobox-input][aria-invalid=true]]:border-destructive has-[[data-slot=combobox-input][data-invalid]]:border-destructive has-[[data-slot=combobox-input][aria-invalid=true]:focus-visible]:outline-destructive has-[[data-slot=combobox-input][aria-invalid=true]:focus-visible]:ring-destructive/20 has-[[data-slot=combobox-input][data-invalid]:focus-visible]:outline-destructive has-[[data-slot=combobox-input][data-invalid]:focus-visible]:ring-destructive/20",
   "has-[[data-slot=combobox-input]:disabled]:cursor-not-allowed has-[[data-slot=combobox-input]:disabled]:opacity-50",
 );
@@ -35,7 +35,7 @@ const iconButton = cn(
   "relative flex size-6 shrink-0 touch-manipulation items-center justify-center rounded-[4px] text-muted-foreground transition-[background-color,color] duration-150 ease-out",
   // 44px tall to a finger, without overlapping its neighbor.
   "before:absolute before:inset-x-0 before:-inset-y-1.5 pointer-coarse:size-8",
-  "hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/20",
+  "hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
   "disabled:pointer-events-none [&_svg]:size-4",
 );
 
@@ -255,7 +255,7 @@ function ComboboxChip({ showRemove = true, className, children, ...props }: Comb
     <BaseCombobox.Chip
       data-slot="combobox-chip"
       className={merge(
-        "flex h-6 max-w-full cursor-default items-center gap-1 rounded-md bg-secondary pr-0.5 pl-1.5 text-xs font-medium text-secondary-foreground outline-none select-none focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/20 pointer-coarse:h-8 pointer-coarse:text-sm",
+        "flex h-6 max-w-full cursor-default items-center gap-1 rounded-md bg-secondary pr-0.5 pl-1.5 text-xs font-medium text-secondary-foreground outline-none select-none focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20 pointer-coarse:h-8 pointer-coarse:text-sm",
         className,
       )}
       {...props}

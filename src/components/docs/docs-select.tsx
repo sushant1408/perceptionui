@@ -33,7 +33,7 @@ export function DocsSelect({
         aria-label={labelId ? undefined : label}
         aria-labelledby={labelId}
         className={cn(
-          "flex h-8 w-full touch-manipulation items-center justify-between gap-2 rounded-lg border border-input bg-transparent px-2.5 text-base transition-[border-color] duration-150 ease-out hover:border-foreground/25 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/20 data-popup-open:border-foreground/25 pointer-coarse:h-11 pointer-fine:text-[13px]",
+          "flex h-8 w-full touch-manipulation items-center justify-between gap-2 rounded-lg border border-input bg-transparent px-2.5 text-base transition-[border-color] duration-150 ease-out hover:border-foreground/25 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20 data-popup-open:border-foreground/25 pointer-coarse:h-11 pointer-fine:text-[13px]",
           className,
         )}
       >
