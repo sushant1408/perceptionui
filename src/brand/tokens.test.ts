@@ -150,3 +150,21 @@ test("both scales have 11 steps and keep hue 125", () => {
   expect(scaleValues()).toHaveLength(22);
   for (const value of scaleValues()) expect(parseOklch(value).h).toBe(125);
 });
+
+test.each(["dark", "light"] as const)(
+  "the %s focus ring is visible on every surface (3:1) without shouting (at most 4.5:1)",
+  (theme) => {
+    const block =
+      theme === "dark" ? declarations(/:root,\s*\[data-theme="dark"\]/) : declarations(/\[data-theme="light"\]/);
+    const t = roles(theme);
+    for (const name of ["ring", "sidebar-ring"]) {
+      const alpha = Number(block[name].match(/\/\s*([\d.]+)\)$/)?.[1]);
+      expect(alpha, name).toBeGreaterThan(0);
+      for (const surface of ["background", "card", "popover"]) {
+        const ratio = contrastOver(t[surface], t[name], alpha, t[surface]);
+        expect(ratio, `${name} on ${surface}`).toBeGreaterThanOrEqual(3);
+        expect(ratio, `${name} on ${surface}`).toBeLessThanOrEqual(4.5);
+      }
+    }
+  },
+);

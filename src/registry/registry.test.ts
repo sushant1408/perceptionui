@@ -209,3 +209,31 @@ test("component classes are written out in full, since Tailwind only generates c
   const built = files.filter((file) => /\[[^\]`\n]*\$\{/.test(readFileSync(file, "utf8")));
   expect(built).toEqual([]);
 });
+
+const uiSources = () =>
+  readdirSync("src/registry/perception/ui")
+    .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
+    .map((file) => ({ file, source: readFileSync(`src/registry/perception/ui/${file}`, "utf8") }));
+
+test("a focus ring lights the control's own edge with a faint glow, never a ring floating off it", () => {
+  const ringed = uiSources().filter(({ source }) => source.includes("outline-ring"));
+  expect(ringed.length).toBeGreaterThan(10);
+  const offenders = ringed.flatMap(({ file, source }) => {
+    const problems = [];
+    if (/(?<![\w-])outline-(2|offset-1|offset-2)\b/.test(source)) problems.push("thick or offset outline");
+    for (const part of ["outline-1", "-outline-offset-1", "ring-3", "ring-ring/20"]) {
+      if (!new RegExp(`focus-visible\\]?:${part.replace(/[/-]/g, "\\$&")}(?![\\w/-])`).test(source)) problems.push(`missing ${part}`);
+    }
+    return problems.map((problem) => `${file}: ${problem}`);
+  });
+  expect(offenders).toEqual([]);
+});
+
+test("an invalid control keeps its red edge while focused", () => {
+  const invalid = uiSources().filter(({ source }) => /(border|ring)-destructive(?![\w/-])/.test(source) && source.includes("outline-ring"));
+  const offenders = invalid
+    .filter(({ source }) => !/focus-visible\]?:outline-destructive/.test(source) || !/focus-visible\]?:ring-destructive\/20/.test(source))
+    .map(({ file }) => file);
+  expect(invalid.length).toBeGreaterThan(8);
+  expect(offenders).toEqual([]);
+});

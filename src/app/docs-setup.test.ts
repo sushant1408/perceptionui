@@ -60,7 +60,7 @@ test("with reduced motion, the docs layout transitions only fade and recolor, ne
 test("the global focus ring sits in the base layer, so a component's own focus style wins", () => {
   // Unlayered, it beat every utility, e.g. Fumadocs' outline-hidden on the search field.
   const layered = css.match(/@layer base\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
-  expect(layered).toMatch(/:focus-visible\s*\{\s*outline: 2px solid var\(--ring\);/);
+  expect(layered).toMatch(/:focus-visible\s*\{\s*outline: 1px solid var\(--ring\);/);
   const unlayered = css.replace(/@layer base\s*\{[\s\S]*?\n\}/, "");
   expect(unlayered).not.toMatch(/(^|\n):focus-visible\s*\{/);
 });

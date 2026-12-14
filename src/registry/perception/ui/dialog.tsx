@@ -177,7 +177,7 @@ function DialogContent({
               <BaseDialog.Close
                 data-slot="dialog-close-button"
                 aria-label="Close"
-                className="relative inline-flex size-8 touch-manipulation items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color] duration-150 ease-out before:absolute before:-inset-1 hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:before:-inset-1.5"
+                className="relative inline-flex size-8 touch-manipulation items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color] duration-150 ease-out before:absolute before:-inset-1 hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/20 pointer-coarse:before:-inset-1.5"
               >
                 <XIcon aria-hidden className="size-4" strokeWidth={1.75} />
               </BaseDialog.Close>

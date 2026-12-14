@@ -26,8 +26,8 @@ function Switch({ size = "default", className, ...props }: SwitchOwnProps & Base
       className={(state) =>
         cn(
           "relative inline-flex shrink-0 touch-manipulation items-center rounded-full bg-input p-0.5 transition-[background-color] duration-150 ease-out data-checked:bg-primary",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-          "data-invalid:ring-1 data-invalid:ring-destructive aria-invalid:ring-1 aria-invalid:ring-destructive",
+          "focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/20",
+          "data-invalid:ring-1 data-invalid:ring-destructive aria-invalid:ring-1 aria-invalid:ring-destructive data-invalid:focus-visible:ring-3 data-invalid:focus-visible:outline-destructive data-invalid:focus-visible:ring-destructive/20 aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:outline-destructive aria-invalid:focus-visible:ring-destructive/20",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
           // The look stays small; on touch an invisible 44px square takes the tap.
           "pointer-coarse:before:absolute pointer-coarse:before:top-1/2 pointer-coarse:before:left-1/2 pointer-coarse:before:h-11 pointer-coarse:before:w-11 pointer-coarse:before:-translate-1/2",
