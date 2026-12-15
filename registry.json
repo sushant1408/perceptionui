@@ -5904,6 +5904,28 @@
       ]
     },
     {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "An app's main navigation: three looks, four ways to collapse, and a sheet on phones.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/sheet.json",
+        "https://perceptionui.dev/r/tooltip.json",
+        "https://perceptionui.dev/r/skeleton.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "scroll-fade-demo",
       "type": "registry:example",
       "title": "Scroll fade demo",
