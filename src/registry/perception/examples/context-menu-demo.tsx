@@ -29,7 +29,7 @@ export default function ContextMenuDemo() {
         <span className="pointer-coarse:hidden">Right click here</span>
         <span className="hidden pointer-coarse:inline">Long press here</span>
       </ContextMenuTrigger>
-      <ContextMenuContent className="w-56">
+      <ContextMenuContent className="min-w-56">
         <ContextMenuItem inset>
           Back
           <ContextMenuShortcut>Cmd+[</ContextMenuShortcut>
@@ -44,7 +44,7 @@ export default function ContextMenuDemo() {
         </ContextMenuItem>
         <ContextMenuSub>
           <ContextMenuSubTrigger inset>More tools</ContextMenuSubTrigger>
-          <ContextMenuSubContent className="w-48">
+          <ContextMenuSubContent className="min-w-48">
             <ContextMenuItem>Save page as...</ContextMenuItem>
             <ContextMenuItem>Create shortcut...</ContextMenuItem>
             <ContextMenuItem>Name window...</ContextMenuItem>

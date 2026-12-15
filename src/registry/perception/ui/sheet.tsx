@@ -169,7 +169,7 @@ function SheetContent({
             <BaseDrawer.Close
               data-slot="sheet-close-button"
               aria-label="Close"
-              className="absolute top-3 right-3 inline-flex size-8 touch-manipulation items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color,outline-color,box-shadow] duration-150 ease-out outline-1 -outline-offset-1 outline-transparent before:absolute before:-inset-1 hover:bg-accent hover:text-foreground focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20"
+              className="absolute top-3 right-3 inline-flex size-8 touch-manipulation items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color,outline-color,box-shadow] duration-150 ease-out outline-1 -outline-offset-1 outline-transparent before:absolute before:-inset-1 pointer-coarse:before:-inset-1.5 hover:bg-accent hover:text-foreground focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20"
             >
               <XIcon aria-hidden className="size-4" strokeWidth={1.75} />
             </BaseDrawer.Close>

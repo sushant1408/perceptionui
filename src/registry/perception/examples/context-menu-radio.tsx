@@ -20,7 +20,7 @@ export default function ContextMenuRadio() {
         <span className="pointer-coarse:hidden">Right click here</span>
         <span className="hidden pointer-coarse:inline">Long press here</span>
       </ContextMenuTrigger>
-      <ContextMenuContent className="w-48">
+      <ContextMenuContent className="min-w-48">
         <ContextMenuGroup>
           <ContextMenuLabel inset>Zoom</ContextMenuLabel>
           <ContextMenuRadioGroup value={zoom} onValueChange={setZoom}>

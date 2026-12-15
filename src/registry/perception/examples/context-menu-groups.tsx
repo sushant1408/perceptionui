@@ -15,7 +15,7 @@ export default function ContextMenuGroups() {
         <span className="pointer-coarse:hidden">Right click here</span>
         <span className="hidden pointer-coarse:inline">Long press here</span>
       </ContextMenuTrigger>
-      <ContextMenuContent className="w-52">
+      <ContextMenuContent className="min-w-52">
         <ContextMenuGroup>
           <ContextMenuLabel>Edit</ContextMenuLabel>
           <ContextMenuItem>Undo</ContextMenuItem>

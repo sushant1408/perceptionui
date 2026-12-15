@@ -89,7 +89,10 @@ test("touch opens focus the panel", () => {
 
 test("the close button is labelled and can be hidden", async () => {
   await render(<Open />);
-  expect(document.querySelector('[data-slot="sheet-close-button"]')?.getAttribute("aria-label")).toBe("Close");
+  const close = document.querySelector('[data-slot="sheet-close-button"]');
+  expect(close?.getAttribute("aria-label")).toBe("Close");
+  // 32px, with a 44px touch area on touch screens.
+  expect(close?.getAttribute("class")).toContain("pointer-coarse:before:-inset-1.5");
   await reset();
   await render(<Open showCloseButton={false} />);
   expect(document.querySelector('[data-slot="sheet-close-button"]')).toBeNull();
