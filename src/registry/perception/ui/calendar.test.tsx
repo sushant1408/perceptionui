@@ -154,3 +154,10 @@ test("the month buttons' bar spans the caption but lets clicks through, so the m
   expect(buttons).toHaveLength(2);
   for (const button of buttons) expect(classes(button)).toContain("pointer-events-auto");
 });
+
+test("the month and year lists drop below their dropdowns like a menu, not stacked up from them to line up the chosen item", () => {
+  // Base UI only lines the chosen item up with the trigger in a real browser, so the setting is checked here.
+  const source = readFileSync("src/registry/perception/ui/calendar.tsx", "utf8");
+  const dropdown = source.slice(source.indexOf("function CalendarDropdown"));
+  expect(dropdown.slice(0, dropdown.indexOf("\n}\n"))).toMatch(/<SelectContent[^>]*alignItemWithTrigger=\{false\}/);
+});

@@ -234,7 +234,8 @@ function CalendarDropdown({ options = [], value, onChange, disabled, "aria-label
       <SelectTrigger size="sm" aria-label={ariaLabel} className="font-medium">
         <SelectValue />
       </SelectTrigger>
-      <SelectContent className="max-h-72">
+      {/* A menu below the dropdown: lined up with the chosen item, a 100-year list stacks far above it. */}
+      <SelectContent alignItemWithTrigger={false} className="max-h-72">
         {options.map((option) => (
           <SelectItem key={option.value} value={String(option.value)} disabled={option.disabled}>
             {option.label}
