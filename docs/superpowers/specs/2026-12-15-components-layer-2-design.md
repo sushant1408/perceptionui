@@ -201,3 +201,18 @@ Parts are shadcn's names. "Examples" is shadcn's list for the Base UI edition, r
 
 - **Skeleton pulses** (opacity between 1 and 0.5 over 2s, Tailwind's `animate-pulse`), only when motion is allowed; with reduced motion it stands still. Not a shimmer: a sweep runs at a different speed on each width unless it paints a page-wide background, which costs paint on long lists. Not still by default: a still block reads as broken content rather than loading.
 - **Indeterminate Progress is a centered third of the track at 60%, pulsing** only when motion is allowed and still otherwise. Not a sliding bar: a slide needs its own `@keyframes`, which would have to be copied into the user's stylesheet or come from the `perceptionui` package. Not a full-width pulsing bar: it reads as a nearly finished bar, and as a finished one when it stands still.
+
+## Decided in Batch 2 (prototype round, 2026-12-15)
+
+Expand and collapse: **Glide**, picked from three directions at `/proto/disclosure`. Accordion and Collapsible share it.
+
+- **Height** eases from 0 to Base UI's measured `--accordion-panel-height` / `--collapsible-panel-height` over **300ms**, `cubic-bezier(0.32, 0.72, 0, 1)`, and back to 0 on close.
+- **Content** fades in and rises **4px** just behind the height: opacity over 180ms (0.6 x duration) after a 75ms delay, the rise over 240ms after 30ms. On close it leaves first: opacity and rise over 120ms with no delay, so the content is gone before the height finishes folding.
+- **Chevron** (`ChevronDown`) turns **180°** with the panel's timing.
+- **Trigger:** the hover underlines the label. Sections are separated by a hairline border; no card or fill.
+- **Reduced motion:** nothing moves. The height and chevron change at once, and the content only fades, in 150ms.
+- Closed panels keep `hiddenUntilFound`, so the browser's find searches and opens them.
+
+Rejected:
+- **Snap** (height only, 160ms, no fade, plus turning into a cross): quick for dense settings, but a long answer pops in rather than arriving, and the cross reads as "close" or "delete".
+- **Lift** (the open section becomes a raised card, a 90° disclosure chevron at the start): makes the open answer stand apart, but the card and indent take room and feel heavy on a dense page, and it is louder than the Hairline look elsewhere.
