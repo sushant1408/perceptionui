@@ -24,7 +24,7 @@ export default function AlertDialogWithMedia() {
           </AlertDialogMedia>
           <AlertDialogTitle>Share this project with Perception Labs?</AlertDialogTitle>
           <AlertDialogDescription>
-            All 48 people at Perception Labs can open “Perception Design System: Tokens, Components and Docs” and
+            All 48 people at Perception Labs can open &quot;Perception Design System: Tokens, Components and Docs&quot; and
             leave comments. You can make it private again at any time.
           </AlertDialogDescription>
         </AlertDialogHeader>

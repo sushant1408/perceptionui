@@ -18,3 +18,9 @@ test("no em dash, en dash or ellipsis character anywhere: hyphens and three dots
   const offenders = ROOTS.flatMap(files).filter((file) => banned.test(readFileSync(file, "utf8")));
   expect(offenders).toEqual([]);
 });
+
+test("no curly quotes or apostrophes: &apos; and &quot; in JSX and MDX text, plain ' and \" in code", () => {
+  const banned = /[\u2018\u2019\u201C\u201D]/;
+  const offenders = ROOTS.flatMap(files).filter((file) => banned.test(readFileSync(file, "utf8")));
+  expect(offenders).toEqual([]);
+});

@@ -1,18 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/registry/perception/ui/button";
 import { Calendar } from "@/registry/perception/ui/calendar";
 import { Card, CardContent, CardFooter } from "@/registry/perception/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/perception/ui/select";
 
 // Pinned so the presets read the same for every visitor.
 const today = new Date(2026, 5, 12);
 const presets = [
-  { label: "Today", days: 0 },
-  { label: "Tomorrow", days: 1 },
-  { label: "In 3 days", days: 3 },
-  { label: "In a week", days: 7 },
-  { label: "In 2 weeks", days: 14 },
+  { value: "0", label: "Today" },
+  { value: "1", label: "Tomorrow" },
+  { value: "3", label: "In 3 days" },
+  { value: "7", label: "In a week" },
+  { value: "14", label: "In 2 weeks" },
 ];
 
 const addDays = (date: Date, days: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
@@ -20,28 +20,48 @@ const addDays = (date: Date, days: number) => new Date(date.getFullYear(), date.
 export default function CalendarPresets() {
   const [date, setDate] = useState<Date | undefined>(today);
   const [month, setMonth] = useState(new Date(2026, 5, 1));
+  // The preset in use, cleared once a day is picked by hand.
+  const [preset, setPreset] = useState<string | null>(null);
 
   return (
     <Card size="sm" className="w-fit">
       <CardContent>
-        <Calendar mode="single" selected={date} onSelect={setDate} month={month} onMonthChange={setMonth} today={today} className="p-0" />
+        <Calendar
+          mode="single"
+          selected={date}
+          onSelect={(next) => {
+            setDate(next);
+            setPreset(null);
+          }}
+          month={month}
+          onMonthChange={setMonth}
+          today={today}
+          className="p-0"
+        />
       </CardContent>
-      <CardFooter className="flex flex-wrap gap-2 border-t">
-        {presets.map((preset) => (
-          <Button
-            key={preset.label}
-            variant="outline"
-            size="sm"
-            className="flex-1"
-            onClick={() => {
-              const next = addDays(today, preset.days);
-              setDate(next);
-              setMonth(new Date(next.getFullYear(), next.getMonth(), 1));
-            }}
-          >
-            {preset.label}
-          </Button>
-        ))}
+      <CardFooter className="border-t">
+        <Select
+          items={presets}
+          value={preset}
+          onValueChange={(value) => {
+            if (value === null) return;
+            const next = addDays(today, Number(value));
+            setPreset(value);
+            setDate(next);
+            setMonth(new Date(next.getFullYear(), next.getMonth(), 1));
+          }}
+        >
+          <SelectTrigger aria-label="Jump to a date" className="w-full">
+            <SelectValue placeholder="Jump to a date" />
+          </SelectTrigger>
+          <SelectContent>
+            {presets.map((item) => (
+              <SelectItem key={item.value} value={item.value}>
+                {item.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </CardFooter>
     </Card>
   );

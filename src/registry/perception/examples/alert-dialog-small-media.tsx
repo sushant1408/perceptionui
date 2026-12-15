@@ -22,11 +22,11 @@ export default function AlertDialogSmallWithMedia() {
           <AlertDialogMedia>
             <Bluetooth aria-hidden />
           </AlertDialogMedia>
-          <AlertDialogTitle>Allow “Studio Monitor 7” to connect?</AlertDialogTitle>
-          <AlertDialogDescription>It can play audio and use the microphone while it’s connected.</AlertDialogDescription>
+          <AlertDialogTitle>Allow &quot;Studio Monitor 7&quot; to connect?</AlertDialogTitle>
+          <AlertDialogDescription>It can play audio and use the microphone while it&apos;s connected.</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Don’t allow</AlertDialogCancel>
+          <AlertDialogCancel>Don&apos;t allow</AlertDialogCancel>
           <AlertDialogAction>Allow</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

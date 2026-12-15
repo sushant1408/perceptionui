@@ -349,3 +349,18 @@ test("the textarea's box spans the column plus the padding the text spends outsi
   await act(async () => preview()!.click());
   expect(host.querySelector("[data-slot=editable-field]")!.className).toContain("w-[calc(100%+0.75rem)]");
 });
+
+test("with buttons after it, the field and preview stop 8px short of them instead of bleeding under them", async () => {
+  const { default: EditableButtons } = await import("../examples/editable-buttons");
+  const { preview, host } = await render(<EditableButtons />);
+  const classes = (element: Element) => element.className.split(" ");
+  // The row's gap is 4px; the box keeps its 6px bleed on the left (so the text lines up) and takes a
+  // 4px margin on the right while something follows it: 4 + 4 = 8px clear of the next button.
+  expect(classes(host.querySelector("[data-slot=editable]")!)).toContain("gap-1");
+  expect(classes(preview()!)).toEqual(expect.arrayContaining(["-ms-1.5", "-me-1.5", "not-last:me-1"]));
+  expect(classes(preview()!)).not.toContain("-mx-1.5");
+  await act(async () => preview()!.click());
+  const field = host.querySelector("[data-slot=editable-field]")!;
+  expect(classes(field)).toEqual(expect.arrayContaining(["-ms-1.5", "-me-1.5", "not-last:me-1"]));
+  expect(classes(field)).not.toContain("-mx-1.5");
+});

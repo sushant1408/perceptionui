@@ -31,9 +31,9 @@ export default function DialogNested() {
             <DialogTrigger render={<Button variant="destructive" />}>Delete project...</DialogTrigger>
             <DialogContent size="sm" showCloseButton={false}>
               <DialogHeader className="pr-0">
-                <DialogTitle>Delete “Design system v3”?</DialogTitle>
+                <DialogTitle>Delete &quot;Design system v3&quot;?</DialogTitle>
                 <DialogDescription>
-                  This permanently deletes the project and its 306 files. This can’t be undone.
+                  This permanently deletes the project and its 306 files. This can&apos;t be undone.
                 </DialogDescription>
               </DialogHeader>
               <DialogFooter>

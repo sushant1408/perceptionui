@@ -32,7 +32,7 @@ export default function DrawerFloating() {
       <DrawerTrigger render={<Button variant="outline" />}>Share link</DrawerTrigger>
       <DrawerContent variant="floating">
         <DrawerHeader>
-          <DrawerTitle>Share “Perception Design System: Tokens, Components and Docs”</DrawerTitle>
+          <DrawerTitle>Share &quot;Perception Design System: Tokens, Components and Docs&quot;</DrawerTitle>
           <DrawerDescription>Anyone at Perception Labs with the link can view it.</DrawerDescription>
         </DrawerHeader>
         <div className="flex gap-2 px-4">

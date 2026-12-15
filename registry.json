@@ -4105,11 +4105,11 @@
       "name": "calendar-presets",
       "type": "registry:example",
       "title": "Calendar presets",
-      "description": "Buttons that jump to a date.",
+      "description": "A Select that jumps to a date.",
       "registryDependencies": [
         "https://perceptionui.dev/r/calendar.json",
         "https://perceptionui.dev/r/card.json",
-        "https://perceptionui.dev/r/button.json"
+        "https://perceptionui.dev/r/select.json"
       ],
       "files": [
         {
@@ -5722,6 +5722,42 @@
       "files": [
         {
           "path": "src/registry/perception/examples/accordion-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "accordion-icons",
+      "type": "registry:example",
+      "title": "Accordion with plus and minus",
+      "description": "Your own icons: a plus that turns into a minus as the item opens.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/accordion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/accordion-icons.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "accordion-leading-icons",
+      "type": "registry:example",
+      "title": "Accordion with leading icons",
+      "description": "An icon before each heading.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/accordion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/accordion-leading-icons.tsx",
           "type": "registry:example"
         }
       ]

@@ -33,7 +33,7 @@ export default function DrawerNested() {
       <DrawerTrigger render={<Button variant="outline" />}>Share project</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>Share “Perception Design System: Tokens, Components and Docs”</DrawerTitle>
+          <DrawerTitle>Share &quot;Perception Design System: Tokens, Components and Docs&quot;</DrawerTitle>
           <DrawerDescription>{people.length + invited.length} people can open it.</DrawerDescription>
         </DrawerHeader>
         <ul className="flex flex-col px-4 text-sm">

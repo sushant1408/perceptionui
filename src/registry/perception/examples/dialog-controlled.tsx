@@ -25,12 +25,12 @@ export default function DialogControlled() {
     <>
       {/* Not a DialogTrigger: the dialog is opened from code, so it fades in from the centre. */}
       <Button variant="outline" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        What’s new
+        What&apos;s new
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent size="sm">
           <DialogHeader>
-            <DialogTitle>What’s new</DialogTitle>
+            <DialogTitle>What&apos;s new</DialogTitle>
             <DialogDescription>Three things changed since you were last here.</DialogDescription>
           </DialogHeader>
           <ul className="mt-4 flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed marker:text-muted-foreground">

@@ -59,6 +59,21 @@ test("a range has Acid ends and a tinted middle joined across its row", () => {
   expect(classes(day(html, 15).button)).toContain("data-[range-middle=true]:text-foreground");
 });
 
+test("a range's ends are square where they meet the middle; a one-day range stays round", () => {
+  const html = renderToStaticMarkup(
+    <Calendar mode="range" defaultMonth={june} selected={{ from: new Date(2026, 5, 9), to: new Date(2026, 5, 20) }} />,
+  );
+  expect(classes(day(html, 9).button)).toContain("data-[range-start=true]:not-data-[range-end=true]:rounded-r-none");
+  expect(classes(day(html, 20).button)).toContain("data-[range-end=true]:not-data-[range-start=true]:rounded-l-none");
+  // One day is both the start and the end: neither rule applies, so all four corners stay round.
+  const single = renderToStaticMarkup(
+    <Calendar mode="range" defaultMonth={june} selected={{ from: new Date(2026, 5, 15), to: new Date(2026, 5, 15) }} />,
+  );
+  const button = day(single, 15).button;
+  expect(button).toContain('data-range-start="true"');
+  expect(button).toContain('data-range-end="true"');
+});
+
 test("the selected day's text and the range middle's text reach 4.5:1 in both themes", () => {
   for (const theme of ["dark", "light"] as const) {
     const c = themeColors(theme);
@@ -129,4 +144,13 @@ test("a pinned month renders on the server without reading the clock", () => {
   } finally {
     globalThis.Date = RealDate;
   }
+});
+
+test("the month buttons' bar spans the caption but lets clicks through, so the month and year dropdowns under it work", () => {
+  const html = renderToStaticMarkup(<Calendar mode="single" captionLayout="dropdown" defaultMonth={june} />);
+  const nav = classes(html.match(/<nav[^>]*>/)?.[0] ?? "");
+  expect(nav).toEqual(expect.arrayContaining(["absolute", "inset-x-0", "pointer-events-none"]));
+  const buttons = html.match(/<button[^>]*aria-label="Go to the (Previous|Next) Month"[^>]*>/g) ?? [];
+  expect(buttons).toHaveLength(2);
+  for (const button of buttons) expect(classes(button)).toContain("pointer-events-auto");
 });

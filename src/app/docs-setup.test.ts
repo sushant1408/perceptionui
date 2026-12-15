@@ -509,6 +509,8 @@ const requiredExamples: Record<string, string[]> = {
     "accordion-disabled",
     "accordion-borders",
     "accordion-card",
+    "accordion-icons",
+    "accordion-leading-icons",
   ],
   "scroll-area": [
     "scroll-area-demo",

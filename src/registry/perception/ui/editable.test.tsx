@@ -49,7 +49,7 @@ test("focus blooms on the preview", () => {
 
 test("the preview takes the text's font and adds no height, so starting to edit moves nothing", () => {
   const list = classes(preview(title()));
-  for (const name of ["rounded-md", "px-1.5", "-mx-1.5", "text-left"]) expect(list).toContain(name);
+  for (const name of ["rounded-md", "px-1.5", "-ms-1.5", "-me-1.5", "text-left"]) expect(list).toContain(name);
   expect(list.some((name) => /^(py|my|h)-/.test(name))).toBe(false);
 });
 

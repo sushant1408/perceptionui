@@ -225,7 +225,11 @@ function Editable({
 // On touch, at least 16px (iOS zooms into smaller fields); a larger inherited size stays. The
 // preview and the field share it, so starting to edit still moves nothing.
 const touchText = "pointer-coarse:text-[max(1em,1rem)]";
-const surface = `rounded-md px-1.5 -mx-1.5 text-left ${touchText}`;
+// The text's 6px of padding sits outside the column on the left, so it lines up with text around it. On
+// the right it does too, unless something follows (the buttons): then a 4px margin plus the row's 4px
+// gap keeps the box, and its focus glow, 8px clear of the next button.
+const bleed = "-ms-1.5 -me-1.5 not-last:me-1";
+const surface = `rounded-md px-1.5 ${bleed} text-left ${touchText}`;
 const bloom =
   "outline-1 -outline-offset-1 outline-transparent transition-[background-color,outline-color,box-shadow] duration-150 ease-out focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20";
 
@@ -319,7 +323,7 @@ function EditableInput({ className, ...props }: Omit<ComponentProps<"input">, "v
   const { editable, props: fieldProps } = useField(false);
   if (!editable.editing) return null;
   return (
-    <span data-slot="editable-field" className={cn("inline-grid max-w-[calc(100%+0.75rem)] min-w-0 -mx-1.5 align-top", touchText)}>
+    <span data-slot="editable-field" className={cn("inline-grid max-w-[calc(100%+0.75rem)] min-w-0 align-top", bleed, touchText)}>
       {/* min-w-0 lets a long title's copy shrink to the box, so the field never spills past it. */}
       <span data-slot="editable-sizer" aria-hidden="true" className="invisible col-start-1 row-start-1 min-w-0 overflow-hidden px-1.5 whitespace-pre">
         {editable.draft || editable.placeholder || " "}

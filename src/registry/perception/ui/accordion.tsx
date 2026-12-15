@@ -68,7 +68,59 @@ function AccordionItem({ disabled, onOpenChange, className, ...props }: BaseAcco
 }
 
 /** The question: a button inside a heading, with a chevron that turns as the section opens. */
-function AccordionTrigger({ className, children, ...props }: BaseAccordion.Trigger.Props) {
+export interface AccordionTriggerOwnProps {
+  /**
+   * The icon at the end of the heading. The default chevron turns as the panel opens; your own icon
+   * stays still unless you pass `openIcon` too. `null` shows no icon.
+   */
+  icon?: React.ReactNode;
+  /** Swapped in for `icon` while the panel is open, with a quarter turn and a fade. For a plus and a minus. */
+  openIcon?: React.ReactNode;
+}
+
+const iconBox = "pointer-events-none inline-flex size-4 shrink-0 translate-y-0.5 text-muted-foreground [&>svg]:size-4";
+const swap = "absolute inset-0 transition-[opacity,rotate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
+
+function AccordionTrigger({
+  className,
+  children,
+  icon,
+  openIcon,
+  ...props
+}: AccordionTriggerOwnProps & BaseAccordion.Trigger.Props) {
+  let end: React.ReactNode = null;
+  if (icon === undefined) {
+    end = (
+      <ChevronDown
+        aria-hidden
+        className="pointer-events-none size-4 shrink-0 translate-y-0.5 text-muted-foreground transition-[rotate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-data-panel-open/accordion-trigger:rotate-180 motion-reduce:transition-none"
+      />
+    );
+  } else if (icon !== null && openIcon === undefined) {
+    end = (
+      <span data-slot="accordion-icon" aria-hidden className={iconBox}>
+        {icon}
+      </span>
+    );
+  } else if (icon !== null) {
+    end = (
+      <span data-slot="accordion-icon" aria-hidden className={cn(iconBox, "relative")}>
+        <span
+          data-slot="accordion-icon-closed"
+          className={cn(swap, "group-data-panel-open/accordion-trigger:opacity-0 group-data-panel-open/accordion-trigger:rotate-90")}
+        >
+          {icon}
+        </span>
+        <span
+          data-slot="accordion-icon-open"
+          className={cn(swap, "opacity-0 -rotate-90 group-data-panel-open/accordion-trigger:opacity-100 group-data-panel-open/accordion-trigger:rotate-0")}
+        >
+          {openIcon}
+        </span>
+      </span>
+    );
+  }
+
   return (
     <BaseAccordion.Header data-slot="accordion-header" className="flex">
       <BaseAccordion.Trigger
@@ -79,11 +131,14 @@ function AccordionTrigger({ className, children, ...props }: BaseAccordion.Trigg
         )}
         {...props}
       >
-        {children}
-        <ChevronDown
-          aria-hidden
-          className="pointer-events-none size-4 shrink-0 translate-y-0.5 text-muted-foreground transition-[rotate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-data-panel-open/accordion-trigger:rotate-180 motion-reduce:transition-none"
-        />
+        {/* The heading's own content in one row, so an icon you put first sits on the left. */}
+        <span
+          data-slot="accordion-trigger-label"
+          className="flex flex-1 items-start gap-2.5 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:translate-y-0.5 [&>svg]:text-muted-foreground"
+        >
+          {children}
+        </span>
+        {end}
       </BaseAccordion.Trigger>
     </BaseAccordion.Header>
   );

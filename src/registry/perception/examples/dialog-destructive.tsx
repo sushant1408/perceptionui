@@ -19,10 +19,10 @@ export default function DialogDestructive() {
       {/* A confirmation has one way out besides its buttons: Esc. Focus starts on Cancel. */}
       <DialogContent size="sm" showCloseButton={false}>
         <DialogHeader className="pr-0">
-          <DialogTitle>Delete “Marketing site”?</DialogTitle>
+          <DialogTitle>Delete &quot;Marketing site&quot;?</DialogTitle>
           <DialogDescription>
-            This permanently deletes the project and its 112 files. Everyone it’s shared with loses access. This
-            can’t be undone.
+            This permanently deletes the project and its 112 files. Everyone it&apos;s shared with loses access. This
+            can&apos;t be undone.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>

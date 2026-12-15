@@ -91,7 +91,7 @@ function Calendar({
   // calendar works out today in its own zone (local midnight can be another day there).
   const shownToday =
     today ?? (live ? (timeZone ? undefined : clientToday) : firstOfMonth(month ?? defaultMonth ?? holdingMonth));
-  const nav = cn(buttonVariants({ variant: buttonVariant, size: "icon" }), "size-(--cell-size) p-0 aria-disabled:opacity-50");
+  const nav = cn(buttonVariants({ variant: buttonVariant, size: "icon" }), "pointer-events-auto size-(--cell-size) p-0 aria-disabled:opacity-50");
 
   return (
     <LiveContext value={{ live, holding }}>
@@ -116,7 +116,8 @@ function Calendar({
         classNames={{
           months: "relative flex flex-col gap-4 sm:flex-row",
           month: "flex w-full flex-col gap-4",
-          nav: "absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1",
+          // Spans the caption so the buttons sit at its ends, but lets clicks through to the dropdowns under it.
+          nav: "pointer-events-none absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1",
           button_previous: nav,
           button_next: nav,
           month_caption: "flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)",
@@ -189,6 +190,8 @@ const dayButton = cn(
   "data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[selected-single=true]:inset-ring-0 data-[selected-single=true]:hover:bg-primary/90",
   "data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-start=true]:inset-ring-0 data-[range-start=true]:hover:bg-primary/90",
   "data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-end=true]:inset-ring-0 data-[range-end=true]:hover:bg-primary/90",
+  // The ends run square into the tinted middle; a one-day range is both, and stays round.
+  "data-[range-start=true]:not-data-[range-end=true]:rounded-r-none data-[range-end=true]:not-data-[range-start=true]:rounded-l-none",
   "data-[range-middle=true]:rounded-none data-[range-middle=true]:text-foreground data-[range-middle=true]:hover:bg-primary/15",
 );
 

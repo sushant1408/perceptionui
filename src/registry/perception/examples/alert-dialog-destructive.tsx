@@ -24,8 +24,8 @@ export default function AlertDialogDestructive() {
           </AlertDialogMedia>
           <AlertDialogTitle>Delete 3 files?</AlertDialogTitle>
           <AlertDialogDescription>
-            “Q4 roadmap.pdf”, “Brand guidelines v12.fig” and “Launch checklist.md” are removed for everyone. This
-            can’t be undone.
+            &quot;Q4 roadmap.pdf&quot;, &quot;Brand guidelines v12.fig&quot; and &quot;Launch checklist.md&quot; are removed for everyone. This
+            can&apos;t be undone.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

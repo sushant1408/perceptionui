@@ -17,10 +17,10 @@ export default function AlertDialogDemo() {
       <AlertDialogTrigger render={<Button variant="outline" />}>Delete project</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete “Perception Design System: Tokens, Components and Docs”?</AlertDialogTitle>
+          <AlertDialogTitle>Delete &quot;Perception Design System: Tokens, Components and Docs&quot;?</AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently deletes the project, its 214 files and 38 comments. Everyone it’s shared with loses
-            access. This can’t be undone.
+            This permanently deletes the project, its 214 files and 38 comments. Everyone it&apos;s shared with loses
+            access. This can&apos;t be undone.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
