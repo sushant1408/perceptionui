@@ -22,8 +22,8 @@ export default function MarqueeTestimonials() {
           <MarqueeFade />
           <MarqueeContent>
             {quotes.map(({ quote, name, role }) => (
-              <MarqueeItem key={name}>
-                <Card size="sm" className="w-72">
+              <MarqueeItem key={name} className="self-stretch">
+                <Card size="sm" className="h-full w-72 justify-between">
                   <CardContent>
                     <p className="text-sm text-pretty">{quote}</p>
                   </CardContent>
