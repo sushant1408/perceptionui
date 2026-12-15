@@ -357,3 +357,23 @@ test("the spinner installs one file, Lucide and the perceptionui package", () =>
   expect(item?.dependencies).toEqual(["lucide-react", "perceptionui"]);
   expect(Object.keys(item?.css ?? {})).toContain('@import "perceptionui/tailwind.css"');
 });
+
+test("third-party libraries are pinned exactly, and listed only where imported", () => {
+  const pinned: Record<string, string> = {
+    shiki: "shiki@4.6.1",
+    "react-day-picker": "react-day-picker@10.0.3",
+    "react-resizable-panels": "react-resizable-panels@4.27.3",
+    "embla-carousel-react": "embla-carousel-react@8.6.0",
+    "embla-carousel-autoplay": "embla-carousel-autoplay@8.6.0",
+  };
+  for (const item of registry().items) {
+    const source = (item.files ?? []).map((file) => readFileSync(file.path, "utf8")).join("\n");
+    for (const [lib, spec] of Object.entries(pinned)) {
+      const imports = new RegExp(`from "${lib}(/[^"]*)?"`).test(source);
+      const listed = (item.dependencies ?? []).filter((dep) => dep === lib || dep.startsWith(`${lib}@`));
+      expect(listed, `${item.name}: ${lib}`).toEqual(imports ? [spec] : []);
+    }
+  }
+  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+  expect(pkg.dependencies.shiki).toBe("4.6.1");
+});
