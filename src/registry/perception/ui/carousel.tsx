@@ -1,6 +1,7 @@
 "use client";
 
 import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-react";
+import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import {
   type ComponentProps,
@@ -35,6 +36,11 @@ export interface CarouselOwnProps {
    * it, `CarouselPause`, a hidden tab and reduced motion all hold the wait where it is.
    */
   autoplay?: number;
+  /**
+   * Moves the slides with a trackpad swipe or Shift and the mouse wheel, along the way they run.
+   * Scrolling the other way still scrolls the page, and pushing past either end hands it back.
+   */
+  wheel?: boolean;
 }
 
 type CarouselContextValue = {
@@ -91,11 +97,13 @@ function Carousel({
   orientation = "horizontal",
   setApi,
   autoplay,
+  wheel = false,
   className,
   children,
   ...props
 }: CarouselOwnProps & ComponentProps<"div">) {
-  const [carouselRef, api] = useEmblaCarousel({ duration: 25, ...opts, axis: orientation === "horizontal" ? "x" : "y" }, plugins);
+  const allPlugins = useMemo(() => (wheel ? [...(plugins ?? []), WheelGesturesPlugin()] : plugins), [plugins, wheel]);
+  const [carouselRef, api] = useEmblaCarousel({ duration: 25, ...opts, axis: orientation === "horizontal" ? "x" : "y" }, allPlugins);
   const [view, setView] = useState({ selected: 0, count: 0, canScrollPrev: false, canScrollNext: false });
   const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();

@@ -42,7 +42,13 @@ const embla = vi.hoisted(() => {
   };
   return { state, api };
 });
-vi.mock("embla-carousel-react", () => ({ default: () => [() => {}, embla.api] }));
+const emblaCalls = vi.hoisted(() => [] as { name: string }[][]);
+vi.mock("embla-carousel-react", () => ({
+  default: (_options: unknown, plugins: { name: string }[] = []) => {
+    emblaCalls.push(plugins);
+    return [() => {}, embla.api];
+  },
+}));
 
 import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPause, CarouselPrevious } from "./carousel";
 
@@ -67,13 +73,13 @@ afterEach(async () => {
   vi.useRealTimers();
 });
 
-async function mount(autoplay?: number) {
+async function mount(autoplay?: number, wheel?: boolean) {
   const host = document.body.appendChild(document.createElement("div"));
   const root = createRoot(host);
   roots.push(root);
   await act(async () =>
     root.render(
-      <Carousel aria-label="Featured work" autoplay={autoplay}>
+      <Carousel aria-label="Featured work" autoplay={autoplay} wheel={wheel}>
         <CarouselContent>
           {[1, 2, 3, 4, 5].map((n) => (
             <CarouselItem key={n}>Slide {n}</CarouselItem>
@@ -223,4 +229,14 @@ test("previous is disabled on the first slide without loop", async () => {
   const host = await mount();
   expect(host.querySelector<HTMLButtonElement>("[data-slot=carousel-previous]")!.disabled).toBe(true);
   expect(host.querySelector<HTMLButtonElement>("[data-slot=carousel-next]")!.disabled).toBe(false);
+});
+
+// Off by default: scrolling the page over a carousel should scroll the page.
+test("wheel adds Embla's wheel gestures plugin; without it there's none", async () => {
+  emblaCalls.length = 0;
+  await mount();
+  expect(emblaCalls.at(-1)!.map((plugin) => plugin.name)).not.toContain("wheelGestures");
+  emblaCalls.length = 0;
+  await mount(undefined, true);
+  expect(emblaCalls.at(-1)!.map((plugin) => plugin.name)).toContain("wheelGestures");
 });

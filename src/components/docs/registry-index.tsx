@@ -94,6 +94,7 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "carousel-dots": () => import("@/registry/perception/examples/carousel-dots"),
   "carousel-orientation": () => import("@/registry/perception/examples/carousel-orientation"),
   "carousel-sizes": () => import("@/registry/perception/examples/carousel-sizes"),
+  "carousel-wheel": () => import("@/registry/perception/examples/carousel-wheel"),
   "carousel-spacing": () => import("@/registry/perception/examples/carousel-spacing"),
   "checkbox-basic": () => import("@/registry/perception/examples/checkbox-basic"),
   "checkbox-card": () => import("@/registry/perception/examples/checkbox-card"),

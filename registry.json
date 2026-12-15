@@ -7729,6 +7729,7 @@
       "description": "Slides you move through with buttons, swipes, dots or the arrow keys.",
       "dependencies": [
         "embla-carousel-react@8.6.0",
+        "embla-carousel-wheel-gestures@8.1.0",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -7850,6 +7851,22 @@
       "files": [
         {
           "path": "src/registry/perception/examples/carousel-dots.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-wheel",
+      "type": "registry:example",
+      "title": "Carousel wheel",
+      "description": "Slides you move with a trackpad swipe or Shift and the mouse wheel.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-wheel.tsx",
           "type": "registry:example"
         }
       ]

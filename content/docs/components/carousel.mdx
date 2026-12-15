@@ -17,7 +17,7 @@ description: Slides you move through with buttons, swipes, dots or the arrow key
 
 Install the dependencies:
 
-<InstallCommand command="npm install embla-carousel-react@8.6.0 lucide-react" />
+<InstallCommand command="npm install embla-carousel-react@8.6.0 embla-carousel-wheel-gestures@8.1.0 lucide-react" />
 
 Copy the component into your components folder. It uses [Button](/docs/components/button) for the arrows.
 
@@ -99,6 +99,14 @@ Carousel runs its own timer instead of Embla's Autoplay plugin, because the plug
 `CarouselDots` shows where you are and jumps to a slide.
 
 <ComponentPreview name="carousel-dots" />
+
+### Wheel
+
+`wheel` moves the slides with a trackpad swipe, or Shift and the mouse wheel, along the way they run. Scrolling the other way still scrolls the page, and pushing past the first or last slide hands the scroll back to it. It's off by default, so a page that scrolls past a carousel never gets stuck on it.
+
+On a vertical carousel the plain mouse wheel moves the slides while the pointer is over it, until either end.
+
+<ComponentPreview name="carousel-wheel" />
 
 ## API reference
 

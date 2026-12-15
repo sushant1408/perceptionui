@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/registry/perception/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/registry/perception/ui/carousel";
 import type { ControlsDef } from "./types";
 
-/** The Carousel demo, turned on its side or looping. At defaults it renders exactly `carousel-demo.tsx`. */
+/** The Carousel demo, turned on its side, looping or moved by the wheel. At defaults it renders exactly `carousel-demo.tsx`. */
 export const carouselControls: ControlsDef = {
   controls: [
     {
@@ -31,6 +31,13 @@ export const carouselControls: ControlsDef = {
       default: false,
       code: [{ tag: "Carousel", prop: "opts", value: (choice) => (choice ? { expr: "{ loop: true }" } : null) }],
     },
+    {
+      kind: "toggle",
+      prop: "wheel",
+      label: "Wheel",
+      default: false,
+      code: [{ tag: "Carousel", value: (choice) => (choice ? true : null) }],
+    },
   ],
   render: (values) => {
     const vertical = values.orientation === "vertical";
@@ -40,6 +47,7 @@ export const carouselControls: ControlsDef = {
         aria-label="Numbers"
         orientation={vertical ? "vertical" : undefined}
         opts={values.loop ? { loop: true } : undefined}
+        wheel={values.wheel ? true : undefined}
         className={vertical ? "my-12 w-full max-w-48 sm:max-w-xs" : "w-full max-w-48 sm:max-w-xs"}
       >
         <CarouselContent className={vertical ? "h-56" : undefined}>

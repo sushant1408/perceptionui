@@ -414,7 +414,7 @@ const requiredExamples: Record<string, string[]> = {
   pagination: ["pagination-demo", "pagination-simple", "pagination-icons"],
   "code-block": ["code-block-demo", "code-block-filename", "code-block-line-numbers", "code-block-highlight", "code-block-tabs", "code-block-wrap"],
   "tree-view": ["tree-view-demo", "tree-view-single", "tree-view-multiple", "tree-view-controlled", "tree-view-lazy", "tree-view-disabled", "tree-view-icons", "tree-view-no-chevron"],
-  carousel: ["carousel-demo", "carousel-sizes", "carousel-spacing", "carousel-orientation", "carousel-api", "carousel-autoplay", "carousel-dots"],
+  carousel: ["carousel-demo", "carousel-sizes", "carousel-spacing", "carousel-orientation", "carousel-api", "carousel-autoplay", "carousel-dots", "carousel-wheel"],
   marquee: ["marquee-demo", "marquee-logos", "marquee-testimonials", "marquee-vertical", "marquee-text", "marquee-images"],
   resizable: ["resizable-demo", "resizable-vertical", "resizable-handle"],
   separator: [

@@ -383,6 +383,7 @@ test("third-party libraries are pinned exactly, and listed only where imported",
     "react-resizable-panels": "react-resizable-panels@4.27.3",
     "embla-carousel-react": "embla-carousel-react@8.6.0",
     "embla-carousel-autoplay": "embla-carousel-autoplay@8.6.0",
+    "embla-carousel-wheel-gestures": "embla-carousel-wheel-gestures@8.1.0",
   };
   for (const item of registry().items) {
     const source = (item.files ?? []).map((file) => readFileSync(file.path, "utf8")).join("\n");
@@ -399,6 +400,7 @@ test("third-party libraries are pinned exactly, and listed only where imported",
   expect(pkg.dependencies["embla-carousel-react"]).toBe("8.6.0");
   // Carousel runs its own autoplay timer: the plugin restarts the wait after every pause.
   expect(pkg.dependencies["embla-carousel-autoplay"]).toBeUndefined();
+  expect(pkg.dependencies["embla-carousel-wheel-gestures"]).toBe("8.1.0");
 });
 
 test("registry code formats dates with Intl, never date-fns", () => {
