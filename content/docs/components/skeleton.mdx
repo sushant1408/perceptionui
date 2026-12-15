@@ -87,7 +87,7 @@ Placeholders at the fields' real heights, including their 44px height on touch s
 
 ### Wave
 
-Each bone breathes a moment after the one before it, so the page ripples in reading order. Wave needs a `SkeletonGroup`, which numbers its skeletons, including rows added later.
+Each bone breathes a moment after the one before it, so the page ripples in reading order. Wave needs a `SkeletonGroup`, which numbers its skeletons, including rows added later from anywhere inside it.
 
 <ComponentPreview name="skeleton-wave" />
 
@@ -96,7 +96,7 @@ Each bone breathes a moment after the one before it, so the page ripples in read
 One soft band sweeps across the whole page, crossing every bone at the same speed. It has two costs:
 
 - It repaints every bone on every frame, so prefer Pulse or Wave on very long lists.
-- iOS Safari ignores `background-attachment: fixed`, so there each bone sweeps on its own.
+- iOS Safari ignores `background-attachment: fixed`, and so does every browser inside a transformed element such as a Dialog or a Sheet, so there each bone sweeps on its own.
 
 <ComponentPreview name="skeleton-shimmer" />
 

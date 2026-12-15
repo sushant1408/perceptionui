@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useLayoutEffect, useRef, type ComponentProps, type Ref } from "react";
+import { createContext, useCallback, useContext, type ComponentProps, type Ref } from "react";
 import { cn } from "@/registry/perception/lib/utils";
 
 type SkeletonVariant = "pulse" | "wave" | "shimmer";
@@ -32,7 +32,7 @@ const variants: Record<SkeletonVariant, string> = {
   // needs 60% white to lift as much as a near-black one does with 7% of the text color.
   shimmer: cn(
     "[--skeleton-gleam:color-mix(in_oklch,white_60%,transparent)]",
-    "dark:[--skeleton-gleam:color-mix(in_oklch,var(--color-foreground)_7%,transparent)]",
+    "dark:[--skeleton-gleam:color-mix(in_oklch,var(--foreground)_7%,transparent)]",
     "bg-fixed bg-no-repeat bg-size-[420px_100%]",
     "motion-safe:bg-[linear-gradient(90deg,transparent,var(--skeleton-gleam),transparent)] motion-safe:animate-skeleton-shimmer",
   ),
@@ -59,36 +59,49 @@ function Skeleton({ variant, className, ...props }: SkeletonOwnProps & Component
 
 /**
  * Wraps a loading screen: it sets one variant for the skeletons inside it, marks the region busy,
- * and numbers its wave skeletons in reading order so the ripple follows the page.
+ * and numbers its wave skeletons in reading order so the ripple follows the page. A group inside
+ * another takes the outer variant unless it sets its own, and leaves the numbering to the outermost.
  */
-function SkeletonGroup({
-  variant = "pulse",
-  ref,
-  ...props
-}: SkeletonGroupOwnProps & ComponentProps<"div">) {
-  const own = useRef<HTMLDivElement | null>(null);
+function SkeletonGroup({ variant, ref, ...props }: SkeletonGroupOwnProps & ComponentProps<"div">) {
+  const outer = useContext(SkeletonVariantContext);
+  const outermost = outer === undefined;
 
-  // Runs after every render, so rows added later are numbered too.
-  useLayoutEffect(() => {
-    const bones = own.current?.querySelectorAll<HTMLElement>("[data-slot=skeleton][data-variant=wave]") ?? [];
-    bones.forEach((bone, index) => bone.style.setProperty("--skeleton-index", String(index)));
-  });
-
-  const setRef = (node: HTMLDivElement | null) => {
-    own.current = node;
-    assignRef(ref, node);
-  };
+  // Numbers on mount, then whenever bones are added, removed or change variant anywhere inside,
+  // including rows a child component adds from its own state.
+  const attach = useCallback(
+    (node: HTMLDivElement) => {
+      const cleanup = assignRef(ref, node);
+      let observer: MutationObserver | undefined;
+      if (outermost) {
+        numberWaveBones(node);
+        observer = new MutationObserver(() => numberWaveBones(node));
+        observer.observe(node, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-variant"] });
+      }
+      return () => {
+        observer?.disconnect();
+        if (typeof cleanup === "function") cleanup();
+        else assignRef(ref, null);
+      };
+    },
+    [ref, outermost],
+  );
 
   return (
-    <SkeletonVariantContext value={variant}>
-      <div aria-busy="true" data-slot="skeleton-group" ref={setRef} {...props} />
+    <SkeletonVariantContext value={variant ?? outer ?? "pulse"}>
+      <div aria-busy="true" data-slot="skeleton-group" ref={attach} {...props} />
     </SkeletonVariantContext>
   );
 }
 
-function assignRef<T>(ref: Ref<T> | undefined, value: T) {
-  if (typeof ref === "function") ref(value);
-  else if (ref) ref.current = value;
+function numberWaveBones(group: HTMLElement) {
+  const bones = group.querySelectorAll<HTMLElement>("[data-slot=skeleton][data-variant=wave]");
+  bones.forEach((bone, index) => bone.style.setProperty("--skeleton-index", String(index)));
+}
+
+/** Sets a ref, returning the cleanup a React 19 callback ref may give back. */
+function assignRef<T>(ref: Ref<T> | undefined, value: T | null): void | (() => void) {
+  if (typeof ref === "function") return ref(value as T) ?? undefined;
+  if (ref) ref.current = value as T;
 }
 
 export { Skeleton, SkeletonGroup, type SkeletonGroupOwnProps, type SkeletonOwnProps, type SkeletonVariant };

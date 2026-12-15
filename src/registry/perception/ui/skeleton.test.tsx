@@ -34,7 +34,8 @@ test("shimmer's band only exists while motion is allowed, white in light and the
   expect(got).toEqual(
     expect.arrayContaining([
       "[--skeleton-gleam:color-mix(in_oklch,white_60%,transparent)]",
-      "dark:[--skeleton-gleam:color-mix(in_oklch,var(--color-foreground)_7%,transparent)]",
+      // --foreground, like the breath overlay, so the gleam resolves on each bone (a .dark section in a light page).
+      "dark:[--skeleton-gleam:color-mix(in_oklch,var(--foreground)_7%,transparent)]",
       "bg-fixed",
       "bg-no-repeat",
       "bg-size-[420px_100%]",

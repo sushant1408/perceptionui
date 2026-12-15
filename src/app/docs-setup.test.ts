@@ -658,5 +658,6 @@ test("the Skeleton page installs the package, offers the variants and names Shim
   expect(page).toContain('<ComponentPreview name="skeleton-demo" controls="skeleton" />');
   expect(page).toContain("repaints");
   expect(page).toContain("iOS Safari");
+  expect(page).toContain("transformed");
   expect(page).toContain("SkeletonGroup");
 });
