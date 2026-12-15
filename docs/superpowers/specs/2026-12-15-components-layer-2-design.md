@@ -196,3 +196,7 @@ Parts are shadcn's names. "Examples" is shadcn's list for the Base UI edition, r
 6. **The Drawer demo confirms inline,** since there is no Toast component.
 7. **Examples use `<img>` and `<a>`** where shadcn uses `next/image` and `next/link`, so they work outside Next.js.
 8. **How the Sidebar's framed previews behave:** lazy loading, following the theme, ignoring the saved cookie, and a per-example height (details under Sidebar).
+
+## Decided in Batch 1
+
+- **Skeleton pulses** (opacity between 1 and 0.5 over 2s, Tailwind's `animate-pulse`), only when motion is allowed; with reduced motion it stands still. Not a shimmer: a sweep runs at a different speed on each width unless it paints a page-wide background, which costs paint on long lists. Not still by default: a still block reads as broken content rather than loading.

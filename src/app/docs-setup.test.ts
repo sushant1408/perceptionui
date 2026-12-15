@@ -332,6 +332,20 @@ const requiredExamples: Record<string, string[]> = {
     "card-edge-to-edge",
     "card-image",
   ],
+  separator: [
+    "separator-demo",
+    "separator-vertical",
+    "separator-menu",
+    "separator-list",
+  ],
+  skeleton: [
+    "skeleton-demo",
+    "skeleton-avatar",
+    "skeleton-card",
+    "skeleton-text",
+    "skeleton-form",
+    "skeleton-table",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {
