@@ -1,0 +1,91 @@
+---
+title: Collapsible
+description: A section that opens and closes, with the content easing in behind it.
+---
+
+<ComponentPreview name="collapsible-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/collapsible.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="collapsible" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+```
+
+```tsx
+<Collapsible>
+  <CollapsibleTrigger>Show shipping details</CollapsibleTrigger>
+  <CollapsibleContent>Ships within 2 business days from Oakland, California.</CollapsibleContent>
+</Collapsible>
+```
+
+## Composition
+
+```text
+Collapsible
+├── CollapsibleTrigger
+└── CollapsibleContent
+```
+
+## Examples
+
+### Controlled
+
+`open` and `onOpenChange` put the state in your hands, so something other than the trigger can open it. Here a switch does.
+
+<ComponentPreview name="collapsible-controlled" />
+
+### Basic
+
+A full-width trigger whose chevron turns with the content. The section tints while it's open.
+
+<ComponentPreview name="collapsible-basic" />
+
+### Settings panel
+
+Two fields always show, and the trigger reveals the rest. Its label says what it will do next.
+
+<ComponentPreview name="collapsible-settings" />
+
+### File tree
+
+Collapsibles nest: each folder is one, and its chevron turns a quarter as it opens.
+
+<ComponentPreview name="collapsible-file-tree" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/collapsible.tsx"
+  name="CollapsibleContentOwnProps"
+  baseUi={{ part: "Collapsible.Panel", href: "https://base-ui.com/react/components/collapsible#panel" }}
+/>
+
+`Collapsible` takes `open`, `defaultOpen`, `onOpenChange` and `disabled`. `CollapsibleTrigger` takes `render`, to make it one of your own buttons. Every part passes the rest to its [Base UI Collapsible](https://base-ui.com/react/components/collapsible) part.
+
+## Accessibility
+
+- The trigger is a button with `aria-expanded`, and `aria-controls` points at the content.
+- Closed content stays in the page as `hidden="until-found"`: the browser's find searches it and opens the section on a match. Pass `hiddenUntilFound={false}` to leave closed content out of find.
+- Give an icon-only trigger an `aria-label` that says what it does, and change it as the state changes.
+- With reduced motion on, the height and chevron change at once and the content only fades.

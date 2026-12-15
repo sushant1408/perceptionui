@@ -410,6 +410,13 @@ const requiredExamples: Record<string, string[]> = {
     "tabs-disabled",
     "tabs-icons",
   ],
+  collapsible: [
+    "collapsible-demo",
+    "collapsible-controlled",
+    "collapsible-basic",
+    "collapsible-settings",
+    "collapsible-file-tree",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {

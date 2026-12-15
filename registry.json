@@ -4709,6 +4709,124 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "A section that opens and closes, with the content easing in behind it.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible-demo",
+      "type": "registry:example",
+      "title": "Collapsible demo",
+      "description": "Order details that open from an icon button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/collapsible.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/collapsible-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "collapsible-controlled",
+      "type": "registry:example",
+      "title": "Controlled collapsible",
+      "description": "A switch opens and closes advanced options.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/collapsible.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/collapsible-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "collapsible-basic",
+      "type": "registry:example",
+      "title": "Basic collapsible",
+      "description": "Product details in a card, with a turning chevron.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/collapsible.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/collapsible-basic.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "collapsible-settings",
+      "type": "registry:example",
+      "title": "Settings panel",
+      "description": "Two fields always shown, the rest behind a trigger.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/collapsible.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/collapsible-settings.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "collapsible-file-tree",
+      "type": "registry:example",
+      "title": "File tree",
+      "description": "Nested folders, each a collapsible.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/collapsible.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/collapsible-file-tree.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }
