@@ -48,6 +48,10 @@ test("every Dialog example is a registry item", () => {
   expect(names).toEqual(expect.arrayContaining(EXAMPLES));
 });
 
+/** Examples of a utility from the perceptionui package, not of a component. */
+const UTILITY_EXAMPLES = ["scroll-fade-"];
+const isUtilityExample = (name: string) => UTILITY_EXAMPLES.some((prefix) => name.startsWith(prefix));
+
 /** The registry:ui item an example belongs to: the longest item name that prefixes it. */
 function owner(example: string): string {
   const components = registry()
@@ -63,8 +67,22 @@ test("an example belongs to the longest component name that prefixes it", () => 
   expect(owner("dialog-demo")).toBe("dialog");
 });
 
+test("a utility example is one file that installs the perceptionui package and its CSS", () => {
+  const utilities = registry().items.filter((i) => i.type === "registry:example" && isUtilityExample(i.name));
+  expect(utilities.map((i) => i.name)).toEqual(
+    expect.arrayContaining(["scroll-fade-demo", "scroll-fade-horizontal", "scroll-fade-edges", "scroll-fade-overflow"]),
+  );
+  for (const item of utilities) {
+    expect(item.files, item.name).toHaveLength(1);
+    expect(item.files?.[0].path).toBe(`src/registry/perception/examples/${item.name}.tsx`);
+    expect(readFileSync(item.files![0].path, "utf8"), item.name).toMatch(/export default function \w+\(\)/);
+    expect(item.dependencies, item.name).toEqual(["perceptionui"]);
+    expect(Object.keys(item.css ?? {}), item.name).toContain('@import "perceptionui/tailwind.css"');
+  }
+});
+
 test("every example is one default-exported file that imports its own component", () => {
-  for (const item of registry().items.filter((i) => i.type === "registry:example")) {
+  for (const item of registry().items.filter((i) => i.type === "registry:example" && !isUtilityExample(i.name))) {
     const component = owner(item.name);
     expect(item.files, item.name).toHaveLength(1);
     const [file] = item.files ?? [];
@@ -89,8 +107,10 @@ test("every component pins Base UI if it imports it, and depends on utils", () =
   }
 });
 
-test("only Dialog and Alert Dialog depend on the perceptionui package or ship CSS", () => {
-  for (const item of registry().items.filter((i) => i.name !== "dialog" && i.name !== "alert-dialog")) {
+const packageUsers = ["dialog", "alert-dialog", "spinner", "scroll-area"];
+
+test("only Dialog, Alert Dialog, Spinner and Scroll Area depend on the perceptionui package or ship CSS", () => {
+  for (const item of registry().items.filter((i) => !packageUsers.includes(i.name) && !isUtilityExample(i.name))) {
     expect(item.dependencies ?? [], item.name).not.toContain("perceptionui");
     expect(item.css, item.name).toBeUndefined();
   }
@@ -322,4 +342,10 @@ test("registry components without 'use client' never always pass a function clas
       return !/^\s*["']use client["']/.test(source) && /from "@base-ui\/react\//.test(source) && /className=\{\s*\(/.test(source);
     });
   expect(offenders).toEqual([]);
+});
+
+test("the spinner installs one file, Lucide and the perceptionui package", () => {
+  const item = registry().items.find((i) => i.name === "spinner");
+  expect(item?.dependencies).toEqual(["lucide-react", "perceptionui"]);
+  expect(Object.keys(item?.css ?? {})).toContain('@import "perceptionui/tailwind.css"');
 });

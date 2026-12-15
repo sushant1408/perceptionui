@@ -721,7 +721,8 @@
       "title": "Spinner",
       "description": "A loading indicator that announces itself.",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "perceptionui"
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json"
@@ -731,7 +732,10 @@
           "path": "src/registry/perception/ui/spinner.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
     },
     {
       "name": "spinner-demo",
@@ -775,6 +779,102 @@
       "files": [
         {
           "path": "src/registry/perception/examples/spinner-button.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spinner-arc",
+      "type": "registry:example",
+      "title": "Arc spinner",
+      "description": "An arc that grows and shrinks as it turns.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-arc.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spinner-ticks",
+      "type": "registry:example",
+      "title": "Ticks spinner",
+      "description": "Eight spokes fading in turn.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-ticks.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spinner-dots",
+      "type": "registry:example",
+      "title": "Dots spinner",
+      "description": "Three dots rising one after another.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-dots.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spinner-bars",
+      "type": "registry:example",
+      "title": "Bars spinner",
+      "description": "Three bars rising and falling.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-bars.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spinner-pulse",
+      "type": "registry:example",
+      "title": "Pulse spinner",
+      "description": "A dot sending out rings.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-pulse.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spinner-grid",
+      "type": "registry:example",
+      "title": "Grid spinner",
+      "description": "A wave across a 3x3 grid.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-grid.tsx",
           "type": "registry:example"
         }
       ]
@@ -3656,6 +3756,36 @@
       ]
     },
     {
+      "name": "separator-dashed",
+      "type": "registry:example",
+      "title": "Dashed separator",
+      "description": "A dashed line above an order total.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/separator-dashed.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "separator-dotted",
+      "type": "registry:example",
+      "title": "Dotted separator",
+      "description": "Dotted vertical lines in a status line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/separator-dotted.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
@@ -4108,6 +4238,21 @@
       "files": [
         {
           "path": "src/registry/perception/examples/progress-indeterminate.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "progress-circular",
+      "type": "registry:example",
+      "title": "Circular progress",
+      "description": "Rings at a value, with the value inside, and unknown.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/progress-circular.tsx",
           "type": "registry:example"
         }
       ]
@@ -4957,7 +5102,8 @@
       "title": "Scroll Area",
       "description": "A box that scrolls its content behind a thin scrollbar that matches the page.",
       "dependencies": [
-        "@base-ui/react@1.9.0"
+        "@base-ui/react@1.9.0",
+        "perceptionui"
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json"
@@ -4967,7 +5113,10 @@
           "path": "src/registry/perception/ui/scroll-area.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
     },
     {
       "name": "scroll-area-demo",
@@ -4996,6 +5145,21 @@
       "files": [
         {
           "path": "src/registry/perception/examples/scroll-area-horizontal.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area-no-fade",
+      "type": "registry:example",
+      "title": "Scroll area without the fade",
+      "description": "Billing terms that scroll with crisp edges.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scroll-area-no-fade.tsx",
           "type": "registry:example"
         }
       ]
@@ -5648,6 +5812,78 @@
       "files": [
         {
           "path": "src/registry/perception/examples/context-menu-sides.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "scroll-fade-demo",
+      "type": "registry:example",
+      "title": "Scroll fade demo",
+      "description": "A release list whose edges fade where there is more to scroll.",
+      "dependencies": [
+        "perceptionui"
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      },
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scroll-fade-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "scroll-fade-horizontal",
+      "type": "registry:example",
+      "title": "Horizontal scroll fade",
+      "description": "A row of tags that fades at the start and end.",
+      "dependencies": [
+        "perceptionui"
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      },
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scroll-fade-horizontal.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "scroll-fade-edges",
+      "type": "registry:example",
+      "title": "Scroll fade on one edge",
+      "description": "Logs that fade only at the top, or only at the bottom.",
+      "dependencies": [
+        "perceptionui"
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      },
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scroll-fade-edges.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "scroll-fade-overflow",
+      "type": "registry:example",
+      "title": "Scroll fade when content fits",
+      "description": "A short list that fits, so nothing fades.",
+      "dependencies": [
+        "perceptionui"
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      },
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scroll-fade-overflow.tsx",
           "type": "registry:example"
         }
       ]

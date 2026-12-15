@@ -10,28 +10,51 @@ function merge<State>(base: string, className: ClassName<State>) {
   return typeof className === "function" ? (state: State) => cn(base, className(state)) : cn(base, className);
 }
 
+export interface ScrollAreaOwnProps {
+  /**
+   * Which edges dissolve where there is more to scroll: top and bottom, start and end, or none.
+   * Needs the `perceptionui` utilities; browsers without scroll-driven animations show no fade.
+   * @remarks `"vertical" | "horizontal" | "none"`
+   * @defaultValue "vertical"
+   */
+  fade?: "vertical" | "horizontal" | "none";
+}
+
+type ScrollAreaProps = ScrollAreaOwnProps & BaseScrollArea.Root.Props;
+
+const fades = { vertical: "scroll-fade", horizontal: "scroll-fade-x", none: "" };
+
+/** The root draws the viewport's focus ring, outside the fade, so the ring never dissolves at the edges. */
+const focusRing =
+  "transition-[outline-color,box-shadow] duration-150 ease-out outline-1 -outline-offset-1 outline-transparent has-[[data-slot=scroll-area-viewport]:focus-visible]:outline-ring has-[[data-slot=scroll-area-viewport]:focus-visible]:ring-2 has-[[data-slot=scroll-area-viewport]:focus-visible]:ring-ring/20";
+
 /**
- * A box that scrolls its content behind a thin, always-visible scrollbar. Give it a size, and an
- * `aria-label` (or `aria-labelledby`) to name the region for screen readers. The viewport joins the
- * tab order only when there is something to scroll, so keyboard users can scroll it with the arrow keys.
+ * A box that scrolls its content behind a thin, always-visible scrollbar, its edges fading where there
+ * is more to scroll. Give it a size, and an `aria-label` (or `aria-labelledby`) to name the region for
+ * screen readers. The viewport joins the tab order only when there is something to scroll, so keyboard
+ * users can scroll it with the arrow keys.
  */
 function ScrollArea({
+  fade = "vertical",
   className,
   children,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   ...props
-}: BaseScrollArea.Root.Props) {
+}: ScrollAreaProps) {
   const labelled = ariaLabel !== undefined || ariaLabelledBy !== undefined;
   return (
-    <BaseScrollArea.Root data-slot="scroll-area" className={merge("relative overflow-hidden", className)} {...props}>
+    <BaseScrollArea.Root
+      data-slot="scroll-area"
+      className={merge(cn("relative overflow-hidden", focusRing), className)}
+      {...props}
+    >
       <BaseScrollArea.Viewport
         data-slot="scroll-area-viewport"
         role={labelled ? "region" : undefined}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
-        // The viewport fills a box that clips, so its focus glow is drawn inside the edge.
-        className="size-full rounded-[inherit] transition-[outline-color,box-shadow] duration-150 ease-out outline-1 -outline-offset-1 outline-transparent focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20 focus-visible:ring-inset"
+        className={cn("size-full rounded-[inherit] outline-none", fades[fade])}
       >
         {children}
       </BaseScrollArea.Viewport>

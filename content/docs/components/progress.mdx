@@ -65,9 +65,17 @@ Pass `value={null}` while the amount is unknown. A short segment sits in the mid
 
 <ComponentPreview name="progress-indeterminate" />
 
+### Circular
+
+`variant="circular"` draws a 40px ring that fills clockwise from the top. Whatever you put inside, such as a `ProgressValue`, sits in the middle. While the value is unknown, a quarter arc turns; with reduced motion it stands still.
+
+<ComponentPreview name="progress-circular" />
+
 ## API reference
 
-`Progress` is Base UI's [Progress](https://base-ui.com/react/components/progress) root and accepts all of its props: `value`, `min`, `max`, `format` and `locale`. It draws the track and indicator itself. `ProgressLabel` and `ProgressValue` accept the props of Base UI's Label and Value parts.
+<PropsTable path="src/registry/perception/ui/progress.tsx" name="ProgressOwnProps" />
+
+`Progress` is Base UI's [Progress](https://base-ui.com/react/components/progress) root and accepts all of its props: `value`, `min`, `max`, `format` and `locale`. It draws the track and indicator, or the ring, itself. `ProgressLabel` and `ProgressValue` accept the props of Base UI's Label and Value parts.
 
 ## Accessibility
 
