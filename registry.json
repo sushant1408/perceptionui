@@ -6597,6 +6597,139 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Stars that show a rating, or let someone pick one.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating-demo",
+      "type": "registry:example",
+      "title": "Rating demo",
+      "description": "Pick a rating from one to five.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "rating-readonly",
+      "type": "registry:example",
+      "title": "Rating read-only",
+      "description": "An average shown to the exact fraction.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-readonly.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "rating-half",
+      "type": "registry:example",
+      "title": "Rating half stars",
+      "description": "Half-star steps.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-half.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "rating-sizes",
+      "type": "registry:example",
+      "title": "Rating sizes",
+      "description": "Small, default and large.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "rating-icon",
+      "type": "registry:example",
+      "title": "Rating icon",
+      "description": "Hearts in a custom color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-icon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "rating-form",
+      "type": "registry:example",
+      "title": "Rating form",
+      "description": "A required rating in a form.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-form.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ]
+    },
+    {
+      "name": "rating-summary",
+      "type": "registry:example",
+      "title": "Rating summary",
+      "description": "An average with a breakdown by stars.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json",
+        "https://perceptionui.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-summary.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

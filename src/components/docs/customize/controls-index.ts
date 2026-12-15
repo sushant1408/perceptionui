@@ -25,6 +25,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "number-field": () => import("./number-field.controls").then((m) => m.numberFieldControls),
   "popover": () => import("./popover.controls").then((m) => m.popoverControls),
   "radio-group": () => import("./radio-group.controls").then((m) => m.radioGroupControls),
+  "rating": () => import("./rating.controls").then((m) => m.ratingControls),
   "select": () => import("./select.controls").then((m) => m.selectControls),
   "sheet": () => import("./sheet.controls").then((m) => m.sheetControls),
   "slider": () => import("./slider.controls").then((m) => m.sliderControls),

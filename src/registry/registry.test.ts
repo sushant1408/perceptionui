@@ -377,3 +377,14 @@ test("third-party libraries are pinned exactly, and listed only where imported",
   const pkg = JSON.parse(readFileSync("package.json", "utf8"));
   expect(pkg.dependencies.shiki).toBe("4.6.1");
 });
+
+test("registry code never reads a palette color variable, which Tailwind only emits when a class uses it", () => {
+  const dirs = ["src/registry/perception/ui", "src/registry/perception/examples"];
+  const offenders = dirs.flatMap((dir) =>
+    readdirSync(dir)
+      .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
+      .filter((file) => /var\(--color-[a-z]+-\d+\)/.test(readFileSync(`${dir}/${file}`, "utf8")))
+      .map((file) => `${dir}/${file}`),
+  );
+  expect(offenders).toEqual([]);
+});

@@ -7,8 +7,8 @@ const eslintConfig = defineConfig([
   ...nextTs,
   {
     // Registry components and examples are copied into any React project, not only Next.js ones,
-    // so they use plain <img> rather than next/image.
-    files: ["src/registry/**"],
+    // so they use plain <img> rather than next/image. Customize panels render that same code.
+    files: ["src/registry/**", "src/components/docs/customize/**"],
     rules: { "@next/next/no-img-element": "off" },
   },
   // Override default ignores of eslint-config-next.

@@ -67,6 +67,8 @@ test("a new src starts loading again", async () => {
 });
 
 test("render swaps the image element", async () => {
+  // The alt comes from Image, which merges it into the element given to render.
+  // eslint-disable-next-line jsx-a11y/alt-text
   const host = await render(<Image src="/a.jpg" alt="A" ratio={1} render={<img data-custom="yes" />} />);
   expect(host.querySelector("img")!.dataset.custom).toBe("yes");
   expect(host.querySelector("img")!.getAttribute("src")).toBe("/a.jpg");
