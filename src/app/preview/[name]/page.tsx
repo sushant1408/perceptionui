@@ -6,6 +6,9 @@ import { FrameTheme } from "./frame-theme";
 
 export const metadata: Metadata = { robots: { index: false } };
 
+// Every preview is prerendered from framedExamples, so the page can wait for its params.
+export const instant = false;
+
 export function generateStaticParams() {
   return Object.keys(framedExamples).map((name) => ({ name }));
 }

@@ -584,6 +584,13 @@ test("a docs page renders its content in the first paint, with no loading skelet
   expect(page).toMatch(/^export const instant = false;$/m);
 });
 
+test("a framed preview renders in its first paint, without the instant-shell warning", () => {
+  // Every preview is built ahead of time from framedExamples, so blocking on params costs nothing.
+  const page = readFileSync("src/app/preview/[name]/page.tsx", "utf8");
+  expect(page).not.toMatch(/<Suspense/);
+  expect(page).toMatch(/^export const instant = false;$/m);
+});
+
 test("every Fumadocs link is a DocsLink, which warms a page when it's pointed at", () => {
   const layout = readFileSync("src/app/layout.tsx", "utf8");
   expect(layout).toMatch(/<RootProvider[^>]*components=\{\{ Link: DocsLink \}\}/);
