@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
 import { expect, test } from "vitest";
 import { cn } from "./perception/lib/utils";
+import { PATTERNS } from "./patterns";
 
 const registry = () => registrySchema.parse(JSON.parse(readFileSync("registry.json", "utf8")));
 
@@ -55,6 +56,8 @@ test("every Dialog example is a registry item", () => {
 const UTILITY_EXAMPLES = ["scroll-fade-"];
 const isUtilityExample = (name: string) => UTILITY_EXAMPLES.some((prefix) => name.startsWith(prefix));
 
+const patternOf = (example: string) => Object.keys(PATTERNS).find((name) => example.startsWith(`${name}-`));
+
 /** The registry:ui item an example belongs to: the longest item name that prefixes it. */
 function owner(example: string): string {
   const components = registry()
@@ -68,6 +71,15 @@ function owner(example: string): string {
 
 test("an example belongs to the longest component name that prefixes it", () => {
   expect(owner("dialog-demo")).toBe("dialog");
+});
+
+test("a pattern is built from real components and has none of its own", () => {
+  const names = new Set(registry().items.map((item) => item.name));
+  for (const [pattern, components] of Object.entries(PATTERNS)) {
+    expect(names.has(pattern), pattern).toBe(false);
+    for (const component of components) expect(names.has(component), `${pattern} uses ${component}`).toBe(true);
+    expect(registry().items.filter((item) => item.name.startsWith(`${pattern}-`)).length, pattern).toBeGreaterThan(0);
+  }
 });
 
 test("a utility example is one file that installs the perceptionui package and its CSS", () => {
@@ -86,14 +98,17 @@ test("a utility example is one file that installs the perceptionui package and i
 
 test("every example is one default-exported file that imports its own component", () => {
   for (const item of registry().items.filter((i) => i.type === "registry:example" && !isUtilityExample(i.name))) {
-    const component = owner(item.name);
+    const pattern = patternOf(item.name);
+    const components = pattern ? PATTERNS[pattern] : [owner(item.name)];
     expect(item.files, item.name).toHaveLength(1);
     const [file] = item.files ?? [];
     expect(file.path).toBe(`src/registry/perception/examples/${item.name}.tsx`);
     const source = readFileSync(file.path, "utf8");
     expect(source, item.name).toMatch(/export default function \w+\(\)/);
-    expect(source, item.name).toContain(`from "@/registry/perception/ui/${component}"`);
-    expect(item.registryDependencies, item.name).toContain(`https://perceptionui.dev/r/${component}.json`);
+    for (const component of components) {
+      expect(source, item.name).toContain(`from "@/registry/perception/ui/${component}"`);
+      expect(item.registryDependencies, item.name).toContain(`https://perceptionui.dev/r/${component}.json`);
+    }
     const lucide = (item.dependencies ?? []).includes("lucide-react");
     expect(lucide, `${item.name} lists lucide-react only if it imports it`).toBe(source.includes('from "lucide-react"'));
   }

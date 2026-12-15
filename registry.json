@@ -4,6 +4,132 @@
   "homepage": "https://perceptionui.dev",
   "items": [
     {
+      "name": "date-picker-demo",
+      "type": "registry:example",
+      "title": "Date Picker demo",
+      "description": "A button that opens a calendar.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/date-picker-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-basic",
+      "type": "registry:example",
+      "title": "Date Picker in a field",
+      "description": "A labelled date picker with a description.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/date-picker-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-range",
+      "type": "registry:example",
+      "title": "Date Picker range",
+      "description": "A range across two months.",
+      "dependencies": [
+        "lucide-react",
+        "react-day-picker@10.0.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/date-picker-range.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-dob",
+      "type": "registry:example",
+      "title": "Date Picker date of birth",
+      "description": "Month and year dropdowns for a birth date.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/date-picker-dob.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-input",
+      "type": "registry:example",
+      "title": "Date Picker input",
+      "description": "Type a date, or pick one.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/date-picker-input.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-time",
+      "type": "registry:example",
+      "title": "Date Picker with time",
+      "description": "A date beside a time field.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/date-picker-time.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "title": "Utils",

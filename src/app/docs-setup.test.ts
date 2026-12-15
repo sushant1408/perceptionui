@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
+import { PATTERNS } from "@/registry/patterns";
 
 const css = readFileSync("src/app/globals.css", "utf8");
 
@@ -154,26 +155,37 @@ describe("every component page", () => {
     components.filter((name) => example.startsWith(`${name}-`)).sort((a, b) => b.length - a.length)[0];
   const ORDER = ["Installation", "Usage", "Composition", "Examples", "API reference", "Accessibility"];
   const REQUIRED = ["Installation", "Usage", "API reference", "Accessibility"];
+  // A pattern has no component, so no props table and no source of its own.
+  const REQUIRED_FOR_PATTERN = ["Installation", "Usage", "Accessibility"];
 
   test.each(pages)("%s has a title, a description and its sections in order", (name) => {
     const page = readFileSync(`${dir}/${name}.mdx`, "utf8");
     // Options such as `full: true` (no table of contents, for wide previews) may follow the description.
     expect(page).toMatch(/^---\ntitle: [^\n]+\ndescription: [^\n]+\n(?:[a-z]+: [^\n]+\n)*---/);
     const headings = [...page.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
-    for (const heading of REQUIRED) expect(headings, name).toContain(heading);
+    for (const heading of PATTERNS[name] ? REQUIRED_FOR_PATTERN : REQUIRED) expect(headings, name).toContain(heading);
     expect(headings, name).toEqual(ORDER.filter((heading) => headings.includes(heading)));
   });
 
   test.each(pages)("%s shows its demo, the install command and the source", (name) => {
     const page = readFileSync(`${dir}/${name}.mdx`, "utf8");
     expect(page).toContain(`<ComponentPreview name="${name}-demo"`);
+    if (PATTERNS[name]) {
+      // A pattern installs the components it's built from, in one command.
+      const urls = PATTERNS[name].map((component) => `https://perceptionui.dev/r/${component}.json`).join(" ");
+      expect(page).toContain(`<InstallCommand command="npx shadcn@latest add ${urls}" />`);
+      expect(page).not.toContain("<ComponentSource");
+      return;
+    }
     expect(page).toContain(`<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/${name}.json" />`);
     expect(page).toContain(`<ComponentSource name="${name}"`);
   });
 
   test.each(pages)("%s previews every example it owns", (name) => {
     const page = readFileSync(`${dir}/${name}.mdx`, "utf8");
-    const examples = registry.items.filter((item) => item.type === "registry:example" && owner(item.name) === name);
+    const examples = registry.items.filter(
+      (item) => item.type === "registry:example" && (PATTERNS[name] ? item.name.startsWith(`${name}-`) : owner(item.name) === name),
+    );
     expect(examples.length, name).toBeGreaterThan(0);
     for (const example of examples) expect(page).toContain(`<ComponentPreview name="${example.name}"`);
   });
@@ -395,6 +407,7 @@ const requiredExamples: Record<string, string[]> = {
   image: ["image-demo", "image-ratio", "image-fallback", "image-caption"],
   highlight: ["highlight-demo", "highlight-search", "highlight-multiple", "highlight-custom"],
   calendar: ["calendar-demo", "calendar-timezone", "calendar-basic", "calendar-range", "calendar-dropdown", "calendar-presets", "calendar-datetime", "calendar-booked", "calendar-cell-size", "calendar-week-numbers"],
+  "date-picker": ["date-picker-demo", "date-picker-basic", "date-picker-range", "date-picker-dob", "date-picker-input", "date-picker-time"],
   editable: ["editable-demo", "editable-buttons", "editable-dblclick", "editable-multiline", "editable-validation", "editable-heading"],
   "password-input": ["password-input-demo", "password-input-field", "password-input-no-toggle", "password-input-new", "password-input-controlled", "password-input-sign-in"],
   rating: ["rating-demo", "rating-readonly", "rating-half", "rating-sizes", "rating-icon", "rating-form", "rating-summary"],
