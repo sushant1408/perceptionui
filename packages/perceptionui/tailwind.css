@@ -139,3 +139,270 @@
     }
   }
 }
+
+/*
+ * Spinner animations: animate-spinner-turn, -arc, -fade, -dot, -dot-fade, -bar, -pulse, -cell.
+ *
+ * Theme animations, so a project only ships the keyframes it uses. The Spinner component staggers
+ * the parts of a variant with animation-delay and swaps them for still or slower ones with
+ * motion-reduce: variants. Transforms on SVG parts expect transform-box: fill-box where they scale.
+ */
+@theme {
+  --animate-spinner-turn: spinner-turn 1400ms linear infinite;
+  --animate-spinner-arc: spinner-arc 1400ms ease-in-out infinite;
+  --animate-spinner-fade: spinner-fade 800ms linear infinite;
+  --animate-spinner-dot: spinner-dot 900ms ease-in-out infinite;
+  --animate-spinner-dot-fade: spinner-dot-fade 1800ms ease-in-out infinite;
+  --animate-spinner-bar: spinner-bar 900ms ease-in-out infinite;
+  --animate-spinner-pulse: spinner-pulse 1200ms cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  --animate-spinner-cell: spinner-cell 1100ms ease-in-out infinite;
+
+  @keyframes spinner-turn {
+    to {
+      rotate: 360deg;
+    }
+  }
+  /* Draw with pathLength="100": the arc grows from 1% to 60% of the circle and shrinks away. */
+  @keyframes spinner-arc {
+    0% {
+      stroke-dasharray: 1 100;
+      stroke-dashoffset: 0;
+    }
+    50% {
+      stroke-dasharray: 60 100;
+      stroke-dashoffset: -12;
+    }
+    100% {
+      stroke-dasharray: 1 100;
+      stroke-dashoffset: -99;
+    }
+  }
+  @keyframes spinner-fade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.15;
+    }
+  }
+  @keyframes spinner-dot {
+    0%,
+    60%,
+    100% {
+      translate: 0 0;
+      opacity: 0.35;
+    }
+    30% {
+      translate: 0 -3.5px;
+      opacity: 1;
+    }
+  }
+  @keyframes spinner-dot-fade {
+    0%,
+    60%,
+    100% {
+      opacity: 0.35;
+    }
+    30% {
+      opacity: 1;
+    }
+  }
+  @keyframes spinner-bar {
+    0%,
+    70%,
+    100% {
+      scale: 1 0.35;
+      opacity: 0.5;
+    }
+    35% {
+      scale: 1 1;
+      opacity: 1;
+    }
+  }
+  @keyframes spinner-pulse {
+    0% {
+      scale: 1;
+      opacity: 0.8;
+    }
+    100% {
+      scale: 2.6;
+      opacity: 0;
+    }
+  }
+  @keyframes spinner-cell {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+}
+
+/*
+ * Scroll fade: the edges of a scroll container dissolve where there is more to scroll to.
+ *
+ *   scroll-fade, scroll-fade-y      both block edges          (put it on the element that scrolls)
+ *   scroll-fade-x                   both inline edges, following the reading direction
+ *   scroll-fade-t, -b               one block edge
+ *   scroll-fade-l, -r               one physical inline edge
+ *   scroll-fade-s, -e               one logical inline edge, mirrored in right-to-left text
+ *   scroll-fade-<n>, -[<value>]     fade size, --scroll-fade-size (default 3rem)
+ *   scroll-fade-{t,b,s,e}-<n>       one edge's size, --scroll-fade-{t,b,s,e}-size
+ *   scroll-fade-none                no fade (--scroll-fade-mask: none), for example at a breakpoint
+ *
+ * A mask-image dissolves the content itself, so it works on any background. Two scroll-driven
+ * animations size the edges: the start edge grows over the first fade-size of scrolling and the end
+ * edge shrinks over the last. Content that fits has no scroll timeline, so both edges stay 0 and
+ * nothing fades. Browsers without scroll-driven animations get no fade at all.
+ */
+@property --scroll-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --scroll-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes scroll-fade-start {
+  from {
+    --scroll-fade-start: 0px;
+  }
+  to {
+    --scroll-fade-start: var(--scroll-fade-start-size);
+  }
+}
+@keyframes scroll-fade-end {
+  from {
+    --scroll-fade-end: var(--scroll-fade-end-size);
+  }
+  to {
+    --scroll-fade-end: 0px;
+  }
+}
+
+@utility scroll-fade {
+  @supports (animation-timeline: scroll()) {
+    --scroll-fade-start-size: var(--scroll-fade-t-size, var(--scroll-fade-size, 3rem));
+    --scroll-fade-end-size: var(--scroll-fade-b-size, var(--scroll-fade-size, 3rem));
+    mask-image: var(--scroll-fade-mask, linear-gradient(to bottom, transparent, #000 var(--scroll-fade-start), #000 calc(100% - var(--scroll-fade-end)), transparent));
+    animation: scroll-fade-start linear both, scroll-fade-end linear both;
+    animation-timeline: scroll(self y), scroll(self y);
+    animation-range: 0px var(--scroll-fade-start-size), calc(100% - var(--scroll-fade-end-size)) 100%;
+  }
+}
+@utility scroll-fade-y {
+  @supports (animation-timeline: scroll()) {
+    --scroll-fade-start-size: var(--scroll-fade-t-size, var(--scroll-fade-size, 3rem));
+    --scroll-fade-end-size: var(--scroll-fade-b-size, var(--scroll-fade-size, 3rem));
+    mask-image: var(--scroll-fade-mask, linear-gradient(to bottom, transparent, #000 var(--scroll-fade-start), #000 calc(100% - var(--scroll-fade-end)), transparent));
+    animation: scroll-fade-start linear both, scroll-fade-end linear both;
+    animation-timeline: scroll(self y), scroll(self y);
+    animation-range: 0px var(--scroll-fade-start-size), calc(100% - var(--scroll-fade-end-size)) 100%;
+  }
+}
+@utility scroll-fade-x {
+  @supports (animation-timeline: scroll()) {
+    --scroll-fade-direction: to right;
+    --scroll-fade-start-size: var(--scroll-fade-s-size, var(--scroll-fade-size, 3rem));
+    --scroll-fade-end-size: var(--scroll-fade-e-size, var(--scroll-fade-size, 3rem));
+    mask-image: var(--scroll-fade-mask, linear-gradient(var(--scroll-fade-direction), transparent, #000 var(--scroll-fade-start), #000 calc(100% - var(--scroll-fade-end)), transparent));
+    animation: scroll-fade-start linear both, scroll-fade-end linear both;
+    animation-timeline: scroll(self inline), scroll(self inline);
+    animation-range: 0px var(--scroll-fade-start-size), calc(100% - var(--scroll-fade-end-size)) 100%;
+    &:dir(rtl) {
+      --scroll-fade-direction: to left;
+    }
+  }
+}
+
+/* One edge: only that edge's animation runs, so the other stays at 0 and crisp. */
+@utility scroll-fade-t {
+  @supports (animation-timeline: scroll()) {
+    --scroll-fade-start-size: var(--scroll-fade-t-size, var(--scroll-fade-size, 3rem));
+    mask-image: var(--scroll-fade-mask, linear-gradient(to bottom, transparent, #000 var(--scroll-fade-start)));
+    animation: scroll-fade-start linear both;
+    animation-timeline: scroll(self y);
+    animation-range: 0px var(--scroll-fade-start-size);
+  }
+}
+@utility scroll-fade-b {
+  @supports (animation-timeline: scroll()) {
+    --scroll-fade-end-size: var(--scroll-fade-b-size, var(--scroll-fade-size, 3rem));
+    mask-image: var(--scroll-fade-mask, linear-gradient(to top, transparent, #000 var(--scroll-fade-end)));
+    animation: scroll-fade-end linear both;
+    animation-timeline: scroll(self y);
+    animation-range: calc(100% - var(--scroll-fade-end-size)) 100%;
+  }
+}
+@utility scroll-fade-l {
+  @supports (animation-timeline: scroll()) {
+    --scroll-fade-start-size: var(--scroll-fade-s-size, var(--scroll-fade-size, 3rem));
+    mask-image: var(--scroll-fade-mask, linear-gradient(to right, transparent, #000 var(--scroll-fade-start)));
+    animation: scroll-fade-start linear both;
+    animation-timeline: scroll(self x);
+    animation-range: 0px var(--scroll-fade-start-size);
+  }
+}
+@utility scroll-fade-r {
+  @supports (animation-timeline: scroll()) {
+    --scroll-fade-end-size: var(--scroll-fade-e-size, var(--scroll-fade-size, 3rem));
+    mask-image: var(--scroll-fade-mask, linear-gradient(to left, transparent, #000 var(--scroll-fade-end)));
+    animation: scroll-fade-end linear both;
+    animation-timeline: scroll(self x);
+    animation-range: calc(100% - var(--scroll-fade-end-size)) 100%;
+  }
+}
+@utility scroll-fade-s {
+  @supports (animation-timeline: scroll()) {
+    --scroll-fade-direction: to right;
+    --scroll-fade-start-size: var(--scroll-fade-s-size, var(--scroll-fade-size, 3rem));
+    mask-image: var(--scroll-fade-mask, linear-gradient(var(--scroll-fade-direction), transparent, #000 var(--scroll-fade-start)));
+    animation: scroll-fade-start linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0px var(--scroll-fade-start-size);
+    &:dir(rtl) {
+      --scroll-fade-direction: to left;
+    }
+  }
+}
+@utility scroll-fade-e {
+  @supports (animation-timeline: scroll()) {
+    --scroll-fade-direction: to left;
+    --scroll-fade-end-size: var(--scroll-fade-e-size, var(--scroll-fade-size, 3rem));
+    mask-image: var(--scroll-fade-mask, linear-gradient(var(--scroll-fade-direction), transparent, #000 var(--scroll-fade-end)));
+    animation: scroll-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: calc(100% - var(--scroll-fade-end-size)) 100%;
+    &:dir(rtl) {
+      --scroll-fade-direction: to right;
+    }
+  }
+}
+
+@utility scroll-fade-* {
+  --scroll-fade-size: calc(var(--spacing) * --value(integer));
+  --scroll-fade-size: --value([length], [percentage]);
+}
+@utility scroll-fade-t-* {
+  --scroll-fade-t-size: calc(var(--spacing) * --value(integer));
+  --scroll-fade-t-size: --value([length], [percentage]);
+}
+@utility scroll-fade-b-* {
+  --scroll-fade-b-size: calc(var(--spacing) * --value(integer));
+  --scroll-fade-b-size: --value([length], [percentage]);
+}
+@utility scroll-fade-s-* {
+  --scroll-fade-s-size: calc(var(--spacing) * --value(integer));
+  --scroll-fade-s-size: --value([length], [percentage]);
+}
+@utility scroll-fade-e-* {
+  --scroll-fade-e-size: calc(var(--spacing) * --value(integer));
+  --scroll-fade-e-size: --value([length], [percentage]);
+}
+@utility scroll-fade-none {
+  --scroll-fade-mask: none;
+}
