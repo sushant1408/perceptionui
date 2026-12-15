@@ -216,3 +216,24 @@ Expand and collapse: **Glide**, picked from three directions at `/proto/disclosu
 Rejected:
 - **Snap** (height only, 160ms, no fade, plus turning into a cross): quick for dense settings, but a long answer pops in rather than arriving, and the cross reads as "close" or "delete".
 - **Lift** (the open section becomes a raised card, a 90° disclosure chevron at the start): makes the open answer stand apart, but the card and indent take room and feel heavy on a dense page, and it is louder than the Hairline look elsewhere.
+
+## Decided in Batch 3 (prototype round, 2026-12-15)
+
+Sheets and drawers: **Recede** is the default, and **Float** is a variant (decided from `/proto/overlays`).
+
+- **Recede (default):** the panel slides fully in from its edge and sits flush against it, with only the inside corners rounded (16px). The page behind shrinks to 0.96 and moves down 10px with 16px top corners, against a black background. While a drawer is dragged, the page grows back and the backdrop fades in step with the finger (`--drawer-swipe-progress`).
+  - Timing: 450ms open, `cubic-bezier(0.32, 0.72, 0, 1)` for the panel, backdrop and page alike; close takes 0.75 of that, scaled by the swipe's speed (`--drawer-swipe-strength`). No transition while a finger drags.
+  - Backdrop: black at 35%.
+- **Float (`variant="floating"`):** the panel is a card 8px from the screen edges with all corners rounded (16px), and it travels only 24px while fading in, over 380ms on the same curve. Its backdrop is black at 40% with a 4px blur.
+- **The page recedes only when the app is wrapped** in the receding parts (Base UI's `Drawer.Provider`, `Drawer.IndentBackground`, `Drawer.Indent`). Without them, sheets and drawers still work and the page simply stays put. The page effect is the wrapper's, so it applies to Float too when the app is wrapped.
+- **Drawer handle:** a 40 x 4px pill, 40% muted foreground, 10px from the top (32px wide on Float). Snap points use `--drawer-snap-point-offset`, and the surface continues 3rem below the screen so dragging up never shows a gap (not on Float).
+- **Reduced motion:** nothing travels and the page doesn't recede; panels only fade, in 150ms. A drawer still follows the finger.
+- **Touch:** on open, focus goes to the panel itself on touch screens, so the keyboard doesn't pop up; with a fine pointer it goes to the first field.
+
+Rejected:
+- **Flush** (the same slide with the page standing still): the calm default, but it adds nothing the library's brief asks for. Recede without the wrapper behaves exactly like Flush, so nothing is lost.
+- **Float as the default:** a floating card reads less like a sheet attached to the screen and suits tall, snapping drawers poorly. Kept as the `floating` variant instead.
+
+Calls I made from this decision:
+- **Sheet is built on Base UI `Drawer`, not `Dialog`** (this replaces the Sheet line above). Only drawers tell the receding wrapper they are open, and Drawer gives sheets swipe-to-dismiss toward their own edge (`swipeDirection` follows `side`). The parts and props listed for Sheet stay the same.
+- **`variant` is a prop on `SheetContent` and `DrawerContent`** (`default` | `floating`).
