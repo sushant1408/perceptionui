@@ -141,6 +141,37 @@
 }
 
 /*
+ * Skeleton animations: animate-skeleton-breathe, -wave, -shimmer.
+ *
+ * Breathe and wave fade an overlay of the text color in and out (wave is the slower cycle the
+ * Skeleton staggers per bone). Shimmer slides a 420px band across a viewport-fixed background.
+ * The Skeleton component sets the overlay and band colors, their sizes and reduced motion.
+ */
+@theme {
+  --animate-skeleton-breathe: skeleton-breathe 2000ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-skeleton-wave: skeleton-breathe 1800ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-skeleton-shimmer: skeleton-shimmer 1800ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes skeleton-breathe {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes skeleton-shimmer {
+    from {
+      background-position: -420px 0;
+    }
+    to {
+      background-position: 100vw 0;
+    }
+  }
+}
+
+/*
  * Spinner animations: animate-spinner-turn, -arc, -fade, -dot, -dot-fade, -bar, -pulse, -cell.
  *
  * Theme animations, so a project only ships the keyframes it uses. The Spinner component staggers
