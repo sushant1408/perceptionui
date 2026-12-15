@@ -6,6 +6,7 @@ import type { ControlsDef } from "./types";
  */
 export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "button": () => import("./button.controls").then((m) => m.buttonControls),
+  "card": () => import("./card.controls").then((m) => m.cardControls),
   "checkbox": () => import("./checkbox.controls").then((m) => m.checkboxControls),
   "combobox": () => import("./combobox.controls").then((m) => m.comboboxControls),
   "dialog": () => import("./dialog.controls").then((m) => m.dialogControls),

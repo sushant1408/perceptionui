@@ -3459,6 +3459,110 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A container for one subject, with a header, content and actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card-demo",
+      "type": "registry:example",
+      "title": "Card demo",
+      "description": "A login card.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/card-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "card-small",
+      "type": "registry:example",
+      "title": "Small card",
+      "description": "A card with tighter spacing.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/card-small.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "card-spacing",
+      "type": "registry:example",
+      "title": "Card spacing",
+      "description": "The spacing variable on one card.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/card-spacing.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "card-edge-to-edge",
+      "type": "registry:example",
+      "title": "Edge to edge",
+      "description": "A scrolling block that runs to the card's edges.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/card-edge-to-edge.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "card-image",
+      "type": "registry:example",
+      "title": "Card with image",
+      "description": "An image that runs edge to edge under the top corners.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/badge.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/card-image.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

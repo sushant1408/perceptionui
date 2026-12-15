@@ -325,6 +325,13 @@ const requiredExamples: Record<string, string[]> = {
     "number-field-disabled",
     "number-field-invalid",
   ],
+  card: [
+    "card-demo",
+    "card-small",
+    "card-spacing",
+    "card-edge-to-edge",
+    "card-image",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {
