@@ -41,7 +41,10 @@ export interface RatingOwnProps {
    * @defaultValue Star
    */
   icon?: LucideIcon;
-  /** The read-only label. "4.3 out of 5 stars" by default. */
+  /**
+   * Names a value for screen readers: the read-only rating ("4.3 out of 5 stars" by default) and
+   * each star of an input ("4 stars" by default). Use it for other icons or other languages.
+   */
   getLabel?: (value: number, max: number) => string;
 }
 
@@ -112,7 +115,9 @@ function Rating({
   const [inner, setInner] = useState<number | null>(defaultValue ?? null);
   const [preview, setPreview] = useState<number | null>(null);
   const row = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
+  // The step the current press last acted on, or null when no press is under way. A drag changes
+  // the value only on reaching a different step, so a finger wobbling after a clearing tap keeps it cleared.
+  const pressed = useRef<number | null>(null);
   const current = value !== undefined ? value : inner;
   const stars = Array.from({ length: max }, (_, index) => index);
 
@@ -165,7 +170,7 @@ function Rating({
     if (disabled || event.button !== 0) return;
     const step = stepAt(event.clientX);
     if (step === null) return;
-    dragging.current = true;
+    pressed.current = step;
     event.currentTarget.setPointerCapture?.(event.pointerId);
     // Move focus to the radio picked, as clicking a native radio would, so arrow keys carry on
     // from there. The row's mousedown is cancelled below so the press can't pull focus away.
@@ -177,14 +182,17 @@ function Rating({
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (disabled) return;
     const step = stepAt(event.clientX);
-    if (dragging.current) {
-      if (step !== null && step !== checked) change(step);
+    if (pressed.current !== null) {
+      if (step !== null && step !== pressed.current) {
+        pressed.current = step;
+        change(step);
+      }
     } else if (event.pointerType === "mouse") {
       setPreview(step);
     }
   };
   const endDrag = () => {
-    dragging.current = false;
+    pressed.current = null;
   };
 
   return (
@@ -209,7 +217,11 @@ function Rating({
           checking the first star. */}
       {steps.map((step) => (
         <LabelableProvider key={step}>
-          <Radio.Root value={step} aria-label={`${step} star${step === 1 ? "" : "s"}`} className="sr-only" />
+          <Radio.Root
+            value={step}
+            aria-label={getLabel ? getLabel(step, max) : `${tidy(step)} star${step === 1 ? "" : "s"}`}
+            className="sr-only"
+          />
         </LabelableProvider>
       ))}
       <div

@@ -3,7 +3,7 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { ImageOff } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/registry/perception/lib/utils";
 
 export interface ImageOwnProps {
@@ -25,7 +25,9 @@ export interface ImageOwnProps {
   fallback?: ReactNode;
 }
 
-type Status = "loading" | "loaded" | "error";
+// "pending" is the server's HTML and the moment before the first client paint: the image shows
+// as is, so it appears without JavaScript and before hydration.
+type Status = "pending" | "loading" | "loaded" | "error";
 
 const corners = { none: "rounded-none", default: "rounded-lg", full: "rounded-full" };
 
@@ -53,26 +55,25 @@ function Image({
 }: ImageOwnProps & useRender.ComponentProps<"img">) {
   const [state, setState] = useState<{ src: typeof src; status: Status; instant: boolean }>({
     src,
-    status: "loading",
+    status: "pending",
     instant: false,
   });
   // A new src starts over.
-  if (state.src !== src) setState({ src, status: "loading", instant: false });
+  if (state.src !== src) setState({ src, status: "pending", instant: false });
   const ref = useRef<HTMLImageElement>(null);
 
-  // An image already loaded before hydration (cached, or faster than the script) fired its load
-  // event before React listened, so read it from the element. It shows at once, with no fade.
-  useEffect(() => {
+  // Before the first paint, read the element: already loaded (cached, or faster than the script)
+  // shows at once with no fade; still in flight hides and pulses until its load event fades it in.
+  useLayoutEffect(() => {
     const element = ref.current;
-    if (!element?.complete) return;
-    setState((current) =>
-      current.status === "loading"
-        ? { ...current, status: element.naturalWidth > 0 ? "loaded" : "error", instant: true }
-        : current,
-    );
+    setState((current) => {
+      if (current.status !== "pending") return current;
+      if (!element?.complete) return { ...current, status: "loading" };
+      return { ...current, status: element.naturalWidth > 0 ? "loaded" : "error", instant: true };
+    });
   }, [src]);
 
-  const status = state.src === src ? state.status : "loading";
+  const status = state.src === src ? state.status : "pending";
   const box = ratio ?? (typeof width === "number" && typeof height === "number" ? width / height : undefined);
 
   const image = useRender({
@@ -88,8 +89,8 @@ function Image({
         className: cn(
           "block size-full",
           fit === "contain" ? "object-contain" : "object-cover",
-          status === "loaded" ? "opacity-100" : "opacity-0",
-          !state.instant && "transition-opacity duration-150 ease-out motion-reduce:transition-none",
+          status === "loading" && "opacity-0",
+          status !== "pending" && !state.instant && "transition-opacity duration-150 ease-out motion-reduce:transition-none",
         ),
         onLoad: (event) => {
           setState((current) => ({ ...current, status: "loaded" }));

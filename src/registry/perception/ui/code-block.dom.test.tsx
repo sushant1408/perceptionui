@@ -92,3 +92,22 @@ test("tabs switch files", async () => {
   await act(async () => tabs[1].click());
   expect(visible()).toContain("body { margin: 0; }");
 });
+
+test("a page without the clipboard (plain http) copies nothing and throws nothing", async () => {
+  vi.stubGlobal("navigator", { ...navigator, clipboard: undefined });
+  const errors: unknown[] = [];
+  const onError = (event: ErrorEvent) => errors.push(event.error);
+  window.addEventListener("error", onError);
+  const host = await render(<CodeBlock code="secret" lang="bash" />);
+  const button = host.querySelector<HTMLButtonElement>('[aria-label="Copy code"]')!;
+  let thrown: unknown;
+  try {
+    await act(async () => button.click());
+  } catch (error) {
+    thrown = error;
+  }
+  window.removeEventListener("error", onError);
+  expect(thrown).toBeUndefined();
+  expect(errors).toEqual([]);
+  expect(host.querySelector("[aria-live=polite]")!.textContent).toBe("");
+});

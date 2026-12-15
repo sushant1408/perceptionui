@@ -28,11 +28,20 @@ async function render(node: React.ReactNode) {
 
 const wrapper = (host: HTMLElement) => host.querySelector<HTMLElement>("[data-slot=image]")!;
 
+test("an image still in flight is hidden and pulses before the first paint, then fades in", async () => {
+  const host = await render(<Image src="/a.jpg" alt="A" ratio={1} />);
+  const wrapper = host.querySelector<HTMLElement>("[data-slot=image]")!;
+  expect(wrapper.dataset.status).toBe("loading");
+  const image = host.querySelector("img")!;
+  expect(image.className).toContain("opacity-0");
+  for (const name of ["transition-opacity", "duration-150", "ease-out", "motion-reduce:transition-none"]) expect(image.className).toContain(name);
+});
+
 test("a load event shows the image", async () => {
   const host = await render(<Image src="/team.jpg" alt="Team" ratio={1} />);
   await act(async () => host.querySelector("img")!.dispatchEvent(new Event("load")));
   expect(wrapper(host).dataset.status).toBe("loaded");
-  expect(host.querySelector("img")!.className).toContain("opacity-100");
+  expect(host.querySelector("img")!.className).not.toContain("opacity-0");
 });
 
 test("an error shows the fallback, still announced by its alt", async () => {

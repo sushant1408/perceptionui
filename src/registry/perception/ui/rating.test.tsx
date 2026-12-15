@@ -84,3 +84,12 @@ test("read-only always names the value, even when an input's aria-label is passe
   expect(html).toContain('aria-label="3 out of 5 stars"');
   expect(html).not.toContain("Rate this template");
 });
+
+test("getLabel names each star of an input too, so hearts or another language read right", () => {
+  const html = renderToStaticMarkup(
+    <Rating defaultValue={2} aria-label="Rate" getLabel={(value, max) => `${value} of ${max} hearts`} />,
+  );
+  for (const step of [1, 2, 3, 4, 5]) expect(html).toContain(`aria-label="${step} of 5 hearts"`);
+  expect(html).not.toMatch(/aria-label="[^"]*star/);
+  expect(renderToStaticMarkup(<Rating defaultValue={2} aria-label="Rate" />)).toContain('aria-label="1 star"');
+});

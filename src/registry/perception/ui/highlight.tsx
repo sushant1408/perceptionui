@@ -25,6 +25,20 @@ export interface HighlightOwnProps extends HighlightOptions {
 
 type Part = { text: string; match: boolean };
 
+/** The text's graphemes with their offsets; code points where the browser has no Intl.Segmenter. */
+function graphemes(text: string): Iterable<{ segment: string; index: number }> {
+  if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
+    return new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text);
+  }
+  const all: { segment: string; index: number }[] = [];
+  let index = 0;
+  for (const segment of text) {
+    all.push({ segment, index });
+    index += segment.length;
+  }
+  return all;
+}
+
 /**
  * The text split into marked and unmarked parts. Each term is matched literally; overlapping and
  * touching matches merge into one part. An empty query gives the whole text, unmarked.
@@ -34,29 +48,29 @@ export function highlightRanges(
   query: string | readonly string[],
   { caseSensitive = false, ignoreAccents = true }: HighlightOptions = {},
 ): Part[] {
-  const fold = (character: string) => {
-    const cased = caseSensitive ? character : character.toLowerCase();
-    return ignoreAccents ? cased.normalize("NFD").replace(/\p{M}/gu, "") : cased;
+  // Fold one grapheme (what a reader sees as one character) at a time: case, then accents, then
+  // recompose. Recomposing keeps a Korean syllable one unit, so 가 never finds 강, and folding whole
+  // graphemes means a mark can never split an accent or an emoji from the rest of its character.
+  const fold = (grapheme: string) => {
+    const cased = caseSensitive ? grapheme : grapheme.toLowerCase();
+    return ignoreAccents ? cased.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC") : cased.normalize("NFC");
   };
 
-  // Fold one character at a time, remembering where each folded unit came from, so a match in the
-  // folded text maps back to the original characters, accents included.
+  // Each folded unit remembers the grapheme it came from, so a match maps back to whole graphemes.
   let folded = "";
   const starts: number[] = [];
   const ends: number[] = [];
-  let at = 0;
-  for (const character of text) {
-    const piece = fold(character);
+  for (const { segment, index } of graphemes(text)) {
+    const piece = fold(segment);
     for (let i = 0; i < piece.length; i++) {
-      starts.push(at);
-      ends.push(at + character.length);
+      starts.push(index);
+      ends.push(index + segment.length);
     }
     folded += piece;
-    at += character.length;
   }
 
   const terms = (typeof query === "string" ? [query] : [...query])
-    .map((term) => Array.from(term, fold).join(""))
+    .map((term) => Array.from(graphemes(term), ({ segment }) => fold(segment)).join(""))
     .filter((term) => term.trim() !== "");
 
   const ranges: [number, number][] = [];

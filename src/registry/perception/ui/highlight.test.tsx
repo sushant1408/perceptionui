@@ -69,3 +69,35 @@ test("the mark text passes AA on the page and on cards in both themes", () => {
 test("no site-only tokens", () => {
   expect(readFileSync("src/registry/perception/ui/highlight.tsx", "utf8")).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b/);
 });
+
+test("a Korean syllable is matched whole: 가 does not find 강", () => {
+  expect(highlightRanges("강남 스타일", "가")).toEqual([{ text: "강남 스타일", match: false }]);
+  expect(highlightRanges("강남 스타일", "강남")).toEqual([
+    { text: "강남", match: true },
+    { text: " 스타일", match: false },
+  ]);
+});
+
+test("already-decomposed text keeps each accent inside the mark with its letter", () => {
+  const decomposed = "Café latte";
+  expect(highlightRanges(decomposed, "cafe")).toEqual([
+    { text: "Café", match: true },
+    { text: " latte", match: false },
+  ]);
+  expect(highlightRanges(decomposed, "café")).toEqual([
+    { text: "Café", match: true },
+    { text: " latte", match: false },
+  ]);
+});
+
+test("with accents significant, cafe does not find a decomposed café, but café does", () => {
+  const decomposed = "Café latte";
+  expect(highlightRanges(decomposed, "cafe", { ignoreAccents: false })).toEqual([{ text: decomposed, match: false }]);
+  expect(highlightRanges(decomposed, "café", { ignoreAccents: false })[0]).toEqual({ text: "Café", match: true });
+});
+
+test("a mark never ends inside an emoji built from several characters", () => {
+  const family = "\u{1F468}‍\u{1F469}‍\u{1F467}";
+  const parts = highlightRanges(`${family} family`, "\u{1F468}");
+  expect(parts[0]).toEqual({ text: family, match: true });
+});

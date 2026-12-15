@@ -89,13 +89,17 @@ function CopyButton({ code, className }: { code: string; className?: string }) {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const copy = () => {
-    navigator.clipboard.writeText(code).then(
+    // Starting from a resolved promise turns a missing clipboard (plain http, some webviews) into
+    // a rejection rather than a throw.
+    Promise.resolve()
+      .then(() => navigator.clipboard.writeText(code))
+      .then(
       () => {
         setCopied(true);
         clearTimeout(timer.current);
         timer.current = setTimeout(() => setCopied(false), 1500);
       },
-      // Refused (no permission, insecure page): claim nothing.
+      // Refused, or no clipboard at all: claim nothing.
       () => {},
     );
   };

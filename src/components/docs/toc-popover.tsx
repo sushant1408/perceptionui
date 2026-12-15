@@ -9,6 +9,7 @@ import type { TOCPopoverProps } from "fumadocs-ui/layouts/docs/page/slots/toc";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { cn } from "@/registry/perception/lib/utils";
+import { Progress } from "@/registry/perception/ui/progress";
 import { tocTrail } from "./toc-trail";
 
 /**
@@ -62,7 +63,14 @@ export function TOCPopover({ container }: TOCPopoverProps) {
           data-toc-popover-trigger=""
           className="flex h-10 w-full items-center gap-2.5 px-4 text-start text-sm text-fd-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:ring-inset md:px-6"
         >
-          <ProgressRing value={progress} className={cn("size-4.5 shrink-0", open && "text-fd-primary")} />
+          {/* Decoration here: the trail already says where the reader is, so the button's name stays the trail. */}
+          <Progress
+            variant="circular"
+            value={Math.round(progress * 100)}
+            locale="en-US"
+            aria-hidden
+            className="size-4.5"
+          />
           {/* Earlier crumbs give up their room first, so the section being read stays legible. */}
           <span className="flex min-w-0 flex-1 items-center gap-1.5">
             {trail.map((crumb, index) => {
@@ -98,37 +106,3 @@ export function TOCPopover({ container }: TOCPopoverProps) {
   );
 }
 
-/** How far down the page's sections the reader is, as a ring. */
-function ProgressRing({ value, className }: { value: number; className?: string }) {
-  const size = 18;
-  const stroke = 1.5;
-  const radius = size / 2 - stroke;
-  const circumference = 2 * Math.PI * radius;
-  const shown = Math.min(1, Math.max(0, value));
-  return (
-    <svg
-      role="progressbar"
-      aria-label="Reading progress"
-      aria-valuenow={Math.round(shown * 100)}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      viewBox={`0 0 ${size} ${size}`}
-      className={className}
-    >
-      <circle cx={size / 2} cy={size / 2} r={radius} fill="none" strokeWidth={stroke} className="stroke-current/25" />
-      <circle
-        cx={size / 2}
-        cy={size / 2}
-        r={radius}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={stroke}
-        strokeDasharray={circumference}
-        strokeDashoffset={circumference * (1 - shown)}
-        strokeLinecap="round"
-        transform={`rotate(-90 ${size / 2} ${size / 2})`}
-        className="transition-[stroke-dashoffset] duration-150 ease-out motion-reduce:transition-none"
-      />
-    </svg>
-  );
-}

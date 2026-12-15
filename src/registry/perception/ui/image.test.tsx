@@ -21,13 +21,12 @@ test("it reserves its box from the ratio, or from width and height", () => {
   expect(slot(renderToStaticMarkup(<Image src="/a.jpg" alt="A" width={800} height={400} />), "image").classes).toContain("max-w-(--image-width)");
 });
 
-test("the image starts transparent and the wrapper pulses", () => {
+test("the server's HTML shows the image as is, so it appears before hydration and without JavaScript", () => {
   const html = renderToStaticMarkup(<Image src="/a.jpg" alt="A" ratio={1} />);
-  expect(slot(html, "image").tag).toContain('data-status="loading"');
+  expect(slot(html, "image").tag).toContain('data-status="pending"');
   expect(slot(html, "image").classes).toEqual(expect.arrayContaining(["bg-muted", "data-[status=loading]:motion-safe:animate-pulse"]));
-  expect(img(html).classes).toEqual(
-    expect.arrayContaining(["opacity-0", "transition-opacity", "duration-150", "ease-out", "motion-reduce:transition-none"]),
-  );
+  expect(img(html).classes).not.toContain("opacity-0");
+  expect(img(html).classes).not.toContain("transition-opacity");
 });
 
 test("the outline is pure black or white at 10%", () => {
