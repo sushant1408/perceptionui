@@ -125,6 +125,11 @@ test("the choices land where the preview puts them", async () => {
   expect((await code("avatar", { size: "lg" })).match(/<Avatar (key=\{[^}]+\} )?size="lg"/g)).toHaveLength(3);
   expect((await code("item", { size: "sm" })).match(/<Item size="sm"/g)).toHaveLength(1);
 
+  // A tall ratio narrows the frame, in the code as in the preview, so it stays about as tall as the rest.
+  const tall = await code("aspect-ratio", { ratio: "9 / 16" });
+  expect(tall).toContain("<AspectRatio ratio={9 / 16}");
+  expect(tall).toContain('<div className="w-full max-w-48">');
+
   const range = await code("slider", { kind: "range" });
   expect(range).toContain("defaultValue={[25, 75]}");
   expect(range).toContain('thumbLabels={["Minimum volume", "Maximum volume"]}');
