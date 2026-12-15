@@ -29,13 +29,14 @@ test("the indicator eases its width and stops easing under reduced motion", () =
   );
 });
 
-test("indeterminate fills the track and pulses only when motion is allowed", () => {
+test("indeterminate is a centered third of the track, so it never reads as complete, and pulses only when motion is allowed", () => {
   const html = progress(null);
   expect(html).toContain("data-indeterminate");
   const got = classesOf(html, "progress-indicator");
   expect(got).toEqual(
-    expect.arrayContaining(["data-indeterminate:w-full", "data-indeterminate:bg-primary/60", "motion-safe:data-indeterminate:animate-pulse"]),
+    expect.arrayContaining(["data-indeterminate:mx-auto", "data-indeterminate:w-1/3", "data-indeterminate:bg-primary/60", "motion-safe:data-indeterminate:animate-pulse"]),
   );
+  expect(got).not.toContain("data-indeterminate:w-full");
   expect(got).not.toContain("animate-pulse");
 });
 

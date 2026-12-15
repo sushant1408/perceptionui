@@ -81,11 +81,17 @@ test("links get the Bloom ring and a 44px hit area", () => {
       "focus-visible:outline-ring",
       "focus-visible:ring-2",
       "focus-visible:ring-ring/20",
-      "before:absolute",
-      "before:-inset-x-1",
-      "before:-inset-y-3",
+      "pointer-coarse:before:absolute",
+      "pointer-coarse:before:-inset-x-1",
+      "pointer-coarse:before:-inset-y-3",
     ]),
   );
+  // Only on touch: on a mouse the area would reach past the text and catch clicks meant for what's around it.
+  expect(classesOf(trail, "breadcrumb-link")).not.toContain("before:-inset-y-3");
+});
+
+test("on touch, wrapped rows sit 44px apart so link tap areas never overlap", () => {
+  expect(classesOf(trail, "breadcrumb-list")).toContain("pointer-coarse:gap-y-6");
 });
 
 test("the list wraps", () => {

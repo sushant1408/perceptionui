@@ -200,3 +200,4 @@ Parts are shadcn's names. "Examples" is shadcn's list for the Base UI edition, r
 ## Decided in Batch 1
 
 - **Skeleton pulses** (opacity between 1 and 0.5 over 2s, Tailwind's `animate-pulse`), only when motion is allowed; with reduced motion it stands still. Not a shimmer: a sweep runs at a different speed on each width unless it paints a page-wide background, which costs paint on long lists. Not still by default: a still block reads as broken content rather than loading.
+- **Indeterminate Progress is a centered third of the track at 60%, pulsing** only when motion is allowed and still otherwise. Not a sliding bar: a slide needs its own `@keyframes`, which would have to be copied into the user's stylesheet or come from the `perceptionui` package. Not a full-width pulsing bar: it reads as a nearly finished bar, and as a finished one when it stands still.

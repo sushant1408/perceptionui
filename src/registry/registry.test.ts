@@ -290,3 +290,17 @@ test("every Tailwind palette color an example uses is defined on the site", () =
   const defined = readFileSync("src/app/reset-colors.css", "utf8");
   expect([...used].filter((name) => !defined.includes(`${name}:`))).toEqual([]);
 });
+
+// A server component can't pass a function to a client component. A registry file without "use client"
+// that renders a Base UI part (all client modules) must pass a string className unless it was given a
+// function, as Button does, or a page that renders it on the server throws.
+test("registry components without 'use client' never always pass a function className to Base UI", () => {
+  const dir = "src/registry/perception/ui";
+  const offenders = readdirSync(dir)
+    .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
+    .filter((file) => {
+      const source = readFileSync(`${dir}/${file}`, "utf8");
+      return !/^\s*["']use client["']/.test(source) && /from "@base-ui\/react\//.test(source) && /className=\{\s*\(/.test(source);
+    });
+  expect(offenders).toEqual([]);
+});

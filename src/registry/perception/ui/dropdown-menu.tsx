@@ -132,11 +132,20 @@ function DropdownMenuItem({
   );
 }
 
-/** A link to another page, with the same look as an item. Use it when choosing the item navigates. */
-function DropdownMenuLinkItem({ inset: indent, className, ...props }: Pick<DropdownMenuItemOwnProps, "inset"> & Menu.LinkItem.Props) {
+/**
+ * A link to another page, with the same look as an item. Choosing it closes the menu, so the menu
+ * doesn't stay open after an in-app navigation; pass `closeOnClick={false}` to keep it open.
+ */
+function DropdownMenuLinkItem({
+  inset: indent,
+  closeOnClick = true,
+  className,
+  ...props
+}: Pick<DropdownMenuItemOwnProps, "inset"> & Menu.LinkItem.Props) {
   return (
     <Menu.LinkItem
       data-slot="dropdown-menu-link-item"
+      closeOnClick={closeOnClick}
       className={merge(cn(item, indent && inset), className)}
       {...props}
     />

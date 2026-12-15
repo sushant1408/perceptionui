@@ -104,4 +104,4 @@ Pass your router's link to `render`. The link keeps the breadcrumb's look, and y
 - The trail is a `nav` named "Breadcrumb", with an ordered list inside, so screen readers announce it as a landmark and count its levels.
 - The current page is plain text with `aria-current="page"`, not a link to itself.
 - Separators and the ellipsis are hidden from screen readers. When the ellipsis opens a menu, its button needs a name, such as "Show hidden levels".
-- Links reach 44px tall to a finger through an invisible tap area, without changing how they look.
+- On touch screens, links reach 44px tall through an invisible tap area, without changing how they look, and wrapped rows sit far enough apart that tap areas never overlap.

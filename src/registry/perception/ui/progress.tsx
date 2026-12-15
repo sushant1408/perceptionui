@@ -26,7 +26,7 @@ function Progress({ className, children, ...props }: BaseProgress.Root.Props) {
       <BaseProgress.Track data-slot="progress-track" className="h-1 w-full overflow-hidden rounded-full bg-muted">
         <BaseProgress.Indicator
           data-slot="progress-indicator"
-          className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out motion-reduce:transition-none data-indeterminate:w-full data-indeterminate:bg-primary/60 motion-safe:data-indeterminate:animate-pulse"
+          className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out motion-reduce:transition-none data-indeterminate:mx-auto data-indeterminate:w-1/3 data-indeterminate:bg-primary/60 motion-safe:data-indeterminate:animate-pulse"
         />
       </BaseProgress.Track>
     </BaseProgress.Root>

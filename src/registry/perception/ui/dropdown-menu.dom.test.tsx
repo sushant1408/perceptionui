@@ -188,3 +188,22 @@ test("a link item is a menu item anchor with the item look", async () => {
   expect(link.getAttribute("role")).toBe("menuitem");
   expect(link.className).toContain("h-8");
 });
+
+test("choosing a link item closes the menu, so it doesn't stay open after an in-app navigation", async () => {
+  const trigger = await mount(
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>Open</DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuLinkItem href="#components" onClick={(event) => event.preventDefault()}>
+          Components
+        </DropdownMenuLinkItem>
+      </DropdownMenuContent>
+    </DropdownMenu>,
+  );
+  await act(async () => trigger.click());
+  await wait(50);
+  expect(openMenus()).toHaveLength(1);
+  await act(async () => document.querySelector<HTMLElement>("[data-slot=dropdown-menu-link-item]")!.click());
+  await wait(300);
+  expect(openMenus()).toHaveLength(0);
+});

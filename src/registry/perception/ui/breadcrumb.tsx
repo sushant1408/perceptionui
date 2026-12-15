@@ -13,7 +13,7 @@ function BreadcrumbList({ className, ...props }: ComponentProps<"ol">) {
   return (
     <ol
       data-slot="breadcrumb-list"
-      className={cn("flex flex-wrap items-center gap-1.5 text-sm break-words text-muted-foreground sm:gap-2.5", className)}
+      className={cn("flex flex-wrap items-center gap-1.5 text-sm break-words text-muted-foreground sm:gap-2.5 pointer-coarse:gap-y-6", className)}
       {...props}
     />
   );
@@ -24,8 +24,8 @@ function BreadcrumbItem({ className, ...props }: ComponentProps<"li">) {
 }
 
 /**
- * A page above the current one. Renders an `<a>`, or your router's link passed to `render`. Its tap
- * area reaches 44px tall without changing how it looks.
+ * A page above the current one. Renders an `<a>`, or your router's link passed to `render`. On touch
+ * screens its tap area reaches 44px tall without changing how it looks.
  */
 function BreadcrumbLink({ className, render, ...props }: useRender.ComponentProps<"a">) {
   return useRender({
@@ -36,7 +36,8 @@ function BreadcrumbLink({ className, render, ...props }: useRender.ComponentProp
         className: cn(
           "relative rounded-[4px] transition-[color,outline-color,box-shadow] duration-150 ease-out hover:text-foreground",
           "outline-1 -outline-offset-1 outline-transparent focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
-          "before:absolute before:-inset-x-1 before:-inset-y-3",
+          // On touch only: a 44px-tall tap area that doesn't change the look. On a mouse it would catch clicks meant for what's around it.
+          "pointer-coarse:before:absolute pointer-coarse:before:-inset-x-1 pointer-coarse:before:-inset-y-3",
           className,
         ),
       },
