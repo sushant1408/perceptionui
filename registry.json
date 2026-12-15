@@ -5291,6 +5291,93 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in from any edge, with the page receding behind it.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/drawer.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet-demo",
+      "type": "registry:example",
+      "title": "Sheet",
+      "description": "Edit a profile in a sheet from the right.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sheet.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sheet-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "sheet-side",
+      "type": "registry:example",
+      "title": "Side",
+      "description": "Sheets from all four edges.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sheet.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sheet-side.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "sheet-no-close-button",
+      "type": "registry:example",
+      "title": "No close button",
+      "description": "Keyboard shortcuts, closed with Done.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sheet.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sheet-no-close-button.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "sheet-floating",
+      "type": "registry:example",
+      "title": "Floating",
+      "description": "Notifications in a floating card.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sheet.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sheet-floating.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

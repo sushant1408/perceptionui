@@ -448,6 +448,12 @@ const requiredExamples: Record<string, string[]> = {
     "drawer-responsive",
     "drawer-floating",
   ],
+  sheet: [
+    "sheet-demo",
+    "sheet-side",
+    "sheet-no-close-button",
+    "sheet-floating",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {

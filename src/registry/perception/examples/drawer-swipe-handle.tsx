@@ -18,7 +18,8 @@ export default function DrawerSwipeHandleExample() {
         <DrawerHeader>
           <DrawerTitle>No handle</DrawerTitle>
           <DrawerDescription>
-            It still swipes away: drag down from anywhere outside the text, or press Escape.
+            On a touch screen it still swipes away from anywhere on the panel. With a mouse, press Escape or
+            use Close.
           </DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>

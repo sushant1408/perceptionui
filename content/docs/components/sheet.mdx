@@ -1,0 +1,140 @@
+---
+title: Sheet
+description: A panel of content that slides in from any edge of the screen, with the page receding behind it.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/drawer" />
+
+<ComponentPreview name="sheet-demo" controls="sheet" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/sheet.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="sheet" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+```
+
+```tsx
+<Sheet>
+  <SheetTrigger>Open</SheetTrigger>
+  <SheetContent>
+    <SheetHeader>
+      <SheetTitle>Edit profile</SheetTitle>
+      <SheetDescription>Make changes to your profile here.</SheetDescription>
+    </SheetHeader>
+    <SheetFooter>
+      <SheetClose>Save changes</SheetClose>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
+```
+
+A sheet is built on Base UI's Drawer. It slides fully in from its edge over 450ms, and on a touch screen you can swipe it back toward that edge to close it. To make the page recede behind it, wrap your app in the [receding parts](/docs/components/drawer#receding-page) from Drawer; the CLI installs Drawer with Sheet for them.
+
+## Composition
+
+```text
+Sheet
+├── SheetTrigger
+└── SheetContent
+    ├── SheetHeader
+    │   ├── SheetTitle
+    │   └── SheetDescription
+    └── SheetFooter
+        └── SheetClose
+```
+
+`SheetContent` brings its own portal, backdrop and close button.
+
+## Examples
+
+### Side
+
+`side` sets the edge: `right` (the default), `left`, `top` or `bottom`. The sheet swipes away toward the same edge.
+
+<ComponentPreview name="sheet-side" />
+
+### No close button
+
+`showCloseButton={false}` removes the button in the corner. Give the sheet its own way out, like the Done button here.
+
+<ComponentPreview name="sheet-no-close-button" />
+
+### Floating
+
+`variant="floating"` makes the sheet a card 8px from the screen's edges, with all its corners rounded. It moves 24px as it fades in, over a softly blurred backdrop.
+
+<ComponentPreview name="sheet-floating" />
+
+## API reference
+
+### SheetContent
+
+<PropsTable
+  path="src/registry/perception/ui/sheet.tsx"
+  name="SheetContentOwnProps"
+  baseUi={{ part: "Drawer.Popup", href: "https://base-ui.com/react/components/drawer#popup" }}
+/>
+
+### Other parts
+
+These add no props of their own; each accepts everything its Base UI part does.
+
+| Part | Base UI part |
+| --- | --- |
+| `Sheet` | [`Drawer.Root`](https://base-ui.com/react/components/drawer#root); its `swipeDirection` follows `side` |
+| `SheetTrigger` | [`Drawer.Trigger`](https://base-ui.com/react/components/drawer#trigger) |
+| `SheetTitle` | [`Drawer.Title`](https://base-ui.com/react/components/drawer#title) |
+| `SheetDescription` | [`Drawer.Description`](https://base-ui.com/react/components/drawer#description) |
+| `SheetClose` | [`Drawer.Close`](https://base-ui.com/react/components/drawer#close) |
+
+`SheetHeader` and `SheetFooter` are plain `div`s.
+
+## Accessibility
+
+| Key | Does |
+| --- | --- |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Opens the sheet from its trigger |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves focus between controls, staying inside the sheet |
+| <kbd>Esc</kbd> | Closes the sheet |
+
+Base UI provides:
+
+- A dialog role named by the title and described by the description.
+- A focus trap while it's open, and focus returned to the trigger when it closes.
+- An inert page behind it, with scroll locked.
+
+PerceptionUI adds:
+
+- On a touch screen, focus goes to the panel itself on open, so the keyboard doesn't pop up over it.
+- With reduced motion, nothing slides and the page doesn't recede: the sheet only fades.
+- A labelled close button with a 44px touch target.
