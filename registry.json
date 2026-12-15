@@ -20,6 +20,18 @@
       ]
     },
     {
+      "name": "morph",
+      "type": "registry:lib",
+      "title": "Morph",
+      "description": "Measures the button a dialog opened from, so the dialog can grow out of it and shrink back into it.",
+      "files": [
+        {
+          "path": "src/registry/perception/lib/morph.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -30,7 +42,8 @@
         "perceptionui"
       ],
       "registryDependencies": [
-        "https://perceptionui.dev/r/utils.json"
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/morph.json"
       ],
       "files": [
         {

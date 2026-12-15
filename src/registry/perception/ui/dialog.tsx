@@ -2,58 +2,9 @@
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { XIcon } from "lucide-react";
-import { createContext, useContext, useLayoutEffect, useRef, useState, type ComponentProps } from "react";
+import { createContext, useContext, type ComponentProps } from "react";
+import { useMorph } from "@/registry/perception/lib/morph";
 import { cn } from "@/registry/perception/lib/utils";
-
-/** The trigger as the Morph sees it: where it is, its corner radius and its color. */
-export type MorphTrigger = {
-  rect: { left: number; top: number; width: number; height: number };
-  radius: string;
-  background: string;
-  connected: boolean;
-};
-
-/**
- * The Morph's custom properties (from perceptionui/tailwind.css): the trigger's offset from the
- * viewport centre, where the dialog rests, its size, radius and color. `null` means there is
- * nothing to grow from (opened from code, a trigger that left the page or has no size), and the
- * dialog fades in from the centre instead.
- */
-export function morphOrigin(
-  trigger: MorphTrigger | null,
-  viewport: { width: number; height: number },
-): Record<string, string> | null {
-  if (!trigger?.connected) return null;
-  const { left, top, width, height } = trigger.rect;
-  if (width === 0 || height === 0) return null;
-  const transparent = trigger.background === "transparent" || trigger.background === "rgba(0, 0, 0, 0)";
-  return {
-    "--morph-x": `${left + width / 2 - viewport.width / 2}px`,
-    "--morph-y": `${top + height / 2 - viewport.height / 2}px`,
-    "--morph-w": `${width}px`,
-    "--morph-h": `${height}px`,
-    "--morph-radius": trigger.radius || "0px",
-    "--morph-from": transparent ? "var(--accent)" : trigger.background,
-  };
-}
-
-function measure(element: Element | null): MorphTrigger | null {
-  if (!(element instanceof HTMLElement)) return null;
-  const rect = element.getBoundingClientRect();
-  const style = getComputedStyle(element);
-  return {
-    rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
-    radius: style.borderRadius,
-    background: style.backgroundColor,
-    connected: element.isConnected,
-  };
-}
-
-function measureOrigin(trigger: Element | null) {
-  // The scroll lock reserves the scrollbar's gutter, so the dialog centres on the client area.
-  const { clientWidth, clientHeight } = document.documentElement;
-  return morphOrigin(measure(trigger), { width: clientWidth, height: clientHeight });
-}
 
 /**
  * Where the open dialog grows from. It reaches the popup as props, so the starting state is in
@@ -62,43 +13,14 @@ function measureOrigin(trigger: Element | null) {
 const MorphContext = createContext<Record<string, string> | null>(null);
 
 function Dialog({ onOpenChange, onOpenChangeComplete, open, ...props }: BaseDialog.Root.Props) {
-  const trigger = useRef<Element | null>(null);
-  const [origin, setOrigin] = useState<Record<string, string> | null>(null);
-
-  // Closed from code, the dialog never hears onOpenChange: measure the way back here instead.
-  const wasOpen = useRef(open);
-  useLayoutEffect(() => {
-    if (wasOpen.current && open === false) setOrigin(measureOrigin(trigger.current));
-    wasOpen.current = open;
-  }, [open]);
-
-  // A trigger removed by the same click that closed the dialog (a deleted card) is still on the
-  // page when the close is measured; once the removal commits, fall back to the centre fade.
-  // It runs after every commit, so a removal in a later render is caught too; clearing `origin`
-  // makes the guard false, so it can't loop.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useLayoutEffect(() => {
-    if (origin && !trigger.current?.isConnected) setOrigin(null);
-  });
+  const morph = useMorph({ open, onOpenChange, onOpenChangeComplete });
 
   return (
-    <MorphContext.Provider value={origin}>
+    <MorphContext.Provider value={morph.origin}>
       <BaseDialog.Root
         open={open}
-        onOpenChange={(next, details) => {
-          // Measured once on open and once on close; nothing runs per frame.
-          if (next) trigger.current = details.trigger ?? null;
-          setOrigin(measureOrigin(trigger.current));
-          onOpenChange?.(next, details);
-        }}
-        onOpenChangeComplete={(next) => {
-          // Forget the trigger once closed, so a later open from code doesn't grow from it.
-          if (!next) {
-            trigger.current = null;
-            setOrigin(null);
-          }
-          onOpenChangeComplete?.(next);
-        }}
+        onOpenChange={morph.onOpenChange}
+        onOpenChangeComplete={morph.onOpenChangeComplete}
         {...props}
       />
     </MorphContext.Provider>
