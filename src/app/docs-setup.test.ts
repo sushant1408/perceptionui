@@ -535,10 +535,24 @@ const requiredExamples: Record<string, string[]> = {
   ],
 };
 
+const shownExamples = (mdx: string) => [...mdx.matchAll(/<ComponentPreview name="([^"]+)"/g)].map((match) => match[1]);
+
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {
-  const mdx = readFileSync(`content/docs/components/${page}.mdx`, "utf8");
-  const shown = [...mdx.matchAll(/<ComponentPreview name="([^"]+)"/g)].map((match) => match[1]);
+  const shown = shownExamples(readFileSync(`content/docs/components/${page}.mdx`, "utf8"));
   expect(names.filter((name) => !shown.includes(name))).toEqual([]);
+});
+
+test("a framed example counts as shown", () => {
+  expect(shownExamples('<ComponentPreview name="sidebar-demo" framed />')).toEqual(["sidebar-demo"]);
+});
+
+test("every framed preview in the docs is in framedExamples, and every entry is shown", async () => {
+  const { framedExamples } = await import("@/components/docs/framed-examples");
+  const framed = readdirSync("content/docs/components")
+    .flatMap((file) => [...readFileSync(`content/docs/components/${file}`, "utf8").matchAll(/<ComponentPreview name="([^"]+)"[^>]*\bframed\b/g)])
+    .map((match) => match[1])
+    .sort();
+  expect(framed).toEqual(Object.keys(framedExamples).sort());
 });
 
 test("a docs page renders its content in the first paint, with no loading skeleton", () => {
