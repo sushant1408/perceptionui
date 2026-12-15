@@ -248,7 +248,8 @@
  *   scroll-fade-t, -b               one block edge
  *   scroll-fade-l, -r               one physical inline edge
  *   scroll-fade-s, -e               one logical inline edge, mirrored in right-to-left text
- *   scroll-fade-<n>, -[<value>]     fade size, --scroll-fade-size (default 3rem)
+ *                                   (a dir attribute or :dir(), so it survives builds that rewrite :dir())
+ *   scroll-fade-<n>, -[<length>]    fade size, --scroll-fade-size (default 3rem)
  *   scroll-fade-{t,b,s,e}-<n>       one edge's size, --scroll-fade-{t,b,s,e}-size
  *   scroll-fade-none                no fade (--scroll-fade-mask: none), for example at a breakpoint
  *
@@ -313,7 +314,7 @@
     animation: scroll-fade-start linear both, scroll-fade-end linear both;
     animation-timeline: scroll(self inline), scroll(self inline);
     animation-range: 0px var(--scroll-fade-start-size), calc(100% - var(--scroll-fade-end-size)) 100%;
-    &:dir(rtl) {
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
       --scroll-fade-direction: to left;
     }
   }
@@ -364,7 +365,7 @@
     animation: scroll-fade-start linear both;
     animation-timeline: scroll(self inline);
     animation-range: 0px var(--scroll-fade-start-size);
-    &:dir(rtl) {
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
       --scroll-fade-direction: to left;
     }
   }
@@ -377,7 +378,7 @@
     animation: scroll-fade-end linear both;
     animation-timeline: scroll(self inline);
     animation-range: calc(100% - var(--scroll-fade-end-size)) 100%;
-    &:dir(rtl) {
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
       --scroll-fade-direction: to right;
     }
   }
@@ -385,23 +386,23 @@
 
 @utility scroll-fade-* {
   --scroll-fade-size: calc(var(--spacing) * --value(integer));
-  --scroll-fade-size: --value([length], [percentage]);
+  --scroll-fade-size: --value([length]);
 }
 @utility scroll-fade-t-* {
   --scroll-fade-t-size: calc(var(--spacing) * --value(integer));
-  --scroll-fade-t-size: --value([length], [percentage]);
+  --scroll-fade-t-size: --value([length]);
 }
 @utility scroll-fade-b-* {
   --scroll-fade-b-size: calc(var(--spacing) * --value(integer));
-  --scroll-fade-b-size: --value([length], [percentage]);
+  --scroll-fade-b-size: --value([length]);
 }
 @utility scroll-fade-s-* {
   --scroll-fade-s-size: calc(var(--spacing) * --value(integer));
-  --scroll-fade-s-size: --value([length], [percentage]);
+  --scroll-fade-s-size: --value([length]);
 }
 @utility scroll-fade-e-* {
   --scroll-fade-e-size: calc(var(--spacing) * --value(integer));
-  --scroll-fade-e-size: --value([length], [percentage]);
+  --scroll-fade-e-size: --value([length]);
 }
 @utility scroll-fade-none {
   --scroll-fade-mask: none;

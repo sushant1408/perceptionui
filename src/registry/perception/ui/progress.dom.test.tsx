@@ -89,3 +89,17 @@ test("an empty ring draws no dot at the top", async () => {
   expect((await circle({ value: 0 })).indicator?.getAttribute("stroke-linecap")).toBe("butt");
   expect((await circle({ value: 1 })).indicator?.getAttribute("stroke-linecap")).toBe("round");
 });
+
+test("a ProgressValue in the ring takes the ring's look, and its own className wins", async () => {
+  const value = async (className?: string) =>
+    (await circle({ value: 66, children: <ProgressValue className={className} /> })).host.querySelector('[data-slot="progress-value"]');
+  const plain = classes(await value());
+  expect(plain).toEqual(expect.arrayContaining(["text-[11px]", "font-medium", "text-foreground", "tabular-nums"]));
+  expect(plain).not.toContain("ms-auto");
+  const custom = classes(await value("text-sm"));
+  expect(custom).toContain("text-sm");
+  expect(custom).not.toContain("text-[11px]");
+  // The root no longer styles its child from above, where a child's className couldn't win.
+  const { host } = await circle({ value: 66 });
+  expect(host.querySelector('[role="progressbar"]')?.getAttribute("class")).not.toContain("data-slot=progress-value");
+});

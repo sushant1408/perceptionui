@@ -202,7 +202,7 @@ describe("the Scroll Fade page", () => {
   test("Usage names every utility", () => {
     const utilities = [
       "scroll-fade", "scroll-fade-y", "scroll-fade-x", "scroll-fade-t", "scroll-fade-b", "scroll-fade-l",
-      "scroll-fade-r", "scroll-fade-s", "scroll-fade-e", "scroll-fade-<number>", "scroll-fade-[<value>]", "scroll-fade-none",
+      "scroll-fade-r", "scroll-fade-s", "scroll-fade-e", "scroll-fade-<number>", "scroll-fade-[<length>]", "scroll-fade-none",
     ];
     for (const name of utilities) expect(section("Usage"), name).toContain(`\`${name}\``);
   });

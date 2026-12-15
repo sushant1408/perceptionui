@@ -260,6 +260,39 @@ describe("spinner animations and scroll-fade", () => {
 
   test("inline fades follow the reading direction", () => {
     expect(out).toContain("animation-timeline: scroll(self inline), scroll(self inline);");
-    expect(out).toMatch(/\.scroll-fade-x:dir\(rtl\) \{\s*--scroll-fade-direction: to left;/);
+    expect(out).toMatch(/\.scroll-fade-x:where\(:dir\(rtl\), \[dir="rtl"\], \[dir="rtl"\] \*\) \{\s*--scroll-fade-direction: to left;/);
+  });
+});
+
+describe("scroll-fade review fixes", () => {
+  let out = "";
+  beforeAll(async () => {
+    const compiled = await compile(`${source}\n@tailwind utilities;`);
+    out = compiled.build(["scroll-fade-x", "scroll-fade-s", "scroll-fade-e", "scroll-fade-[20%]", "scroll-fade-t-[10%]"]);
+  });
+
+  test("right-to-left still matches a dir attribute after a build rewrites :dir()", () => {
+    // Next's CSS step targets browsers without :dir() and rewrites it to a list of :lang() values,
+    // so a dir="rtl" box on an English page would fade on the wrong side without the [dir] forms.
+    const { code } = transform({
+      filename: "built.css",
+      code: Buffer.from(out),
+      targets: { chrome: 111 << 16 },
+    });
+    const css = code.toString();
+    for (const name of ["scroll-fade-x", "scroll-fade-s", "scroll-fade-e"]) {
+      // Whole selectors (they hold commas inside :is() and :where()) of rules that flip the direction.
+      const flippedTo = name === "scroll-fade-e" ? "to right" : "to left";
+      const flipped = [...css.matchAll(/([^{}]*)\{([^{}]*)\}/g)]
+        .filter(([, selector, body]) => selector.includes(`.${name}`) && body.includes(`--scroll-fade-direction: ${flippedTo}`))
+        .map(([, selector]) => selector);
+      expect(flipped.length, name).toBeGreaterThan(0);
+      for (const selector of flipped) expect(selector, name).toMatch(/\[dir=("?)rtl\1\]/);
+    }
+  });
+
+  test("a percentage is not a fade size, since the edges are lengths", () => {
+    expect(out).not.toContain("scroll-fade-\\[20\\%\\]");
+    expect(out).not.toContain("scroll-fade-t-\\[10\\%\\]");
   });
 });

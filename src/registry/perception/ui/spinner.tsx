@@ -14,7 +14,10 @@ export interface SpinnerOwnProps {
 
 type SpinnerProps = SpinnerOwnProps & ComponentProps<"svg">;
 
-/** Starts a part of the spinner `ms` into its cycle, so the parts move one after another. */
+/**
+ * Offsets a part's cycle by `ms`, so the parts move one after another. Offsets are negative: a part
+ * starts mid-cycle instead of waiting, which would show its resting style and then snap on mount.
+ */
 const after = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 
 /** Scales and rises around a part's own centre rather than the spinner's. */
@@ -60,7 +63,7 @@ function Dots() {
       cy="12"
       r="2.25"
       className={cn(ownCentre, "animate-spinner-dot motion-reduce:animate-spinner-dot-fade")}
-      style={after(i * 140)}
+      style={after(i * 140 - 900)}
     />
   ));
 }
@@ -75,7 +78,7 @@ function Bars() {
       height="14"
       rx="1.5"
       className={cn(ownCentre, "animate-spinner-bar motion-reduce:animate-none")}
-      style={after(i * 120)}
+      style={after(i * 120 - 900)}
     />
   ));
 }
@@ -114,7 +117,7 @@ function Grid() {
         height="4"
         rx="1"
         className="animate-spinner-cell motion-reduce:[animation-duration:2200ms]"
-        style={after((row + column) * 110)}
+        style={after((row + column) * 110 - 1100)}
       />
     )),
   );

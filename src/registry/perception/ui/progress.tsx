@@ -1,7 +1,12 @@
 "use client";
 
 import { Progress as BaseProgress } from "@base-ui/react/progress";
+import { createContext, useContext } from "react";
 import { cn } from "@/registry/perception/lib/utils";
+
+/** Tells a ProgressValue whether it sits in a ring, so it can size itself and still let its className win. */
+const ProgressVariantContext = createContext<"bar" | "circular">("bar");
+const ProgressVariant = ProgressVariantContext.Provider;
 
 /** Base UI parts take a className string or a function of their state; this resolves both before merging. */
 type StateClassName<State> = string | ((state: State) => string | undefined) | undefined;
@@ -42,7 +47,7 @@ function Progress({ variant = "bar", className, children, ...props }: ProgressPr
         data-slot="progress"
         data-variant="circular"
         className={merge(
-          "relative inline-grid size-10 shrink-0 place-items-center *:col-start-1 *:row-start-1 [&>[data-slot=progress-value]]:ms-0 [&>[data-slot=progress-value]]:text-[11px] [&>[data-slot=progress-value]]:font-medium [&>[data-slot=progress-value]]:text-foreground",
+          "relative inline-grid size-10 shrink-0 place-items-center *:col-start-1 *:row-start-1",
           className,
         )}
         {...props}
@@ -73,7 +78,7 @@ function Progress({ variant = "bar", className, children, ...props }: ProgressPr
             className="text-primary transition-[stroke-dashoffset] duration-500 ease-out motion-reduce:transition-none"
           />
         </svg>
-        {children}
+        <ProgressVariant value="circular">{children}</ProgressVariant>
       </BaseProgress.Root>
     );
   }
@@ -99,12 +104,19 @@ function ProgressLabel({ className, ...props }: BaseProgress.Label.Props) {
   return <BaseProgress.Label data-slot="progress-label" className={merge("text-sm font-medium", className)} {...props} />;
 }
 
-/** The formatted value, such as "66%". Screen readers get it from the bar itself, so it is hidden from them. */
+/**
+ * The formatted value, such as "66%". Screen readers get it from the bar itself, so it is hidden from
+ * them. At the end of a bar's row, or small in the middle of a ring.
+ */
 function ProgressValue({ className, ...props }: BaseProgress.Value.Props) {
+  const inRing = useContext(ProgressVariantContext) === "circular";
   return (
     <BaseProgress.Value
       data-slot="progress-value"
-      className={merge("ms-auto text-sm text-muted-foreground tabular-nums", className)}
+      className={merge(
+        inRing ? "text-[11px] font-medium text-foreground tabular-nums" : "ms-auto text-sm text-muted-foreground tabular-nums",
+        className,
+      )}
       {...props}
     />
   );
