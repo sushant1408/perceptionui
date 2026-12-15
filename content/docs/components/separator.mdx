@@ -1,0 +1,86 @@
+---
+title: Separator
+description: A 1px line between groups of content.
+---
+
+<ComponentPreview name="separator-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/separator.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="separator" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Separator } from "@/components/ui/separator";
+```
+
+```tsx
+<Separator />
+```
+
+## Composition
+
+```text
+Separator
+```
+
+## Examples
+
+### Vertical
+
+`orientation="vertical"` draws a line as tall as its row. Give the row a height.
+
+<ComponentPreview name="separator-vertical" />
+
+### Menu
+
+Vertical separators between described items. The last item and its separator hide on narrow screens.
+
+<ComponentPreview name="separator-menu" />
+
+### List
+
+Horizontal separators between the rows of a description list.
+
+<ComponentPreview name="separator-list" />
+
+### Dashed
+
+`variant="dashed"` draws 4px dashes, for a softer break such as the line above a total.
+
+<ComponentPreview name="separator-dashed" />
+
+### Dotted
+
+`variant="dotted"` draws 1px dots, here between items of a status line.
+
+<ComponentPreview name="separator-dotted" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/separator.tsx" name="SeparatorOwnProps" />
+
+`Separator` is Base UI's [Separator](https://base-ui.com/react/components/separator) and accepts all of its props, including `orientation` (`"horizontal"` by default).
+
+## Accessibility
+
+- It renders `role="separator"` with `aria-orientation`, so screen readers announce the break between groups.
+- When the line is only decoration, such as between links in a row, it still reads as a separator. Leave it out of the markup and use a border instead if the pause would be noise.

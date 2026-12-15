@@ -59,9 +59,9 @@ function InputOTPSlot({ index, className, ...props }: InputOTPSlotOwnProps & OTP
       aria-label={index === 0 ? undefined : `Character ${index + 1} of ${length}`}
       className={(state) =>
         cn(
-          "relative size-8 rounded-lg border border-input bg-transparent p-0 text-center text-[length:var(--field-text,1rem)] tabular-nums caret-foreground outline-none pointer-fine:[--field-text:0.875rem] pointer-coarse:size-11",
-          "transition-[border-color] duration-150 ease-out not-data-disabled:not-data-invalid:hover:z-10 not-data-disabled:not-data-invalid:hover:border-foreground/25",
-          "focus-visible:z-10 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/20",
+          "relative size-8 rounded-lg border border-input bg-transparent p-0 text-center text-[length:var(--field-text,1rem)] tabular-nums caret-foreground pointer-fine:[--field-text:0.875rem] pointer-coarse:size-11",
+          "transition-[border-color,outline-color,box-shadow] duration-150 ease-out not-data-disabled:not-data-invalid:hover:z-10 not-data-disabled:not-data-invalid:hover:border-foreground/25",
+          "focus-visible:z-10 outline-1 -outline-offset-1 outline-transparent focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
           "data-invalid:border-destructive data-invalid:focus-visible:outline-destructive data-invalid:focus-visible:ring-destructive/20 disabled:cursor-not-allowed",
           typeof className === "function" ? className(state) : className,
         )

@@ -114,6 +114,10 @@ describe.each(["dark", "light"] as const)("%s theme", (theme) => {
     expect(contrastRatio(t.destructive, t.background)).toBeGreaterThanOrEqual(4.5);
   });
 
+  test("destructive text passes AA on the card, where a destructive alert puts it", () => {
+    expect(contrastRatio(t.destructive, t.card)).toBeGreaterThanOrEqual(4.5);
+  });
+
   test("hover and selected surfaces stand out from what they sit on", () => {
     // Fumadocs paints the keyboard-selected search result and menu hovers with accent
     // inside popovers, so accent must differ visibly from every surface it lands on.

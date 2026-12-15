@@ -162,8 +162,137 @@ test("the utilities set no layout at rest", () => {
 });
 
 // Tailwind registers --tw-translate-* with a unitless 0, which breaks any calc() that adds a length to it.
-test("only morph variables", () => {
+test("only its own variables, and Tailwind's spacing", () => {
   const names = [...source.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]);
   expect(names.length).toBeGreaterThan(0);
-  for (const name of names) expect(name).toMatch(/^--morph-/);
+  for (const name of names) expect(name).toMatch(/^--(morph-|scroll-fade-|spacing$)/);
+});
+
+describe("spinner animations and scroll-fade", () => {
+  const spinners: Record<string, string> = {
+    "spinner-turn": "1400ms linear infinite",
+    "spinner-arc": "1400ms ease-in-out infinite",
+    "spinner-fade": "800ms linear infinite",
+    "spinner-dot": "900ms ease-in-out infinite",
+    "spinner-dot-fade": "1800ms ease-in-out infinite",
+    "spinner-bar": "900ms ease-in-out infinite",
+    "spinner-pulse": "1200ms cubic-bezier(0.23, 1, 0.32, 1) infinite",
+    "spinner-cell": "1100ms ease-in-out infinite",
+  };
+  const fades = [
+    "scroll-fade", "scroll-fade-y", "scroll-fade-x",
+    "scroll-fade-t", "scroll-fade-b", "scroll-fade-l", "scroll-fade-r", "scroll-fade-s", "scroll-fade-e",
+  ];
+  let out = "";
+
+  beforeAll(async () => {
+    const compiled = await compile(`${source}\n@tailwind utilities;`);
+    out = compiled.build([
+      ...Object.keys(spinners).map((name) => `animate-${name}`),
+      ...fades,
+      "scroll-fade-6", "scroll-fade-[40px]", "scroll-fade-t-4", "scroll-fade-e-[2rem]", "scroll-fade-none",
+    ]);
+  });
+
+  /** The body of the first rule whose selector is exactly this, wherever it sits. */
+  const body = (selector: string) => {
+    const at = out.indexOf(`${selector} {`);
+    if (at < 0) return "";
+    return out.slice(at, out.indexOf("}", at));
+  };
+
+  test("each spinner animation ships its keyframes and timing", () => {
+    for (const [name, timing] of Object.entries(spinners)) {
+      expect(out, name).toContain(`--animate-${name}: ${name} ${timing};`);
+      expect(out, name).toContain(`.animate-${name} {`);
+      expect(out, name).toContain(`@keyframes ${name} {`);
+    }
+  });
+
+  /** The text of every @supports (animation-timeline: scroll()) block, and the CSS outside them. */
+  const split = () => {
+    const opener = "@supports (animation-timeline: scroll()) {";
+    const inside: string[] = [];
+    let outside = "";
+    let at = 0;
+    for (let start = out.indexOf(opener); start >= 0; start = out.indexOf(opener, at)) {
+      outside += out.slice(at, start);
+      let depth = 1;
+      let close = start + opener.length;
+      while (depth > 0) {
+        if (out[close] === "{") depth++;
+        if (out[close] === "}") depth--;
+        close++;
+      }
+      inside.push(out.slice(start, close));
+      at = close;
+    }
+    return { inside: inside.join("\n"), outside: outside + out.slice(at) };
+  };
+
+  test("the fade only exists where the browser can tie it to scrolling", () => {
+    // Outside @supports nothing may set a mask, so Firefox shows the content as it is.
+    const { inside, outside } = split();
+    expect(outside).not.toMatch(/mask-image/);
+    for (const name of fades) {
+      const rule = inside.slice(inside.indexOf(`.${name} {`));
+      expect(inside, name).toContain(`.${name} {`);
+      expect(rule.slice(0, rule.indexOf("}")), name).toMatch(/mask-image: var\(--scroll-fade-mask,/);
+    }
+  });
+
+  test("at rest and without overflow the mask is fully opaque", () => {
+    for (const edge of ["--scroll-fade-start", "--scroll-fade-end"]) {
+      expect(out).toMatch(new RegExp(`@property ${edge} \\{[^}]*initial-value: 0px`));
+    }
+    expect(out).toContain("animation-timeline: scroll(self y), scroll(self y);");
+    expect(out).toMatch(/scroll-fade-start linear both, scroll-fade-end linear both/);
+  });
+
+  test("sizes come from the spacing scale or an arbitrary value", () => {
+    expect(body(".scroll-fade-6")).toContain("--scroll-fade-size: calc(var(--spacing) * 6);");
+    expect(body(".scroll-fade-\\[40px\\]")).toContain("--scroll-fade-size: 40px;");
+    expect(body(".scroll-fade-t-4")).toContain("--scroll-fade-t-size: calc(var(--spacing) * 4);");
+    expect(body(".scroll-fade-e-\\[2rem\\]")).toContain("--scroll-fade-e-size: 2rem;");
+    expect(body(".scroll-fade-none")).toContain("--scroll-fade-mask: none;");
+    expect(out).toContain("var(--scroll-fade-size, 3rem)");
+  });
+
+  test("inline fades follow the reading direction", () => {
+    expect(out).toContain("animation-timeline: scroll(self inline), scroll(self inline);");
+    expect(out).toMatch(/\.scroll-fade-x:where\(:dir\(rtl\), \[dir="rtl"\], \[dir="rtl"\] \*\) \{\s*--scroll-fade-direction: to left;/);
+  });
+});
+
+describe("scroll-fade review fixes", () => {
+  let out = "";
+  beforeAll(async () => {
+    const compiled = await compile(`${source}\n@tailwind utilities;`);
+    out = compiled.build(["scroll-fade-x", "scroll-fade-s", "scroll-fade-e", "scroll-fade-[20%]", "scroll-fade-t-[10%]"]);
+  });
+
+  test("right-to-left still matches a dir attribute after a build rewrites :dir()", () => {
+    // Next's CSS step targets browsers without :dir() and rewrites it to a list of :lang() values,
+    // so a dir="rtl" box on an English page would fade on the wrong side without the [dir] forms.
+    const { code } = transform({
+      filename: "built.css",
+      code: Buffer.from(out),
+      targets: { chrome: 111 << 16 },
+    });
+    const css = code.toString();
+    for (const name of ["scroll-fade-x", "scroll-fade-s", "scroll-fade-e"]) {
+      // Whole selectors (they hold commas inside :is() and :where()) of rules that flip the direction.
+      const flippedTo = name === "scroll-fade-e" ? "to right" : "to left";
+      const flipped = [...css.matchAll(/([^{}]*)\{([^{}]*)\}/g)]
+        .filter(([, selector, body]) => selector.includes(`.${name}`) && body.includes(`--scroll-fade-direction: ${flippedTo}`))
+        .map(([, selector]) => selector);
+      expect(flipped.length, name).toBeGreaterThan(0);
+      for (const selector of flipped) expect(selector, name).toMatch(/\[dir=("?)rtl\1\]/);
+    }
+  });
+
+  test("a percentage is not a fade size, since the edges are lengths", () => {
+    expect(out).not.toContain("scroll-fade-\\[20\\%\\]");
+    expect(out).not.toContain("scroll-fade-t-\\[10\\%\\]");
+  });
 });

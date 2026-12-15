@@ -1,7 +1,10 @@
 # perceptionui
 
-Shared Tailwind CSS utilities for [PerceptionUI](https://perceptionui.dev) components, such as the Morph
-that grows a dialog out of the button that opened it.
+Shared Tailwind CSS utilities for [PerceptionUI](https://perceptionui.dev) components:
+
+- `morph`, `morph-surface`, `morph-content`: a dialog grows out of the button that opened it.
+- `animate-spinner-*`: the animations behind the Spinner variants.
+- `scroll-fade` and its edge and size utilities: the edges of a scroll container dissolve where there is more to scroll.
 
 ## Install
 
@@ -20,7 +23,8 @@ Requires Tailwind CSS 4.1 or later.
 
 ## Docs
 
-[perceptionui.dev/docs/utilities/morph](https://perceptionui.dev/docs/utilities/morph)
+- [Morph](https://perceptionui.dev/docs/utilities/morph)
+- [Scroll Fade](https://perceptionui.dev/docs/utilities/scroll-fade)
 
 ## License
 

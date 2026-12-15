@@ -1,0 +1,95 @@
+---
+title: Empty
+description: A space with nothing in it yet, saying what belongs there and how to fill it.
+---
+
+<ComponentPreview name="empty-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/empty.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Copy the component into your components folder:
+
+<ComponentSource name="empty" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+```
+
+```tsx
+<Empty>
+  <EmptyHeader>
+    <EmptyMedia variant="icon">
+      <FolderOpen aria-hidden />
+    </EmptyMedia>
+    <EmptyTitle>No projects yet</EmptyTitle>
+    <EmptyDescription>Create your first project to get started.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent>
+    <Button>Create project</Button>
+  </EmptyContent>
+</Empty>
+```
+
+## Composition
+
+```text
+Empty
+├── EmptyHeader
+│   ├── EmptyMedia
+│   ├── EmptyTitle
+│   └── EmptyDescription
+└── EmptyContent
+```
+
+## Examples
+
+### Outline
+
+Add `border` for a dashed outline, which marks the space as a place things will go.
+
+<ComponentPreview name="empty-outline" />
+
+### Background
+
+<ComponentPreview name="empty-background" />
+
+### Avatar
+
+The default media leaves what you put in it as it is.
+
+<ComponentPreview name="empty-avatar" />
+
+### Avatar group
+
+<ComponentPreview name="empty-avatar-group" />
+
+### Input group
+
+A not-found page that helps people find what they came for.
+
+<ComponentPreview name="empty-input-group" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/empty.tsx" name="EmptyMediaOwnProps" />
+
+Every part is a `<div>` and accepts every prop one does. Links inside `EmptyDescription` are underlined and brighten on hover.
+
+## Accessibility
+
+- Say why the space is empty and what to do next, in the title and description: "No projects yet" with "Create project" teaches more than "Nothing here".
+- `EmptyTitle` is a `<div>`. When the title belongs in the page's outline, put a heading inside it: `<EmptyTitle><h2>No projects yet</h2></EmptyTitle>`. It keeps the title's look.
+- Give icons `aria-hidden`; the title says what they show.

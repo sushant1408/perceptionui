@@ -14,8 +14,8 @@ test("Input carries the Hairline field classes", () => {
   const got = classes(renderToStaticMarkup(<Input />));
   for (const name of [
     ...FIELD_LOOK,
-    "focus-visible:outline-1",
-    "focus-visible:-outline-offset-1",
+    "outline-1",
+    "-outline-offset-1",
     "focus-visible:outline-ring",
     "h-8",
     "pointer-coarse:h-11",

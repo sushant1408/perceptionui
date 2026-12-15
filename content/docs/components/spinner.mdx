@@ -1,9 +1,9 @@
 ---
 title: Spinner
-description: A loading indicator that announces itself.
+description: A loading indicator that announces itself, in seven looks.
 ---
 
-<ComponentPreview name="spinner-demo" />
+<ComponentPreview name="spinner-demo" controls="spinner" />
 
 ## Installation
 
@@ -15,9 +15,16 @@ description: A loading indicator that announces itself.
 </Tab>
 <Tab value="Manual">
 
-Install Lucide:
+Install Lucide and PerceptionUI's shared utilities:
 
-<InstallCommand command="npm install lucide-react" />
+<InstallCommand command="npm install lucide-react perceptionui" />
+
+Import the utilities in your global CSS file, right after Tailwind. They carry the spinner animations.
+
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```
 
 Then copy the component into your components folder:
 
@@ -34,7 +41,10 @@ import { Spinner } from "@/components/ui/spinner";
 
 ```tsx
 <Spinner />
+<Spinner variant="dots" />
 ```
+
+Every spinner draws in the text color, so it fits a button, muted text or the primary color without changes.
 
 ## Examples
 
@@ -50,12 +60,50 @@ Disable the button while the work runs. In a Button, mark the spinner `data-icon
 
 <ComponentPreview name="spinner-button" />
 
+### Arc
+
+A faint circle with an arc that grows and shrinks as it turns. Good for longer waits.
+
+<ComponentPreview name="spinner-arc" />
+
+### Ticks
+
+Eight spokes fading in turn, with the feel of a system loader.
+
+<ComponentPreview name="spinner-ticks" />
+
+### Dots
+
+Three dots rising one after another, for thinking and replies being written.
+
+<ComponentPreview name="spinner-dots" />
+
+### Bars
+
+Three bars rising and falling, for uploads, audio and processing.
+
+<ComponentPreview name="spinner-bars" />
+
+### Pulse
+
+A dot sending out rings, for live status and waiting on a connection.
+
+<ComponentPreview name="spinner-pulse" />
+
+### Grid
+
+A wave across a 3x3 grid, for something being built or generated.
+
+<ComponentPreview name="spinner-grid" />
+
 ## API reference
 
-Spinner is a Lucide `LoaderCircle` icon and accepts every prop an SVG does.
+<PropsTable path="src/registry/perception/ui/spinner.tsx" name="SpinnerOwnProps" />
+
+Spinner also accepts every prop an SVG does. The `ring` variant is a Lucide `LoaderCircle`.
 
 ## Accessibility
 
 - It has `role="status"` and is announced as "Loading". Pass your own `aria-label`, like "Saving", when it says more.
-- With reduced motion on, it stops turning and stays visible, so the state still reads.
+- With reduced motion on, nothing turns or travels: Ring, Arc, Bars and Pulse stand still, and Ticks, Dots and Grid keep only a slower fade, so the state still reads.
 - A spinner is for waits of a few seconds. For longer ones, say what's happening in text next to it.

@@ -32,9 +32,9 @@ function SelectTrigger({ size = "default", className, children, ...props }: Sele
       className={(state) =>
         cn(
           // 14px text for a mouse, 16px on touch so iOS doesn't zoom, like Input.
-          "flex w-fit min-w-0 touch-manipulation items-center justify-between gap-2 rounded-lg border border-input bg-transparent pr-2 pl-2.5 text-left text-[length:var(--field-text,1rem)] whitespace-nowrap pointer-fine:[--field-text:0.875rem] transition-[border-color] duration-150 ease-out select-none",
+          "flex w-fit min-w-0 touch-manipulation items-center justify-between gap-2 rounded-lg border border-input bg-transparent pr-2 pl-2.5 text-left text-[length:var(--field-text,1rem)] whitespace-nowrap pointer-fine:[--field-text:0.875rem] transition-[border-color,outline-color,box-shadow] duration-150 ease-out select-none",
           "not-data-disabled:not-aria-invalid:not-data-invalid:hover:border-foreground/25 data-popup-open:border-foreground/25",
-          "focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/20",
+          "outline-1 -outline-offset-1 outline-transparent focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
           "data-invalid:border-destructive aria-invalid:border-destructive data-invalid:focus-visible:outline-destructive data-invalid:focus-visible:ring-destructive/20 aria-invalid:focus-visible:outline-destructive aria-invalid:focus-visible:ring-destructive/20",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
           sizes[size],

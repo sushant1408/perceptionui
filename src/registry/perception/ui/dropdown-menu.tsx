@@ -132,6 +132,26 @@ function DropdownMenuItem({
   );
 }
 
+/**
+ * A link to another page, with the same look as an item. Choosing it closes the menu, so the menu
+ * doesn't stay open after an in-app navigation; pass `closeOnClick={false}` to keep it open.
+ */
+function DropdownMenuLinkItem({
+  inset: indent,
+  closeOnClick = true,
+  className,
+  ...props
+}: Pick<DropdownMenuItemOwnProps, "inset"> & Menu.LinkItem.Props) {
+  return (
+    <Menu.LinkItem
+      data-slot="dropdown-menu-link-item"
+      closeOnClick={closeOnClick}
+      className={merge(cn(item, indent && inset), className)}
+      {...props}
+    />
+  );
+}
+
 /** The 16px slot at the start of checkbox and radio items, where the mark appears. */
 const indicatorSlot = "pointer-events-none absolute left-2 flex size-4 items-center justify-center";
 
@@ -239,6 +259,7 @@ export {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuLinkItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,

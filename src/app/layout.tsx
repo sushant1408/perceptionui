@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { RootProvider } from "fumadocs-ui/provider/next";
+import { DocsLink } from "@/components/docs/docs-link";
+import { DrawerIndent, DrawerIndentBackground, DrawerProvider } from "@/registry/perception/ui/drawer";
 import { TooltipProvider } from "@/registry/perception/ui/tooltip";
 import { themeScript } from "@/brand/theme";
 import "./globals.css";
@@ -36,8 +38,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         {/* Fumadocs' own theme switching is off: data-theme and the pre-paint script stay in charge. */}
-        <RootProvider theme={{ enabled: false }}>
-          <TooltipProvider>{children}</TooltipProvider>
+        <RootProvider theme={{ enabled: false }} components={{ Link: DocsLink }}>
+          {/* The page recedes behind any open drawer or sheet, as the components' docs describe. */}
+          <DrawerProvider>
+            <DrawerIndentBackground />
+            <DrawerIndent className="flex flex-1 flex-col">
+              <TooltipProvider>{children}</TooltipProvider>
+            </DrawerIndent>
+          </DrawerProvider>
         </RootProvider>
       </body>
     </html>

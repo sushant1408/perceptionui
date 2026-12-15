@@ -9,33 +9,9 @@ import { Switch } from "@/registry/perception/ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/perception/ui/tooltip";
 import { DocsSelect } from "../docs-select";
 import { PreviewStage } from "../preview-stage";
-import { controlsLoaders } from "./controls-index";
+import { loadPanel, warmPanelsOnServer } from "./controls-index";
 import { defaults } from "./defaults";
 import type { Control, ControlsDef, ControlValue, ControlValues } from "./types";
-
-const panels = new Map<string, Promise<ControlsDef>>();
-
-/**
- * Loads a panel once. When it resolves, the promise is marked fulfilled, so later renders read it
- * synchronously instead of suspending.
- */
-function loadPanel(name: string) {
-  let panel = panels.get(name);
-  if (!panel) {
-    const load = controlsLoaders[name];
-    if (!load) throw new Error(`No Customize controls named "${name}".`);
-    const pending = load();
-    // React's use() reads a promise marked this way without suspending.
-    void pending.then((def) => Object.assign(pending, { status: "fulfilled", value: def }));
-    panel = pending;
-    panels.set(name, panel);
-  }
-  return panel;
-}
-
-// The server builds every page, so it loads every panel up front and renders each straight into
-// the HTML. Browsers load only the panel a page shows.
-if (typeof window === "undefined") for (const name of Object.keys(controlsLoaders)) void loadPanel(name);
 
 /**
  * A live preview with a panel of controls beside it (under it on narrow screens). The panel's
@@ -43,6 +19,7 @@ if (typeof window === "undefined") for (const name of Object.keys(controlsLoader
  * straight into the HTML instead of streaming it in later.
  */
 export function CustomizableStage({ controls, replay = false }: { controls: string; replay?: boolean }) {
+  warmPanelsOnServer();
   return <CustomizeStage def={use(loadPanel(controls))} replay={replay} />;
 }
 

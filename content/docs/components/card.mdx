@@ -1,0 +1,99 @@
+---
+title: Card
+description: A container for one subject, with a header, content and actions.
+---
+
+<ComponentPreview name="card-demo" controls="card" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/card.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Copy the component into your components folder:
+
+<ComponentSource name="card" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+```
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Card title</CardTitle>
+    <CardDescription>Card description</CardDescription>
+    <CardAction>Card action</CardAction>
+  </CardHeader>
+  <CardContent>Card content</CardContent>
+  <CardFooter>Card footer</CardFooter>
+</Card>
+```
+
+## Composition
+
+```text
+Card
+├── CardHeader
+│   ├── CardTitle
+│   ├── CardDescription
+│   └── CardAction
+├── CardContent
+└── CardFooter
+```
+
+## Examples
+
+### Size
+
+`size="sm"` tightens the spacing between and around every part, for dense grids and side panels.
+
+<ComponentPreview name="card-small" />
+
+### Spacing
+
+Every gap and inset in the card comes from one variable, `--card-spacing`. Set it with a class, such as `[--card-spacing:24px]`, and the whole card follows.
+
+<ComponentPreview name="card-spacing" />
+
+### Edge to edge
+
+To run a block to the card's edges, pull it out by the same variable: `-mx-(--card-spacing)`, then pad it back with `px-(--card-spacing)`.
+
+<ComponentPreview name="card-edge-to-edge" />
+
+### Image
+
+An image placed first runs edge to edge under the card's top corners.
+
+<ComponentPreview name="card-image" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/card.tsx" name="CardOwnProps" />
+
+Every part is a `<div>` and accepts every prop one does.
+
+## Accessibility
+
+- A card is a visual group, not a landmark. When a card starts a section of the page, put a heading of the right level inside `CardTitle`, such as `<h2>`, so screen reader users can jump to it.
+- Keep one primary action per card, and make the others quieter, so the next step is clear.
+- A scrolling block inside a card needs `tabIndex={0}`, a `role="region"` and an `aria-label`, so keyboard users can scroll it.

@@ -27,3 +27,4 @@ test("no site-only tokens", () => {
 test("item labels stay on one line, so a long label widens the menu instead of spilling out of its row", () => {
   expect(source).toMatch(/const item = cn\(\s*"relative flex h-8 w-full cursor-default items-center gap-2 rounded-lg px-2 text-sm whitespace-nowrap/);
 });
+
