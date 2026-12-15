@@ -3,8 +3,25 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, test } from "vitest";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./dropdown-menu";
-import { Sidebar, SidebarInset, SidebarPin, SidebarProvider, SidebarTrigger, useSidebar } from "./sidebar";
+import {
+  Sidebar,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSkeleton,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  SidebarPin,
+  SidebarProvider,
+  SidebarTrigger,
+  useSidebar,
+} from "./sidebar";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -199,4 +216,104 @@ test("on phones it is a Sheet from its side titled Navigation", async () => {
   expect(sheet.getAttribute("data-side")).toBe("left");
   expect(sheet.querySelector('[data-slot="sheet-title"]')?.textContent).toBe("Navigation");
   expect(sheet.querySelector('[data-slot="sheet-close-button"]')).toBeNull();
+});
+
+function Rail({ open = false }: { open?: boolean }) {
+  return (
+    <SidebarProvider defaultOpen={open}>
+      <Sidebar collapsible="icon">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton tooltip="Inbox">
+              <span>Inbox</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+
+async function focusMenuButton() {
+  const button = document.querySelector<HTMLButtonElement>('[data-slot="sidebar-menu-button"]')!;
+  await act(async () => {
+    button.focus();
+    button.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+  });
+  await wait(50);
+}
+
+test("a collapsed row's tooltip shows on the far side, and only while collapsed", async () => {
+  await mount(<Rail />);
+  await focusMenuButton();
+  const tip = document.querySelector('[data-slot="tooltip-content"]');
+  expect(tip?.textContent).toBe("Inbox");
+  expect(tip?.getAttribute("data-side")).toBe("right");
+  await act(async () => roots.splice(0).forEach((root) => root.unmount()));
+  document.body.innerHTML = "";
+  await mount(<Rail open />);
+  await focusMenuButton();
+  expect(document.querySelector('[data-slot="tooltip-content"]')).toBeNull();
+});
+
+test("opening a sub-menu from the rail expands the sidebar first", async () => {
+  await mount(
+    <SidebarProvider defaultOpen={false}>
+      <Sidebar collapsible="icon">
+        <SidebarMenu>
+          <Collapsible defaultOpen render={<SidebarMenuItem />}>
+            <CollapsibleTrigger render={<SidebarMenuButton />}>
+              <span>Projects</span>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <SidebarMenuSub>
+                <SidebarMenuSubItem>
+                  <SidebarMenuSubButton href="#">Atlas</SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+              </SidebarMenuSub>
+            </CollapsibleContent>
+          </Collapsible>
+        </SidebarMenu>
+      </Sidebar>
+    </SidebarProvider>,
+  );
+  const trigger = [...document.querySelectorAll("button")].find((button) => button.textContent === "Projects")!;
+  expect(trigger.getAttribute("aria-expanded")).toBe("true");
+  await act(async () => trigger.click());
+  expect(sidebar().dataset.state).toBe("expanded");
+  // It was already open behind the rail, so the click shows it rather than closing it.
+  expect(trigger.getAttribute("aria-expanded")).toBe("true");
+});
+
+test("skeleton widths match between server and client renders", async () => {
+  const tree = (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarMenu>
+          {Array.from({ length: 5 }, (_, index) => (
+            <SidebarMenuItem key={index}>
+              <SidebarMenuSkeleton showIcon />
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </Sidebar>
+    </SidebarProvider>
+  );
+  const host = document.body.appendChild(document.createElement("div"));
+  host.innerHTML = renderToString(tree);
+  const widths = () =>
+    [...host.querySelectorAll<HTMLElement>('[data-slot="sidebar-menu-skeleton-text"]')].map((element) => element.style.maxWidth);
+  const server = widths();
+  const mismatches: unknown[] = [];
+  await act(async () => {
+    roots.push(hydrateRoot(host, tree, { onRecoverableError: (error) => mismatches.push(error) }));
+  });
+  expect(mismatches).toEqual([]);
+  expect(widths()).toEqual(server);
+  for (const width of server) {
+    const percent = Number.parseInt(width, 10);
+    expect(percent).toBeGreaterThanOrEqual(50);
+    expect(percent).toBeLessThanOrEqual(90);
+  }
+  expect(new Set(server).size).toBeGreaterThan(1);
 });

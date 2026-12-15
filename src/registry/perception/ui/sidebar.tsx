@@ -1,11 +1,14 @@
 "use client";
 
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { PanelLeft, Pin, PinOff } from "lucide-react";
 import {
   createContext,
   useCallback,
   useContext,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -15,8 +18,11 @@ import {
 } from "react";
 import { cn } from "@/registry/perception/lib/utils";
 import { Button } from "@/registry/perception/ui/button";
+import { Input } from "@/registry/perception/ui/input";
+import { Separator } from "@/registry/perception/ui/separator";
 import { Sheet, SheetContent, SheetTitle } from "@/registry/perception/ui/sheet";
-import { TooltipProvider } from "@/registry/perception/ui/tooltip";
+import { Skeleton } from "@/registry/perception/ui/skeleton";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/perception/ui/tooltip";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
@@ -174,8 +180,12 @@ type Side = "left" | "right";
 type Variant = "sidebar" | "floating" | "inset";
 type Collapsible = "offcanvas" | "icon" | "peek" | "none";
 
-/** Which collapse mode the nearest Sidebar uses, for parts that behave differently by mode. */
-const SidebarModeContext = createContext<Collapsible>("offcanvas");
+/** The nearest Sidebar's mode and side, and whether it is showing as an icon rail right now. */
+const SidebarStateContext = createContext<{ mode: Collapsible; side: Side; rail: boolean }>({
+  mode: "offcanvas",
+  side: "left",
+  rail: false,
+});
 
 export interface SidebarOwnProps {
   /**
@@ -299,7 +309,7 @@ function Sidebar({
 
   if (collapsible === "none") {
     return (
-      <SidebarModeContext.Provider value={collapsible}>
+      <SidebarStateContext.Provider value={{ mode: collapsible, side, rail: false }}>
         <div
           data-slot="sidebar"
           data-state="expanded"
@@ -311,13 +321,13 @@ function Sidebar({
         >
           {children}
         </div>
-      </SidebarModeContext.Provider>
+      </SidebarStateContext.Provider>
     );
   }
 
   if (isMobile) {
     return (
-      <SidebarModeContext.Provider value={collapsible}>
+      <SidebarStateContext.Provider value={{ mode: collapsible, side, rail: false }}>
         <Sheet open={openMobile} onOpenChange={setOpenMobile}>
           <SheetContent
             side={side}
@@ -332,7 +342,7 @@ function Sidebar({
             </div>
           </SheetContent>
         </Sheet>
-      </SidebarModeContext.Provider>
+      </SidebarStateContext.Provider>
     );
   }
 
@@ -343,7 +353,7 @@ function Sidebar({
   const railWidth = padded ? "w-[calc(var(--sidebar-width-icon)+1rem)]" : "w-(--sidebar-width-icon)";
 
   return (
-    <SidebarModeContext.Provider value={collapsible}>
+    <SidebarStateContext.Provider value={{ mode: collapsible, side, rail }}>
       <div
         data-slot="sidebar"
         data-state={state}
@@ -400,7 +410,7 @@ function Sidebar({
           </div>
         </div>
       </div>
-    </SidebarModeContext.Provider>
+    </SidebarStateContext.Provider>
   );
 }
 
@@ -483,7 +493,7 @@ function SidebarInset({ className, ...props }: ComponentProps<"main">) {
  */
 function SidebarPin({ className, onClick, ...props }: ComponentProps<typeof Button>) {
   const { state, peeking, setOpen, setPeeking, isMobile } = useSidebar();
-  const mode = useContext(SidebarModeContext);
+  const { mode } = useContext(SidebarStateContext);
   if (mode !== "peek" || isMobile || (state === "collapsed" && !peeking)) return null;
   const pinned = state === "expanded";
   return (
@@ -514,4 +524,364 @@ function SidebarPin({ className, onClick, ...props }: ComponentProps<typeof Butt
   );
 }
 
-export { Sidebar, SidebarInset, SidebarPin, SidebarProvider, SidebarRail, SidebarTrigger, useSidebar };
+function SidebarHeader({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="sidebar-header" className={cn("flex flex-col gap-2 p-2", className)} {...props} />;
+}
+
+function SidebarFooter({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="sidebar-footer" className={cn("flex flex-col gap-2 p-2", className)} {...props} />;
+}
+
+function SidebarSeparator({ className, ...props }: ComponentProps<typeof Separator>) {
+  return <Separator data-slot="sidebar-separator" className={cn("mx-2 w-auto bg-sidebar-border", className)} {...props} />;
+}
+
+function SidebarInput({ className, ...props }: ComponentProps<typeof Input>) {
+  return <Input data-slot="sidebar-input" className={cn("bg-background shadow-none", className)} {...props} />;
+}
+
+/** The part that scrolls. The header and footer stay put around it. */
+function SidebarContent({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="sidebar-content"
+      className={cn(
+        "flex min-h-0 flex-1 flex-col overflow-auto overscroll-contain [scrollbar-width:thin] group-data-[collapsible=icon]:overflow-hidden",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function SidebarGroup({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="sidebar-group" className={cn("relative flex w-full min-w-0 flex-col p-2", className)} {...props} />;
+}
+
+/** A group's heading. In icon modes it fades out and gives its height back. */
+function SidebarGroupLabel({ className, render, ...props }: useRender.ComponentProps<"div">) {
+  return useRender({
+    defaultTagName: "div",
+    render,
+    props: mergeProps<"div">(
+      {
+        "data-slot": "sidebar-group-label",
+        className: cn(
+          "flex h-8 shrink-0 items-center gap-2 rounded-lg px-2 text-xs font-medium text-sidebar-foreground/70 [&>svg]:size-4 [&>svg]:shrink-0",
+          "transition-[margin,opacity,background-color,outline-color,box-shadow] duration-220 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none outline-1 -outline-offset-1 outline-transparent focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
+          "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
+          className,
+        ),
+      } as ComponentProps<"div">,
+      props,
+    ),
+  });
+}
+
+/** A small button beside a group's label, such as "Add project". Give it an `aria-label`. */
+function SidebarGroupAction({ className, render, ...props }: useRender.ComponentProps<"button">) {
+  return useRender({
+    defaultTagName: "button",
+    render,
+    props: mergeProps<"button">(
+      {
+        "data-slot": "sidebar-group-action",
+        type: render ? undefined : "button",
+        className: cn(
+          "absolute top-3.5 right-3 flex size-5 items-center justify-center rounded-md text-sidebar-foreground/70 touch-manipulation [&>svg]:size-4 [&>svg]:shrink-0",
+          "transition-[background-color,color,outline-color,box-shadow] duration-150 ease-out outline-1 -outline-offset-1 outline-transparent hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
+          "after:absolute after:-inset-1.5 pointer-coarse:after:-inset-3 group-data-[collapsible=icon]:hidden",
+          className,
+        ),
+      } as ComponentProps<"button">,
+      props,
+    ),
+  });
+}
+
+function SidebarGroupContent({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="sidebar-group-content" className={cn("w-full text-sm", className)} {...props} />;
+}
+
+function SidebarMenu({ className, ...props }: ComponentProps<"ul">) {
+  return <ul data-slot="sidebar-menu" className={cn("flex w-full min-w-0 flex-col gap-0.5", className)} {...props} />;
+}
+
+function SidebarMenuItem({ className, ...props }: ComponentProps<"li">) {
+  return <li data-slot="sidebar-menu-item" className={cn("group/menu-item relative", className)} {...props} />;
+}
+
+// In a rail, a row becomes a 32px square around its icon, so a hover never shows a cut-off bar.
+// Everything but the icon (and an avatar) fades on the sidebar's own timing.
+const menuButtonBase =
+  "peer/menu-button relative flex w-full min-w-0 items-center gap-2 overflow-hidden rounded-lg p-2 text-left text-sm touch-manipulation " +
+  "transition-[width,height,padding,background-color,color,outline-color,box-shadow] duration-220 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none " +
+  "outline-1 -outline-offset-1 outline-transparent focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20 " +
+  "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent data-popup-open:bg-sidebar-accent " +
+  "data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground " +
+  "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 " +
+  "group-has-data-[slot=sidebar-menu-action]/menu-item:pr-8 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 " +
+  "[&>:not(svg,[data-slot=avatar])]:transition-opacity [&>:not(svg,[data-slot=avatar])]:duration-220 group-data-[collapsible=icon]:[&>:not(svg,[data-slot=avatar])]:opacity-0 " +
+  "h-8 pointer-coarse:h-11 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!";
+
+const menuButtonSizes = {
+  sm: "h-7 text-xs",
+  default: "",
+  lg: "h-12 pointer-coarse:h-12 group-data-[collapsible=icon]:p-0!",
+} as const;
+
+const menuButtonVariants = {
+  default: "",
+  outline:
+    "bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:shadow-[0_0_0_1px_var(--sidebar-accent)] focus-visible:shadow-none",
+} as const;
+
+export interface SidebarMenuButtonOwnProps {
+  /**
+   * Marks the row for the current page.
+   * @defaultValue false
+   */
+  isActive?: boolean;
+  /**
+   * `sm` is 28px, `default` 32px and `lg` 48px, for a header or footer row with an avatar. Rows grow to
+   * 44px on touch screens.
+   * @remarks `"default" | "sm" | "lg"`
+   * @defaultValue "default"
+   */
+  size?: keyof typeof menuButtonSizes;
+  /**
+   * `outline` draws a ring around the row.
+   * @remarks `"default" | "outline"`
+   * @defaultValue "default"
+   */
+  variant?: keyof typeof menuButtonVariants;
+  /** A label shown beside the row while the sidebar is an icon rail. A string, or TooltipContent props. */
+  tooltip?: string | ComponentProps<typeof TooltipContent>;
+}
+
+/** A row in a menu. Pass `render={<a href="..." />}` to make it a link. */
+function SidebarMenuButton({
+  isActive = false,
+  size = "default",
+  variant = "default",
+  tooltip,
+  className,
+  render,
+  onClick,
+  ...props
+}: SidebarMenuButtonOwnProps & useRender.ComponentProps<"button">) {
+  const { setOpen, setPeeking } = useSidebar();
+  const { mode, side, rail } = useContext(SidebarStateContext);
+
+  const element = useRender({
+    defaultTagName: "button",
+    render,
+    props: mergeProps<"button">(
+      {
+        "data-slot": "sidebar-menu-button",
+        "data-size": size,
+        "data-active": isActive ? "" : undefined,
+        type: render ? undefined : "button",
+        className: cn(menuButtonBase, menuButtonSizes[size], menuButtonVariants[variant], className),
+        onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
+          // A sub-menu's trigger, clicked in a rail: the sidebar opens first, so the sub-menu has room.
+          const expanded = event.currentTarget.getAttribute("aria-expanded");
+          if (rail && expanded !== null) {
+            if (mode === "peek") setPeeking(true);
+            else setOpen(true);
+            // Already open behind the rail: show it rather than close it.
+            if (expanded === "true") return;
+          }
+          onClick?.(event);
+        },
+      } as ComponentProps<"button">,
+      props,
+    ),
+  });
+
+  if (!tooltip) return element;
+  const content = typeof tooltip === "string" ? { children: tooltip } : tooltip;
+  return (
+    // Only an icon rail needs labels beside it; a peek rail opens instead.
+    <Tooltip disabled={!rail || mode !== "icon"}>
+      <TooltipTrigger render={element} />
+      <TooltipContent side={side === "left" ? "right" : "left"} align="center" {...content} />
+    </Tooltip>
+  );
+}
+
+export interface SidebarMenuActionOwnProps {
+  /**
+   * With a mouse, show the action only while its row is hovered, focused or its menu is open. On touch
+   * screens it always shows.
+   * @defaultValue false
+   */
+  showOnHover?: boolean;
+}
+
+/** A button at the end of a row, usually opening a menu for it. Give it an `aria-label`. */
+function SidebarMenuAction({
+  showOnHover = false,
+  className,
+  render,
+  ...props
+}: SidebarMenuActionOwnProps & useRender.ComponentProps<"button">) {
+  return useRender({
+    defaultTagName: "button",
+    render,
+    props: mergeProps<"button">(
+      {
+        "data-slot": "sidebar-menu-action",
+        type: render ? undefined : "button",
+        className: cn(
+          "absolute top-1/2 right-1 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-sidebar-foreground/70 touch-manipulation [&>svg]:size-4 [&>svg]:shrink-0",
+          "transition-[opacity,background-color,color,outline-color,box-shadow] duration-150 ease-out outline-1 -outline-offset-1 outline-transparent hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20 data-popup-open:bg-sidebar-accent",
+          "after:absolute after:-inset-1 pointer-coarse:after:-inset-2.5 group-data-[collapsible=icon]:hidden",
+          showOnHover &&
+            "pointer-fine:opacity-0 pointer-fine:group-hover/menu-item:opacity-100 pointer-fine:group-focus-within/menu-item:opacity-100 pointer-fine:data-popup-open:opacity-100",
+          className,
+        ),
+      } as ComponentProps<"button">,
+      props,
+    ),
+  });
+}
+
+/** A count at the end of a row. */
+function SidebarMenuBadge({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="sidebar-menu-badge"
+      className={cn(
+        "pointer-events-none absolute top-1/2 right-1.5 flex h-5 min-w-5 -translate-y-1/2 items-center justify-center rounded-md px-1 text-xs font-medium tabular-nums text-sidebar-foreground/70 select-none",
+        "peer-hover/menu-button:text-sidebar-accent-foreground peer-data-active/menu-button:text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+// A stable width per skeleton row, from React's id: the server and the browser draw the same widths.
+function skeletonWidth(id: string) {
+  let hash = 0;
+  for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return `${50 + (hash % 41)}%`;
+}
+
+export interface SidebarMenuSkeletonOwnProps {
+  /**
+   * Draws a square where the row's icon will be.
+   * @defaultValue false
+   */
+  showIcon?: boolean;
+}
+
+/** A row-shaped placeholder while a menu loads. Each row gets its own width between 50 and 90%. */
+function SidebarMenuSkeleton({ showIcon = false, className, ...props }: SidebarMenuSkeletonOwnProps & ComponentProps<"div">) {
+  const width = skeletonWidth(useId());
+  return (
+    <div
+      data-slot="sidebar-menu-skeleton"
+      className={cn("flex h-8 items-center gap-2 rounded-lg px-2 pointer-coarse:h-11", className)}
+      {...props}
+    >
+      {showIcon && <Skeleton className="size-4 rounded-md" />}
+      <Skeleton
+        data-slot="sidebar-menu-skeleton-text"
+        className="h-4 flex-1 transition-opacity duration-220 group-data-[collapsible=icon]:opacity-0 motion-reduce:transition-none"
+        style={{ maxWidth: width }}
+      />
+    </div>
+  );
+}
+
+/** A nested menu under a row, with a line down its side. It hides in icon modes. */
+function SidebarMenuSub({ className, ...props }: ComponentProps<"ul">) {
+  return (
+    <ul
+      data-slot="sidebar-menu-sub"
+      className={cn(
+        "mx-3.5 flex min-w-0 translate-x-px flex-col gap-0.5 border-l border-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function SidebarMenuSubItem({ className, ...props }: ComponentProps<"li">) {
+  return <li data-slot="sidebar-menu-sub-item" className={cn("group/menu-sub-item relative", className)} {...props} />;
+}
+
+export interface SidebarMenuSubButtonOwnProps {
+  /**
+   * Marks the row for the current page.
+   * @defaultValue false
+   */
+  isActive?: boolean;
+  /**
+   * Text size: `sm` is 12px, `md` 14px.
+   * @remarks `"sm" | "md"`
+   * @defaultValue "md"
+   */
+  size?: "sm" | "md";
+}
+
+/** A row in a sub-menu. It's a link: give it an `href`, or `render` your router's link. */
+function SidebarMenuSubButton({
+  isActive = false,
+  size = "md",
+  className,
+  render,
+  ...props
+}: SidebarMenuSubButtonOwnProps & useRender.ComponentProps<"a">) {
+  return useRender({
+    defaultTagName: "a",
+    render,
+    props: mergeProps<"a">(
+      {
+        "data-slot": "sidebar-menu-sub-button",
+        "data-size": size,
+        "data-active": isActive ? "" : undefined,
+        className: cn(
+          "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground touch-manipulation pointer-coarse:h-11 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
+          "transition-[background-color,color,outline-color,box-shadow] duration-150 ease-out outline-1 -outline-offset-1 outline-transparent hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
+          "data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50",
+          size === "sm" ? "text-xs" : "text-sm",
+          "group-data-[collapsible=icon]:hidden",
+          className,
+        ),
+      } as ComponentProps<"a">,
+      props,
+    ),
+  });
+}
+
+export {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupAction,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInput,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuAction,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSkeleton,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  SidebarPin,
+  SidebarProvider,
+  SidebarRail,
+  SidebarSeparator,
+  SidebarTrigger,
+  useSidebar,
+};

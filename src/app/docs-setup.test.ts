@@ -157,7 +157,8 @@ describe("every component page", () => {
 
   test.each(pages)("%s has a title, a description and its sections in order", (name) => {
     const page = readFileSync(`${dir}/${name}.mdx`, "utf8");
-    expect(page).toMatch(/^---\ntitle: [^\n]+\ndescription: [^\n]+\n---/);
+    // Options such as `full: true` (no table of contents, for wide previews) may follow the description.
+    expect(page).toMatch(/^---\ntitle: [^\n]+\ndescription: [^\n]+\n(?:[a-z]+: [^\n]+\n)*---/);
     const headings = [...page.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
     for (const heading of REQUIRED) expect(headings, name).toContain(heading);
     expect(headings, name).toEqual(ORDER.filter((heading) => headings.includes(heading)));
@@ -239,6 +240,26 @@ test("pages use InstallCommand, not npm fences", () => {
 // shadcn's examples for each component, plus Base UI's for the two shadcn doesn't document
 // (Number Field and Autocomplete).
 const requiredExamples: Record<string, string[]> = {
+  sidebar: [
+    "sidebar-demo",
+    "sidebar-usage",
+    "sidebar-controlled",
+    "sidebar-header",
+    "sidebar-footer",
+    "sidebar-content",
+    "sidebar-group",
+    "sidebar-menu",
+    "sidebar-menu-button",
+    "sidebar-menu-action",
+    "sidebar-menu-sub",
+    "sidebar-menu-badge",
+    "sidebar-menu-skeleton",
+    "sidebar-trigger",
+    "sidebar-rail",
+    "sidebar-inset",
+    "sidebar-floating",
+    "sidebar-offcanvas",
+  ],
   "navigation-menu": ["navigation-menu-demo", "navigation-menu-link"],
   button: [
     "button-demo",

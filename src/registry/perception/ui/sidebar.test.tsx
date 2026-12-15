@@ -114,3 +114,37 @@ test("reduced motion stops width, position and fade transitions", () => {
     expect(names, slot).toContain("motion-reduce:transition-none");
   }
 });
+
+const parts = (name: string) => source.match(new RegExp(`function ${name}\\b[\\s\\S]*?\\n}\\n`))?.[0] ?? "";
+
+test("collapsed rows are 32px squares", () => {
+  const button = source.match(/const menuButtonBase =[\s\S]*?;\n/)?.[0] ?? "";
+  for (const name of ["group-data-[collapsible=icon]:size-8!", "group-data-[collapsible=icon]:p-2!", "h-8", "pointer-coarse:h-11"]) {
+    expect(button, name).toContain(name);
+  }
+});
+
+test("menu actions show on hover with a fine pointer and always on touch", () => {
+  const action = parts("SidebarMenuAction");
+  for (const name of [
+    "pointer-fine:opacity-0",
+    "pointer-fine:group-hover/menu-item:opacity-100",
+    "pointer-fine:group-focus-within/menu-item:opacity-100",
+    "pointer-fine:data-popup-open:opacity-100",
+  ]) {
+    expect(action, name).toContain(name);
+  }
+  expect(action).not.toMatch(/pointer-coarse:opacity-0/);
+});
+
+test("group labels, badges and actions leave in icon modes", () => {
+  expect(parts("SidebarGroupLabel")).toContain("group-data-[collapsible=icon]:opacity-0");
+  expect(parts("SidebarGroupLabel")).toContain("group-data-[collapsible=icon]:-mt-8");
+  for (const name of ["SidebarGroupAction", "SidebarMenuAction", "SidebarMenuBadge", "SidebarMenuSub"]) {
+    expect(parts(name), name).toContain("group-data-[collapsible=icon]:hidden");
+  }
+});
+
+test("badges keep their digits steady", () => {
+  expect(parts("SidebarMenuBadge")).toContain("tabular-nums");
+});

@@ -5909,20 +5909,358 @@
       "title": "Sidebar",
       "description": "An app's main navigation: three looks, four ways to collapse, and a sheet on phones.",
       "dependencies": [
+        "@base-ui/react@1.9.0",
         "lucide-react"
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json",
         "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/separator.json",
         "https://perceptionui.dev/r/sheet.json",
-        "https://perceptionui.dev/r/tooltip.json",
-        "https://perceptionui.dev/r/skeleton.json"
+        "https://perceptionui.dev/r/skeleton.json",
+        "https://perceptionui.dev/r/tooltip.json"
       ],
       "files": [
         {
           "path": "src/registry/perception/ui/sidebar.tsx",
           "type": "registry:ui"
         }
+      ]
+    },
+    {
+      "name": "sidebar-demo",
+      "type": "registry:example",
+      "title": "Sidebar",
+      "description": "An app shell that collapses to icons: workspace switcher, sub-menus, badges, project menus and a user menu.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/avatar.json",
+        "https://perceptionui.dev/r/collapsible.json",
+        "https://perceptionui.dev/r/breadcrumb.json",
+        "https://perceptionui.dev/r/separator.json",
+        "https://perceptionui.dev/r/table.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-usage",
+      "type": "registry:example",
+      "title": "Sidebar usage",
+      "description": "The smallest sidebar: a provider, a group of links and a trigger.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-usage.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-controlled",
+      "type": "registry:example",
+      "title": "Sidebar controlled",
+      "description": "A sidebar whose open state lives in your component.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-controlled.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-header",
+      "type": "registry:example",
+      "title": "Sidebar header",
+      "description": "A workspace switcher in the sidebar header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-header.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-footer",
+      "type": "registry:example",
+      "title": "Sidebar footer",
+      "description": "A user menu in the sidebar footer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-footer.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-content",
+      "type": "registry:example",
+      "title": "Sidebar content",
+      "description": "Several groups in the scrolling content.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-content.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-group",
+      "type": "registry:example",
+      "title": "Sidebar group",
+      "description": "A group with an action, and a group that collapses.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/collapsible.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-group.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-menu",
+      "type": "registry:example",
+      "title": "Sidebar menu",
+      "description": "A menu of links.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-menu.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-menu-button",
+      "type": "registry:example",
+      "title": "Sidebar menu button",
+      "description": "Active, link, outline and disabled rows in three sizes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-menu-button.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-menu-action",
+      "type": "registry:example",
+      "title": "Sidebar menu action",
+      "description": "Rows with a menu that shows on hover.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-menu-action.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-menu-sub",
+      "type": "registry:example",
+      "title": "Sidebar menu sub",
+      "description": "Rows with nested links.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-menu-sub.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-menu-badge",
+      "type": "registry:example",
+      "title": "Sidebar menu badge",
+      "description": "Rows with counts.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-menu-badge.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-menu-skeleton",
+      "type": "registry:example",
+      "title": "Sidebar menu skeleton",
+      "description": "Placeholder rows while a menu loads.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-menu-skeleton.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-trigger",
+      "type": "registry:example",
+      "title": "Sidebar trigger",
+      "description": "The built-in trigger and one of your own.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-trigger.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-rail",
+      "type": "registry:example",
+      "title": "Sidebar rail",
+      "description": "A strip along the edge that collapses the sidebar to icons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-rail.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-inset",
+      "type": "registry:example",
+      "title": "Sidebar inset",
+      "description": "The inset look: the page as a card beside the sidebar.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-inset.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-floating",
+      "type": "registry:example",
+      "title": "Sidebar floating",
+      "description": "A floating card that peeks over the page from an icon rail.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-floating.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-offcanvas",
+      "type": "registry:example",
+      "title": "Sidebar off-canvas",
+      "description": "A sidebar that slides fully off its edge.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-offcanvas.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     },
     {

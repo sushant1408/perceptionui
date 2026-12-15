@@ -6,4 +6,22 @@
  */
 export const framedExamples: Record<string, number> = {
   "navigation-menu-demo": 420,
+  "sidebar-demo": 640,
+  "sidebar-usage": 420,
+  "sidebar-controlled": 360,
+  "sidebar-header": 420,
+  "sidebar-footer": 420,
+  "sidebar-content": 440,
+  "sidebar-group": 480,
+  "sidebar-menu": 420,
+  "sidebar-menu-button": 540,
+  "sidebar-menu-action": 420,
+  "sidebar-menu-sub": 480,
+  "sidebar-menu-badge": 420,
+  "sidebar-menu-skeleton": 420,
+  "sidebar-trigger": 360,
+  "sidebar-rail": 380,
+  "sidebar-inset": 420,
+  "sidebar-floating": 440,
+  "sidebar-offcanvas": 400,
 };
