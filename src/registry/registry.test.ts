@@ -48,6 +48,10 @@ test("every Dialog example is a registry item", () => {
   expect(names).toEqual(expect.arrayContaining(EXAMPLES));
 });
 
+/** Examples of a utility from the perceptionui package, not of a component. */
+const UTILITY_EXAMPLES = ["scroll-fade-"];
+const isUtilityExample = (name: string) => UTILITY_EXAMPLES.some((prefix) => name.startsWith(prefix));
+
 /** The registry:ui item an example belongs to: the longest item name that prefixes it. */
 function owner(example: string): string {
   const components = registry()
@@ -63,8 +67,22 @@ test("an example belongs to the longest component name that prefixes it", () => 
   expect(owner("dialog-demo")).toBe("dialog");
 });
 
+test("a utility example is one file that installs the perceptionui package and its CSS", () => {
+  const utilities = registry().items.filter((i) => i.type === "registry:example" && isUtilityExample(i.name));
+  expect(utilities.map((i) => i.name)).toEqual(
+    expect.arrayContaining(["scroll-fade-demo", "scroll-fade-horizontal", "scroll-fade-edges", "scroll-fade-overflow"]),
+  );
+  for (const item of utilities) {
+    expect(item.files, item.name).toHaveLength(1);
+    expect(item.files?.[0].path).toBe(`src/registry/perception/examples/${item.name}.tsx`);
+    expect(readFileSync(item.files![0].path, "utf8"), item.name).toMatch(/export default function \w+\(\)/);
+    expect(item.dependencies, item.name).toEqual(["perceptionui"]);
+    expect(Object.keys(item.css ?? {}), item.name).toContain('@import "perceptionui/tailwind.css"');
+  }
+});
+
 test("every example is one default-exported file that imports its own component", () => {
-  for (const item of registry().items.filter((i) => i.type === "registry:example")) {
+  for (const item of registry().items.filter((i) => i.type === "registry:example" && !isUtilityExample(i.name))) {
     const component = owner(item.name);
     expect(item.files, item.name).toHaveLength(1);
     const [file] = item.files ?? [];
@@ -89,8 +107,10 @@ test("every component pins Base UI if it imports it, and depends on utils", () =
   }
 });
 
-test("only the dialog depends on the perceptionui package or ships CSS", () => {
-  for (const item of registry().items.filter((i) => i.name !== "dialog")) {
+const packageUsers = ["dialog", "alert-dialog", "spinner", "scroll-area"];
+
+test("only Dialog, Alert Dialog, Spinner and Scroll Area depend on the perceptionui package or ship CSS", () => {
+  for (const item of registry().items.filter((i) => !packageUsers.includes(i.name) && !isUtilityExample(i.name))) {
     expect(item.dependencies ?? [], item.name).not.toContain("perceptionui");
     expect(item.css, item.name).toBeUndefined();
   }
@@ -102,6 +122,22 @@ test("the dialog installs one file and the perceptionui package", () => {
   expect(dialog.files.map((file: { path: string }) => file.path)).toEqual(["src/registry/perception/ui/dialog.tsx"]);
   expect(dialog.dependencies).toEqual(["@base-ui/react@1.9.0", "lucide-react", "perceptionui"]);
   expect(Object.keys(dialog.css ?? {})).toContain('@import "perceptionui/tailwind.css"');
+});
+
+test("the Morph is a shared lib item that Dialog and Alert Dialog install", () => {
+  const morph = registry().items.find((i) => i.name === "morph");
+  expect(morph?.type).toBe("registry:lib");
+  expect(morph?.files?.map((f) => f.path)).toEqual(["src/registry/perception/lib/morph.ts"]);
+  for (const name of ["dialog", "alert-dialog"]) {
+    const item = registry().items.find((i) => i.name === name);
+    expect(item?.registryDependencies, name).toContain("https://perceptionui.dev/r/morph.json");
+  }
+});
+
+test("the alert dialog installs one file, Base UI and the perceptionui package", () => {
+  const item = registry().items.find((i) => i.name === "alert-dialog");
+  expect(item?.dependencies).toEqual(["@base-ui/react@1.9.0", "perceptionui"]);
+  expect(Object.keys(item?.css ?? {})).toContain('@import "perceptionui/tailwind.css"');
 });
 
 test("cn merges conflicting Tailwind classes and drops falsy ones", () => {
@@ -118,7 +154,10 @@ test("built items match their source files exactly", () => {
 
   const dialog = registryItemSchema.parse(JSON.parse(readFileSync(join(out, "dialog.json"), "utf8")));
   expect(dialog.dependencies).toEqual(["@base-ui/react@1.9.0", "lucide-react", "perceptionui"]);
-  expect(dialog.registryDependencies).toEqual(["https://perceptionui.dev/r/utils.json"]);
+  expect(dialog.registryDependencies).toEqual([
+    "https://perceptionui.dev/r/utils.json",
+    "https://perceptionui.dev/r/morph.json",
+  ]);
   const files = dialog.files ?? [];
   expect(files.map((f) => f.path)).toEqual([
     "src/registry/perception/ui/dialog.tsx",
@@ -142,7 +181,9 @@ test("examples that show a formatted number pin a locale, so the server and the 
     const sliderUnpinned = /\bformat=\{|<SliderValue|<Slider\b/.test(source) && !/\blocale=/.test(source);
     // A NumberField formats every value it shows, so each one pins its own locale.
     const numberFieldUnpinned = [...source.matchAll(/<NumberField\b[^>]*>/g)].some((tag) => !/\blocale=/.test(tag[0]));
-    return sliderUnpinned || numberFieldUnpinned;
+    // A Progress formats its value for ProgressValue and aria-valuetext, so each one pins its own locale too.
+    const progressUnpinned = [...source.matchAll(/<Progress\b[^>]*>/g)].some((tag) => !/\blocale=/.test(tag[0]));
+    return sliderUnpinned || numberFieldUnpinned || progressUnpinned;
   });
   expect(unpinned).toEqual([]);
 });
@@ -272,4 +313,39 @@ test("focus blooms: the edge rests invisible, then the edge and glow fade and gr
     }),
   );
   expect(offenders).toEqual([]);
+});
+
+// The site removes Tailwind's default palette (src/app/reset-colors.css), but copied examples run in
+// projects that have it. Every palette color an example uses is put back, with Tailwind's own value.
+test("every Tailwind palette color an example uses is defined on the site", () => {
+  const palette = "red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone";
+  const used = new Set<string>();
+  for (const file of readdirSync("src/registry/perception/examples")) {
+    const source = readFileSync(`src/registry/perception/examples/${file}`, "utf8");
+    for (const match of source.matchAll(new RegExp(`(?<![\\w-])(?:[a-z]+-)+?(${palette})-(\\d{2,3})(?![\\w])`, "g"))) {
+      used.add(`--color-${match[1]}-${match[2]}`);
+    }
+  }
+  const defined = readFileSync("src/app/reset-colors.css", "utf8");
+  expect([...used].filter((name) => !defined.includes(`${name}:`))).toEqual([]);
+});
+
+// A server component can't pass a function to a client component. A registry file without "use client"
+// that renders a Base UI part (all client modules) must pass a string className unless it was given a
+// function, as Button does, or a page that renders it on the server throws.
+test("registry components without 'use client' never always pass a function className to Base UI", () => {
+  const dir = "src/registry/perception/ui";
+  const offenders = readdirSync(dir)
+    .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
+    .filter((file) => {
+      const source = readFileSync(`${dir}/${file}`, "utf8");
+      return !/^\s*["']use client["']/.test(source) && /from "@base-ui\/react\//.test(source) && /className=\{\s*\(/.test(source);
+    });
+  expect(offenders).toEqual([]);
+});
+
+test("the spinner installs one file, Lucide and the perceptionui package", () => {
+  const item = registry().items.find((i) => i.name === "spinner");
+  expect(item?.dependencies).toEqual(["lucide-react", "perceptionui"]);
+  expect(Object.keys(item?.css ?? {})).toContain('@import "perceptionui/tailwind.css"');
 });

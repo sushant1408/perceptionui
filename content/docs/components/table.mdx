@@ -1,0 +1,88 @@
+---
+title: Table
+description: Rows and columns of data, which scroll sideways inside their container when wide.
+---
+
+<ComponentPreview name="table-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/table.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Copy the component into your components folder:
+
+<ComponentSource name="table" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+```
+
+```tsx
+<Table>
+  <TableCaption>Your recent invoices.</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Invoice</TableHead>
+      <TableHead className="text-end">Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>INV001</TableCell>
+      <TableCell className="text-end tabular-nums">$250.00</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
+## Composition
+
+```text
+Table
+├── TableCaption
+├── TableHeader
+│   └── TableRow
+│       └── TableHead
+├── TableBody
+│   └── TableRow
+│       └── TableCell
+└── TableFooter
+    └── TableRow
+        └── TableCell
+```
+
+## Examples
+
+### Footer
+
+`TableFooter` sits on a muted band, for totals.
+
+<ComponentPreview name="table-footer" />
+
+### Actions
+
+A menu at the end of each row. The row stays tinted while its menu is open, so it's clear which one you're acting on.
+
+<ComponentPreview name="table-actions" />
+
+## API reference
+
+Every part is the table element it's named for (`table`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`, `caption`) and accepts every prop one does. `Table` wraps its `<table>` in a `div` that scrolls sideways. Set `data-state="selected"` on a `TableRow` to mark it selected.
+
+## Accessibility
+
+- It's a real HTML table, so screen readers announce its size and read each cell with its column heading.
+- A `TableCaption` names the table. Without one, give the `<table>` an `aria-label`.
+- Give a column of icon buttons a heading too, hidden visually, and give each button a name that says which row it acts on, such as "Open menu for USB-C dock".
+- Right-align numbers and use `tabular-nums`, so digits line up down the column.

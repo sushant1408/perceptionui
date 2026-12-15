@@ -1,7 +1,7 @@
 {
   "name": "perceptionui",
-  "version": "0.1.0",
-  "description": "Shared Tailwind CSS utilities for PerceptionUI components.",
+  "version": "0.2.0",
+  "description": "Shared Tailwind CSS utilities for PerceptionUI components: the Morph, spinner animations and scroll fades.",
   "license": "MIT",
   "homepage": "https://perceptionui.dev/docs/utilities/morph",
   "repository": {
@@ -9,11 +9,22 @@
     "url": "git+https://github.com/sushant1408/perceptionui.git",
     "directory": "packages/perceptionui"
   },
-  "keywords": ["tailwindcss", "tailwind", "css", "animation", "ui", "perceptionui"],
+  "keywords": [
+    "tailwindcss",
+    "tailwind",
+    "css",
+    "animation",
+    "ui",
+    "perceptionui"
+  ],
   "exports": {
     "./tailwind.css": "./tailwind.css"
   },
-  "files": ["tailwind.css", "README.md", "LICENSE"],
+  "files": [
+    "tailwind.css",
+    "README.md",
+    "LICENSE"
+  ],
   "peerDependencies": {
     "tailwindcss": ">=4.1"
   }

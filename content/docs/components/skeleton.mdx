@@ -1,0 +1,74 @@
+---
+title: Skeleton
+description: A placeholder shaped like the content that is loading.
+---
+
+<ComponentPreview name="skeleton-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/skeleton.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Copy the component into your components folder:
+
+<ComponentSource name="skeleton" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton";
+```
+
+```tsx
+<Skeleton className="h-5 w-24 rounded-full" />
+```
+
+## Composition
+
+```text
+Skeleton
+```
+
+## Examples
+
+### Avatar
+
+<ComponentPreview name="skeleton-avatar" />
+
+### Card
+
+<ComponentPreview name="skeleton-card" />
+
+### Text
+
+End the last line short, as a paragraph does.
+
+<ComponentPreview name="skeleton-text" />
+
+### Form
+
+Placeholders at the fields' real heights, including their 44px height on touch screens, so nothing moves when the form arrives.
+
+<ComponentPreview name="skeleton-form" />
+
+### Table
+
+<ComponentPreview name="skeleton-table" />
+
+## API reference
+
+`Skeleton` is a `<div>` and accepts every prop one does. Its size and shape come from `className`.
+
+## Accessibility
+
+- Every skeleton is `aria-hidden`, so screen readers skip the placeholder shapes. Mark the region that is loading with `aria-busy="true"` and remove it when the content arrives.
+- It pulses gently, and stands still when the user asks for reduced motion.

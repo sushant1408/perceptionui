@@ -3,3 +3,14 @@
 @theme {
   --color-*: initial;
 }
+
+/* Copied examples run in projects that have Tailwind's palette, so each palette color an example
+ * uses is put back here with Tailwind's own value. registry.test.ts fails if one is missing. */
+@theme {
+  --color-amber-50: oklch(98.7% 0.022 95.277);
+  --color-amber-200: oklch(92.4% 0.12 95.746);
+  --color-amber-800: oklch(47.3% 0.137 46.201);
+  --color-amber-900: oklch(41.4% 0.112 45.904);
+  --color-amber-950: oklch(27.9% 0.077 45.635);
+  --color-emerald-500: oklch(69.6% 0.17 162.48);
+}
