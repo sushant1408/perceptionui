@@ -6377,6 +6377,67 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "A box that keeps a width-to-height ratio.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio-demo",
+      "type": "registry:example",
+      "title": "Aspect Ratio demo",
+      "description": "A 16 by 9 photo.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/aspect-ratio.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/aspect-ratio-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio-square",
+      "type": "registry:example",
+      "title": "Aspect Ratio square",
+      "description": "A square portrait.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/aspect-ratio.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/aspect-ratio-square.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio-portrait",
+      "type": "registry:example",
+      "title": "Aspect Ratio portrait",
+      "description": "A tall 9 by 16 image.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/aspect-ratio.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/aspect-ratio-portrait.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

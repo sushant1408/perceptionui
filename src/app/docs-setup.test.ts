@@ -391,6 +391,7 @@ const requiredExamples: Record<string, string[]> = {
     "card-edge-to-edge",
     "card-image",
   ],
+  "aspect-ratio": ["aspect-ratio-demo", "aspect-ratio-square", "aspect-ratio-portrait"],
   separator: [
     "separator-demo",
     "separator-vertical",
