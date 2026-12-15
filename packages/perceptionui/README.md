@@ -4,6 +4,7 @@ Shared Tailwind CSS utilities for [PerceptionUI](https://perceptionui.dev) compo
 
 - `morph`, `morph-surface`, `morph-content`: a dialog grows out of the button that opened it.
 - `animate-spinner-*`: the animations behind the Spinner variants.
+- `animate-skeleton-*`: the animations behind the Skeleton variants (pulse, wave, shimmer).
 - `scroll-fade` and its edge and size utilities: the edges of a scroll container dissolve where there is more to scroll.
 
 ## Install

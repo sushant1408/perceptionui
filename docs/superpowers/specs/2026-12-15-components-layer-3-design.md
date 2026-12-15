@@ -51,7 +51,7 @@ Decided by me, marked as my calls:
 - **Command is built on Base UI's Autocomplete, not `cmdk`.** Base UI documents a command palette on Autocomplete, and the Autocomplete component already exists in this registry, so Command shares its filtering, keyboard and popup look. Shadcn uses `cmdk`. If wrong: Command differs from shadcn's internally, though its part names and examples match.
 - **Toast is built on Base UI's Toast**, as shadcn's Base UI edition does.
 - **No `date-fns`.** Dates are formatted with `Intl.DateTimeFormat`, pinned to `en-US`, like every formatted number on the site. If wrong: an example wanting date arithmetic writes it by hand.
-- **Marquee's keyframes go in the `perceptionui` package**, beside the spinner keyframes and `scroll-fade`, as version 0.3.0. Marquee then depends on the package, like Spinner and Scroll Area, and `MarqueeFade` reuses the package's fade masks. The user publishes 0.3.0 (which also covers the still-unpublished 0.2.0). Toast's motion goes in the package too only if the prototype round picks something Tailwind's own transitions can't express. If wrong: installed Marquees wait on a publish.
+- **Marquee's keyframes go in the `perceptionui` package**, beside the spinner keyframes and `scroll-fade`, as version 0.4.0 (0.3.0 carries the Skeleton animations). Marquee then depends on the package, like Spinner and Scroll Area, and `MarqueeFade` reuses the package's fade masks. The user publishes 0.4.0 (which also covers 0.3.0 if that hasn't gone out yet). Toast's motion goes in the package too only if the prototype round picks something Tailwind's own transitions can't express. If wrong: installed Marquees wait on a publish.
 
 ### Library versions
 

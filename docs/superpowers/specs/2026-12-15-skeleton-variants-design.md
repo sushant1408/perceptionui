@@ -44,7 +44,7 @@ The user asked: "can we add more animation styles to skeletons? let's /emil-prot
 
 Cost of A: before the group's effect runs (one frame after hydration), wave bones fade in unison.
 
-**Where the CSS lives.** Pulse and Wave need a keyframe for the breath, and Shimmer needs one that moves the band, so both go in the `perceptionui/tailwind.css` package beside the spinner animations, as `animate-skeleton-breathe` and `animate-skeleton-shimmer`. Skeleton then depends on the package, like Spinner. The package is still unpublished at 0.2.0, so this joins 0.2.0.
+**Where the CSS lives.** Pulse and Wave need a keyframe for the breath, and Shimmer needs one that moves the band, so both go in the `perceptionui/tailwind.css` package beside the spinner animations, as `animate-skeleton-breathe` and `animate-skeleton-shimmer`. Skeleton then depends on the package, like Spinner. 0.2.0 was already published (2026-12-15, without these animations), so the package goes to 0.3.0.
 
 ## API
 
