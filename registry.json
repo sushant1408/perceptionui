@@ -5030,7 +5030,8 @@
       "title": "Alert Dialog",
       "description": "Delete a project, with Cancel and a destructive action.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/alert-dialog.json"
+        "https://perceptionui.dev/r/alert-dialog.json",
+        "https://perceptionui.dev/r/button.json"
       ],
       "files": [
         {
@@ -5045,7 +5046,8 @@
       "title": "Basic",
       "description": "Discard unsaved changes.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/alert-dialog.json"
+        "https://perceptionui.dev/r/alert-dialog.json",
+        "https://perceptionui.dev/r/button.json"
       ],
       "files": [
         {
@@ -5060,7 +5062,8 @@
       "title": "Small",
       "description": "A short yes or no at 20rem.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/alert-dialog.json"
+        "https://perceptionui.dev/r/alert-dialog.json",
+        "https://perceptionui.dev/r/button.json"
       ],
       "files": [
         {
@@ -5075,7 +5078,8 @@
       "title": "Media",
       "description": "An icon above the title.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/alert-dialog.json"
+        "https://perceptionui.dev/r/alert-dialog.json",
+        "https://perceptionui.dev/r/button.json"
       ],
       "files": [
         {
@@ -5093,7 +5097,8 @@
       "title": "Small with media",
       "description": "A small dialog with an icon.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/alert-dialog.json"
+        "https://perceptionui.dev/r/alert-dialog.json",
+        "https://perceptionui.dev/r/button.json"
       ],
       "files": [
         {
@@ -5111,11 +5116,175 @@
       "title": "Destructive",
       "description": "Delete files, with a destructive icon and action.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/alert-dialog.json"
+        "https://perceptionui.dev/r/alert-dialog.json",
+        "https://perceptionui.dev/r/button.json"
       ],
       "files": [
         {
           "path": "src/registry/perception/examples/alert-dialog-destructive.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge and swipes away, with the page receding behind it.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer-demo",
+      "type": "registry:example",
+      "title": "Drawer",
+      "description": "Set a daily goal, confirmed inline.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/drawer.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/drawer-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "drawer-swipe-handle",
+      "type": "registry:example",
+      "title": "Swipe handle",
+      "description": "A drawer without the handle.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/drawer.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/drawer-swipe-handle.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "drawer-position",
+      "type": "registry:example",
+      "title": "Position",
+      "description": "Drawers from all four edges.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/drawer.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/drawer-position.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "drawer-nested",
+      "type": "registry:example",
+      "title": "Nested",
+      "description": "A drawer opened from inside another.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/drawer.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/drawer-nested.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "drawer-non-modal",
+      "type": "registry:example",
+      "title": "Non-modal",
+      "description": "Filters beside a page that stays usable.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/drawer.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/drawer-non-modal.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "drawer-snap-points",
+      "type": "registry:example",
+      "title": "Snap points",
+      "description": "An activity feed that peeks, then opens fully.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/drawer.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/drawer-snap-points.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "drawer-responsive",
+      "type": "registry:example",
+      "title": "Responsive",
+      "description": "A Dialog on wide screens, a Drawer on narrow ones.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/drawer.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/dialog.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/drawer-responsive.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "drawer-floating",
+      "type": "registry:example",
+      "title": "Floating",
+      "description": "A floating card that shares a link.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/drawer.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/drawer-floating.tsx",
           "type": "registry:example"
         }
       ],

@@ -438,6 +438,16 @@ const requiredExamples: Record<string, string[]> = {
     "alert-dialog-small-media",
     "alert-dialog-destructive",
   ],
+  drawer: [
+    "drawer-demo",
+    "drawer-swipe-handle",
+    "drawer-position",
+    "drawer-nested",
+    "drawer-non-modal",
+    "drawer-snap-points",
+    "drawer-responsive",
+    "drawer-floating",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {
