@@ -6438,6 +6438,85 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "image",
+      "type": "registry:ui",
+      "title": "Image",
+      "description": "An image that keeps its space, fades in and falls back when it fails.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/image.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-demo",
+      "type": "registry:example",
+      "title": "Image demo",
+      "description": "A photo sized by its width and height.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/image.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/image-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "image-ratio",
+      "type": "registry:example",
+      "title": "Image ratio",
+      "description": "Three square crops in a grid.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/image.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/image-ratio.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "image-fallback",
+      "type": "registry:example",
+      "title": "Image fallback",
+      "description": "A broken URL showing the fallback.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/image.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/image-fallback.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "image-caption",
+      "type": "registry:example",
+      "title": "Image caption",
+      "description": "A photo with a caption and credit.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/image.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/image-caption.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }
