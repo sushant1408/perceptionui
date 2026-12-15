@@ -7,7 +7,12 @@
 /** On the panel (the part Base UI marks with data-starting-style and data-ending-style). */
 export const glidePanelClasses = [
   "group/glide",
+  // Must stay a scroll container: with overflow: clip, Base UI measures the content mid-rise and the
+  // height snaps 4px at the end. The panel reaches 4px past each side with 4px of padding instead,
+  // so content stays put and a focused child's 2px glow lands inside the panel, not on the clip.
   "overflow-hidden",
+  "-mx-1",
+  "px-1",
   "transition-[height]",
   "duration-300",
   "ease-[cubic-bezier(0.32,0.72,0,1)]",

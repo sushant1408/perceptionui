@@ -60,3 +60,34 @@ test("a closed answer is hidden until found, so the browser's find can open it",
   expect(panels.map((p) => p.getAttribute("hidden"))).toEqual(["until-found", "until-found", "until-found"]);
   expect(panels[2].textContent).toBe("Within 30 days.");
 });
+
+test("the browser's find never opens a disabled item", async () => {
+  const { host, triggers, open } = await mount();
+  const panel = host.querySelectorAll('[data-slot="accordion-content"]')[1];
+  await act(async () => {
+    panel.dispatchEvent(new Event("beforematch", { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 50));
+  });
+  expect(open()[1]).toBe(false);
+  expect(triggers[1].hasAttribute("disabled")).toBe(true);
+});
+
+test("the browser's find never opens an item when the whole accordion is disabled", async () => {
+  const host = document.body.appendChild(document.createElement("div"));
+  await act(async () =>
+    createRoot(host).render(
+      <Accordion disabled>
+        <AccordionItem value="a">
+          <AccordionTrigger>A</AccordionTrigger>
+          <AccordionContent>Gated answer</AccordionContent>
+        </AccordionItem>
+      </Accordion>,
+    ),
+  );
+  const panel = host.querySelector('[data-slot="accordion-content"]')!;
+  await act(async () => {
+    panel.dispatchEvent(new Event("beforematch", { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 50));
+  });
+  expect(host.querySelector('[data-slot="accordion-trigger"]')?.getAttribute("aria-expanded")).toBe("false");
+});

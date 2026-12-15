@@ -49,10 +49,17 @@ test("one indicator slides under the active tab and stands still with reduced mo
     expect.arrayContaining(["rounded-md", "bg-background", "w-(--active-tab-width)", "h-(--active-tab-height)"]),
   );
   expect(slot(render("line"), "tabs-indicator")).toEqual(expect.arrayContaining(["bg-foreground"]));
+  // In dark mode the pill must differ from the track in any host theme; stock shadcn makes accent equal muted.
+  const pill = slot(render(), "tabs-indicator");
+  expect(pill).toContain("dark:bg-foreground/10");
+  expect(pill.some((c) => c === "dark:bg-accent" || c === "dark:bg-muted")).toBe(false);
 });
 
 test("triggers share the track, show the active one, and are 44px on touch", () => {
   const trigger = slot(render(), "tabs-trigger");
+  // 6px sides: four labels like Overview, Analytics, Reports, Settings fit a 375px screen's track.
+  expect(trigger).toContain("px-1.5");
+  expect(trigger).not.toContain("px-2");
   expect(trigger).toEqual(
     expect.arrayContaining(["relative", "z-10", "flex-1", "text-sm", "font-medium", "data-active:text-foreground", "hover:text-foreground", "pointer-coarse:h-11", "data-disabled:opacity-50", "data-disabled:cursor-not-allowed"]),
   );

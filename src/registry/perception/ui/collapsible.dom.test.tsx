@@ -47,3 +47,21 @@ test("the trigger's own button has the Bloom ring", async () => {
     expect(classes, name).toContain(name);
   }
 });
+
+test("the browser's find never opens a disabled collapsible", async () => {
+  const host = document.body.appendChild(document.createElement("div"));
+  await act(async () =>
+    createRoot(host).render(
+      <Collapsible disabled>
+        <CollapsibleTrigger>Show details</CollapsibleTrigger>
+        <CollapsibleContent>Gated details</CollapsibleContent>
+      </Collapsible>,
+    ),
+  );
+  const panel = host.querySelector('[data-slot="collapsible-content"]')!;
+  await act(async () => {
+    panel.dispatchEvent(new Event("beforematch", { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 50));
+  });
+  expect(host.querySelector("button")?.getAttribute("aria-expanded")).toBe("false");
+});

@@ -24,20 +24,47 @@ export interface AccordionOwnProps {
  * A stack of sections that open and close. One at a time by default; `multiple` lets several stay
  * open. `defaultValue` takes the values of the items open at first.
  */
-function Accordion({ hiddenUntilFound = true, className, ...props }: AccordionOwnProps & BaseAccordion.Root.Props) {
+function Accordion({
+  hiddenUntilFound = true,
+  disabled,
+  onValueChange,
+  className,
+  ...props
+}: AccordionOwnProps & BaseAccordion.Root.Props) {
   return (
     <BaseAccordion.Root
       data-slot="accordion"
       hiddenUntilFound={hiddenUntilFound}
+      disabled={disabled}
+      onValueChange={(value, eventDetails) => {
+        // Base UI opens a hidden-until-found item on a find match without checking `disabled`.
+        if (disabled) return eventDetails.cancel();
+        onValueChange?.(value, eventDetails);
+      }}
       className={merge("flex w-full flex-col", className)}
       {...props}
     />
   );
 }
 
-/** One section: a trigger and its content. Give it a `value`; `disabled` keeps it shut. */
-function AccordionItem({ className, ...props }: BaseAccordion.Item.Props) {
-  return <BaseAccordion.Item data-slot="accordion-item" className={merge("border-b last:border-b-0", className)} {...props} />;
+/**
+ * One section: a trigger and its content. Give it a `value`; `disabled` keeps it shut, including when
+ * the browser's find matches text inside.
+ */
+function AccordionItem({ disabled, onOpenChange, className, ...props }: BaseAccordion.Item.Props) {
+  return (
+    <BaseAccordion.Item
+      data-slot="accordion-item"
+      disabled={disabled}
+      onOpenChange={(open, eventDetails) => {
+        // Base UI opens a hidden-until-found item on a find match without checking `disabled`.
+        if (open && disabled) return eventDetails.cancel();
+        onOpenChange?.(open, eventDetails);
+      }}
+      className={merge("border-b last:border-b-0", className)}
+      {...props}
+    />
+  );
 }
 
 /** The question: a button inside a heading, with a chevron that turns as the section opens. */
@@ -67,8 +94,9 @@ function AccordionContent({ className, children, ...props }: BaseAccordion.Panel
   return (
     <BaseAccordion.Panel
       data-slot="accordion-content"
+      // Reaches 4px past each side with 4px of padding, so a focused child keeps its whole 2px glow.
       className={merge(
-        "group/glide h-(--accordion-panel-height) overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
+        "group/glide h-(--accordion-panel-height) -mx-1 overflow-hidden px-1 transition-[height] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
         className,
       )}
       {...props}

@@ -10,9 +10,23 @@ function merge<State>(base: string, className: ClassName<State>) {
   return typeof className === "function" ? (state: State) => cn(base, className(state)) : cn(base, className);
 }
 
-/** A section that opens and closes. Use `defaultOpen`, or `open` with `onOpenChange` to control it. */
-function Collapsible(props: BaseCollapsible.Root.Props) {
-  return <BaseCollapsible.Root data-slot="collapsible" {...props} />;
+/**
+ * A section that opens and closes. Use `defaultOpen`, or `open` with `onOpenChange` to control it.
+ * `disabled` keeps it as it is, including when the browser's find matches text inside.
+ */
+function Collapsible({ disabled, onOpenChange, ...props }: BaseCollapsible.Root.Props) {
+  return (
+    <BaseCollapsible.Root
+      data-slot="collapsible"
+      disabled={disabled}
+      onOpenChange={(open, eventDetails) => {
+        // Base UI opens a hidden-until-found panel on a find match without checking `disabled`.
+        if (open && disabled) return eventDetails.cancel();
+        onOpenChange?.(open, eventDetails);
+      }}
+      {...props}
+    />
+  );
 }
 
 /**
@@ -61,8 +75,9 @@ function CollapsibleContent({
     <BaseCollapsible.Panel
       data-slot="collapsible-content"
       hiddenUntilFound={hiddenUntilFound}
+      // Reaches 4px past each side with 4px of padding, so a focused child keeps its whole 2px glow.
       className={merge(
-        "group/glide h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
+        "group/glide h-(--collapsible-panel-height) -mx-1 overflow-hidden px-1 transition-[height] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
         className,
       )}
       {...props}
