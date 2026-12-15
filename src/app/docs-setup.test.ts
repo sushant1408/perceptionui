@@ -398,6 +398,11 @@ const requiredExamples: Record<string, string[]> = {
     "item-link",
     "item-dropdown",
   ],
+  table: [
+    "table-demo",
+    "table-footer",
+    "table-actions",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {
