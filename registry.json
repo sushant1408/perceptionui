@@ -7723,6 +7723,138 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides you move through with buttons, swipes, dots or the arrow keys.",
+      "dependencies": [
+        "embla-carousel-react@8.6.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel-demo",
+      "type": "registry:example",
+      "title": "Carousel demo",
+      "description": "Five numbered cards.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-sizes",
+      "type": "registry:example",
+      "title": "Carousel sizes",
+      "description": "Three slides in view at a time.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-spacing",
+      "type": "registry:example",
+      "title": "Carousel spacing",
+      "description": "Tighter space between slides.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-spacing.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-orientation",
+      "type": "registry:example",
+      "title": "Carousel orientation",
+      "description": "Slides running up and down.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-orientation.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-api",
+      "type": "registry:example",
+      "title": "Carousel API",
+      "description": "A slide counter read from the API.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-api.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-autoplay",
+      "type": "registry:example",
+      "title": "Carousel autoplay",
+      "description": "Quotes that move on every five seconds, with a filling dot.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-autoplay.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-dots",
+      "type": "registry:example",
+      "title": "Carousel dots",
+      "description": "A dot for each slide.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-dots.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

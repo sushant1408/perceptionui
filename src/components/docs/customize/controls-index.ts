@@ -13,6 +13,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "button": () => import("./button.controls").then((m) => m.buttonControls),
   "calendar": () => import("./calendar.controls").then((m) => m.calendarControls),
   "card": () => import("./card.controls").then((m) => m.cardControls),
+  "carousel": () => import("./carousel.controls").then((m) => m.carouselControls),
   "checkbox": () => import("./checkbox.controls").then((m) => m.checkboxControls),
   "code-block": () => import("./code-block.controls").then((m) => m.codeBlockControls),
   "combobox": () => import("./combobox.controls").then((m) => m.comboboxControls),
