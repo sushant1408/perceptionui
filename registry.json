@@ -4401,7 +4401,9 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "A placeholder shaped like the content that is loading.",
-      "dependencies": [],
+      "dependencies": [
+        "perceptionui"
+      ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json"
       ],
@@ -4410,7 +4412,10 @@
           "path": "src/registry/perception/ui/skeleton.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
     },
     {
       "name": "skeleton-demo",

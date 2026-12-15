@@ -1,20 +1,96 @@
-import type { ComponentProps } from "react";
+"use client";
+
+import { createContext, useContext, useLayoutEffect, useRef, type ComponentProps, type Ref } from "react";
 import { cn } from "@/registry/perception/lib/utils";
+
+type SkeletonVariant = "pulse" | "wave" | "shimmer";
+
+interface SkeletonOwnProps {
+  /**
+   * How the placeholder moves. `pulse` breathes every bone together, `wave` ripples the bones of a
+   * `SkeletonGroup` in reading order, and `shimmer` sweeps one band across the page. Defaults to the
+   * group's variant, or `pulse`.
+   */
+  variant?: SkeletonVariant;
+}
+
+interface SkeletonGroupOwnProps {
+  /** The variant for every skeleton inside the group that doesn't set its own. */
+  variant?: SkeletonVariant;
+}
+
+const SkeletonVariantContext = createContext<SkeletonVariant | undefined>(undefined);
+
+/** An overlay of the text color that fades in and out, so a bone moves as far from the page in both themes. */
+const breath = "after:absolute after:inset-0 after:rounded-[inherit] after:bg-foreground/7 after:opacity-0";
+
+const variants: Record<SkeletonVariant, string> = {
+  pulse: cn(breath, "motion-safe:after:animate-skeleton-breathe"),
+  wave: cn(
+    breath,
+    "motion-safe:after:animate-skeleton-wave after:[animation-delay:calc(var(--skeleton-index,0)*40ms_-_60s)]",
+  ),
+  // One band fixed to the viewport, so it crosses every bone at the same speed. A near-white bone
+  // needs 60% white to lift as much as a near-black one does with 7% of the text color.
+  shimmer: cn(
+    "[--skeleton-gleam:color-mix(in_oklch,white_60%,transparent)]",
+    "dark:[--skeleton-gleam:color-mix(in_oklch,var(--color-foreground)_7%,transparent)]",
+    "bg-fixed bg-no-repeat bg-size-[420px_100%]",
+    "motion-safe:bg-[linear-gradient(90deg,transparent,var(--skeleton-gleam),transparent)] motion-safe:animate-skeleton-shimmer",
+  ),
+};
 
 /**
  * A placeholder shaped like the content that is loading. Size and shape it with `className` to match
- * the loaded content, so nothing shifts when it arrives. It pulses gently, and stands still when the
- * user asks for reduced motion.
+ * the loaded content, so nothing shifts when it arrives. It stands still when the user asks for
+ * reduced motion.
  */
-function Skeleton({ className, ...props }: ComponentProps<"div">) {
+function Skeleton({ variant, className, ...props }: SkeletonOwnProps & ComponentProps<"div">) {
+  const group = useContext(SkeletonVariantContext);
+  const resolved = variant ?? group ?? "pulse";
   return (
     <div
       aria-hidden="true"
       data-slot="skeleton"
-      className={cn("rounded-md bg-muted motion-safe:animate-pulse", className)}
+      data-variant={resolved}
+      className={cn("relative overflow-hidden rounded-md bg-accent", variants[resolved], className)}
       {...props}
     />
   );
 }
 
-export { Skeleton };
+/**
+ * Wraps a loading screen: it sets one variant for the skeletons inside it, marks the region busy,
+ * and numbers its wave skeletons in reading order so the ripple follows the page.
+ */
+function SkeletonGroup({
+  variant = "pulse",
+  ref,
+  ...props
+}: SkeletonGroupOwnProps & ComponentProps<"div">) {
+  const own = useRef<HTMLDivElement | null>(null);
+
+  // Runs after every render, so rows added later are numbered too.
+  useLayoutEffect(() => {
+    const bones = own.current?.querySelectorAll<HTMLElement>("[data-slot=skeleton][data-variant=wave]") ?? [];
+    bones.forEach((bone, index) => bone.style.setProperty("--skeleton-index", String(index)));
+  });
+
+  const setRef = (node: HTMLDivElement | null) => {
+    own.current = node;
+    assignRef(ref, node);
+  };
+
+  return (
+    <SkeletonVariantContext value={variant}>
+      <div aria-busy="true" data-slot="skeleton-group" ref={setRef} {...props} />
+    </SkeletonVariantContext>
+  );
+}
+
+function assignRef<T>(ref: Ref<T> | undefined, value: T) {
+  if (typeof ref === "function") ref(value);
+  else if (ref) ref.current = value;
+}
+
+export { Skeleton, SkeletonGroup, type SkeletonGroupOwnProps, type SkeletonOwnProps, type SkeletonVariant };
