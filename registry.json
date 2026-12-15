@@ -7597,6 +7597,132 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "Content that scrolls past on a loop, and eases to a stop.",
+      "dependencies": [
+        "lucide-react",
+        "perceptionui"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/marquee.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
+    },
+    {
+      "name": "marquee-demo",
+      "type": "registry:example",
+      "title": "Marquee demo",
+      "description": "A row of customer logos.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/marquee.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/marquee-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "marquee-logos",
+      "type": "registry:example",
+      "title": "Marquee logos",
+      "description": "Customer logos with faded edges.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/marquee.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/marquee-logos.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "marquee-testimonials",
+      "type": "registry:example",
+      "title": "Marquee testimonials",
+      "description": "Two rows of quotes running opposite ways.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/marquee.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/marquee-testimonials.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "marquee-vertical",
+      "type": "registry:example",
+      "title": "Marquee vertical",
+      "description": "Recent updates rising up a column.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/marquee.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/marquee-vertical.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "marquee-text",
+      "type": "registry:example",
+      "title": "Marquee text",
+      "description": "A ticker of short phrases.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/marquee.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/marquee-text.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "marquee-images",
+      "type": "registry:example",
+      "title": "Marquee images",
+      "description": "A strip of photos.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/marquee.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/marquee-images.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

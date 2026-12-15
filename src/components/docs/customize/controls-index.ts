@@ -25,6 +25,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "input": () => import("./input.controls").then((m) => m.inputControls),
   "input-otp": () => import("./input-otp.controls").then((m) => m.inputOTPControls),
   "item": () => import("./item.controls").then((m) => m.itemControls),
+  "marquee": () => import("./marquee.controls").then((m) => m.marqueeControls),
   "number-field": () => import("./number-field.controls").then((m) => m.numberFieldControls),
   "password-input": () => import("./password-input.controls").then((m) => m.passwordInputControls),
   "popover": () => import("./popover.controls").then((m) => m.popoverControls),

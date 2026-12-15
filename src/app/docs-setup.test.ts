@@ -413,6 +413,7 @@ const requiredExamples: Record<string, string[]> = {
   rating: ["rating-demo", "rating-readonly", "rating-half", "rating-sizes", "rating-icon", "rating-form", "rating-summary"],
   pagination: ["pagination-demo", "pagination-simple", "pagination-icons"],
   "code-block": ["code-block-demo", "code-block-filename", "code-block-line-numbers", "code-block-highlight", "code-block-tabs", "code-block-wrap"],
+  marquee: ["marquee-demo", "marquee-logos", "marquee-testimonials", "marquee-vertical", "marquee-text", "marquee-images"],
   resizable: ["resizable-demo", "resizable-vertical", "resizable-handle"],
   separator: [
     "separator-demo",

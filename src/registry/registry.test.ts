@@ -125,7 +125,7 @@ test("every component pins Base UI if it imports it, and depends on utils", () =
   }
 });
 
-const packageUsers = ["dialog", "alert-dialog", "spinner", "scroll-area", "textarea", "input-group", "skeleton"];
+const packageUsers = ["dialog", "alert-dialog", "spinner", "scroll-area", "textarea", "input-group", "skeleton", "marquee"];
 
 test("Textarea and Input Group install the package for their scroll fade", () => {
   for (const name of ["textarea", "input-group"]) {
