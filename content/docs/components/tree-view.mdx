@@ -85,6 +85,18 @@ A `disabled` item can't be selected, checked, opened or focused, and the arrow k
 
 <ComponentPreview name="tree-view-disabled" />
 
+### Custom icons
+
+`expandIcon` replaces the chevron on every branch. On its own it turns a quarter as the branch opens; add `collapseIcon` and the two swap instead, like a plus and a minus. A single `TreeItem` can set its own.
+
+<ComponentPreview name="tree-view-icons" />
+
+### Without chevrons
+
+`expandIcon={null}` hides the chevron and the space it takes, so every row lines up at the edge. Show whether a branch is open some other way, such as an open and a closed folder. Clicking a row, or Right and Left on the keyboard, still opens and closes it.
+
+<ComponentPreview name="tree-view-no-chevron" />
+
 ## API reference
 
 ### Tree

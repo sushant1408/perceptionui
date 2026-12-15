@@ -1,7 +1,8 @@
 "use client";
 
-import { File, FileCode, FileImage, FileText, Folder, FolderOpen } from "lucide-react";
+import { File, FileCode, FileImage, FileText, Folder, FolderOpen, Minus, Plus } from "lucide-react";
 import { Tree, TreeItem } from "@/registry/perception/ui/tree-view";
+import { addImport, setAttribute } from "./code";
 import type { ControlsDef } from "./types";
 
 type Node = { name: string; children?: Node[] };
@@ -82,10 +83,29 @@ export const treeViewControls: ControlsDef = {
       ],
     },
     { kind: "toggle", prop: "lines", label: "Lines", default: true, code: [{ tag: "Tree", value: (choice) => (choice ? null : false) }] },
+    {
+      kind: "select",
+      prop: "expandIcon",
+      label: "Expand icon",
+      options: ["chevron", "plus and minus", "none"],
+      default: "chevron",
+      code: (source, choice) => {
+        if (choice === "none") return setAttribute(source, "Tree", "expandIcon", { expr: "null" }, { first: true });
+        const withIcons = setAttribute(source, "Tree", "collapseIcon", { expr: "<Minus />" }, { first: true });
+        const both = setAttribute(withIcons, "Tree", "expandIcon", { expr: "<Plus />" }, { first: true });
+        return addImport(addImport(both, "lucide-react", "Minus"), "lucide-react", "Plus");
+      },
+    },
   ],
   render: (values) => {
     const lines = values.lines ? undefined : false;
-    const common = { "aria-label": "Files", defaultExpanded: ["src", "src/app", "src/app/dashboard"], className: "w-full max-w-xs", lines };
+    const icons =
+      values.expandIcon === "none"
+        ? { expandIcon: null }
+        : values.expandIcon === "plus and minus"
+          ? { expandIcon: <Plus />, collapseIcon: <Minus /> }
+          : {};
+    const common = { "aria-label": "Files", defaultExpanded: ["src", "src/app", "src/app/dashboard"], className: "w-full max-w-xs", lines, ...icons };
     // Each mode is its own tree, so switching starts from that mode's default selection.
     if (values.selectionMode === "none") return <Tree key="none" {...common}>{render(files)}</Tree>;
     if (values.selectionMode === "multiple")
@@ -102,6 +122,7 @@ export const treeViewControls: ControlsDef = {
         defaultExpanded={["src", "src/app", "src/app/dashboard"]}
         className="w-full max-w-xs"
         lines={lines}
+        {...icons}
       >
         {render(files)}
       </Tree>

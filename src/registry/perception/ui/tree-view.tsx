@@ -46,6 +46,13 @@ export interface TreeOwnProps {
   onExpandedChange?: (expanded: string[]) => void;
   /** Draws a faint line down each open branch. */
   lines?: boolean;
+  /**
+   * The icon before each branch, in place of the chevron. On its own it turns a quarter as the branch
+   * opens; with `collapseIcon` the two swap instead. `null` hides it, and the space it takes.
+   */
+  expandIcon?: ReactNode;
+  /** Swapped in for `expandIcon` while a branch is open, with a fade and a quarter turn. For a plus and a minus. */
+  collapseIcon?: ReactNode;
 }
 
 type TreeSelection =
@@ -54,7 +61,7 @@ type TreeSelection =
   | { selectionMode: "multiple"; value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void };
 
 export type TreeProps = TreeSelection &
-  Pick<TreeOwnProps, "expanded" | "defaultExpanded" | "onExpandedChange" | "lines"> &
+  Pick<TreeOwnProps, "expanded" | "defaultExpanded" | "onExpandedChange" | "lines" | "expandIcon" | "collapseIcon"> &
   Omit<ComponentProps<"div">, "defaultValue" | "onChange">;
 
 type ItemInfo = { parent: string | null; disabled: boolean; branch: boolean };
@@ -70,6 +77,8 @@ type TreeContextValue = {
   register: (value: string, info: ItemInfo) => () => void;
   isTabStop: (value: string) => boolean;
   setActive: (value: string) => void;
+  expandIcon?: ReactNode;
+  collapseIcon?: ReactNode;
 };
 
 const TreeContext = createContext<TreeContextValue | null>(null);
@@ -126,6 +135,8 @@ function Tree({
   defaultExpanded = [],
   onExpandedChange,
   lines = true,
+  expandIcon,
+  collapseIcon,
   className,
   children,
   onKeyDown,
@@ -326,8 +337,10 @@ function Tree({
       register,
       isTabStop,
       setActive,
+      expandIcon,
+      collapseIcon,
     }),
-    [selectionMode, selected, openSet, setOpen, select, checkState, toggleChecked, register, isTabStop],
+    [selectionMode, selected, openSet, setOpen, select, checkState, toggleChecked, register, isTabStop, expandIcon, collapseIcon],
   );
 
   return (
@@ -361,7 +374,16 @@ export interface TreeItemOwnProps {
   branch?: boolean;
   /** What an open branch with no children shows. */
   empty?: ReactNode;
+  /** This branch's own icon in place of the tree's `expandIcon`. `null` hides it but keeps its space. */
+  expandIcon?: ReactNode;
+  /** This branch's own `collapseIcon`. */
+  collapseIcon?: ReactNode;
 }
+
+/** The quarter turn of a branch's icon, out of the Glide ease. */
+const turn = "transition-[rotate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
+/** The expand and collapse icons swapping in place. */
+const swap = "absolute inset-0 flex items-center justify-center transition-[opacity,rotate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
 
 /** One row. Nested `TreeItem` children make it a branch that opens and closes. */
 function TreeItem({
@@ -371,6 +393,8 @@ function TreeItem({
   disabled = false,
   branch,
   empty = "Empty",
+  expandIcon: ownExpandIcon,
+  collapseIcon: ownCollapseIcon,
   className,
   children,
   onClick,
@@ -384,6 +408,10 @@ function TreeItem({
   const open = isBranch && tree.isOpen(value);
   const checkState = tree.mode === "multiple" ? tree.checkState(value) : undefined;
   const { register } = tree;
+  // The tree hiding its icons drops their space too, so every row lines up at the edge.
+  const noIconSpace = tree.expandIcon === null;
+  const expandIcon = ownExpandIcon !== undefined ? ownExpandIcon : tree.expandIcon;
+  const collapseIcon = ownCollapseIcon !== undefined ? ownCollapseIcon : tree.collapseIcon;
 
   useLayoutEffect(() => register(value, { parent, disabled, branch: isBranch }), [register, value, parent, disabled, isBranch]);
 
@@ -422,7 +450,7 @@ function TreeItem({
         )}
         {...props}
       >
-        {isBranch ? (
+        {isBranch && expandIcon !== null ? (
           <span
             data-slot="tree-item-chevron"
             aria-hidden="true"
@@ -431,14 +459,26 @@ function TreeItem({
               if (!disabled) tree.setOpen(value, !open);
             }}
             className={cn(
-              "flex size-4 shrink-0 items-center justify-center text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
-              open && "rotate-90",
+              "relative flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg:not([class*='size-'])]:size-3.5",
+              collapseIcon === undefined && turn,
+              collapseIcon === undefined && open && "rotate-90",
             )}
           >
-            <ChevronRight className="size-3.5" />
+            {collapseIcon === undefined ? (
+              (expandIcon ?? <ChevronRight />)
+            ) : (
+              <>
+                <span data-slot="tree-item-expand-icon" className={cn(swap, open ? "rotate-90 opacity-0" : "rotate-0 opacity-100")}>
+                  {expandIcon ?? <ChevronRight />}
+                </span>
+                <span data-slot="tree-item-collapse-icon" className={cn(swap, open ? "rotate-0 opacity-100" : "-rotate-90 opacity-0")}>
+                  {collapseIcon}
+                </span>
+              </>
+            )}
           </span>
-        ) : (
-          <span aria-hidden="true" className="size-4 shrink-0" />
+        ) : noIconSpace ? null : (
+          <span data-slot="tree-item-spacer" aria-hidden="true" className="size-4 shrink-0" />
         )}
         {tree.mode === "multiple" && <TreeItemCheckbox />}
         {icon ? (

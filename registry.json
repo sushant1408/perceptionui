@@ -7979,6 +7979,42 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "tree-view-icons",
+      "type": "registry:example",
+      "title": "Tree View custom icons",
+      "description": "A plus that swaps to a minus as a branch opens.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-icons.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-no-chevron",
+      "type": "registry:example",
+      "title": "Tree View without chevrons",
+      "description": "Folder icons alone show which branches are open.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-no-chevron.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }
