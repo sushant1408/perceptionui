@@ -3,13 +3,14 @@ import { join } from "node:path";
 import { expect, test } from "vitest";
 
 /**
- * Brand marks and the Spinner's animated looks are drawn by hand (Lucide has no animated loaders);
- * everything else that's an icon comes from Lucide.
+ * Brand marks, the Spinner's animated looks and the circular Progress ring are drawn by hand (Lucide
+ * has no animated loaders or data rings); everything else that's an icon comes from Lucide.
  */
 const BRAND_MARKS = [
   "src/components/brand/logo.tsx",
   "src/components/brand/logo-animated.tsx",
   "src/registry/perception/ui/spinner.tsx",
+  "src/registry/perception/ui/progress.tsx",
 ];
 
 function uiFiles(dir: string): string[] {

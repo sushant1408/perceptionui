@@ -4243,6 +4243,21 @@
       ]
     },
     {
+      "name": "progress-circular",
+      "type": "registry:example",
+      "title": "Circular progress",
+      "description": "Rings at a value, with the value inside, and unknown.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/progress-circular.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",

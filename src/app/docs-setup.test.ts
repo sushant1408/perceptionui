@@ -372,6 +372,7 @@ const requiredExamples: Record<string, string[]> = {
     "progress-label",
     "progress-controlled",
     "progress-indeterminate",
+    "progress-circular",
   ],
   breadcrumb: [
     "breadcrumb-demo",

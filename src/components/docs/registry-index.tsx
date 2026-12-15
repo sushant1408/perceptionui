@@ -215,6 +215,7 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "popover-align": () => import("@/registry/perception/examples/popover-align"),
   "popover-demo": () => import("@/registry/perception/examples/popover-demo"),
   "popover-form": () => import("@/registry/perception/examples/popover-form"),
+  "progress-circular": () => import("@/registry/perception/examples/progress-circular"),
   "progress-controlled": () => import("@/registry/perception/examples/progress-controlled"),
   "progress-demo": () => import("@/registry/perception/examples/progress-demo"),
   "progress-indeterminate": () => import("@/registry/perception/examples/progress-indeterminate"),
