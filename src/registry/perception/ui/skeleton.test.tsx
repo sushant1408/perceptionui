@@ -23,7 +23,8 @@ test("wave lags each bone by its place in the reading order", () => {
   const got = classes(html);
   expect(got).toEqual(expect.arrayContaining(breath));
   expect(got).toContain("motion-safe:after:animate-skeleton-wave");
-  expect(got).toContain("after:[animation-delay:calc(var(--skeleton-index,0)*40ms_-_60s)]");
+  // The stagger is part of animate-skeleton-wave; a separate delay utility would lose to its shorthand.
+  expect(got.filter((c) => c.includes("animation-delay"))).toEqual([]);
   expect(got).not.toContain("motion-safe:after:animate-skeleton-breathe");
   expect(html).toContain('data-variant="wave"');
 });

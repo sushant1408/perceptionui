@@ -143,13 +143,13 @@
 /*
  * Skeleton animations: animate-skeleton-breathe, -wave, -shimmer.
  *
- * Breathe and wave fade an overlay of the text color in and out (wave is the slower cycle the
- * Skeleton staggers per bone). Shimmer slides a 420px band across a viewport-fixed background.
+ * Breathe and wave fade an overlay of the text color in and out. Wave lags each bone 40ms behind
+ * the one before it, by the --skeleton-index a SkeletonGroup writes; the -60s start puts every bone
+ * mid-cycle from the first frame. Shimmer slides a 420px band across a viewport-fixed background.
  * The Skeleton component sets the overlay and band colors, their sizes and reduced motion.
  */
 @theme {
   --animate-skeleton-breathe: skeleton-breathe 2000ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-skeleton-wave: skeleton-breathe 1800ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-skeleton-shimmer: skeleton-shimmer 1800ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
 
   @keyframes skeleton-breathe {
@@ -169,6 +169,11 @@
       background-position: 100vw 0;
     }
   }
+}
+
+/* Inline, so --skeleton-index resolves on each bone rather than on :root where theme variables live. */
+@theme inline {
+  --animate-skeleton-wave: skeleton-breathe 1800ms cubic-bezier(0.4, 0, 0.6, 1) calc(var(--skeleton-index, 0) * 40ms - 60s) infinite;
 }
 
 /*

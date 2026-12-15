@@ -26,10 +26,8 @@ const breath = "after:absolute after:inset-0 after:rounded-[inherit] after:bg-fo
 
 const variants: Record<SkeletonVariant, string> = {
   pulse: cn(breath, "motion-safe:after:animate-skeleton-breathe"),
-  wave: cn(
-    breath,
-    "motion-safe:after:animate-skeleton-wave after:[animation-delay:calc(var(--skeleton-index,0)*40ms_-_60s)]",
-  ),
+  // Lags each bone by the --skeleton-index its group writes; the stagger is inside the animation.
+  wave: cn(breath, "motion-safe:after:animate-skeleton-wave"),
   // One band fixed to the viewport, so it crosses every bone at the same speed. A near-white bone
   // needs 60% white to lift as much as a near-black one does with 7% of the text color.
   shimmer: cn(
