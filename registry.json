@@ -2477,6 +2477,135 @@
       ]
     },
     {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "description": "A password field with a button that shows and hides it.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/password-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-input-demo",
+      "type": "registry:example",
+      "title": "Password Input demo",
+      "description": "A password field with a show button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/password-input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/password-input-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "password-input-field",
+      "type": "registry:example",
+      "title": "Password Input field",
+      "description": "A password field with a label, a description and errors.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/password-input.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/password-input-field.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ]
+    },
+    {
+      "name": "password-input-no-toggle",
+      "type": "registry:example",
+      "title": "Password Input without toggle",
+      "description": "A password field with no show button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/password-input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/password-input-no-toggle.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "password-input-new",
+      "type": "registry:example",
+      "title": "Password Input new password",
+      "description": "A new password with a live list of requirements.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/password-input.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/password-input-new.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "password-input-controlled",
+      "type": "registry:example",
+      "title": "Password Input controlled",
+      "description": "One checkbox shows both password fields.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/password-input.json",
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/password-input-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "password-input-sign-in",
+      "type": "registry:example",
+      "title": "Password Input sign in",
+      "description": "A sign-in form in a card.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/password-input.json",
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/password-input-sign-in.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
