@@ -2,7 +2,7 @@
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
+import { Tabs, TabsContent, TabsLabel, TabsList, TabsTrigger } from "./tabs";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -62,4 +62,44 @@ test("the active tab and its panel are linked", async () => {
   expect(panel?.getAttribute("role")).toBe("tabpanel");
   expect(panel?.getAttribute("aria-labelledby")).toBe(tabs[0].id);
   expect(panel?.textContent).toBe("Account panel");
+});
+
+test('with labels="active", a folded tab keeps its name and shows it as a tooltip', async () => {
+  const host = document.body.appendChild(document.createElement("div"));
+  await act(async () =>
+    createRoot(host).render(
+      <Tabs defaultValue="preview">
+        <TabsList labels="active" activateOnFocus={false}>
+          <TabsTrigger value="preview">
+            <svg aria-hidden />
+            <TabsLabel>Preview</TabsLabel>
+          </TabsTrigger>
+          <TabsTrigger value="code">
+            <svg aria-hidden />
+            <TabsLabel>Code</TabsLabel>
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>,
+    ),
+  );
+  const [preview, code] = [...host.querySelectorAll<HTMLElement>('[role="tab"]')];
+  // The folded label stays in the tab, so screen readers still hear "Code".
+  expect(code.textContent).toBe("Code");
+  const tooltip = () => document.querySelector("[data-slot=tooltip-content]");
+  const focus = (tab: HTMLElement) =>
+    act(async () => {
+      tab.focus();
+      tab.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    });
+  await focus(code);
+  expect(tooltip()?.textContent).toBe("Code");
+  await act(async () => {
+    code.blur();
+    code.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 300));
+  });
+  // The active tab shows its own label, so it needs no tooltip.
+  await focus(preview);
+  expect(tooltip()).toBeNull();
 });

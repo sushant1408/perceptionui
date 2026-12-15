@@ -4815,7 +4815,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "https://perceptionui.dev/r/utils.json"
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/tooltip.json"
       ],
       "files": [
         {
@@ -4901,6 +4902,24 @@
       ],
       "dependencies": [
         "lucide-react"
+      ]
+    },
+    {
+      "name": "tabs-active-label",
+      "type": "registry:example",
+      "title": "Tabs active label",
+      "description": "Only the active tab shows its label; the others show their icon, with the label as a tooltip.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tabs.json"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tabs-active-label.tsx",
+          "type": "registry:example"
+        }
       ]
     },
     {

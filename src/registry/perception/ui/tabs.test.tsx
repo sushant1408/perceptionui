@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
+import { Tabs, TabsContent, TabsLabel, TabsList, TabsTrigger } from "./tabs";
 
 const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/&gt;/g, ">").replace(/&lt;/g, "<");
 const slot = (html: string, name: string) => {
@@ -75,4 +75,51 @@ test("panels switch without a fade; only the focus ring transitions", () => {
 
 test("no site-only tokens", () => {
   expect(readFileSync("src/registry/perception/ui/tabs.tsx", "utf8")).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b/);
+});
+
+const renderLabels = (labels?: "always" | "active") =>
+  renderToStaticMarkup(
+    <Tabs defaultValue="preview">
+      <TabsList labels={labels}>
+        <TabsTrigger value="preview">
+          <svg aria-hidden />
+          <TabsLabel>Preview</TabsLabel>
+        </TabsTrigger>
+        <TabsTrigger value="code">
+          <svg aria-hidden />
+          <TabsLabel>Code</TabsLabel>
+        </TabsTrigger>
+      </TabsList>
+    </Tabs>,
+  );
+
+test('labels="active" folds every label but the active tab\'s, in step with the indicator', () => {
+  const html = renderLabels("active");
+  expect(html).toContain('data-labels="active"');
+  expect(slot(html, "tabs-list")).toContain("group/tabs-list");
+  expect(slot(html, "tabs-trigger")).toContain("group/tabs-trigger");
+  // Tabs size to their content, so the active one has room for its label instead of an equal share.
+  expect(slot(html, "tabs-trigger")).toContain("group-data-[labels=active]/tabs-list:flex-none");
+  const label = slot(html, "tabs-label");
+  for (const name of [
+    "grid",
+    "grid-cols-[1fr]",
+    "group-data-[labels=active]/tabs-list:group-not-data-active/tabs-trigger:grid-cols-[0fr]",
+    "group-data-[labels=active]/tabs-list:group-not-data-active/tabs-trigger:opacity-0",
+    // Cancels the trigger's 6px gap, so an icon-only tab is as wide as its icon and padding.
+    "group-data-[labels=active]/tabs-list:group-not-data-active/tabs-trigger:-ms-1.5",
+    "transition-[grid-template-columns,opacity,margin-inline-start]",
+    "duration-200",
+    "ease-[cubic-bezier(0.23,1,0.32,1)]",
+    "motion-reduce:transition-none",
+  ]) {
+    expect(label, name).toContain(name);
+  }
+  // The text clips inside the folding column instead of wrapping.
+  expect(html).toMatch(/data-slot="tabs-label"[^>]*><span class="min-w-0 overflow-hidden">Preview<\/span>/);
+});
+
+test("labels show on every tab by default", () => {
+  expect(renderLabels()).not.toContain('data-labels="active"');
+  expect(renderLabels()).toContain('data-labels="always"');
 });

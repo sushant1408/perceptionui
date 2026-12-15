@@ -467,6 +467,7 @@ const requiredExamples: Record<string, string[]> = {
   ],
   tabs: [
     "tabs-demo",
+    "tabs-active-label",
     "tabs-line",
     "tabs-vertical",
     "tabs-disabled",

@@ -300,6 +300,7 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "table-actions": () => import("@/registry/perception/examples/table-actions"),
   "table-demo": () => import("@/registry/perception/examples/table-demo"),
   "table-footer": () => import("@/registry/perception/examples/table-footer"),
+  "tabs-active-label": () => import("@/registry/perception/examples/tabs-active-label"),
   "tabs-demo": () => import("@/registry/perception/examples/tabs-demo"),
   "tabs-disabled": () => import("@/registry/perception/examples/tabs-disabled"),
   "tabs-icons": () => import("@/registry/perception/examples/tabs-icons"),
