@@ -393,6 +393,7 @@ const requiredExamples: Record<string, string[]> = {
   ],
   "aspect-ratio": ["aspect-ratio-demo", "aspect-ratio-square", "aspect-ratio-portrait"],
   image: ["image-demo", "image-ratio", "image-fallback", "image-caption"],
+  highlight: ["highlight-demo", "highlight-search", "highlight-multiple", "highlight-custom"],
   separator: [
     "separator-demo",
     "separator-vertical",

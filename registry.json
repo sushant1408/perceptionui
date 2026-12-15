@@ -6517,6 +6517,86 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "highlight",
+      "type": "registry:ui",
+      "title": "Highlight",
+      "description": "Text with every match of a query marked.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/highlight.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "highlight-demo",
+      "type": "registry:example",
+      "title": "Highlight demo",
+      "description": "One word marked in a sentence.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/highlight.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/highlight-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "highlight-search",
+      "type": "registry:example",
+      "title": "Highlight search",
+      "description": "A list filtered live, with matches marked.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/highlight.json",
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/highlight-search.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "highlight-multiple",
+      "type": "registry:example",
+      "title": "Highlight multiple",
+      "description": "Two terms marked.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/highlight.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/highlight-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "highlight-custom",
+      "type": "registry:example",
+      "title": "Highlight custom",
+      "description": "An underline instead of a fill.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/highlight.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/highlight-custom.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }
