@@ -5,6 +5,7 @@ import { DocsLink } from "@/components/docs/docs-link";
 import { DrawerIndent, DrawerIndentBackground, DrawerProvider } from "@/registry/perception/ui/drawer";
 import { TooltipProvider } from "@/registry/perception/ui/tooltip";
 import { themeScript } from "@/brand/theme";
+import { installScript } from "@/components/docs/install-tabs";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -35,6 +36,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Sets data-theme before first paint so a light-mode visitor never sees a dark flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Marks <html> when the visitor last picked Manual install, so that tab shows on first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: installScript }} />
       </head>
       <body className="min-h-full flex flex-col">
         {/* Fumadocs' own theme switching is off: data-theme and the pre-paint script stay in charge. */}

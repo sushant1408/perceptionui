@@ -260,3 +260,28 @@ body {
     white-space: nowrap;
   }
 }
+
+/*
+ * Until the install tabs are live, show the tab the visitor picked last time (install-tabs.tsx sets
+ * the attribute before first paint and removes it once Fumadocs has applied the stored choice).
+ * In the base layer and important: Tailwind hides [hidden] there with !important, which an important
+ * rule outside a layer would lose to, and the tabs' own utility classes outrank the base layer.
+ */
+@layer base {
+  html[data-install-prepaint="manual"] [data-install-tabs] {
+    & [data-tab="cli"] {
+      display: none !important;
+    }
+    & [data-tab="manual"] {
+      display: block !important;
+    }
+    & [role="tab"]:nth-child(1) {
+      border-color: transparent !important;
+      color: var(--color-fd-muted-foreground) !important;
+    }
+    & [role="tab"]:nth-child(2) {
+      border-color: var(--color-fd-primary) !important;
+      color: var(--color-fd-primary) !important;
+    }
+  }
+}
