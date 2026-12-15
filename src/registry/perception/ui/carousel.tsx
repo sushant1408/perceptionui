@@ -53,6 +53,19 @@ type CarouselContextValue = {
   togglePaused: () => void;
 };
 
+/** The longest step one animation frame adds to autoplay's wait. */
+const MAX_FRAME_MS = 100;
+
+/** Whether focus came from the keyboard. */
+function keyboardFocus(target: EventTarget | null) {
+  if (!(target instanceof Element)) return false;
+  try {
+    return target.matches(":focus-visible");
+  } catch {
+    return true;
+  }
+}
+
 const CarouselContext = createContext<CarouselContextValue | null>(null);
 
 /** The carousel's state and controls, for parts you build yourself. */
@@ -129,7 +142,10 @@ function Carousel({
       if (event.pointerType !== "touch") holds.current.hover = true;
     };
     const leave = () => (holds.current.hover = false);
-    const focusIn = () => (holds.current.focus = true);
+    // Only keyboard focus holds it: a mouse click focuses the dot or arrow it lands on, too.
+    const focusIn = (event: FocusEvent) => {
+      if (keyboardFocus(event.target)) holds.current.focus = true;
+    };
     const focusOut = (event: FocusEvent) => {
       if (!box.contains(event.relatedTarget as Node | null)) holds.current.focus = false;
     };
@@ -154,7 +170,8 @@ function Carousel({
     const tick = () => {
       const now = performance.now();
       const held = paused || reduced || document.hidden || holds.current.hover || holds.current.focus;
-      if (!held) elapsed.current += now - last;
+      // A hidden tab runs no frames, so the first frame back would count all the time away.
+      if (!held) elapsed.current += Math.min(now - last, MAX_FRAME_MS);
       last = now;
       if (elapsed.current >= autoplay) {
         restart();
@@ -196,7 +213,12 @@ function Carousel({
       scrollNext,
       scrollTo,
       paused,
-      togglePaused: () => setPaused((was) => !was),
+      // Pressing Play is the clearest wish to resume, so it also lifts the hold of focus on the button.
+      togglePaused: () =>
+        setPaused((was) => {
+          if (was) holds.current.focus = false;
+          return !was;
+        }),
     }),
     [carouselRef, api, orientation, autoplay, view, scrollPrev, scrollNext, scrollTo, paused],
   );
@@ -223,7 +245,12 @@ function Carousel({
 function CarouselContent({ className, ...props }: ComponentProps<"div">) {
   const { carouselRef, orientation } = useCarousel();
   return (
-    <div ref={carouselRef} data-slot="carousel-content" className="-m-1 overflow-hidden p-1">
+    <div
+      ref={carouselRef}
+      data-slot="carousel-content"
+      // 4px of room for rings across the slides only: room along them would let the next slide peek in.
+      className={cn("overflow-hidden", orientation === "horizontal" ? "-my-1 py-1" : "-mx-1 px-1")}
+    >
       <div className={cn("flex", orientation === "horizontal" ? "-ms-4 touch-pan-y" : "-mt-4 flex-col touch-pan-x", className)} {...props} />
     </div>
   );
@@ -310,20 +337,23 @@ function CarouselDots({ className, ...props }: ComponentProps<"div">) {
             aria-label={`Go to slide ${index + 1} of ${count}`}
             aria-current={current || undefined}
             onClick={() => scrollTo(index)}
-            className="group/dot flex h-6 touch-manipulation items-center justify-center rounded-full px-1 outline-1 -outline-offset-1 outline-transparent transition-[outline-color,box-shadow] duration-150 ease-out focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20 pointer-coarse:h-11"
+            className="group/dot flex h-6 touch-manipulation items-center justify-center rounded-full px-1 outline-1 -outline-offset-1 outline-transparent transition-[outline-color,box-shadow] duration-150 ease-out focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20 pointer-coarse:h-11 pointer-coarse:px-[19px]"
           >
             <span
               data-slot="carousel-dot-indicator"
               className={cn(
-                "relative h-1.5 overflow-hidden rounded-full bg-foreground/20 transition-[background-color] duration-150 ease-out group-hover/dot:bg-foreground/40",
+                "relative h-1.5 overflow-hidden rounded-full bg-foreground/20 transition-[width,background-color] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover/dot:bg-foreground/40 motion-reduce:transition-none",
                 current && autoplay ? "w-6" : "w-1.5",
                 current && !autoplay && "bg-foreground group-hover/dot:bg-foreground",
               )}
             >
-              {current && autoplay ? (
+              {autoplay ? (
                 <span
                   data-slot="carousel-dot-fill"
-                  className="absolute inset-0 origin-left scale-x-[var(--carousel-progress,0)] bg-foreground"
+                  className={cn(
+                    "absolute inset-0 origin-left bg-foreground transition-opacity duration-300 ease-out motion-reduce:transition-none",
+                    current ? "scale-x-[var(--carousel-progress,0)] opacity-100" : "scale-x-100 opacity-0",
+                  )}
                 />
               ) : null}
             </span>

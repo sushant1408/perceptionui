@@ -123,6 +123,7 @@ test("hover, focus and the pause button hold the fill; leaving continues from it
   expect(embla.api.scrollNext).toHaveBeenCalledTimes(1);
 
   const next = host.querySelector<HTMLElement>("[data-slot=carousel-next]")!;
+  vi.spyOn(next, "matches").mockImplementation((selector) => selector === ":focus-visible");
   await act(async () => void next.dispatchEvent(new FocusEvent("focusin", { bubbles: true })));
   await wait(6000);
   expect(embla.api.scrollNext).toHaveBeenCalledTimes(1);
@@ -134,6 +135,39 @@ test("hover, focus and the pause button hold the fill; leaving continues from it
   await wait(6000);
   expect(embla.api.scrollNext).toHaveBeenCalledTimes(1);
   expect(pause.getAttribute("aria-label")).toBe("Play slides");
+});
+
+// Most browsers focus a button when it's clicked; only keyboard focus should hold autoplay.
+test("focus from a mouse click on a control doesn't hold autoplay", async () => {
+  const host = await mount(5000);
+  const next = host.querySelector<HTMLElement>("[data-slot=carousel-next]")!;
+  vi.spyOn(next, "matches").mockImplementation((selector) => selector !== ":focus-visible");
+  await act(async () => void next.dispatchEvent(new FocusEvent("focusin", { bubbles: true })));
+  await wait(5100);
+  expect(embla.api.scrollNext).toHaveBeenCalledTimes(1);
+});
+
+test("pressing Play resumes, even while keyboard focus stays on the button", async () => {
+  const host = await mount(5000);
+  const pause = host.querySelector<HTMLButtonElement>("[data-slot=carousel-pause]")!;
+  vi.spyOn(pause, "matches").mockImplementation((selector) => selector === ":focus-visible");
+  await act(async () => void pause.dispatchEvent(new FocusEvent("focusin", { bubbles: true })));
+  await act(async () => pause.click());
+  await act(async () => pause.click());
+  expect(pause.getAttribute("aria-label")).toBe("Pause slides");
+  await wait(5100);
+  expect(embla.api.scrollNext).toHaveBeenCalledTimes(1);
+});
+
+// A hidden tab stops animation frames, so the first frame back would count the whole time away.
+test("coming back to a hidden tab doesn't skip a slide", async () => {
+  const host = await mount(5000);
+  await wait(1000);
+  const now = performance.now.bind(performance);
+  vi.spyOn(performance, "now").mockImplementation(() => now() + 60000);
+  await wait(50);
+  expect(embla.api.scrollNext).not.toHaveBeenCalled();
+  expect(progress(host)).toBeLessThan(0.5);
 });
 
 test("with reduced motion autoplay never advances", async () => {
@@ -168,9 +202,21 @@ test("the current autoplay dot is a 24px pill that fills, and dots reach 44px on
   const host = await mount(5000);
   const [current] = host.querySelectorAll("[data-slot=carousel-dot]");
   expect(current.className).toContain("pointer-coarse:h-11");
+  // 19px each side of a 6px dot makes a 44px-wide target on touch.
+  expect(current.className).toContain("pointer-coarse:px-[19px]");
   const visual = current.querySelector("[data-slot=carousel-dot-indicator]")!;
   expect(visual.className.split(" ")).toContain("w-6");
   expect(current.querySelector("[data-slot=carousel-dot-fill]")!.className).toContain("scale-x-[var(--carousel-progress,0)]");
+});
+
+// The old dot's fill fades out full as its pill shrinks, rather than dropping to empty with the restarted timer.
+test("every autoplay dot keeps its fill; a dot that isn't current holds it full and fades it out", async () => {
+  const host = await mount(5000);
+  const fills = host.querySelectorAll("[data-slot=carousel-dot-fill]");
+  expect(fills).toHaveLength(5);
+  expect(fills[0].className).toContain("opacity-100");
+  expect(fills[1].className.split(" ")).toEqual(expect.arrayContaining(["scale-x-100", "opacity-0"]));
+  expect(fills[1].className).toContain("transition-opacity");
 });
 
 test("previous is disabled on the first slide without loop", async () => {

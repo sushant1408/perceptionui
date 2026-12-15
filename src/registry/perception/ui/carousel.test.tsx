@@ -37,12 +37,20 @@ test("previous and next are labelled Lucide icon Buttons", () => {
   expect(html).toContain("lucide-chevron-right");
 });
 
-test("the viewport leaves 4px for rings", () => {
-  expect(classes(tags(html, "carousel-content")[0])).toEqual(expect.arrayContaining(["-m-1", "overflow-hidden", "p-1"]));
+// Room on every side let the next slide's edge show through the padding; the room is across the slides only.
+test("the viewport leaves 4px for rings across the slides and clips flush along them, so no neighbour peeks", () => {
+  const content = classes(tags(html, "carousel-content")[0]);
+  expect(content).toEqual(expect.arrayContaining(["-my-1", "overflow-hidden", "py-1"]));
+  expect(content).not.toContain("p-1");
+  expect(content).not.toContain("px-1");
+  expect(readFileSync("src/registry/perception/ui/carousel.tsx", "utf8")).toContain("-mx-1 px-1");
 });
 
-test("motion stays on transform and opacity: the dots never animate their width", () => {
-  expect(readFileSync("src/registry/perception/ui/carousel.tsx", "utf8")).not.toMatch(/transition-\[[^\]]*\bwidth\b/);
+// A 6px dot is cheap to resize, and a pill that snaps between dots reads as a glitch.
+test("the dot pill eases its width out of the Glide curve, instantly with reduced motion", () => {
+  const source = readFileSync("src/registry/perception/ui/carousel.tsx", "utf8");
+  expect(source).toContain("transition-[width,background-color] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]");
+  expect(source).toMatch(/carousel-dot-indicator[\s\S]*motion-reduce:transition-none/);
 });
 
 test("no site-only tokens", () => {
