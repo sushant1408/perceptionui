@@ -595,3 +595,24 @@ test("every Fumadocs link is a DocsLink, which warms a page when it's pointed at
   const layout = readFileSync("src/app/layout.tsx", "utf8");
   expect(layout).toMatch(/<RootProvider[^>]*components=\{\{ Link: DocsLink \}\}/);
 });
+
+test("every sidebar example can be opened on a phone", () => {
+  const dir = "src/registry/perception/examples";
+  for (const file of readdirSync(dir).filter((name) => name.startsWith("sidebar-"))) {
+    expect(readFileSync(`${dir}/${file}`, "utf8"), file).toContain("<SidebarTrigger");
+  }
+});
+
+test("the sidebar docs cover SidebarPin and reading the cookie under Cache Components", () => {
+  const page = readFileSync("content/docs/components/sidebar.mdx", "utf8");
+  expect(page).toMatch(/### SidebarPin/);
+  expect(page).toMatch(/cacheComponents[\s\S]{0,200}<Suspense>/);
+  const nav = readFileSync("content/docs/components/navigation-menu.mdx", "utf8");
+  expect(nav).not.toContain("Two-column panels that become one column below 500px");
+});
+
+test("navigation menu demo panels never outgrow a 500 to 560px screen", () => {
+  const demo = readFileSync("src/registry/perception/examples/navigation-menu-demo.tsx", "utf8");
+  expect(demo).not.toMatch(/w-\[520px\]/);
+  expect(demo).toContain("min-[500px]:w-[min(520px,calc(100vw-1.5rem))]");
+});

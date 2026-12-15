@@ -89,12 +89,12 @@ test("each look has its surface", () => {
   );
   const card = classesOf(inset, "sidebar-inset");
   for (const name of [
-    "peer-data-[variant=inset]:m-2",
-    "peer-data-[variant=inset]:rounded-xl",
-    "peer-data-[variant=inset]:ring-1",
-    "peer-data-[variant=inset]:bg-[color-mix(in_oklch,var(--background),var(--card)_75%)]",
-    "peer-data-[variant=inset]:peer-data-[state=expanded]:peer-data-[side=left]:ml-0",
-    "peer-data-[variant=inset]:peer-data-[state=expanded]:peer-data-[side=right]:mr-0",
+    "md:peer-data-[variant=inset]:m-2",
+    "md:peer-data-[variant=inset]:rounded-xl",
+    "md:peer-data-[variant=inset]:ring-1",
+    "md:peer-data-[variant=inset]:bg-[color-mix(in_oklch,var(--background),var(--card)_75%)]",
+    "md:peer-data-[variant=inset]:peer-data-[state=expanded]:peer-data-[side=left]:ml-0",
+    "md:peer-data-[variant=inset]:peer-data-[state=expanded]:peer-data-[side=right]:mr-0",
   ]) {
     expect(card, name).toContain(name);
   }
@@ -147,4 +147,45 @@ test("group labels, badges and actions leave in icon modes", () => {
 
 test("badges keep their digits steady", () => {
   expect(parts("SidebarMenuBadge")).toContain("tabular-nums");
+});
+
+test("in a rail, a row keeps its leading icon or logo and fades the rest", () => {
+  expect(source).toContain("group-data-[collapsible=icon]:[&>:not(:first-child)]:opacity-0");
+  expect(source).not.toContain("group-data-[collapsible=icon]:[&>:not(svg,[data-slot=avatar])]:opacity-0");
+});
+
+test("collapsible none keeps the look, and the inset card still applies", () => {
+  const floating = markup(
+    <SidebarProvider>
+      <Sidebar collapsible="none" variant="floating">x</Sidebar>
+    </SidebarProvider>,
+  );
+  expect(classesOf(floating, "sidebar")).toContain("peer");
+  expect(classesOf(floating, "sidebar")).toContain("p-2");
+  expect(classesOf(floating, "sidebar-inner")).toContain("ring-1");
+  const flush = markup(
+    <SidebarProvider>
+      <Sidebar collapsible="none">x</Sidebar>
+    </SidebarProvider>,
+  );
+  expect(classesOf(flush, "sidebar")).toContain("border-r");
+});
+
+test("the inset card applies only from md, so phones don't change after hydration", () => {
+  const html = markup(
+    <SidebarProvider>
+      <SidebarInset />
+    </SidebarProvider>,
+  );
+  const inset = classesOf(html, "sidebar-inset").filter((name) => name.includes("variant=inset"));
+  expect(inset.length).toBeGreaterThan(0);
+  for (const name of inset) expect(name.startsWith("md:")).toBe(true);
+  expect(classesOf(html, "sidebar-wrapper")).toContain("md:has-data-[variant=inset]:bg-sidebar");
+});
+
+test("instant tooltips are scoped to the sidebar, not the whole app", () => {
+  const provider = source.slice(source.indexOf("function SidebarProvider"), source.indexOf("function Sidebar("));
+  expect(provider).not.toContain("TooltipProvider");
+  const sidebarBody = source.slice(source.indexOf("function Sidebar("), source.indexOf("function SidebarTrigger"));
+  expect(sidebarBody).toContain("<TooltipProvider delay={0}>");
 });

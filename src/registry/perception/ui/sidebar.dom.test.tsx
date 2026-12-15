@@ -2,7 +2,7 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, onTestFinished, test } from "vitest";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible";
@@ -316,4 +316,92 @@ test("skeleton widths match between server and client renders", async () => {
     expect(percent).toBeLessThanOrEqual(90);
   }
   expect(new Set(server).size).toBeGreaterThan(1);
+});
+
+test("a menu opened from the rail leaves the sidebar collapsed", async () => {
+  await mount(
+    <SidebarProvider defaultOpen={false}>
+      <Sidebar collapsible="icon">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<SidebarMenuButton />}>
+                <span>Account</span>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem>Log out</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </Sidebar>
+    </SidebarProvider>,
+  );
+  const trigger = [...document.querySelectorAll("button")].find((button) => button.textContent === "Account")!;
+  await act(async () => trigger.click());
+  await wait(50);
+  expect(trigger.hasAttribute("data-popup-open")).toBe(true);
+  expect(sidebar().dataset.state).toBe("collapsed");
+  expect(document.cookie).not.toContain("sidebar_state=true");
+});
+
+test("a collapsed offcanvas sidebar is out of the tab order", async () => {
+  await mount(<App />);
+  expect(container().hasAttribute("inert")).toBe(false);
+  await act(async () => document.querySelector<HTMLButtonElement>('[data-slot="sidebar-trigger"]')!.click());
+  expect(sidebar().dataset.state).toBe("collapsed");
+  expect(container().hasAttribute("inert")).toBe(true);
+});
+
+test("a peek closes once its menu closes with the pointer gone", async () => {
+  await mount(
+    <App collapsible="peek">
+      <DropdownMenu>
+        <DropdownMenuTrigger data-testid="more">More</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem data-testid="rename">Rename</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </App>,
+  );
+  await pointer(container(), "pointerover");
+  await wait(160);
+  const more = document.querySelector<HTMLButtonElement>('[data-testid="more"]')!;
+  await act(async () => {
+    more.focus();
+    more.click();
+  });
+  await wait(50);
+  expect(more.hasAttribute("data-popup-open")).toBe(true);
+  await pointer(container(), "pointerout");
+  await wait(400);
+  expect(sidebar().dataset.peeking).toBe("true");
+  // A mouse pick closes the menu and focus returns to the trigger without :focus-visible, as a
+  // browser does after a mouse pick. happy-dom calls every scripted focus visible, so say so here.
+  const matches = Element.prototype.matches;
+  Element.prototype.matches = function (this: Element, selector: string) {
+    return selector === ":focus-visible" ? false : matches.call(this, selector);
+  };
+  onTestFinished(() => {
+    Element.prototype.matches = matches;
+  });
+  await act(async () => document.querySelector<HTMLElement>('[data-testid="rename"]')!.click());
+  await wait(100);
+  expect(more.hasAttribute("data-popup-open")).toBe(false);
+  await wait(400);
+  expect(sidebar().dataset.peeking).toBeUndefined();
+});
+
+test("a Sidebar's own handlers run alongside the peek's", async () => {
+  let focused = 0;
+  await mount(
+    <SidebarProvider defaultOpen={false}>
+      <Sidebar collapsible="peek" onFocus={() => focused++}>
+        <button type="button">Inbox</button>
+      </Sidebar>
+    </SidebarProvider>,
+  );
+  await act(async () => container().querySelector("button")!.focus());
+  expect(focused).toBe(1);
+  expect(sidebar().dataset.peeking).toBe("true");
 });

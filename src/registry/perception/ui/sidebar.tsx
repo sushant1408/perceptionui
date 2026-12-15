@@ -155,8 +155,7 @@ function SidebarProvider({
 
   return (
     <SidebarContext.Provider value={value}>
-      <TooltipProvider delay={0}>
-        <div
+      <div
           data-slot="sidebar-wrapper"
           style={
             {
@@ -166,12 +165,11 @@ function SidebarProvider({
               ...style,
             } as CSSProperties
           }
-          className={cn("group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar", className)}
+          className={cn("group/sidebar-wrapper flex min-h-svh w-full md:has-data-[variant=inset]:bg-sidebar", className)}
           {...props}
         >
           {children}
         </div>
-      </TooltipProvider>
     </SidebarContext.Provider>
   );
 }
@@ -216,6 +214,14 @@ function Sidebar({
   collapsible = "offcanvas",
   className,
   children,
+  // The peek listens on these; a consumer's own handlers run after the peek's.
+  onPointerDownCapture,
+  onKeyDownCapture,
+  onPointerEnter,
+  onPointerMove,
+  onPointerLeave,
+  onFocus,
+  onBlur,
   ...props
 }: SidebarOwnProps & ComponentProps<"div">) {
   const { isMobile, state, openMobile, setOpenMobile, peeking, setPeeking, mobileWidth } = useSidebar();
@@ -264,48 +270,82 @@ function Sidebar({
     };
   }, [showPeek, setPeeking]);
 
+  // A menu inside a peek holds it open. When the menu closes and the pointer has gone, start the close.
+  useEffect(() => {
+    const node = container.current;
+    if (!showPeek || !node) return;
+    let wasOpen = menuOpen();
+    const observer = new MutationObserver(() => {
+      const open = menuOpen();
+      if (wasOpen && !open && !pointerInside.current) {
+        clearTimeout(closeTimer.current);
+        closeTimer.current = setTimeout(() => {
+          if (!pointerInside.current && !menuOpen() && !keyboardFocusInside()) setPeeking(false);
+        }, PEEK_CLOSE_DELAY);
+      }
+      wasOpen = open;
+    });
+    observer.observe(node, { subtree: true, attributes: true, attributeFilter: ["data-popup-open"] });
+    return () => observer.disconnect();
+  }, [showPeek, setPeeking]);
+
   const scheduleOpen = () => {
     clearTimeout(openTimer.current);
     openTimer.current = setTimeout(() => setPeeking(true), PEEK_OPEN_DELAY);
   };
 
-  const peekHandlers = canPeek
-    ? {
-        onPointerDownCapture: (event: React.PointerEvent) => {
-          lastPointer.current = event.pointerType;
-        },
-        onKeyDownCapture: () => {
-          lastPointer.current = "keyboard";
-        },
-        onPointerEnter: (event: React.PointerEvent) => {
-          if (event.pointerType === "touch") return;
-          pointerInside.current = true;
-          clearTimeout(closeTimer.current);
-          if (!peeking) scheduleOpen();
-        },
-        // The sidebar opens once the pointer rests on it, so sweeping across it doesn't.
-        onPointerMove: (event: React.PointerEvent) => {
-          if (event.pointerType !== "touch" && !peeking) scheduleOpen();
-        },
-        onPointerLeave: (event: React.PointerEvent) => {
-          if (event.pointerType === "touch") return;
-          pointerInside.current = false;
-          clearTimeout(openTimer.current);
-          clearTimeout(closeTimer.current);
-          closeTimer.current = setTimeout(() => {
-            if (!menuOpen() && !keyboardFocusInside()) setPeeking(false);
-          }, PEEK_CLOSE_DELAY);
-        },
-        onFocus: () => {
-          if (lastPointer.current !== "touch") setPeeking(true);
-        },
-        onBlur: (event: React.FocusEvent) => {
-          const next = event.relatedTarget as Node | null;
-          if (!next || container.current?.contains(next) || pointerInside.current || menuOpen()) return;
-          setPeeking(false);
-        },
+  const peekHandlers: ComponentProps<"div"> = {
+    onPointerDownCapture: (event) => {
+      if (canPeek) lastPointer.current = event.pointerType;
+      onPointerDownCapture?.(event);
+    },
+    onKeyDownCapture: (event) => {
+      if (canPeek) lastPointer.current = "keyboard";
+      onKeyDownCapture?.(event);
+    },
+    onPointerEnter: (event) => {
+      if (canPeek && event.pointerType !== "touch") {
+        pointerInside.current = true;
+        clearTimeout(closeTimer.current);
+        if (!peeking) scheduleOpen();
       }
-    : {};
+      onPointerEnter?.(event);
+    },
+    // The sidebar opens once the pointer rests on it, so sweeping across it doesn't.
+    onPointerMove: (event) => {
+      if (canPeek && event.pointerType !== "touch" && !peeking) scheduleOpen();
+      onPointerMove?.(event);
+    },
+    onPointerLeave: (event) => {
+      if (canPeek && event.pointerType !== "touch") {
+        pointerInside.current = false;
+        clearTimeout(openTimer.current);
+        clearTimeout(closeTimer.current);
+        closeTimer.current = setTimeout(() => {
+          if (!menuOpen() && !keyboardFocusInside()) setPeeking(false);
+        }, PEEK_CLOSE_DELAY);
+      }
+      onPointerLeave?.(event);
+    },
+    onFocus: (event) => {
+      if (canPeek && lastPointer.current !== "touch") setPeeking(true);
+      onFocus?.(event);
+    },
+    onBlur: (event) => {
+      const next = event.relatedTarget as Node | null;
+      const stays = !next || container.current?.contains(next) || pointerInside.current || menuOpen();
+      if (canPeek && !stays) setPeeking(false);
+      onBlur?.(event);
+    },
+  };
+
+  const padded = variant === "floating" || variant === "inset";
+  // The look: padding around a card for floating and inset, a border on the inner edge for sidebar.
+  const lookClasses = padded ? "p-2" : side === "left" ? "border-r border-sidebar-border" : "border-l border-sidebar-border";
+  const innerClasses = cn(
+    "flex size-full flex-col overflow-hidden bg-sidebar",
+    variant === "floating" && "rounded-xl ring-1 ring-sidebar-border shadow-[0_1px_2px_oklch(0_0_0/0.04),0_4px_12px_-4px_oklch(0_0_0/0.08)]",
+  );
 
   if (collapsible === "none") {
     return (
@@ -316,10 +356,13 @@ function Sidebar({
           data-collapsible=""
           data-variant={variant}
           data-side={side}
-          className={cn("flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-foreground", className)}
+          className={cn("peer flex h-full w-(--sidebar-width) shrink-0 flex-col text-sidebar-foreground", lookClasses, className)}
+          {...peekHandlers}
           {...props}
         >
-          {children}
+          <div data-slot="sidebar-inner" className={innerClasses}>
+            {children}
+          </div>
         </div>
       </SidebarStateContext.Provider>
     );
@@ -349,7 +392,6 @@ function Sidebar({
   const collapsed = state === "collapsed";
   const rail = collapsed && (collapsible === "icon" || (collapsible === "peek" && !showPeek));
   const offcanvas = collapsed && collapsible === "offcanvas";
-  const padded = variant === "floating" || variant === "inset";
   const railWidth = padded ? "w-[calc(var(--sidebar-width-icon)+1rem)]" : "w-(--sidebar-width-icon)";
 
   return (
@@ -389,24 +431,26 @@ function Sidebar({
               : offcanvas
                 ? "right-[calc(var(--sidebar-width)*-1)]"
                 : "right-0",
-            padded ? "p-2" : side === "left" ? "border-r border-sidebar-border" : "border-l border-sidebar-border",
+            lookClasses,
             showPeek && variant === "sidebar" && (side === "left" ? "shadow-[12px_0_32px_-16px_oklch(0_0_0/0.35)]" : "shadow-[-12px_0_32px_-16px_oklch(0_0_0/0.35)]"),
             className,
           )}
+          // Slid off its edge, it leaves the tab order and the accessibility tree.
+          inert={offcanvas || undefined}
           {...peekHandlers}
           {...props}
         >
           <div
             data-slot="sidebar-inner"
             className={cn(
-              "flex size-full flex-col overflow-hidden bg-sidebar transition-[box-shadow]",
+              innerClasses,
+              "transition-[box-shadow]",
               motion,
-              variant === "floating" &&
-                "rounded-xl ring-1 ring-sidebar-border shadow-[0_1px_2px_oklch(0_0_0/0.04),0_4px_12px_-4px_oklch(0_0_0/0.08)]",
               variant === "floating" && showPeek && "shadow-[0_2px_4px_oklch(0_0_0/0.06),0_16px_40px_-8px_oklch(0_0_0/0.3)]",
             )}
           >
-            {children}
+            {/* Labels beside a rail's icons show at once; tooltips elsewhere in the app keep their delay. */}
+            <TooltipProvider delay={0}>{children}</TooltipProvider>
           </div>
         </div>
       </div>
@@ -476,10 +520,11 @@ function SidebarInset({ className, ...props }: ComponentProps<"main">) {
       className={cn(
         "relative flex w-full min-w-0 flex-1 flex-col bg-background transition-[margin]",
         motion,
-        "peer-data-[variant=inset]:m-2 peer-data-[variant=inset]:rounded-xl peer-data-[variant=inset]:ring-1 peer-data-[variant=inset]:ring-sidebar-border",
-        "peer-data-[variant=inset]:shadow-[0_1px_2px_oklch(0_0_0/0.04),0_4px_12px_-4px_oklch(0_0_0/0.08)]",
-        "peer-data-[variant=inset]:bg-[color-mix(in_oklch,var(--background),var(--card)_75%)]",
-        "peer-data-[variant=inset]:peer-data-[state=expanded]:peer-data-[side=left]:ml-0 peer-data-[variant=inset]:peer-data-[state=expanded]:peer-data-[side=right]:mr-0",
+        // From md only: on phones the sidebar is a sheet, so the server HTML must not paint the card.
+        "md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:ring-1 md:peer-data-[variant=inset]:ring-sidebar-border",
+        "md:peer-data-[variant=inset]:shadow-[0_1px_2px_oklch(0_0_0/0.04),0_4px_12px_-4px_oklch(0_0_0/0.08)]",
+        "md:peer-data-[variant=inset]:bg-[color-mix(in_oklch,var(--background),var(--card)_75%)]",
+        "md:peer-data-[variant=inset]:peer-data-[state=expanded]:peer-data-[side=left]:ml-0 md:peer-data-[variant=inset]:peer-data-[state=expanded]:peer-data-[side=right]:mr-0",
         className,
       )}
       {...props}
@@ -612,7 +657,7 @@ function SidebarMenuItem({ className, ...props }: ComponentProps<"li">) {
 }
 
 // In a rail, a row becomes a 32px square around its icon, so a hover never shows a cut-off bar.
-// Everything but the icon (and an avatar) fades on the sidebar's own timing.
+// Everything after the leading icon, logo or avatar fades on the sidebar's own timing.
 const menuButtonBase =
   "peer/menu-button relative flex w-full min-w-0 items-center gap-2 overflow-hidden rounded-lg p-2 text-left text-sm touch-manipulation " +
   "transition-[width,height,padding,background-color,color,outline-color,box-shadow] duration-220 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none " +
@@ -621,7 +666,7 @@ const menuButtonBase =
   "data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground " +
   "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 " +
   "group-has-data-[slot=sidebar-menu-action]/menu-item:pr-8 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 " +
-  "[&>:not(svg,[data-slot=avatar])]:transition-opacity [&>:not(svg,[data-slot=avatar])]:duration-220 group-data-[collapsible=icon]:[&>:not(svg,[data-slot=avatar])]:opacity-0 " +
+  "[&>:not(:first-child)]:transition-opacity [&>:not(:first-child)]:duration-220 group-data-[collapsible=icon]:[&>:not(:first-child)]:opacity-0 " +
   "h-8 pointer-coarse:h-11 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!";
 
 const menuButtonSizes = {
@@ -685,8 +730,9 @@ function SidebarMenuButton({
         className: cn(menuButtonBase, menuButtonSizes[size], menuButtonVariants[variant], className),
         onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
           // A sub-menu's trigger, clicked in a rail: the sidebar opens first, so the sub-menu has room.
+          // A menu's trigger also reports aria-expanded, but its menu opens beside the rail instead.
           const expanded = event.currentTarget.getAttribute("aria-expanded");
-          if (rail && expanded !== null) {
+          if (rail && expanded !== null && !event.currentTarget.hasAttribute("aria-haspopup")) {
             if (mode === "peek") setPeeking(true);
             else setOpen(true);
             // Already open behind the rail: show it rather than close it.

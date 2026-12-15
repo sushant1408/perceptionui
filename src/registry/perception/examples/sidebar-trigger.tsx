@@ -17,10 +17,12 @@ import {
 
 // A trigger of your own: anything inside the provider can call toggleSidebar.
 function CustomTrigger() {
-  const { toggleSidebar, open } = useSidebar();
+  const { toggleSidebar, open, openMobile, isMobile } = useSidebar();
+  // On phones the sidebar is a sheet with its own open state.
+  const showing = isMobile ? openMobile : open;
   return (
     <Button variant="outline" size="sm" onClick={toggleSidebar}>
-      {open ? "Hide navigation" : "Show navigation"}
+      {showing ? "Hide navigation" : "Show navigation"}
     </Button>
   );
 }

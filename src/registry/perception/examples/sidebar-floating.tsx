@@ -10,6 +10,7 @@ import {
   SidebarMenuItem,
   SidebarPin,
   SidebarProvider,
+  SidebarTrigger,
 } from "@/registry/perception/ui/sidebar";
 
 const items = [
@@ -51,13 +52,14 @@ export default function SidebarFloatingExample() {
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
-        <div className="flex flex-col gap-2 p-6">
+        <header className="flex h-12 shrink-0 items-center gap-2 px-3">
+          <SidebarTrigger />
           <h1 className="text-sm font-medium">Home</h1>
-          <p className="max-w-prose text-sm text-muted-foreground">
-            Point at the rail, or tab into it, and the sidebar opens over the page without moving it. Keep it open
-            with the pin.
-          </p>
-        </div>
+        </header>
+        <p className="max-w-prose px-4 text-sm text-muted-foreground">
+          Point at the rail, or tab into it, and the sidebar opens over the page without moving it. Keep it open
+          with the pin, or with the trigger. On a phone, the trigger opens it as a sheet.
+        </p>
       </SidebarInset>
     </SidebarProvider>
   );

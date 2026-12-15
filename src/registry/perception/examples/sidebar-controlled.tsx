@@ -14,6 +14,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  SidebarTrigger,
 } from "@/registry/perception/ui/sidebar";
 
 const items = [
@@ -46,8 +47,15 @@ export default function SidebarControlled() {
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
+        <header className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3">
+          <SidebarTrigger />
+          <h1 className="text-sm font-medium">Home</h1>
+        </header>
         <div className="flex flex-col items-start gap-3 p-4">
-          <p className="text-sm text-muted-foreground">The sidebar is {open ? "open" : "closed"}.</p>
+          <p className="text-sm text-muted-foreground">
+            On a wide screen, the sidebar is {open ? "open" : "closed"}. On a phone it&apos;s a sheet, which the
+            trigger above opens.
+          </p>
           <Button variant="outline" onClick={() => setOpen(!open)}>
             {open ? "Close sidebar" : "Open sidebar"}
           </Button>

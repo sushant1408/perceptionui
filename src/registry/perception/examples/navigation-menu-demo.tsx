@@ -25,7 +25,7 @@ export default function NavigationMenuDemo() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="grid gap-1 min-[500px]:w-[520px] min-[500px]:grid-cols-[0.75fr_1fr]">
+            <ul className="grid gap-1 min-[500px]:w-[min(520px,calc(100vw-1.5rem))] min-[500px]:grid-cols-[0.75fr_1fr]">
               <li className="row-span-3">
                 <NavigationMenuLink href="#" className="h-full justify-end bg-muted p-4 hover:bg-muted/70">
                   <span className="text-base font-medium">PerceptionUI</span>
@@ -43,7 +43,7 @@ export default function NavigationMenuDemo() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="grid gap-1 min-[500px]:w-[520px] grid-cols-2 max-[500px]:grid-cols-1">
+            <ul className="grid gap-1 min-[500px]:w-[min(520px,calc(100vw-1.5rem))] grid-cols-2 max-[500px]:grid-cols-1">
               {components.map((component) => (
                 <PanelLink key={component.title} title={component.title}>
                   {component.description}

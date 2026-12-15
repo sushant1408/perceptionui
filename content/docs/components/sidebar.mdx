@@ -93,6 +93,8 @@ export function AppSidebar() {
 }
 ```
 
+With `cacheComponents` on, `cookies()` is request data, so Next.js asks for a `<Suspense>` boundary above the layout that reads it, for example around `{children}` in your root layout.
+
 <kbd>Cmd</kbd>+<kbd>B</kbd> (<kbd>Ctrl</kbd>+<kbd>B</kbd> on Windows and Linux) toggles the sidebar from anywhere on the page, except inside a text field, where it belongs to the field. On phones, below 768px, the sidebar becomes a sheet from its side.
 
 ## Composition
@@ -225,6 +227,10 @@ Every look works with every collapse mode.
 ### SidebarMenuButton
 
 <PropsTable path="src/registry/perception/ui/sidebar.tsx" name="SidebarMenuButtonOwnProps" />
+
+### SidebarPin
+
+A button for `collapsible="peek"`: "Keep open" pins a peeking sidebar open, and "Unpin" lets it go back to peeking. Place it inside `Sidebar`; it shows only while the sidebar is open or peeking, and takes the props of [Button](/docs/components/button).
 
 ### useSidebar
 
