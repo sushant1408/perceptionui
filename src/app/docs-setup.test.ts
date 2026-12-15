@@ -425,6 +425,10 @@ const requiredExamples: Record<string, string[]> = {
     "accordion-borders",
     "accordion-card",
   ],
+  "scroll-area": [
+    "scroll-area-demo",
+    "scroll-area-horizontal",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {
