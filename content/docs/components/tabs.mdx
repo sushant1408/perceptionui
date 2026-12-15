@@ -19,7 +19,7 @@ Install Base UI:
 
 <InstallCommand command="npm install @base-ui/react@1.9.0" />
 
-Then copy the component into your components folder:
+Add the [Tooltip](/docs/components/tooltip) component, which shows a folded tab's label, then copy the component into your components folder:
 
 <ComponentSource name="tabs" />
 
@@ -49,6 +49,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 Tabs
 ├── TabsList
 │   └── TabsTrigger
+│       └── TabsLabel (optional)
 └── TabsContent
 ```
 
@@ -78,6 +79,12 @@ An icon before the label. Icons get `aria-hidden`, since the label already says 
 
 <ComponentPreview name="tabs-icons" />
 
+### Active label
+
+With `labels="active"` on the list, only the active tab shows its label; the others show their icon. Wrap each label in `TabsLabel`: when you switch tabs, the old label folds away and the new one unfolds as the indicator slides under it. A folded tab shows its label as a tooltip, and keeps it for screen readers.
+
+<ComponentPreview name="tabs-active-label" />
+
 ## API reference
 
 <PropsTable
@@ -93,4 +100,5 @@ An icon before the label. Icons get `aria-hidden`, since the label already says 
 - The tabs are a `tablist`, each tab is a `tab` with `aria-selected`, and each panel is a `tabpanel` labelled by its tab.
 - Arrow keys move between tabs and select them as they go; Home and End jump to the first and last. Set `activateOnFocus={false}` on `TabsList` when a panel is slow to show, so people select with Enter or Space instead.
 - Tab moves focus from the active tab into its panel, then on through the page.
-- The sliding indicator stands still when the system asks for reduced motion.
+- With `labels="active"`, a folded label stays in its tab, so every tab keeps its name for screen readers without an `aria-label`.
+- The sliding indicator stands still, and labels switch without folding, when the system asks for reduced motion.

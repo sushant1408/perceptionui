@@ -1,0 +1,92 @@
+---
+title: Date Picker
+description: A button or field that opens a calendar to pick a date.
+---
+
+<ComponentPreview name="date-picker-demo" />
+
+## Installation
+
+A date picker is a [Popover](/docs/components/popover) with a [Calendar](/docs/components/calendar) inside, so there's no component of its own to install.
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/calendar.json https://perceptionui.dev/r/popover.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Add [Calendar](/docs/components/calendar) and [Popover](/docs/components/popover) by following their Manual steps.
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { CalendarIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+```
+
+```tsx
+const [date, setDate] = useState<Date>();
+const [open, setOpen] = useState(false);
+
+<Popover open={open} onOpenChange={setOpen}>
+  <PopoverTrigger render={<Button variant="outline" className="w-60 justify-start font-normal" />}>
+    <CalendarIcon aria-hidden data-icon="inline-start" />
+    {date ? new Intl.DateTimeFormat("en-US", { dateStyle: "long" }).format(date) : "Pick a date"}
+  </PopoverTrigger>
+  <PopoverContent align="start" className="w-auto p-0" initialFocus={false}>
+    <Calendar
+      autoFocus
+      mode="single"
+      selected={date}
+      onSelect={(next) => {
+        setDate(next);
+        setOpen(false);
+      }}
+    />
+  </PopoverContent>
+</Popover>;
+```
+
+`autoFocus` with `initialFocus={false}` puts focus on the selected day when the popover opens (or on the first of the month), so arrow keys work at once instead of after two Tabs. Close the popover when a single date is picked; Popover then returns focus to the trigger. A range takes two picks, so leave it open until a click outside or Escape. Format dates with `Intl.DateTimeFormat` and a pinned locale, so the server and the browser print the same text.
+
+## Examples
+
+### Basic
+
+In a [Field](/docs/components/field), the trigger is named by the label and the date it shows.
+
+<ComponentPreview name="date-picker-basic" />
+
+### Range
+
+<ComponentPreview name="date-picker-range" />
+
+### Date of birth
+
+Month and year dropdowns get to a birth year in two picks instead of dozens of clicks back.
+
+<ComponentPreview name="date-picker-dob" />
+
+### Input
+
+Type a date, or open the calendar from the button or with the arrow down key. A date the input understands moves the calendar and selects it; anything else stays as typed, with nothing selected.
+
+<ComponentPreview name="date-picker-input" />
+
+### Time picker
+
+<ComponentPreview name="date-picker-time" />
+
+## Accessibility
+
+- The trigger is a real button. In a Field, it's named by the label and the date, as in "Subscription date June 12, 2026".
+- Opening the popover focuses the selected day, or the first of the month, so arrow keys work straight away. Escape closes it. Picking a single date closes it and returns focus to the trigger.
+- Inside, the [Calendar](/docs/components/calendar) is a keyboard grid: arrow keys move by day and week, Page Up and Page Down by month.
+- In the Input example, the text field stays the source of truth: typing never jumps to the calendar, and the calendar button has its own label, "Select date".

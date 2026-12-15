@@ -5,7 +5,7 @@ import type { ControlsDef } from "./types";
 
 /** The Accordion demo, with "multiple" from the panel. At defaults it renders exactly `accordion-demo.tsx`. */
 export const accordionControls: ControlsDef = {
-  controls: [{ kind: "toggle", prop: "multiple", label: "Multiple", default: false }],
+  controls: [{ kind: "toggle", prop: "multiple", label: "Multiple", default: false, code: [{ tag: "Accordion" }] }],
   render: (values) => (
     <Accordion multiple={values.multiple === true ? true : undefined} defaultValue={["shipping"]} className="max-w-lg">
       <AccordionItem value="shipping">

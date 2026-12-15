@@ -4,11 +4,12 @@ import { Button } from "@/registry/perception/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/registry/perception/ui/card";
 import { Field, FieldLabel } from "@/registry/perception/ui/field";
 import { Input } from "@/registry/perception/ui/input";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 /** The Card demo with the panel's size applied. At defaults it renders exactly `card-demo.tsx`. */
 export const cardControls: ControlsDef = {
-  controls: [{ kind: "select", prop: "size", label: "Size", options: ["default", "sm"], default: "default" }],
+  controls: [{ kind: "select", prop: "size", label: "Size", options: ["default", "sm"], default: "default", code: [{ tag: "Card", value: unless("default") }] }],
   render: (values) => (
     <Card size={values.size as "default" | "sm"} className="w-full max-w-sm">
       <CardHeader>

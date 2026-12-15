@@ -1,0 +1,67 @@
+---
+title: Aspect Ratio
+description: A box that keeps a width-to-height ratio at any width.
+---
+
+<ComponentPreview name="aspect-ratio-demo" controls="aspect-ratio" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/aspect-ratio.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Copy the component into your components folder:
+
+<ComponentSource name="aspect-ratio" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+```
+
+```tsx
+<AspectRatio ratio={16 / 9}>
+  <img src="..." alt="..." className="size-full object-cover" />
+</AspectRatio>
+```
+
+## Composition
+
+```text
+AspectRatio
+└── your image, video or iframe
+```
+
+## Examples
+
+### Square
+
+`ratio={1}` for avatars, album art and product shots.
+
+<ComponentPreview name="aspect-ratio-square" />
+
+### Portrait
+
+`ratio={9 / 16}` for phone-shaped media, such as stories and short videos.
+
+<ComponentPreview name="aspect-ratio-portrait" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/aspect-ratio.tsx" name="AspectRatioOwnProps" />
+
+It also accepts every prop of a `div`. A `style` you pass is kept beside the ratio.
+
+## Accessibility
+
+- The box itself is not announced; give the image inside it an `alt` that says what it shows.
+- The space is reserved before the media loads, so the page doesn't shift under someone reading or tapping.

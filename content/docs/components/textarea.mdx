@@ -15,9 +15,16 @@ description: A multi-line text field that grows with its content and submits wit
 </Tab>
 <Tab value="Manual">
 
-Install Base UI:
+Install Base UI and PerceptionUI's shared utilities:
 
-<InstallCommand command="npm install @base-ui/react@1.9.0" />
+<InstallCommand command="npm install @base-ui/react@1.9.0 perceptionui" />
+
+Import the utilities in your global CSS file, right after Tailwind. They carry the [scroll fade](/docs/utilities/scroll-fade).
+
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```
 
 Then copy the component into your components folder:
 
@@ -39,6 +46,12 @@ import { Textarea } from "@/components/ui/textarea";
 It starts at four lines' height, grows as you type and scrolls past 15rem. Set your own `min-h-*` or `max-h-*` to change either.
 
 ## Examples
+
+### Grows to a limit
+
+It grows with its text up to `maxRows` lines (10 unless you say), then scrolls. Text fades at an edge with more past it, one line deep, so nearby text dims rather than hides; while you type at the end, the line you're writing never fades. Pass `fade={false}` to turn the fade off.
+
+<ComponentPreview name="textarea-limit" />
 
 ### Field
 
@@ -70,7 +83,9 @@ Say why it's locked and when it won't be.
 
 ## API reference
 
-Textarea has no props of its own. It accepts every prop of a native `<textarea>`, and inside a [`Field`](/docs/components/field) it takes part in the Field's labeling and validation, like [Base UI's Field control](https://base-ui.com/react/components/field).
+<PropsTable path="src/registry/perception/ui/textarea.tsx" name="TextareaOwnProps" />
+
+It also accepts every prop of a native `<textarea>`, and `className` goes to the textarea, inside the box that draws its border and focus ring. Inside a [`Field`](/docs/components/field) it takes part in the Field's labeling and validation, like [Base UI's Field control](https://base-ui.com/react/components/field).
 
 ## Accessibility
 
@@ -82,3 +97,4 @@ Textarea has no props of its own. It accepts every prop of a native `<textarea>`
 - Say which shortcut submits, and show Cmd on Apple devices and Ctrl elsewhere.
 - Your own `onKeyDown` runs first. Call `event.preventDefault()` in it to keep the shortcut from submitting.
 - Text is 16px on touch screens, so iOS doesn't zoom the page on focus.
+- The fade only dims text; it stays selectable and is read in full by screen readers. Browsers without scroll-driven animations, such as Firefox, show no fade.

@@ -13,6 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/registry/perception/ui/sheet";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 type PlaygroundProps = {
@@ -56,9 +57,9 @@ function SheetPlayground({ side, variant, showCloseButton }: PlaygroundProps) {
 
 export const sheetControls: ControlsDef = {
   controls: [
-    { kind: "select", prop: "side", label: "Side", options: ["top", "right", "bottom", "left"], default: "right" },
-    { kind: "select", prop: "variant", label: "Variant", options: ["default", "floating"], default: "default" },
-    { kind: "toggle", prop: "showCloseButton", label: "Close button", default: true },
+    { kind: "select", prop: "side", label: "Side", options: ["top", "right", "bottom", "left"], default: "right", code: [{ tag: "SheetContent", value: unless("right") }] },
+    { kind: "select", prop: "variant", label: "Variant", options: ["default", "floating"], default: "default", code: [{ tag: "SheetContent", value: unless("default") }] },
+    { kind: "toggle", prop: "showCloseButton", label: "Close button", default: true, code: [{ tag: "SheetContent" }] },
   ],
   render: (values) => (
     <SheetPlayground

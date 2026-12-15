@@ -9,9 +9,9 @@ const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro", "Gatsby
 /** The Combobox demo with the panel's values applied. At defaults it renders exactly `combobox-demo.tsx`. */
 export const comboboxControls: ControlsDef = {
   controls: [
-    { kind: "toggle", prop: "showClear", label: "Clear button", default: false },
-    { kind: "toggle", prop: "disabled", label: "Disabled", default: false },
-    { kind: "toggle", prop: "invalid", label: "Invalid", default: false },
+    { kind: "toggle", prop: "showClear", label: "Clear button", default: false, code: [{ tag: "ComboboxInput" }] },
+    { kind: "toggle", prop: "disabled", label: "Disabled", default: false, code: [{ tag: ["Field", "Combobox"] }] },
+    { kind: "toggle", prop: "invalid", label: "Invalid", default: false, code: [{ tag: "Field" }] },
   ],
   render: (values) => (
     <Field

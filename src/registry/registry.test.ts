@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
 import { expect, test } from "vitest";
 import { cn } from "./perception/lib/utils";
+import { PATTERNS } from "./patterns";
 
 const registry = () => registrySchema.parse(JSON.parse(readFileSync("registry.json", "utf8")));
 
@@ -26,11 +27,14 @@ test("registry files live under the perception style folder", () => {
       expect(file.path).toMatch(/^src\/registry\/perception\/(lib|ui|examples)\/[\w.-]+$/);
 });
 
+/** The source with the text of every backtick string blanked, so code shown inside a string isn't read as the file's own. */
+const withoutTemplateText = (source: string) => source.replace(/`(?:\\[\s\S]|[^`\\])*`/g, "``");
+
 test("registry files import only packages, siblings or perception paths", () => {
   for (const item of registry().items)
     for (const file of item.files ?? []) {
       if (!/\.tsx?$/.test(file.path)) continue;
-      const source = readFileSync(file.path, "utf8");
+      const source = withoutTemplateText(readFileSync(file.path, "utf8"));
       const specifiers = [...source.matchAll(/from\s+["']([^"']+)["']|import\s+["']([^"']+)["']/g)].map(
         (m) => m[1] ?? m[2],
       );
@@ -52,6 +56,8 @@ test("every Dialog example is a registry item", () => {
 const UTILITY_EXAMPLES = ["scroll-fade-"];
 const isUtilityExample = (name: string) => UTILITY_EXAMPLES.some((prefix) => name.startsWith(prefix));
 
+const patternOf = (example: string) => Object.keys(PATTERNS).find((name) => example.startsWith(`${name}-`));
+
 /** The registry:ui item an example belongs to: the longest item name that prefixes it. */
 function owner(example: string): string {
   const components = registry()
@@ -65,6 +71,15 @@ function owner(example: string): string {
 
 test("an example belongs to the longest component name that prefixes it", () => {
   expect(owner("dialog-demo")).toBe("dialog");
+});
+
+test("a pattern is built from real components and has none of its own", () => {
+  const names = new Set(registry().items.map((item) => item.name));
+  for (const [pattern, components] of Object.entries(PATTERNS)) {
+    expect(names.has(pattern), pattern).toBe(false);
+    for (const component of components) expect(names.has(component), `${pattern} uses ${component}`).toBe(true);
+    expect(registry().items.filter((item) => item.name.startsWith(`${pattern}-`)).length, pattern).toBeGreaterThan(0);
+  }
 });
 
 test("a utility example is one file that installs the perceptionui package and its CSS", () => {
@@ -83,14 +98,17 @@ test("a utility example is one file that installs the perceptionui package and i
 
 test("every example is one default-exported file that imports its own component", () => {
   for (const item of registry().items.filter((i) => i.type === "registry:example" && !isUtilityExample(i.name))) {
-    const component = owner(item.name);
+    const pattern = patternOf(item.name);
+    const components = pattern ? PATTERNS[pattern] : [owner(item.name)];
     expect(item.files, item.name).toHaveLength(1);
     const [file] = item.files ?? [];
     expect(file.path).toBe(`src/registry/perception/examples/${item.name}.tsx`);
     const source = readFileSync(file.path, "utf8");
     expect(source, item.name).toMatch(/export default function \w+\(\)/);
-    expect(source, item.name).toContain(`from "@/registry/perception/ui/${component}"`);
-    expect(item.registryDependencies, item.name).toContain(`https://perceptionui.dev/r/${component}.json`);
+    for (const component of components) {
+      expect(source, item.name).toContain(`from "@/registry/perception/ui/${component}"`);
+      expect(item.registryDependencies, item.name).toContain(`https://perceptionui.dev/r/${component}.json`);
+    }
     const lucide = (item.dependencies ?? []).includes("lucide-react");
     expect(lucide, `${item.name} lists lucide-react only if it imports it`).toBe(source.includes('from "lucide-react"'));
   }
@@ -107,9 +125,17 @@ test("every component pins Base UI if it imports it, and depends on utils", () =
   }
 });
 
-const packageUsers = ["dialog", "alert-dialog", "spinner", "scroll-area"];
+const packageUsers = ["dialog", "alert-dialog", "spinner", "scroll-area", "textarea", "input-group", "skeleton"];
 
-test("only Dialog, Alert Dialog, Spinner and Scroll Area depend on the perceptionui package or ship CSS", () => {
+test("Textarea and Input Group install the package for their scroll fade", () => {
+  for (const name of ["textarea", "input-group"]) {
+    const item = registry().items.find((i) => i.name === name)!;
+    expect(item.dependencies, name).toContain("perceptionui");
+    expect(Object.keys(item.css ?? {}), name).toContain('@import "perceptionui/tailwind.css"');
+  }
+});
+
+test("only the components that use its utilities depend on the perceptionui package or ship CSS", () => {
   for (const item of registry().items.filter((i) => !packageUsers.includes(i.name) && !isUtilityExample(i.name))) {
     expect(item.dependencies ?? [], item.name).not.toContain("perceptionui");
     expect(item.css, item.name).toBeUndefined();
@@ -217,7 +243,7 @@ test("examples that pass a function to a component are client components, since 
   const passesFunction = /\{\([^\n]{0,80}?\)\s*=>/;
   const offenders = readdirSync(dir).filter((file) => {
     const source = readFileSync(`${dir}/${file}`, "utf8");
-    return passesFunction.test(source) && !source.startsWith('"use client";');
+    return passesFunction.test(withoutTemplateText(source)) && !source.startsWith('"use client";');
   });
   expect(offenders).toEqual([]);
 });
@@ -348,4 +374,43 @@ test("the spinner installs one file, Lucide and the perceptionui package", () =>
   const item = registry().items.find((i) => i.name === "spinner");
   expect(item?.dependencies).toEqual(["lucide-react", "perceptionui"]);
   expect(Object.keys(item?.css ?? {})).toContain('@import "perceptionui/tailwind.css"');
+});
+
+test("third-party libraries are pinned exactly, and listed only where imported", () => {
+  const pinned: Record<string, string> = {
+    shiki: "shiki@4.6.1",
+    "react-day-picker": "react-day-picker@10.0.3",
+    "react-resizable-panels": "react-resizable-panels@4.27.3",
+    "embla-carousel-react": "embla-carousel-react@8.6.0",
+    "embla-carousel-autoplay": "embla-carousel-autoplay@8.6.0",
+  };
+  for (const item of registry().items) {
+    const source = (item.files ?? []).map((file) => readFileSync(file.path, "utf8")).join("\n");
+    for (const [lib, spec] of Object.entries(pinned)) {
+      const imports = new RegExp(`from "${lib}(/[^"]*)?"`).test(source);
+      const listed = (item.dependencies ?? []).filter((dep) => dep === lib || dep.startsWith(`${lib}@`));
+      expect(listed, `${item.name}: ${lib}`).toEqual(imports ? [spec] : []);
+    }
+  }
+  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+  expect(pkg.dependencies.shiki).toBe("4.6.1");
+  expect(pkg.dependencies["react-day-picker"]).toBe("10.0.3");
+});
+
+test("registry code formats dates with Intl, never date-fns", () => {
+  const offenders = registry()
+    .items.flatMap((item) => (item.files ?? []).map((file) => file.path))
+    .filter((path) => /from "(date-fns|@date-fns\/[^"]+)(\/[^"]*)?"/.test(readFileSync(path, "utf8")));
+  expect(offenders).toEqual([]);
+});
+
+test("registry code never reads a palette color variable, which Tailwind only emits when a class uses it", () => {
+  const dirs = ["src/registry/perception/ui", "src/registry/perception/examples"];
+  const offenders = dirs.flatMap((dir) =>
+    readdirSync(dir)
+      .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
+      .filter((file) => /var\(--color-[a-z]+-\d+\)/.test(readFileSync(`${dir}/${file}`, "utf8")))
+      .map((file) => `${dir}/${file}`),
+  );
+  expect(offenders).toEqual([]);
 });

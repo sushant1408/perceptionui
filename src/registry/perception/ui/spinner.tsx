@@ -1,15 +1,29 @@
-import { LoaderCircle } from "lucide-react";
+import { Disc3, Loader, LoaderCircle, RefreshCcw, RefreshCw, RotateCcw, RotateCw, type LucideIcon } from "lucide-react";
 import type { ComponentProps, CSSProperties } from "react";
 import { cn } from "@/registry/perception/lib/utils";
 
 export interface SpinnerOwnProps {
   /**
    * The look. `ring` turns; `arc` grows and shrinks as it turns; `ticks` fades eight spokes in turn;
-   * `dots` and `bars` rise one after another; `pulse` sends out rings; `grid` fades in a wave.
-   * @remarks `"ring" | "arc" | "ticks" | "dots" | "bars" | "pulse" | "grid"`
+   * `dots` and `bars` rise one after another; `pulse` sends out rings; `grid` fades in a wave. The
+   * rest are Lucide icons that turn, the counter-clockwise ones backwards.
+   * @remarks `"ring" | "arc" | "ticks" | "dots" | "bars" | "pulse" | "grid" | "refresh-cw" | "refresh-ccw" | "rotate-cw" | "rotate-ccw" | "loader" | "disc-3"`
    * @defaultValue "ring"
    */
-  variant?: "ring" | "arc" | "ticks" | "dots" | "bars" | "pulse" | "grid";
+  variant?:
+    | "ring"
+    | "arc"
+    | "ticks"
+    | "dots"
+    | "bars"
+    | "pulse"
+    | "grid"
+    | "refresh-cw"
+    | "refresh-ccw"
+    | "rotate-cw"
+    | "rotate-ccw"
+    | "loader"
+    | "disc-3";
 }
 
 type SpinnerProps = SpinnerOwnProps & ComponentProps<"svg">;
@@ -123,6 +137,17 @@ function Grid() {
   );
 }
 
+/** Lucide icons that turn as a whole. Counter-clockwise arrows turn the way they point. */
+const icons: Record<string, { Icon: LucideIcon; backwards?: boolean }> = {
+  ring: { Icon: LoaderCircle },
+  "refresh-cw": { Icon: RefreshCw },
+  "refresh-ccw": { Icon: RefreshCcw, backwards: true },
+  "rotate-cw": { Icon: RotateCw },
+  "rotate-ccw": { Icon: RotateCcw, backwards: true },
+  loader: { Icon: Loader },
+  "disc-3": { Icon: Disc3 },
+};
+
 /** Line variants draw a 2px stroke; shape variants fill. Both use the text color. */
 const looks = {
   arc: { draw: "stroke", Parts: Arc },
@@ -145,17 +170,22 @@ function Spinner({ variant = "ring", className, ...props }: SpinnerProps) {
     "data-variant": variant,
   };
 
-  if (variant === "ring") {
+  if (variant in icons) {
+    const { Icon, backwards } = icons[variant];
     return (
-      <LoaderCircle
+      <Icon
         {...shared}
-        className={cn("size-4 shrink-0 animate-spin [animation-duration:800ms] motion-reduce:animate-none", className)}
+        className={cn(
+          "size-4 shrink-0 animate-spin [animation-duration:800ms] motion-reduce:animate-none",
+          backwards && "[animation-direction:reverse]",
+          className,
+        )}
         {...props}
       />
     );
   }
 
-  const { draw, Parts } = looks[variant];
+  const { draw, Parts } = looks[variant as keyof typeof looks];
   return (
     <svg
       {...shared}

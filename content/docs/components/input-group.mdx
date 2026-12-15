@@ -15,9 +15,16 @@ description: A field with text, icons or buttons inside its border.
 </Tab>
 <Tab value="Manual">
 
-Install Base UI, then add the [Button](/docs/components/button) it uses:
+Install Base UI and PerceptionUI's shared utilities, then add the [Button](/docs/components/button) it uses:
 
-<InstallCommand command="npm install @base-ui/react@1.9.0" />
+<InstallCommand command="npm install @base-ui/react@1.9.0 perceptionui" />
+
+Import the utilities in your global CSS file, right after Tailwind. They carry the [scroll fade](/docs/utilities/scroll-fade).
+
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```
 
 Then copy the component into your components folder:
 
@@ -136,13 +143,18 @@ Also accepts every prop of a `div`.
 
 Also accepts every [Button](/docs/components/button) prop except `size`. The variant is `ghost` unless you pass another.
 
+### InputGroupTextarea
+
+<PropsTable path="src/registry/perception/ui/input-group.tsx" name="InputGroupTextareaOwnProps" />
+
+It grows with its text up to `maxRows` lines, then scrolls with the text fading at an edge with more past it, like [Textarea](/docs/components/textarea). Also accepts every prop of a `textarea`.
+
 ### Other parts
 
 | Part | Built on |
 | --- | --- |
 | `InputGroup` | a `div` with `role="group"` |
 | `InputGroupInput` | [Base UI's Input](https://base-ui.com/react/components/input) |
-| `InputGroupTextarea` | a `textarea`, wired to a surrounding [Field](/docs/components/field) |
 | `InputGroupText` | a `span` |
 
 ## Accessibility

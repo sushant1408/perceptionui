@@ -4,6 +4,7 @@ import { Button } from "@/registry/perception/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/registry/perception/ui/field";
 import { Input } from "@/registry/perception/ui/input";
 import { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/registry/perception/ui/popover";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 const dimensions = [
@@ -16,8 +17,8 @@ const dimensions = [
 /** The Popover demo with the panel's values applied. At defaults it renders exactly `popover-demo.tsx`. */
 export const popoverControls: ControlsDef = {
   controls: [
-    { kind: "select", prop: "side", label: "Side", options: ["top", "right", "bottom", "left"], default: "bottom" },
-    { kind: "select", prop: "align", label: "Align", options: ["start", "center", "end"], default: "center" },
+    { kind: "select", prop: "side", label: "Side", options: ["top", "right", "bottom", "left"], default: "bottom", code: [{ tag: "PopoverContent", value: unless("bottom") }] },
+    { kind: "select", prop: "align", label: "Align", options: ["start", "center", "end"], default: "center", code: [{ tag: "PopoverContent", value: unless("center") }] },
   ],
   render: (values) => (
     <Popover>

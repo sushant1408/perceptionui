@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
-import { contrastOver, contrastRatio, parseOklch, type Oklch } from "@/brand/contrast";
+import { contrastOver, contrastRatio, parseOklch } from "@/brand/contrast";
+import { themeColors } from "@/brand/theme-colors";
 
 const css = readFileSync("src/app/globals.css", "utf8");
 
@@ -21,30 +22,7 @@ function scaleValues(): string[] {
     .map(([, value]) => value);
 }
 
-function resolve(value: string): string {
-  const ref = value.match(/^var\(--([\w-]+)\)$/);
-  if (!ref) return value;
-  const target = scale[ref[1]];
-  if (!target) throw new Error(`Unresolved ${value}`);
-  return target;
-}
-
-function roles(theme: "dark" | "light"): Record<string, Oklch> {
-  const block =
-    theme === "dark"
-      ? declarations(/:root,\s*\[data-theme="dark"\]/)
-      : declarations(/\[data-theme="light"\]/);
-  // A token may point at a scale step or at another token in the same block.
-  const value = (raw: string): string => {
-    const ref = raw.match(/^var\(--([\w-]+)\)$/);
-    return ref && block[ref[1]] ? value(block[ref[1]]) : resolve(raw);
-  };
-  return Object.fromEntries(
-    Object.entries(block)
-      .filter(([, raw]) => !raw.includes("var(--font"))
-      .map(([name, raw]) => [name, parseOklch(value(raw))]),
-  );
-}
+const roles = themeColors;
 
 test("contrastOver blends the overlay onto the ground before measuring", () => {
   const ink = parseOklch("oklch(0.2 0 0)");

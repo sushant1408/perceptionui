@@ -4,6 +4,132 @@
   "homepage": "https://perceptionui.dev",
   "items": [
     {
+      "name": "date-picker-demo",
+      "type": "registry:example",
+      "title": "Date Picker demo",
+      "description": "A button that opens a calendar.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/date-picker-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-basic",
+      "type": "registry:example",
+      "title": "Date Picker in a field",
+      "description": "A labelled date picker with a description.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/date-picker-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-range",
+      "type": "registry:example",
+      "title": "Date Picker range",
+      "description": "A range across two months.",
+      "dependencies": [
+        "lucide-react",
+        "react-day-picker@10.0.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/date-picker-range.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-dob",
+      "type": "registry:example",
+      "title": "Date Picker date of birth",
+      "description": "Month and year dropdowns for a birth date.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/date-picker-dob.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-input",
+      "type": "registry:example",
+      "title": "Date Picker input",
+      "description": "Type a date, or pick one.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/date-picker-input.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-time",
+      "type": "registry:example",
+      "title": "Date Picker with time",
+      "description": "A date beside a time field.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/popover.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/date-picker-time.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "title": "Utils",
@@ -256,6 +382,118 @@
       ]
     },
     {
+      "name": "editable",
+      "type": "registry:ui",
+      "title": "Editable",
+      "description": "Text that turns into a field for inline renaming, then back.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/editable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "editable-demo",
+      "type": "registry:example",
+      "title": "Editable demo",
+      "description": "A project title you click to rename.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/editable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/editable-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "editable-buttons",
+      "type": "registry:example",
+      "title": "Editable with buttons",
+      "description": "Rename, save and cancel buttons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/editable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/editable-buttons.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "editable-dblclick",
+      "type": "registry:example",
+      "title": "Editable double-click",
+      "description": "File names renamed with a double-click.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/editable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/editable-dblclick.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "editable-multiline",
+      "type": "registry:example",
+      "title": "Editable multi-line",
+      "description": "A description edited in a growing textarea.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/editable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/editable-multiline.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "editable-validation",
+      "type": "registry:example",
+      "title": "Editable validation",
+      "description": "A required name of up to 40 characters.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/editable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/editable-validation.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "editable-heading",
+      "type": "registry:example",
+      "title": "Editable heading",
+      "description": "A page title renamed in place.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/editable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/editable-heading.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -378,7 +616,8 @@
       "title": "Textarea",
       "description": "A multi-line text field that grows with its content and submits with Cmd+Enter.",
       "dependencies": [
-        "@base-ui/react@1.9.0"
+        "@base-ui/react@1.9.0",
+        "perceptionui"
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json"
@@ -388,7 +627,10 @@
           "path": "src/registry/perception/ui/textarea.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
     },
     {
       "name": "textarea-demo",
@@ -402,6 +644,22 @@
       "files": [
         {
           "path": "src/registry/perception/examples/textarea-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-limit",
+      "type": "registry:example",
+      "title": "Textarea limit",
+      "description": "A textarea that grows to six lines, then scrolls under a fade.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-limit.tsx",
           "type": "registry:example"
         }
       ]
@@ -536,7 +794,8 @@
       "title": "Input Group",
       "description": "A field with text, icons or buttons inside its border.",
       "dependencies": [
-        "@base-ui/react@1.9.0"
+        "@base-ui/react@1.9.0",
+        "perceptionui"
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json",
@@ -547,7 +806,10 @@
           "path": "src/registry/perception/ui/input-group.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
     },
     {
       "name": "input-group-demo",
@@ -880,6 +1142,21 @@
       ]
     },
     {
+      "name": "spinner-icons",
+      "type": "registry:example",
+      "title": "Icon spinners",
+      "description": "Six Lucide icons that turn.",
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-icons.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json"
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -1075,6 +1352,26 @@
           "path": "src/registry/perception/examples/tooltip-disabled.tsx",
           "type": "registry:example"
         }
+      ]
+    },
+    {
+      "name": "tooltip-arrow",
+      "type": "registry:example",
+      "title": "Tooltip with an arrow",
+      "description": "Formatting buttons whose tooltips point at them.",
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tooltip-arrow.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tooltip.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     },
     {
@@ -2418,6 +2715,135 @@
       ]
     },
     {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "description": "A password field with a button that shows and hides it.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/password-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-input-demo",
+      "type": "registry:example",
+      "title": "Password Input demo",
+      "description": "A password field with a show button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/password-input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/password-input-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "password-input-field",
+      "type": "registry:example",
+      "title": "Password Input field",
+      "description": "A password field with a label, a description and errors.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/password-input.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/password-input-field.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ]
+    },
+    {
+      "name": "password-input-no-toggle",
+      "type": "registry:example",
+      "title": "Password Input without toggle",
+      "description": "A password field with no show button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/password-input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/password-input-no-toggle.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "password-input-new",
+      "type": "registry:example",
+      "title": "Password Input new password",
+      "description": "A new password with a live list of requirements.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/password-input.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/password-input-new.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "password-input-controlled",
+      "type": "registry:example",
+      "title": "Password Input controlled",
+      "description": "One checkbox shows both password fields.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/password-input.json",
+        "https://perceptionui.dev/r/checkbox.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/password-input-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "password-input-sign-in",
+      "type": "registry:example",
+      "title": "Password Input sign in",
+      "description": "A sign-in form in a card.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/password-input.json",
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/password-input-sign-in.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -3574,6 +4000,191 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month grid for picking a date or a range.",
+      "dependencies": [
+        "react-day-picker@10.0.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar-demo",
+      "type": "registry:example",
+      "title": "Calendar demo",
+      "description": "A month with one day selected.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "calendar-timezone",
+      "type": "registry:example",
+      "title": "Calendar time zone",
+      "description": "A selected date in a fixed time zone.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-timezone.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "react-day-picker@10.0.3"
+      ]
+    },
+    {
+      "name": "calendar-basic",
+      "type": "registry:example",
+      "title": "Calendar basic",
+      "description": "A month with no selection.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "calendar-range",
+      "type": "registry:example",
+      "title": "Calendar range",
+      "description": "A range across two months.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-range.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "react-day-picker@10.0.3"
+      ]
+    },
+    {
+      "name": "calendar-dropdown",
+      "type": "registry:example",
+      "title": "Calendar month and year selector",
+      "description": "Dropdowns for the month and the year.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-dropdown.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "calendar-presets",
+      "type": "registry:example",
+      "title": "Calendar presets",
+      "description": "A Select that jumps to a date.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-presets.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "calendar-datetime",
+      "type": "registry:example",
+      "title": "Calendar date and time",
+      "description": "A date with start and end times.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-datetime.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "calendar-booked",
+      "type": "registry:example",
+      "title": "Calendar booked dates",
+      "description": "Booked and closed days that can't be picked.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-booked.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "calendar-cell-size",
+      "type": "registry:example",
+      "title": "Calendar custom cell size",
+      "description": "Larger cells with a price under each day.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-cell-size.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "react-day-picker@10.0.3"
+      ]
+    },
+    {
+      "name": "calendar-week-numbers",
+      "type": "registry:example",
+      "title": "Calendar week numbers",
+      "description": "Week numbers beside each row.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-week-numbers.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -3790,7 +4401,9 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "A placeholder shaped like the content that is loading.",
-      "dependencies": [],
+      "dependencies": [
+        "perceptionui"
+      ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json"
       ],
@@ -3799,7 +4412,10 @@
           "path": "src/registry/perception/ui/skeleton.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
     },
     {
       "name": "skeleton-demo",
@@ -3888,6 +4504,37 @@
       "files": [
         {
           "path": "src/registry/perception/examples/skeleton-table.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-wave",
+      "type": "registry:example",
+      "title": "Skeleton wave",
+      "description": "A loading list that ripples in reading order.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/skeleton.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/skeleton-wave.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-shimmer",
+      "type": "registry:example",
+      "title": "Skeleton shimmer",
+      "description": "A card with one band sweeping across it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/skeleton.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/skeleton-shimmer.tsx",
           "type": "registry:example"
         }
       ]
@@ -4780,7 +5427,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "https://perceptionui.dev/r/utils.json"
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/tooltip.json"
       ],
       "files": [
         {
@@ -4866,6 +5514,24 @@
       ],
       "dependencies": [
         "lucide-react"
+      ]
+    },
+    {
+      "name": "tabs-active-label",
+      "type": "registry:example",
+      "title": "Tabs active label",
+      "description": "Only the active tab shows its label; the others show their icon, with the label as a tooltip.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tabs.json"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tabs-active-label.tsx",
+          "type": "registry:example"
+        }
       ]
     },
     {
@@ -5092,6 +5758,42 @@
       "files": [
         {
           "path": "src/registry/perception/examples/accordion-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "accordion-icons",
+      "type": "registry:example",
+      "title": "Accordion with plus and minus",
+      "description": "Your own icons: a plus that turns into a minus as the item opens.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/accordion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/accordion-icons.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "accordion-leading-icons",
+      "type": "registry:example",
+      "title": "Accordion with leading icons",
+      "description": "An icon before each heading.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/accordion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/accordion-leading-icons.tsx",
           "type": "registry:example"
         }
       ]
@@ -5817,6 +6519,418 @@
       ]
     },
     {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A bar of site links whose panels glide from one trigger to the next.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu-demo",
+      "type": "registry:example",
+      "title": "Navigation Menu",
+      "description": "Panels of links with a featured card, two columns, a plain link and icons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/navigation-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/navigation-menu-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "navigation-menu-link",
+      "type": "registry:example",
+      "title": "Navigation Menu link component",
+      "description": "Bar links rendered through your router's link component.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/navigation-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/navigation-menu-link.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "An app's main navigation: three looks, four ways to collapse, and a sheet on phones.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input.json",
+        "https://perceptionui.dev/r/separator.json",
+        "https://perceptionui.dev/r/sheet.json",
+        "https://perceptionui.dev/r/skeleton.json",
+        "https://perceptionui.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-demo",
+      "type": "registry:example",
+      "title": "Sidebar",
+      "description": "An app shell that collapses to icons: workspace switcher, sub-menus, badges, project menus and a user menu.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/avatar.json",
+        "https://perceptionui.dev/r/collapsible.json",
+        "https://perceptionui.dev/r/breadcrumb.json",
+        "https://perceptionui.dev/r/separator.json",
+        "https://perceptionui.dev/r/table.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-usage",
+      "type": "registry:example",
+      "title": "Sidebar usage",
+      "description": "The smallest sidebar: a provider, a group of links and a trigger.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-usage.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-controlled",
+      "type": "registry:example",
+      "title": "Sidebar controlled",
+      "description": "A sidebar whose open state lives in your component.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-controlled.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-header",
+      "type": "registry:example",
+      "title": "Sidebar header",
+      "description": "A workspace switcher in the sidebar header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-header.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-footer",
+      "type": "registry:example",
+      "title": "Sidebar footer",
+      "description": "A user menu in the sidebar footer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/dropdown-menu.json",
+        "https://perceptionui.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-footer.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-content",
+      "type": "registry:example",
+      "title": "Sidebar content",
+      "description": "Several groups in the scrolling content.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-content.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-group",
+      "type": "registry:example",
+      "title": "Sidebar group",
+      "description": "A group with an action, and a group that collapses.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/collapsible.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-group.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-menu",
+      "type": "registry:example",
+      "title": "Sidebar menu",
+      "description": "A menu of links.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-menu.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-menu-button",
+      "type": "registry:example",
+      "title": "Sidebar menu button",
+      "description": "Active, link, outline and disabled rows in three sizes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-menu-button.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-menu-action",
+      "type": "registry:example",
+      "title": "Sidebar menu action",
+      "description": "Rows with a menu that shows on hover.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-menu-action.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-menu-sub",
+      "type": "registry:example",
+      "title": "Sidebar menu sub",
+      "description": "Rows with nested links.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-menu-sub.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-menu-badge",
+      "type": "registry:example",
+      "title": "Sidebar menu badge",
+      "description": "Rows with counts.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-menu-badge.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-menu-skeleton",
+      "type": "registry:example",
+      "title": "Sidebar menu skeleton",
+      "description": "Placeholder rows while a menu loads.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-menu-skeleton.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-trigger",
+      "type": "registry:example",
+      "title": "Sidebar trigger",
+      "description": "The built-in trigger and one of your own.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-trigger.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-rail",
+      "type": "registry:example",
+      "title": "Sidebar rail",
+      "description": "A strip along the edge that collapses the sidebar to icons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-rail.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-inset",
+      "type": "registry:example",
+      "title": "Sidebar inset",
+      "description": "The inset look: the page as a card beside the sidebar.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-inset.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-floating",
+      "type": "registry:example",
+      "title": "Sidebar floating",
+      "description": "A floating card that peeks over the page from an icon rail.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-floating.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "sidebar-offcanvas",
+      "type": "registry:example",
+      "title": "Sidebar off-canvas",
+      "description": "A sidebar that slides fully off its edge.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sidebar-offcanvas.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
       "name": "scroll-fade-demo",
       "type": "registry:example",
       "title": "Scroll fade demo",
@@ -5884,6 +6998,538 @@
       "files": [
         {
           "path": "src/registry/perception/examples/scroll-fade-overflow.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "A box that keeps a width-to-height ratio.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio-demo",
+      "type": "registry:example",
+      "title": "Aspect Ratio demo",
+      "description": "A 16 by 9 photo.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/aspect-ratio.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/aspect-ratio-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio-square",
+      "type": "registry:example",
+      "title": "Aspect Ratio square",
+      "description": "A square portrait.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/aspect-ratio.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/aspect-ratio-square.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio-portrait",
+      "type": "registry:example",
+      "title": "Aspect Ratio portrait",
+      "description": "A tall 9 by 16 image.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/aspect-ratio.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/aspect-ratio-portrait.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "image",
+      "type": "registry:ui",
+      "title": "Image",
+      "description": "An image that keeps its space, fades in and falls back when it fails.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/image.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-demo",
+      "type": "registry:example",
+      "title": "Image demo",
+      "description": "A photo sized by its width and height.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/image.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/image-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "image-ratio",
+      "type": "registry:example",
+      "title": "Image ratio",
+      "description": "Three square crops in a grid.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/image.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/image-ratio.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "image-fallback",
+      "type": "registry:example",
+      "title": "Image fallback",
+      "description": "A broken URL showing the fallback.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/image.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/image-fallback.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "image-caption",
+      "type": "registry:example",
+      "title": "Image caption",
+      "description": "A photo with a caption and credit.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/image.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/image-caption.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "highlight",
+      "type": "registry:ui",
+      "title": "Highlight",
+      "description": "Text with every match of a query marked.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/highlight.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "highlight-demo",
+      "type": "registry:example",
+      "title": "Highlight demo",
+      "description": "One word marked in a sentence.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/highlight.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/highlight-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "highlight-search",
+      "type": "registry:example",
+      "title": "Highlight search",
+      "description": "A list filtered live, with matches marked.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/highlight.json",
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/highlight-search.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "highlight-multiple",
+      "type": "registry:example",
+      "title": "Highlight multiple",
+      "description": "Two terms marked.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/highlight.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/highlight-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "highlight-custom",
+      "type": "registry:example",
+      "title": "Highlight custom",
+      "description": "An underline instead of a fill.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/highlight.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/highlight-custom.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Stars that show a rating, or let someone pick one.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating-demo",
+      "type": "registry:example",
+      "title": "Rating demo",
+      "description": "Pick a rating from one to five.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "rating-readonly",
+      "type": "registry:example",
+      "title": "Rating read-only",
+      "description": "An average shown to the exact fraction.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-readonly.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "rating-half",
+      "type": "registry:example",
+      "title": "Rating half stars",
+      "description": "Half-star steps.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-half.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "rating-sizes",
+      "type": "registry:example",
+      "title": "Rating sizes",
+      "description": "Small, default and large.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "rating-icon",
+      "type": "registry:example",
+      "title": "Rating icon",
+      "description": "Hearts in a custom color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-icon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "rating-form",
+      "type": "registry:example",
+      "title": "Rating form",
+      "description": "A required rating in a form.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-form.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ]
+    },
+    {
+      "name": "rating-summary",
+      "type": "registry:example",
+      "title": "Rating summary",
+      "description": "An average with a breakdown by stars.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rating.json",
+        "https://perceptionui.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rating-summary.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "A row of page links, with Previous and Next.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination-demo",
+      "type": "registry:example",
+      "title": "Pagination demo",
+      "description": "Previous, pages, an ellipsis and Next.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pagination.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pagination-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pagination-simple",
+      "type": "registry:example",
+      "title": "Pagination simple",
+      "description": "Five pages, no Previous or Next.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pagination.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pagination-simple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pagination-icons",
+      "type": "registry:example",
+      "title": "Pagination icons",
+      "description": "Icon-only steps around the page count.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pagination.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pagination-icons.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Highlighted code with copy, file names, line numbers and tabs.",
+      "dependencies": [
+        "shiki@4.6.1",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block-demo",
+      "type": "registry:example",
+      "title": "Code Block demo",
+      "description": "A React component, highlighted.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/code-block-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "code-block-filename",
+      "type": "registry:example",
+      "title": "Code Block file name",
+      "description": "A header with the file name and copy.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/code-block-filename.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "code-block-line-numbers",
+      "type": "registry:example",
+      "title": "Code Block line numbers",
+      "description": "Numbered lines that never copy.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/code-block-line-numbers.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "code-block-highlight",
+      "type": "registry:example",
+      "title": "Code Block highlighted lines",
+      "description": "Lines 3 and 6 to 8 marked.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/code-block-highlight.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "code-block-tabs",
+      "type": "registry:example",
+      "title": "Code Block tabs",
+      "description": "Three files in one card.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/code-block-tabs.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "code-block-wrap",
+      "type": "registry:example",
+      "title": "Code Block wrap",
+      "description": "A long line wrapped instead of scrolled.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/code-block-wrap.tsx",
           "type": "registry:example"
         }
       ]

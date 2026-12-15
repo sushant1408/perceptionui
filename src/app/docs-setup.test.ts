@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
+import { PATTERNS } from "@/registry/patterns";
 
 const css = readFileSync("src/app/globals.css", "utf8");
 
@@ -154,25 +155,37 @@ describe("every component page", () => {
     components.filter((name) => example.startsWith(`${name}-`)).sort((a, b) => b.length - a.length)[0];
   const ORDER = ["Installation", "Usage", "Composition", "Examples", "API reference", "Accessibility"];
   const REQUIRED = ["Installation", "Usage", "API reference", "Accessibility"];
+  // A pattern has no component, so no props table and no source of its own.
+  const REQUIRED_FOR_PATTERN = ["Installation", "Usage", "Accessibility"];
 
   test.each(pages)("%s has a title, a description and its sections in order", (name) => {
     const page = readFileSync(`${dir}/${name}.mdx`, "utf8");
-    expect(page).toMatch(/^---\ntitle: [^\n]+\ndescription: [^\n]+\n---/);
+    // Options such as `full: true` (no table of contents, for wide previews) may follow the description.
+    expect(page).toMatch(/^---\ntitle: [^\n]+\ndescription: [^\n]+\n(?:[a-z]+: [^\n]+\n)*---/);
     const headings = [...page.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
-    for (const heading of REQUIRED) expect(headings, name).toContain(heading);
+    for (const heading of PATTERNS[name] ? REQUIRED_FOR_PATTERN : REQUIRED) expect(headings, name).toContain(heading);
     expect(headings, name).toEqual(ORDER.filter((heading) => headings.includes(heading)));
   });
 
   test.each(pages)("%s shows its demo, the install command and the source", (name) => {
     const page = readFileSync(`${dir}/${name}.mdx`, "utf8");
     expect(page).toContain(`<ComponentPreview name="${name}-demo"`);
+    if (PATTERNS[name]) {
+      // A pattern installs the components it's built from, in one command.
+      const urls = PATTERNS[name].map((component) => `https://perceptionui.dev/r/${component}.json`).join(" ");
+      expect(page).toContain(`<InstallCommand command="npx shadcn@latest add ${urls}" />`);
+      expect(page).not.toContain("<ComponentSource");
+      return;
+    }
     expect(page).toContain(`<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/${name}.json" />`);
     expect(page).toContain(`<ComponentSource name="${name}"`);
   });
 
   test.each(pages)("%s previews every example it owns", (name) => {
     const page = readFileSync(`${dir}/${name}.mdx`, "utf8");
-    const examples = registry.items.filter((item) => item.type === "registry:example" && owner(item.name) === name);
+    const examples = registry.items.filter(
+      (item) => item.type === "registry:example" && (PATTERNS[name] ? item.name.startsWith(`${name}-`) : owner(item.name) === name),
+    );
     expect(examples.length, name).toBeGreaterThan(0);
     for (const example of examples) expect(page).toContain(`<ComponentPreview name="${example.name}"`);
   });
@@ -239,6 +252,27 @@ test("pages use InstallCommand, not npm fences", () => {
 // shadcn's examples for each component, plus Base UI's for the two shadcn doesn't document
 // (Number Field and Autocomplete).
 const requiredExamples: Record<string, string[]> = {
+  sidebar: [
+    "sidebar-demo",
+    "sidebar-usage",
+    "sidebar-controlled",
+    "sidebar-header",
+    "sidebar-footer",
+    "sidebar-content",
+    "sidebar-group",
+    "sidebar-menu",
+    "sidebar-menu-button",
+    "sidebar-menu-action",
+    "sidebar-menu-sub",
+    "sidebar-menu-badge",
+    "sidebar-menu-skeleton",
+    "sidebar-trigger",
+    "sidebar-rail",
+    "sidebar-inset",
+    "sidebar-floating",
+    "sidebar-offcanvas",
+  ],
+  "navigation-menu": ["navigation-menu-demo", "navigation-menu-link"],
   button: [
     "button-demo",
     "button-variants",
@@ -305,7 +339,7 @@ const requiredExamples: Record<string, string[]> = {
     "field-dropdown",
     "field-popover",
   ],
-  textarea: ["textarea-demo", "textarea-field", "textarea-disabled", "textarea-invalid", "textarea-button"],
+  textarea: ["textarea-demo", "textarea-limit", "textarea-field", "textarea-disabled", "textarea-invalid", "textarea-button"],
   label: ["label-demo", "label-field"],
   popover: ["popover-demo", "popover-align", "popover-form"],
   select: ["select-demo", "select-align-item", "select-groups", "select-scrollable", "select-disabled", "select-invalid"],
@@ -369,6 +403,16 @@ const requiredExamples: Record<string, string[]> = {
     "card-edge-to-edge",
     "card-image",
   ],
+  "aspect-ratio": ["aspect-ratio-demo", "aspect-ratio-square", "aspect-ratio-portrait"],
+  image: ["image-demo", "image-ratio", "image-fallback", "image-caption"],
+  highlight: ["highlight-demo", "highlight-search", "highlight-multiple", "highlight-custom"],
+  calendar: ["calendar-demo", "calendar-timezone", "calendar-basic", "calendar-range", "calendar-dropdown", "calendar-presets", "calendar-datetime", "calendar-booked", "calendar-cell-size", "calendar-week-numbers"],
+  "date-picker": ["date-picker-demo", "date-picker-basic", "date-picker-range", "date-picker-dob", "date-picker-input", "date-picker-time"],
+  editable: ["editable-demo", "editable-buttons", "editable-dblclick", "editable-multiline", "editable-validation", "editable-heading"],
+  "password-input": ["password-input-demo", "password-input-field", "password-input-no-toggle", "password-input-new", "password-input-controlled", "password-input-sign-in"],
+  rating: ["rating-demo", "rating-readonly", "rating-half", "rating-sizes", "rating-icon", "rating-form", "rating-summary"],
+  pagination: ["pagination-demo", "pagination-simple", "pagination-icons"],
+  "code-block": ["code-block-demo", "code-block-filename", "code-block-line-numbers", "code-block-highlight", "code-block-tabs", "code-block-wrap"],
   separator: [
     "separator-demo",
     "separator-vertical",
@@ -384,6 +428,8 @@ const requiredExamples: Record<string, string[]> = {
     "skeleton-text",
     "skeleton-form",
     "skeleton-table",
+    "skeleton-wave",
+    "skeleton-shimmer",
   ],
   avatar: [
     "avatar-demo",
@@ -445,6 +491,7 @@ const requiredExamples: Record<string, string[]> = {
   ],
   tabs: [
     "tabs-demo",
+    "tabs-active-label",
     "tabs-line",
     "tabs-vertical",
     "tabs-disabled",
@@ -464,6 +511,8 @@ const requiredExamples: Record<string, string[]> = {
     "accordion-disabled",
     "accordion-borders",
     "accordion-card",
+    "accordion-icons",
+    "accordion-leading-icons",
   ],
   "scroll-area": [
     "scroll-area-demo",
@@ -523,13 +572,35 @@ const requiredExamples: Record<string, string[]> = {
     "spinner-bars",
     "spinner-pulse",
     "spinner-grid",
+    "spinner-icons",
+  ],
+  tooltip: [
+    "tooltip-demo",
+    "tooltip-side",
+    "tooltip-shortcut",
+    "tooltip-arrow",
+    "tooltip-disabled",
   ],
 };
 
+const shownExamples = (mdx: string) => [...mdx.matchAll(/<ComponentPreview name="([^"]+)"/g)].map((match) => match[1]);
+
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {
-  const mdx = readFileSync(`content/docs/components/${page}.mdx`, "utf8");
-  const shown = [...mdx.matchAll(/<ComponentPreview name="([^"]+)"/g)].map((match) => match[1]);
+  const shown = shownExamples(readFileSync(`content/docs/components/${page}.mdx`, "utf8"));
   expect(names.filter((name) => !shown.includes(name))).toEqual([]);
+});
+
+test("a framed example counts as shown", () => {
+  expect(shownExamples('<ComponentPreview name="sidebar-demo" framed />')).toEqual(["sidebar-demo"]);
+});
+
+test("every framed preview in the docs is in framedExamples, and every entry is shown", async () => {
+  const { framedExamples } = await import("@/components/docs/framed-examples");
+  const framed = readdirSync("content/docs/components")
+    .flatMap((file) => [...readFileSync(`content/docs/components/${file}`, "utf8").matchAll(/<ComponentPreview name="([^"]+)"[^>]*\bframed\b/g)])
+    .map((match) => match[1])
+    .sort();
+  expect(framed).toEqual(Object.keys(framedExamples).sort());
 });
 
 test("a docs page renders its content in the first paint, with no loading skeleton", () => {
@@ -540,7 +611,53 @@ test("a docs page renders its content in the first paint, with no loading skelet
   expect(page).toMatch(/^export const instant = false;$/m);
 });
 
+test("a framed preview renders in its first paint, without the instant-shell warning", () => {
+  // Every preview is built ahead of time from framedExamples, so blocking on params costs nothing.
+  const page = readFileSync("src/app/preview/[name]/page.tsx", "utf8");
+  expect(page).not.toMatch(/<Suspense/);
+  expect(page).toMatch(/^export const instant = false;$/m);
+});
+
 test("every Fumadocs link is a DocsLink, which warms a page when it's pointed at", () => {
   const layout = readFileSync("src/app/layout.tsx", "utf8");
   expect(layout).toMatch(/<RootProvider[^>]*components=\{\{ Link: DocsLink \}\}/);
+});
+
+test("every sidebar example can be opened on a phone", () => {
+  const dir = "src/registry/perception/examples";
+  for (const file of readdirSync(dir).filter((name) => name.startsWith("sidebar-"))) {
+    expect(readFileSync(`${dir}/${file}`, "utf8"), file).toContain("<SidebarTrigger");
+  }
+});
+
+test("the sidebar docs cover SidebarPin and reading the cookie under Cache Components", () => {
+  const page = readFileSync("content/docs/components/sidebar.mdx", "utf8");
+  expect(page).toMatch(/### SidebarPin/);
+  expect(page).toMatch(/cacheComponents[\s\S]{0,200}<Suspense>/);
+  const nav = readFileSync("content/docs/components/navigation-menu.mdx", "utf8");
+  expect(nav).not.toContain("Two-column panels that become one column below 500px");
+});
+
+test("navigation menu demo panels never outgrow a 500 to 560px screen", () => {
+  const demo = readFileSync("src/registry/perception/examples/navigation-menu-demo.tsx", "utf8");
+  expect(demo).not.toMatch(/w-\[520px\]/);
+  expect(demo).toContain("min-[500px]:w-[min(520px,calc(100vw-1.5rem))]");
+});
+
+test.each(["textarea", "input-group"])("the %s page installs the package for its scroll fade", (name) => {
+  const page = readFileSync(`content/docs/components/${name}.mdx`, "utf8");
+  expect(page).toContain("npm install @base-ui/react@1.9.0 perceptionui");
+  expect(page).toContain('@import "perceptionui/tailwind.css";');
+});
+
+test("the Skeleton page installs the package, offers the variants and names Shimmer's two costs", () => {
+  const page = readFileSync("content/docs/components/skeleton.mdx", "utf8");
+  const installation = page.slice(page.indexOf("## Installation"), page.indexOf("## Usage"));
+  expect(installation).toContain("npm install perceptionui");
+  expect(installation).toContain('@import "perceptionui/tailwind.css";');
+  expect(page).toContain('<ComponentPreview name="skeleton-demo" controls="skeleton" />');
+  expect(page).toContain("repaints");
+  expect(page).toContain("iOS Safari");
+  expect(page).toContain("transformed");
+  expect(page).toContain("SkeletonGroup");
 });

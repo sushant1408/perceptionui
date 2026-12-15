@@ -1,6 +1,7 @@
 "use client";
 
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/registry/perception/ui/avatar";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 type Size = "sm" | "default" | "lg";
@@ -13,7 +14,7 @@ const team = [
 
 /** The Avatar demo with the panel's size on every avatar. At defaults it renders exactly `avatar-demo.tsx`. */
 export const avatarControls: ControlsDef = {
-  controls: [{ kind: "select", prop: "size", label: "Size", options: ["sm", "default", "lg"], default: "default" }],
+  controls: [{ kind: "select", prop: "size", label: "Size", options: ["sm", "default", "lg"], default: "default", code: [{ tag: "Avatar", value: unless("default") }] }],
   render: (values) => {
     const size = values.size === "default" ? undefined : (values.size as Size);
     return (

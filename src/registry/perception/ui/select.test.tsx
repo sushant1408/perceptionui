@@ -50,3 +50,12 @@ test("no site-only tokens", () => {
 test("the list reaches the popup's edges, so full-width separators don't make it scroll sideways", () => {
   expect(source).toMatch(/data-slot="select-list"[\s\S]{0,400}?"-mx-1 [^"]*\spx-1[\s"]/);
 });
+
+test("the scroll arrows sit 1px inside the popup, so its hairline edge stays visible around them", () => {
+  const source = readFileSync("src/registry/perception/ui/select.tsx", "utf8");
+  const arrow = source.match(/const scrollArrow =\s*"([^"]*)"/)?.[1].split(" ") ?? [];
+  expect(arrow).toContain("inset-x-px");
+  expect(arrow).not.toContain("inset-x-0");
+  expect(source).toMatch(/data-slot="select-scroll-up" className=\{cn\(scrollArrow, "top-px rounded-t-\[11px\]"\)\}/);
+  expect(source).toMatch(/data-slot="select-scroll-down" className=\{cn\(scrollArrow, "bottom-px rounded-b-\[11px\]"\)\}/);
+});

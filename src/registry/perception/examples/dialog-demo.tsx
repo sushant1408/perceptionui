@@ -45,7 +45,7 @@ export default function DialogDemo() {
         <DialogHeader>
           <DialogTitle>Rename project</DialogTitle>
           <DialogDescription>
-            “{name}” is shared with 12 people. They’ll see the new name the next time they open it.
+            &quot;{name}&quot; is shared with 12 people. They&apos;ll see the new name the next time they open it.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={save} noValidate className="mt-5">

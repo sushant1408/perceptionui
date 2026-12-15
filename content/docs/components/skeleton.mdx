@@ -3,7 +3,7 @@ title: Skeleton
 description: A placeholder shaped like the content that is loading.
 ---
 
-<ComponentPreview name="skeleton-demo" />
+<ComponentPreview name="skeleton-demo" controls="skeleton" />
 
 ## Installation
 
@@ -15,7 +15,18 @@ description: A placeholder shaped like the content that is loading.
 </Tab>
 <Tab value="Manual">
 
-Copy the component into your components folder:
+Install PerceptionUI's shared utilities:
+
+<InstallCommand command="npm install perceptionui" />
+
+Import the utilities in your global CSS file, right after Tailwind. They carry the skeleton animations.
+
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```
+
+Then copy the component into your components folder:
 
 <ComponentSource name="skeleton" />
 
@@ -25,17 +36,27 @@ Copy the component into your components folder:
 ## Usage
 
 ```tsx
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton, SkeletonGroup } from "@/components/ui/skeleton";
 ```
 
 ```tsx
 <Skeleton className="h-5 w-24 rounded-full" />
 ```
 
+Wrap a loading screen in `SkeletonGroup` to give every skeleton inside it one variant:
+
+```tsx
+<SkeletonGroup variant="wave" className="flex flex-col gap-2">
+  <Skeleton className="h-4 w-3/4" />
+  <Skeleton className="h-4 w-1/2" />
+</SkeletonGroup>
+```
+
 ## Composition
 
 ```text
-Skeleton
+SkeletonGroup
+└── Skeleton
 ```
 
 ## Examples
@@ -64,11 +85,36 @@ Placeholders at the fields' real heights, including their 44px height on touch s
 
 <ComponentPreview name="skeleton-table" />
 
+### Wave
+
+Each bone breathes a moment after the one before it, so the page ripples in reading order. Wave needs a `SkeletonGroup`, which numbers its skeletons, including rows added later from anywhere inside it.
+
+<ComponentPreview name="skeleton-wave" />
+
+### Shimmer
+
+One soft band sweeps across the whole page, crossing every bone at the same speed. It has two costs:
+
+- It repaints every bone on every frame, so prefer Pulse or Wave on very long lists.
+- iOS Safari ignores `background-attachment: fixed`, and so does every browser inside a transformed element such as a Dialog or a Sheet, so there each bone sweeps on its own.
+
+<ComponentPreview name="skeleton-shimmer" />
+
 ## API reference
 
-`Skeleton` is a `<div>` and accepts every prop one does. Its size and shape come from `className`.
+### Skeleton
+
+A `<div>` that accepts every prop one does. Its size and shape come from `className`.
+
+<PropsTable path="src/registry/perception/ui/skeleton.tsx" name="SkeletonOwnProps" />
+
+### SkeletonGroup
+
+A `<div>` that accepts every prop one does. Its layout comes from `className`.
+
+<PropsTable path="src/registry/perception/ui/skeleton.tsx" name="SkeletonGroupOwnProps" />
 
 ## Accessibility
 
-- Every skeleton is `aria-hidden`, so screen readers skip the placeholder shapes. Mark the region that is loading with `aria-busy="true"` and remove it when the content arrives.
-- It pulses gently, and stands still when the user asks for reduced motion.
+- Every skeleton is `aria-hidden`, so screen readers skip the placeholder shapes. `SkeletonGroup` marks its region `aria-busy="true"`; without a group, mark the loading region yourself, and remove it when the content arrives.
+- All three variants stand still when the user asks for reduced motion.

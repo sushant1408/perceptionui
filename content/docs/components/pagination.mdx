@@ -1,0 +1,117 @@
+---
+title: Pagination
+description: A row of page links, with Previous and Next.
+---
+
+<ComponentPreview name="pagination-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/pagination.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Add the [Button](/docs/components/button) component, then copy this one into your components folder:
+
+<ComponentSource name="pagination" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
+```
+
+```tsx
+<Pagination>
+  <PaginationContent>
+    <PaginationItem>
+      <PaginationPrevious href="?page=1" />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=2" isActive>
+        2
+      </PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationNext href="?page=3" />
+    </PaginationItem>
+  </PaginationContent>
+</Pagination>
+```
+
+### With a router link
+
+`render` swaps the anchor for your router's link, keeping the styles and `aria-current`:
+
+```tsx
+import Link from "next/link";
+
+<PaginationLink render={<Link href="?page=2" />} isActive>
+  2
+</PaginationLink>
+```
+
+## Composition
+
+```text
+Pagination
+└── PaginationContent
+    └── PaginationItem
+        ├── PaginationPrevious
+        ├── PaginationLink
+        ├── PaginationEllipsis
+        └── PaginationNext
+```
+
+## Examples
+
+### Simple
+
+Pages only, without Previous and Next.
+
+<ComponentPreview name="pagination-simple" />
+
+### Icons only
+
+Icon steps around a page count. Each icon link carries an `aria-label`.
+
+<ComponentPreview name="pagination-icons" />
+
+## API reference
+
+### PaginationLink
+
+<PropsTable path="src/registry/perception/ui/pagination.tsx" name="PaginationLinkOwnProps" />
+
+It also accepts every prop of an `a`, and `render` for your router's link.
+
+### PaginationPrevious and PaginationNext
+
+`text` sets the visible label, "Previous" and "Next" by default. Each is named "Go to previous page" or "Go to next page" for screen readers.
+
+## Accessibility
+
+- The row is a `nav` labelled "pagination", around a list.
+- The current page is marked with `aria-current="page"` and outlined, so it's not told by color alone.
+- The ellipsis is announced as "More pages".
+- On touch screens every link is at least 44px.
+- The row wraps onto a second line rather than overflowing a narrow screen.

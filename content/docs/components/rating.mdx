@@ -1,0 +1,100 @@
+---
+title: Rating
+description: Stars that show a rating, or let someone pick one.
+---
+
+<ComponentPreview name="rating-demo" controls="rating" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/rating.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="rating" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Rating } from "@/components/ui/rating";
+```
+
+```tsx
+<Rating defaultValue={3} aria-label="Rate this template" />
+```
+
+As an input, it's a radio group: arrow keys change the value, a click picks the star under the pointer, and dragging across the stars adjusts it. Clicking the current value clears it, unless the rating is `required`.
+
+`readOnly` shows a value instead, filled to the exact fraction, and reads as one image: "4.3 out of 5 stars".
+
+## Composition
+
+```text
+Rating
+├── a radio for each step, hidden but focusable
+└── the stars, each an outline with a filled copy over it
+```
+
+## Examples
+
+### Read-only
+
+An average, with the review count beside it.
+
+<ComponentPreview name="rating-readonly" />
+
+### Half stars
+
+With `precision={0.5}`, the left half of a star picks the half step. Arrow keys move by half a star.
+
+<ComponentPreview name="rating-half" />
+
+### Sizes
+
+<ComponentPreview name="rating-sizes" />
+
+### Custom icon
+
+`icon` takes any Lucide icon. Set `--rating-color` in `className` to recolor the filled icons, and `getLabel` so screen readers say "4 hearts" rather than "4 stars".
+
+<ComponentPreview name="rating-icon" />
+
+### Form
+
+Inside a `Field`, the rating is named by its `FieldLabel`, and `required` stops the form from submitting until a rating is picked.
+
+<ComponentPreview name="rating-form" />
+
+### Summary
+
+An average with a breakdown by stars, built from Rating and Progress.
+
+<ComponentPreview name="rating-summary" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/rating.tsx" name="RatingOwnProps" />
+
+It also accepts every prop of a `div`. Name an input with `aria-label`, `aria-labelledby` or a surrounding `FieldLabel`.
+
+## Accessibility
+
+- As an input it is a radio group, one radio per step, each named like "3 stars", so screen readers announce the choice and arrow keys move it.
+- Read-only, it is one image named by its value, and the stars are hidden from screen readers.
+- Keyboard focus rings the whole row.
+- On touch screens the row is 44px tall and each star's column 44px wide.
+- A filled star's edge keeps 3:1 contrast on the page and on cards, in both themes.
+- Hover previews change the fill over 100ms, and not at all with reduced motion.

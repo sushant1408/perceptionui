@@ -1,6 +1,7 @@
 "use client";
 
 import { Spinner, type SpinnerOwnProps } from "@/registry/perception/ui/spinner";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 type Variant = NonNullable<SpinnerOwnProps["variant"]>;
@@ -21,8 +22,23 @@ export const spinnerControls: ControlsDef = {
       kind: "select",
       prop: "variant",
       label: "Variant",
-      options: ["ring", "arc", "ticks", "dots", "bars", "pulse", "grid"],
+      options: [
+        "ring",
+        "arc",
+        "ticks",
+        "dots",
+        "bars",
+        "pulse",
+        "grid",
+        "refresh-cw",
+        "refresh-ccw",
+        "rotate-cw",
+        "rotate-ccw",
+        "loader",
+        "disc-3",
+      ],
       default: "ring",
+      code: [{ tag: "Spinner", value: unless("ring") }],
     },
   ],
   render: (values) => <SpinnerPlayground variant={values.variant as Variant} />,

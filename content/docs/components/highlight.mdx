@@ -1,0 +1,76 @@
+---
+title: Highlight
+description: Text with every match of a query marked.
+---
+
+<ComponentPreview name="highlight-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/highlight.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Copy the component into your components folder:
+
+<ComponentSource name="highlight" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Highlight } from "@/components/ui/highlight";
+```
+
+```tsx
+<Highlight text="Accessible by default" query="accessible" />
+```
+
+The terms are matched literally, so `c++` or `(beta)` find themselves. Case and accents are ignored unless you say otherwise: `cafe` finds `Café`. Overlapping and touching matches become one mark.
+
+`highlightRanges(text, query, options)` returns the same split as data, for marking text inside your own elements.
+
+## Composition
+
+```text
+Highlight
+└── mark, for each match
+```
+
+## Examples
+
+### Search
+
+A list filtered as you type, with every term marked in names and descriptions.
+
+<ComponentPreview name="highlight-search" />
+
+### Multiple terms
+
+`query` takes an array.
+
+<ComponentPreview name="highlight-multiple" />
+
+### Custom style
+
+`markClassName` restyles the marks, here as an underline.
+
+<ComponentPreview name="highlight-custom" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/highlight.tsx" name="HighlightOwnProps" />
+
+It also accepts every prop of a `span` except `children`. `className` goes to the outer `span`.
+
+## Accessibility
+
+- Matches are `mark` elements, which some screen readers announce as highlighted.
+- The marked text keeps AA contrast on the page and on cards, in both themes.
+- In a live search, put the results in an `aria-live="polite"` region so the new count of results is announced.

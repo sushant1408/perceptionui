@@ -1,10 +1,12 @@
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from "fumadocs-ui/layouts/docs/page";
+import { TOC, TOCProvider } from "fumadocs-ui/layouts/docs/page/slots/toc";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { toCopyMarkdown } from "@/components/docs/copy-markdown";
 import { CopyPageButton } from "@/components/docs/copy-page";
+import { TOCPopover } from "@/components/docs/toc-popover";
 import { getMDXComponents } from "@/components/mdx";
 import { source } from "@/lib/source";
 
@@ -24,7 +26,8 @@ export default async function Page({ params }: PageProps<"/docs/[[...slug]]">) {
   const { body: MDX, toc } = await page.data.load();
 
   return (
-    <DocsPage toc={toc} full={page.data.full}>
+    // On narrow screens the heading bar is a breadcrumb trail: Components > Aspect Ratio > Installation.
+    <DocsPage toc={toc} full={page.data.full} slots={{ toc: { provider: TOCProvider, main: TOC, popover: TOCPopover } }}>
       <div className="flex items-start justify-between gap-4">
         <DocsTitle>{page.data.title}</DocsTitle>
         <CopyPageButton markdown={await copyMarkdown(slug)} />

@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/registry/perception/ui/button";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 type Variant = "default" | "secondary" | "outline" | "ghost" | "destructive" | "link";
@@ -15,8 +16,9 @@ export const buttonControls: ControlsDef = {
       label: "Variant",
       options: ["default", "secondary", "outline", "ghost", "destructive", "link"],
       default: "default",
+      code: [{ tag: "Button", value: unless("default") }],
     },
-    { kind: "select", prop: "size", label: "Size", options: ["xs", "sm", "default", "lg"], default: "default" },
+    { kind: "select", prop: "size", label: "Size", options: ["xs", "sm", "default", "lg"], default: "default", code: [{ tag: "Button", value: unless("default") }] },
   ],
   render: (values) => (
     <Button

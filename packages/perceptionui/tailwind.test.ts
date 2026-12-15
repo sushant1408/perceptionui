@@ -165,7 +165,7 @@ test("the utilities set no layout at rest", () => {
 test("only its own variables, and Tailwind's spacing", () => {
   const names = [...source.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]);
   expect(names.length).toBeGreaterThan(0);
-  for (const name of names) expect(name).toMatch(/^--(morph-|scroll-fade-|spacing$)/);
+  for (const name of names) expect(name).toMatch(/^--(morph-|scroll-fade-|skeleton-|spacing$)/);
 });
 
 describe("spinner animations and scroll-fade", () => {
@@ -179,6 +179,12 @@ describe("spinner animations and scroll-fade", () => {
     "spinner-pulse": "1200ms cubic-bezier(0.23, 1, 0.32, 1) infinite",
     "spinner-cell": "1100ms ease-in-out infinite",
   };
+  const skeletons: Record<string, string> = {
+    "skeleton-breathe": "skeleton-breathe 2000ms cubic-bezier(0.4, 0, 0.6, 1) infinite",
+    // The stagger lives in the shorthand: a separate animation-delay utility would be reset by it.
+    "skeleton-wave": "skeleton-breathe 1800ms cubic-bezier(0.4, 0, 0.6, 1) calc(var(--skeleton-index, 0) * 40ms - 60s) infinite",
+    "skeleton-shimmer": "skeleton-shimmer 1800ms cubic-bezier(0.4, 0, 0.6, 1) infinite",
+  };
   const fades = [
     "scroll-fade", "scroll-fade-y", "scroll-fade-x",
     "scroll-fade-t", "scroll-fade-b", "scroll-fade-l", "scroll-fade-r", "scroll-fade-s", "scroll-fade-e",
@@ -191,6 +197,7 @@ describe("spinner animations and scroll-fade", () => {
       ...Object.keys(spinners).map((name) => `animate-${name}`),
       ...fades,
       "scroll-fade-6", "scroll-fade-[40px]", "scroll-fade-t-4", "scroll-fade-e-[2rem]", "scroll-fade-none",
+      ...Object.keys(skeletons).map((name) => `animate-${name}`),
     ]);
   });
 
@@ -207,6 +214,24 @@ describe("spinner animations and scroll-fade", () => {
       expect(out, name).toContain(`.animate-${name} {`);
       expect(out, name).toContain(`@keyframes ${name} {`);
     }
+  });
+
+  test("each skeleton animation ships its keyframes and timing", () => {
+    for (const [name, value] of Object.entries(skeletons)) {
+      // Wave is declared inline, so its value is written into the utility instead of onto :root.
+      if (name === "skeleton-wave") expect(body(`.animate-${name}`), name).toContain(`animation: ${value};`);
+      else expect(out, name).toContain(`--animate-${name}: ${value};`);
+      expect(out, name).toContain(`.animate-${name} {`);
+    }
+    // The index must resolve on each bone, not on :root where theme variables live, so the utility
+    // carries the value itself instead of reading it through var(--animate-skeleton-wave).
+    expect(body(".animate-skeleton-wave")).toContain("calc(var(--skeleton-index, 0) * 40ms - 60s)");
+    expect(body(".animate-skeleton-wave")).not.toContain("var(--animate-skeleton-wave)");
+    expect(out).toContain("@keyframes skeleton-breathe {");
+    const shimmer = out.slice(out.indexOf("@keyframes skeleton-shimmer {"));
+    expect(out).toContain("@keyframes skeleton-shimmer {");
+    expect(shimmer.slice(0, 200)).toContain("-420px 0");
+    expect(shimmer.slice(0, 200)).toContain("100vw 0");
   });
 
   /** The text of every @supports (animation-timeline: scroll()) block, and the CSS outside them. */

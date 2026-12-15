@@ -1,0 +1,90 @@
+---
+title: Image
+description: An image that keeps its space, fades in, and falls back when it fails.
+---
+
+<ComponentPreview name="image-demo" controls="image" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/image.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="image" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Image } from "@/components/ui/image";
+```
+
+```tsx
+<Image src="/photo.jpg" alt="What the photo shows" width={1200} height={800} />
+```
+
+Give it `width` and `height`, or a `ratio`, so its box is sized before the image arrives.
+
+### With Next.js
+
+`render` swaps the `<img>` for another image component, keeping the box, the loading pulse and the fallback:
+
+```tsx
+import NextImage from "next/image";
+
+<Image src="/photo.jpg" alt="What the photo shows" width={1200} height={800} render={<NextImage />} />
+```
+
+## Composition
+
+```text
+Image
+├── img (or the element given to render)
+└── fallback, when the image fails
+```
+
+## Examples
+
+### Ratio
+
+`ratio` sizes the box without `width` and `height`, here three square crops in a grid.
+
+<ComponentPreview name="image-ratio" />
+
+### Fallback
+
+A URL that fails shows a muted icon in the same box, still named by `alt`. Pass `fallback` to show something else.
+
+<ComponentPreview name="image-fallback" />
+
+### Caption
+
+Inside a `figure`, with the credit in a `figcaption`.
+
+<ComponentPreview name="image-caption" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/image.tsx" name="ImageOwnProps" />
+
+It also accepts every prop of an `img`, and `render` for another image component. `className` and `style` go to the box.
+
+## Accessibility
+
+- `alt` is required. Say what the image shows; pass `alt=""` only for decoration.
+- A failed image stays announced: its fallback is an image named by `alt`.
+- The box is sized before the image loads, so nothing shifts under someone reading or tapping.
+- The fade-in is skipped with reduced motion, and an image already in the cache shows at once.

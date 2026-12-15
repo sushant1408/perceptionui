@@ -7,8 +7,8 @@ import type { ControlsDef } from "./types";
 /** The Checkbox demo with the panel's values applied. At defaults it renders exactly `checkbox-demo.tsx`. */
 export const checkboxControls: ControlsDef = {
   controls: [
-    { kind: "toggle", prop: "disabled", label: "Disabled", default: false },
-    { kind: "toggle", prop: "invalid", label: "Invalid", default: false },
+    { kind: "toggle", prop: "disabled", label: "Disabled", default: false, code: [{ tag: "Field" }] },
+    { kind: "toggle", prop: "invalid", label: "Invalid", default: false, code: [{ tag: "Field" }] },
   ],
   render: (values) => {
     const disabled = values.disabled === true || undefined;

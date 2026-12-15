@@ -57,7 +57,8 @@ test("hover never hides the red border of an invalid field", () => {
 test("a className text size wins on every pointer", () => {
   for (const html of [
     renderToStaticMarkup(<Input className="text-lg" />),
-    renderToStaticMarkup(<Textarea className="text-lg" />),
+    // The textarea itself, inside the box that draws its border.
+    renderToStaticMarkup(<Textarea className="text-lg" />).replace(/^<div[^>]*>/, ""),
     renderToStaticMarkup(<InputGroupInput className="text-lg" />),
   ]) {
     const got = classes(html);

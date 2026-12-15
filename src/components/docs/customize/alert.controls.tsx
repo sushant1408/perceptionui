@@ -2,13 +2,14 @@
 
 import { Bell, CircleCheck } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/registry/perception/ui/alert";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 type Variant = "default" | "destructive";
 
 /** The Alert demo with the panel's variant on both alerts. At defaults it renders exactly `alert-demo.tsx`. */
 export const alertControls: ControlsDef = {
-  controls: [{ kind: "select", prop: "variant", label: "Variant", options: ["default", "destructive"], default: "default" }],
+  controls: [{ kind: "select", prop: "variant", label: "Variant", options: ["default", "destructive"], default: "default", code: [{ tag: "Alert", value: unless("default") }] }],
   render: (values) => {
     const variant = values.variant === "default" ? undefined : (values.variant as Variant);
     return (

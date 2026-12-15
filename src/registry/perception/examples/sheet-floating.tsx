@@ -11,9 +11,9 @@ import {
 } from "@/registry/perception/ui/sheet";
 
 const notifications = [
-  { who: "Priya Raman", what: "commented on Select: “The empty state should say what to search for.”" },
+  { who: "Priya Raman", what: "commented on Select: \"The empty state should say what to search for.\"" },
   { who: "Ana Lima", what: "published Dialog 1.4.0" },
-  { who: "Marcus Thorne-Okonkwo", what: "shared “Perception Design System: Tokens, Components and Docs” with you" },
+  { who: "Marcus Thorne-Okonkwo", what: "shared \"Perception Design System: Tokens, Components and Docs\" with you" },
 ];
 
 export default function SheetFloating() {

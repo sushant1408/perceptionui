@@ -11,14 +11,14 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
-async function render() {
+async function render(arrow?: boolean) {
   const host = document.body.appendChild(document.createElement("div"));
   await act(async () =>
     createRoot(host).render(
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger render={<Button variant="outline" size="icon" aria-label="Save" />}>S</TooltipTrigger>
-          <TooltipContent>Save the draft</TooltipContent>
+          <TooltipContent arrow={arrow}>Save the draft</TooltipContent>
         </Tooltip>
       </TooltipProvider>,
     ),
@@ -50,8 +50,31 @@ test("the trigger keeps its own label: the tooltip is a hint, not the name", asy
   expect(trigger.tagName).toBe("BUTTON");
 });
 
+async function open(arrow?: boolean) {
+  const trigger = await render(arrow);
+  await act(async () => {
+    trigger.focus();
+    trigger.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+  });
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
+}
+
+test("no arrow unless you ask for one", async () => {
+  await open();
+  expect(content()).not.toBeNull();
+  expect(content()?.querySelector("[data-slot=tooltip-arrow]")).toBeNull();
+});
+
+test("the arrow sits behind the label's content, so it never paints over a Kbd", async () => {
+  await open(true);
+  const arrow = content()?.querySelector("[data-slot=tooltip-arrow]");
+  // The label is its own stacking context and the arrow sits below its content, over its background.
+  expect(content()?.getAttribute("class")?.split(" ")).toContain("isolate");
+  expect(arrow?.getAttribute("class")?.split(" ")).toContain("-z-10");
+});
+
 test("an arrow points at the trigger, from whichever side the tooltip opens on", async () => {
-  const trigger = await render();
+  const trigger = await render(true);
   await act(async () => {
     trigger.focus();
     trigger.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));

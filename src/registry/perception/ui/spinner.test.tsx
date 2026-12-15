@@ -94,3 +94,18 @@ test("its own aria-label wins", () => {
 test("no site-only tokens", () => {
   expect(readFileSync("src/registry/perception/ui/spinner.tsx", "utf8")).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b/);
 });
+
+test("the icon variants are Lucide icons that turn, counter-clockwise ones backwards", () => {
+  const icons = { "refresh-cw": false, "refresh-ccw": true, "rotate-cw": false, "rotate-ccw": true, loader: false, "disc-3": false } as const;
+  for (const [variant, backwards] of Object.entries(icons) as [Variant, boolean][]) {
+    const svg = render(variant);
+    const got = classes(svg);
+    expect(got, variant).toEqual(
+      expect.arrayContaining([`lucide-${variant}`, "size-4", "animate-spin", "[animation-duration:800ms]", "motion-reduce:animate-none"]),
+    );
+    expect(got.includes("[animation-direction:reverse]"), variant).toBe(backwards);
+    expect(svg.getAttribute("role"), variant).toBe("status");
+    expect(svg.getAttribute("aria-label"), variant).toBe("Loading");
+    expect(svg.getAttribute("data-variant"), variant).toBe(variant);
+  }
+});

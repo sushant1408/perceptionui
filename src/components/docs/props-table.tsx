@@ -42,7 +42,7 @@ async function GeneratedPropsTable({
       <AutoTypeTable generator={generator} path={path} name={name} />
       {baseUi && (
         <p className="text-sm text-fd-muted-foreground">
-          Also accepts every prop of Base UI’s{" "}
+          Also accepts every prop of Base UI&apos;s{" "}
           <a href={baseUi.href} target="_blank" rel="noreferrer">
             <code>{baseUi.part}</code>
           </a>

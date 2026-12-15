@@ -1,0 +1,261 @@
+---
+title: Sidebar
+description: An app's main navigation, with three looks, four ways to collapse, and a sheet on phones.
+full: true
+---
+
+<ComponentPreview name="sidebar-demo" framed />
+
+Every example on this page runs as its own page in a frame, because a sidebar is a whole-page layout. Click into a frame and press <kbd>Cmd</kbd>+<kbd>B</kbd> to collapse it; the others stay as they are.
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/sidebar.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Add the [Button](/docs/components/button), [Input](/docs/components/input), [Separator](/docs/components/separator), [Sheet](/docs/components/sheet), [Skeleton](/docs/components/skeleton) and [Tooltip](/docs/components/tooltip) components, then copy the sidebar into your components folder:
+
+<ComponentSource name="sidebar" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+Wrap the app in `SidebarProvider` once, in a layout. The sidebar writes its state to a `sidebar_state` cookie whenever it opens or closes; read the cookie on the server and pass it as `defaultOpen`, so the page loads in the state the visitor left it, with no flash.
+
+```tsx title="app/layout.tsx"
+import { cookies } from "next/headers";
+import { AppSidebar } from "@/components/app-sidebar";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const cookieStore = await cookies();
+  const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false";
+
+  return (
+    <SidebarProvider defaultOpen={defaultOpen}>
+      <AppSidebar />
+      <SidebarInset>
+        <SidebarTrigger />
+        {children}
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
+```
+
+```tsx title="components/app-sidebar.tsx"
+import { House, Inbox } from "lucide-react";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@/components/ui/sidebar";
+
+export function AppSidebar() {
+  return (
+    <Sidebar collapsible="icon">
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Application</SidebarGroupLabel>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton render={<a href="/" />} tooltip="Home">
+                <House />
+                <span>Home</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton render={<a href="/inbox" />} tooltip="Inbox">
+                <Inbox />
+                <span>Inbox</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
+  );
+}
+```
+
+With `cacheComponents` on, `cookies()` is request data, so Next.js asks for a `<Suspense>` boundary above the layout that reads it, for example around `{children}` in your root layout.
+
+<kbd>Cmd</kbd>+<kbd>B</kbd> (<kbd>Ctrl</kbd>+<kbd>B</kbd> on Windows and Linux) toggles the sidebar from anywhere on the page, except inside a text field, where it belongs to the field. On phones, below 768px, the sidebar becomes a sheet from its side.
+
+## Composition
+
+```text
+SidebarProvider
+├── Sidebar
+│   ├── SidebarHeader
+│   ├── SidebarContent
+│   │   └── SidebarGroup
+│   │       ├── SidebarGroupLabel
+│   │       ├── SidebarGroupAction
+│   │       └── SidebarGroupContent
+│   │           └── SidebarMenu
+│   │               └── SidebarMenuItem
+│   │                   ├── SidebarMenuButton
+│   │                   ├── SidebarMenuAction
+│   │                   ├── SidebarMenuBadge
+│   │                   └── SidebarMenuSub
+│   │                       └── SidebarMenuSubItem
+│   │                           └── SidebarMenuSubButton
+│   ├── SidebarFooter
+│   └── SidebarRail
+└── SidebarInset
+    └── SidebarTrigger
+```
+
+## Examples
+
+### Usage
+
+<ComponentPreview name="sidebar-usage" framed />
+
+### Controlled
+
+Pass `open` and `onOpenChange` to keep the state in your component.
+
+<ComponentPreview name="sidebar-controlled" framed />
+
+### Header
+
+<ComponentPreview name="sidebar-header" framed />
+
+### Footer
+
+<ComponentPreview name="sidebar-footer" framed />
+
+### Content
+
+`SidebarContent` scrolls; the header and footer stay where they are.
+
+<ComponentPreview name="sidebar-content" framed />
+
+### Group
+
+A group can carry an action beside its label, and a group can collapse: render the label as a `CollapsibleTrigger`.
+
+<ComponentPreview name="sidebar-group" framed />
+
+### Menu
+
+<ComponentPreview name="sidebar-menu" framed />
+
+### Menu button
+
+`isActive` marks the current page; `render={<a href="..." />}` makes a row a link. Rows are 32px, or 44px on touch screens; `lg` is 48px, for rows with an avatar.
+
+<ComponentPreview name="sidebar-menu-button" framed />
+
+### Menu action
+
+With `showOnHover`, an action shows only while its row is hovered or focused, or its menu is open. On a touch screen it always shows.
+
+<ComponentPreview name="sidebar-menu-action" framed />
+
+### Menu sub
+
+<ComponentPreview name="sidebar-menu-sub" framed />
+
+### Menu badge
+
+<ComponentPreview name="sidebar-menu-badge" framed />
+
+### Menu skeleton
+
+Each skeleton row gets its own width, the same on the server and in the browser, so nothing jumps as the page loads.
+
+<ComponentPreview name="sidebar-menu-skeleton" framed />
+
+### Trigger
+
+Anything inside the provider can open and close the sidebar with `toggleSidebar` from `useSidebar`.
+
+<ComponentPreview name="sidebar-trigger" framed />
+
+### Rail
+
+`SidebarRail` is a strip along the sidebar's edge that collapses or expands it on click. It's for a mouse or trackpad, and out of the tab order; the trigger and <kbd>Cmd</kbd>+<kbd>B</kbd> cover the keyboard.
+
+<ComponentPreview name="sidebar-rail" framed />
+
+### Inset
+
+<ComponentPreview name="sidebar-inset" framed />
+
+### Floating and peek
+
+`variant="floating"` is a card 8px from the window's edges. `collapsible="peek"` collapses to an icon rail that opens over the page, without moving it, when you point at it for a moment or tab into it. It closes when the pointer leaves, on <kbd>Esc</kbd> or on a click outside. `SidebarPin` keeps it open.
+
+<ComponentPreview name="sidebar-floating" framed />
+
+### Off-canvas
+
+<ComponentPreview name="sidebar-offcanvas" framed />
+
+## API reference
+
+### SidebarProvider
+
+<PropsTable path="src/registry/perception/ui/sidebar.tsx" name="SidebarProviderOwnProps" />
+
+It also sets the sidebar's widths as CSS variables, which you can override through `style`: `--sidebar-width` (16rem), `--sidebar-width-icon` (3rem) and `--sidebar-width-mobile` (18rem).
+
+### Sidebar
+
+<PropsTable path="src/registry/perception/ui/sidebar.tsx" name="SidebarOwnProps" />
+
+Every look works with every collapse mode.
+
+### SidebarMenuButton
+
+<PropsTable path="src/registry/perception/ui/sidebar.tsx" name="SidebarMenuButtonOwnProps" />
+
+### SidebarPin
+
+A button for `collapsible="peek"`: "Keep open" pins a peeking sidebar open, and "Unpin" lets it go back to peeking. Place it inside `Sidebar`; it shows only while the sidebar is open or peeking, and takes the props of [Button](/docs/components/button).
+
+### useSidebar
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `state` | `"expanded" \| "collapsed"` | Whether the sidebar is open or collapsed |
+| `open` | `boolean` | Whether the sidebar is open |
+| `setOpen` | `(open: boolean) => void` | Opens or collapses the sidebar |
+| `openMobile` | `boolean` | Whether the phone sheet is open |
+| `setOpenMobile` | `(open: boolean) => void` | Opens or closes the phone sheet |
+| `isMobile` | `boolean` | Whether the window is below 768px |
+| `peeking` | `boolean` | Whether a `peek` sidebar is showing over the page |
+| `toggleSidebar` | `() => void` | Toggles the sidebar, or the sheet on phones |
+
+## Accessibility
+
+| Key | Does |
+| --- | --- |
+| <kbd>Cmd</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>B</kbd> | Opens or collapses the sidebar, or the sheet on phones |
+| <kbd>Tab</kbd> | Moves through the rows; tabbing into a `peek` rail opens it |
+| <kbd>Esc</kbd> | Closes a peeking sidebar, or the sheet on phones |
+
+PerceptionUI provides:
+
+- A trigger that says whether the sidebar is open, and a sheet titled "Navigation" for screen readers on phones.
+- Labels beside the icons of a collapsed rail, as tooltips on the far side.
+- Rows of 44px on touch screens, and actions that always show there.
+- With reduced motion, the sidebar collapses and opens without sliding or narrowing.

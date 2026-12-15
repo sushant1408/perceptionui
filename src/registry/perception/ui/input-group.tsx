@@ -2,7 +2,7 @@
 
 import { Field } from "@base-ui/react/field";
 import { Input as BaseInput } from "@base-ui/react/input";
-import type { ComponentProps, KeyboardEvent, MouseEvent } from "react";
+import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent } from "react";
 import { cn } from "@/registry/perception/lib/utils";
 import { Button, type ButtonProps } from "@/registry/perception/ui/button";
 
@@ -116,8 +116,32 @@ function InputGroupInput({ className, ...props }: BaseInput.Props) {
   );
 }
 
-/** A textarea inside the group. Like Textarea, it grows with its text and submits on Cmd+Enter. */
-function InputGroupTextarea({ className, onKeyDown, ...props }: ComponentProps<"textarea">) {
+export interface InputGroupTextareaOwnProps {
+  /**
+   * How many lines it grows to before it scrolls.
+   * @defaultValue 10
+   */
+  maxRows?: number;
+  /**
+   * Fades the text at an edge with more past it, once it scrolls. Needs the `perceptionui` utilities.
+   * @defaultValue true
+   */
+  fade?: boolean;
+}
+
+/**
+ * A textarea inside the group. Like Textarea, it grows with its text up to `maxRows` lines, fades
+ * the text at an edge with more past it, and submits on Cmd+Enter. The group draws the border, so
+ * the fade never touches it.
+ */
+function InputGroupTextarea({
+  maxRows = 10,
+  fade = true,
+  className,
+  style,
+  onKeyDown,
+  ...props
+}: InputGroupTextareaOwnProps & ComponentProps<"textarea">) {
   function submitOnModEnter(event: KeyboardEvent<HTMLTextAreaElement>) {
     onKeyDown?.(event);
     if (event.defaultPrevented || event.key !== "Enter" || !(event.metaKey || event.ctrlKey)) return;
@@ -130,7 +154,13 @@ function InputGroupTextarea({ className, onKeyDown, ...props }: ComponentProps<"
       render={<textarea />}
       data-slot="input-group-control"
       onKeyDown={submitOnModEnter as unknown as Field.Control.Props["onKeyDown"]}
-      className={cn(controlBase, "field-sizing-content min-h-16 max-h-60 resize-none px-2.5 py-2 leading-[var(--field-leading,1.5rem)] pointer-fine:[--field-leading:1.25rem]", className)}
+      style={{ "--max-rows": maxRows, ...style } as CSSProperties}
+      className={cn(
+        controlBase,
+        "field-sizing-content min-h-16 max-h-[calc(var(--field-leading,1.5rem)*var(--max-rows)+1rem)] resize-none px-2.5 py-2 leading-[var(--field-leading,1.5rem)] pointer-fine:[--field-leading:1.25rem]",
+        fade && "scroll-fade [--scroll-fade-size:var(--field-leading,1.5rem)]",
+        className,
+      )}
       {...(props as Field.Control.Props)}
     />
   );

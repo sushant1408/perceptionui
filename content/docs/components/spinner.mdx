@@ -1,6 +1,6 @@
 ---
 title: Spinner
-description: A loading indicator that announces itself, in seven looks.
+description: A loading indicator that announces itself, in thirteen looks.
 ---
 
 <ComponentPreview name="spinner-demo" controls="spinner" />
@@ -96,14 +96,20 @@ A wave across a 3x3 grid, for something being built or generated.
 
 <ComponentPreview name="spinner-grid" />
 
+### Icons
+
+Six Lucide icons that turn: `refresh-cw`, `refresh-ccw`, `rotate-cw`, `rotate-ccw`, `loader` and `disc-3`. The counter-clockwise arrows turn the way they point.
+
+<ComponentPreview name="spinner-icons" />
+
 ## API reference
 
 <PropsTable path="src/registry/perception/ui/spinner.tsx" name="SpinnerOwnProps" />
 
-Spinner also accepts every prop an SVG does. The `ring` variant is a Lucide `LoaderCircle`.
+Spinner also accepts every prop an SVG does. The `ring` variant is a Lucide `LoaderCircle`, and the icon variants are the Lucide icons of the same name.
 
 ## Accessibility
 
 - It has `role="status"` and is announced as "Loading". Pass your own `aria-label`, like "Saving", when it says more.
-- With reduced motion on, nothing turns or travels: Ring, Arc, Bars and Pulse stand still, and Ticks, Dots and Grid keep only a slower fade, so the state still reads.
+- With reduced motion on, nothing turns or travels: Ring, Arc, Bars, Pulse and the icons stand still, and Ticks, Dots and Grid keep only a slower fade, so the state still reads.
 - A spinner is for waits of a few seconds. For longer ones, say what's happening in text next to it.

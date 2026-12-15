@@ -1,0 +1,123 @@
+---
+title: Calendar
+description: A month grid for picking a date or a range.
+---
+
+<ComponentPreview name="calendar-demo" controls="calendar" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/calendar.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install react-day-picker and Lucide:
+
+<InstallCommand command="npm install react-day-picker@10.0.3 lucide-react" />
+
+Add [Button](/docs/components/button) and [Select](/docs/components/select), then copy the component into your components folder:
+
+<ComponentSource name="calendar" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Calendar } from "@/components/ui/calendar";
+```
+
+```tsx
+const [date, setDate] = useState<Date>();
+
+<Calendar mode="single" selected={date} onSelect={setDate} className="rounded-lg border" />;
+```
+
+Calendar is [react-day-picker](https://daypicker.dev) in the Hairline look, so every DayPicker prop works: `mode` (`"single"`, `"multiple"` or `"range"`), `selected` and `onSelect`, `disabled`, `numberOfMonths`, `captionLayout`, `startMonth` and `endMonth`, `timeZone` and the rest. Its docs cover them all.
+
+Three things are different from a bare DayPicker:
+
+- **Today is marked once the page is live.** The server can't know the visitor's date, so no day is marked as today in the server's HTML; the browser marks it after loading, with nothing else moving. Pass `today` to pin it, as the Presets example does.
+- **Without a pinned month, the grid is drawn in the browser.** The server can't know which month the visitor is in, so a Calendar with no `month` or `defaultMonth` holds its space, invisibly, until the page is live, then shows the visitor's month. Pass `defaultMonth` to have the grid in the server's HTML.
+- **The clock is only read in the browser.** Next.js won't prerender a page that reads the current time on the server, so set initial dates with numbers (`new Date(2026, 5, 12)`), not `new Date()`.
+
+Days are 32px, 44px on touch screens. Set `--cell-size` in `className` for another size.
+
+## Composition
+
+```text
+Calendar
+├── the nav: previous and next month buttons
+└── each month
+    ├── the caption, or month and year Selects with captionLayout="dropdown"
+    └── the grid of CalendarDayButton
+```
+
+`CalendarDayButton` is exported for `components={{ DayButton }}`, to add content under each day while keeping the look.
+
+## Examples
+
+### Selected date with time zone
+
+`timeZone` shows and picks dates in one zone, whatever the visitor's clock says. Make the dates with `TZDate` in that zone. A `TZDate` reads the clock when it's made, which a prerendered page can't do, so render a time-zone calendar once the page is live; this example shows the same month with plain dates until then, so nothing visibly changes.
+
+<ComponentPreview name="calendar-timezone" />
+
+### Basic
+
+<ComponentPreview name="calendar-basic" />
+
+### Range
+
+<ComponentPreview name="calendar-range" />
+
+### Month and year selector
+
+`captionLayout="dropdown"` swaps the caption for month and year Selects. `startMonth` and `endMonth` set the years they offer.
+
+<ComponentPreview name="calendar-dropdown" />
+
+### Presets
+
+A Select that jumps to a date, with `month` controlled so the grid follows. Picking a day by hand clears it, so it never names a preset that no longer applies.
+
+<ComponentPreview name="calendar-presets" />
+
+### Date and time
+
+<ComponentPreview name="calendar-datetime" />
+
+### Booked dates
+
+`disabled` keeps days from being picked; a custom `modifiers` entry styles the booked ones.
+
+<ComponentPreview name="calendar-booked" />
+
+### Custom cell size
+
+A larger `--cell-size`, and `CalendarDayButton` wrapped to show a price under each day.
+
+<ComponentPreview name="calendar-cell-size" />
+
+### Week numbers
+
+<ComponentPreview name="calendar-week-numbers" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/calendar.tsx" name="CalendarOwnProps" />
+
+Calendar also accepts every [DayPicker prop](https://daypicker.dev/api/type-aliases/DayPickerProps).
+
+## Accessibility
+
+- The grid is a table of buttons, each named by its full date ("Friday, June 12th, 2026"), with "Today" and "selected" added when they apply.
+- Arrow keys move by day and week, Page Up and Page Down by month, Home and End to the week's ends. Only one day is in the tab order.
+- The previous and next buttons and the month and year Selects are labelled.
+- A selected day's text and a range's tinted middle keep 4.5:1 contrast in both themes.
+- Keyboard focus blooms around the focused day.

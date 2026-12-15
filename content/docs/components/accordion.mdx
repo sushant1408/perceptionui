@@ -82,12 +82,34 @@ An accordion inside a card, under its title and description.
 
 <ComponentPreview name="accordion-card" />
 
+### Icons
+
+`icon` swaps the chevron for your own. Add `openIcon` and the two trade places as the item opens: here a plus turns a quarter and fades into a minus. `icon={null}` shows no icon.
+
+<ComponentPreview name="accordion-icons" />
+
+### Leading icons
+
+Put an icon before the text inside `AccordionTrigger`. It sits at the start of the heading, sized and muted to match, and a long heading wraps beside it.
+
+<ComponentPreview name="accordion-leading-icons" />
+
 ## API reference
+
+### Accordion
 
 <PropsTable
   path="src/registry/perception/ui/accordion.tsx"
   name="AccordionOwnProps"
   baseUi={{ part: "Accordion.Root", href: "https://base-ui.com/react/components/accordion#root" }}
+/>
+
+### AccordionTrigger
+
+<PropsTable
+  path="src/registry/perception/ui/accordion.tsx"
+  name="AccordionTriggerOwnProps"
+  baseUi={{ part: "Accordion.Trigger", href: "https://base-ui.com/react/components/accordion#trigger" }}
 />
 
 `Accordion` takes `value`, `defaultValue`, `onValueChange`, `multiple` and `disabled`; `AccordionItem` takes `value` and `disabled`. Every part passes the rest to its [Base UI Accordion](https://base-ui.com/react/components/accordion) part.
@@ -96,5 +118,5 @@ An accordion inside a card, under its title and description.
 
 - Each trigger is a button inside a heading, with `aria-expanded`, and `aria-controls` points at its answer. Enter and Space open and close it; Tab moves between triggers.
 - Closed answers stay in the page as `hidden="until-found"`: the browser's find searches them and opens the item on a match.
-- The chevron is decoration and hidden from screen readers; `aria-expanded` says whether the item is open.
-- With reduced motion on, the height and chevron change at once and the answer only fades.
+- The chevron, or your own icon, is decoration and hidden from screen readers; `aria-expanded` says whether the item is open. Mark a leading icon `aria-hidden` too, so the heading reads as its text.
+- With reduced motion on, the height, the chevron and an `openIcon` swap change at once and the answer only fades.
