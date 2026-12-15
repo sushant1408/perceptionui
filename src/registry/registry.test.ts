@@ -89,8 +89,8 @@ test("every component pins Base UI if it imports it, and depends on utils", () =
   }
 });
 
-test("only the dialog depends on the perceptionui package or ships CSS", () => {
-  for (const item of registry().items.filter((i) => i.name !== "dialog")) {
+test("only Dialog and Alert Dialog depend on the perceptionui package or ship CSS", () => {
+  for (const item of registry().items.filter((i) => i.name !== "dialog" && i.name !== "alert-dialog")) {
     expect(item.dependencies ?? [], item.name).not.toContain("perceptionui");
     expect(item.css, item.name).toBeUndefined();
   }
@@ -108,10 +108,16 @@ test("the Morph is a shared lib item that Dialog and Alert Dialog install", () =
   const morph = registry().items.find((i) => i.name === "morph");
   expect(morph?.type).toBe("registry:lib");
   expect(morph?.files?.map((f) => f.path)).toEqual(["src/registry/perception/lib/morph.ts"]);
-  for (const name of ["dialog"]) {
+  for (const name of ["dialog", "alert-dialog"]) {
     const item = registry().items.find((i) => i.name === name);
     expect(item?.registryDependencies, name).toContain("https://perceptionui.dev/r/morph.json");
   }
+});
+
+test("the alert dialog installs one file, Base UI and the perceptionui package", () => {
+  const item = registry().items.find((i) => i.name === "alert-dialog");
+  expect(item?.dependencies).toEqual(["@base-ui/react@1.9.0", "perceptionui"]);
+  expect(Object.keys(item?.css ?? {})).toContain('@import "perceptionui/tailwind.css"');
 });
 
 test("cn merges conflicting Tailwind classes and drops falsy ones", () => {

@@ -4999,6 +4999,129 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "A question that needs an answer, growing out of the button that asked it.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "perceptionui"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/morph.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
+    },
+    {
+      "name": "alert-dialog-demo",
+      "type": "registry:example",
+      "title": "Alert Dialog",
+      "description": "Delete a project, with Cancel and a destructive action.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/alert-dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/alert-dialog-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog-basic",
+      "type": "registry:example",
+      "title": "Basic",
+      "description": "Discard unsaved changes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/alert-dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/alert-dialog-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog-small",
+      "type": "registry:example",
+      "title": "Small",
+      "description": "A short yes or no at 20rem.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/alert-dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/alert-dialog-small.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog-media",
+      "type": "registry:example",
+      "title": "Media",
+      "description": "An icon above the title.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/alert-dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/alert-dialog-media.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "alert-dialog-small-media",
+      "type": "registry:example",
+      "title": "Small with media",
+      "description": "A small dialog with an icon.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/alert-dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/alert-dialog-small-media.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "alert-dialog-destructive",
+      "type": "registry:example",
+      "title": "Destructive",
+      "description": "Delete files, with a destructive icon and action.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/alert-dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/alert-dialog-destructive.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }

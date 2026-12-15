@@ -1,0 +1,162 @@
+---
+title: Alert Dialog
+description: A question that needs an answer before anything else happens. It grows out of the button that asked it.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/alert-dialog" />
+
+<ComponentPreview name="alert-dialog-demo" controls="alert-dialog" replay />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/alert-dialog.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and PerceptionUI's shared utilities:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 perceptionui" />
+
+Import the utilities in your global CSS file, right after Tailwind. They carry the [Morph](/docs/utilities/morph).
+
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```
+
+Then copy the Morph helper into your lib folder, and the component into your components folder. It also uses [Button](/docs/components/button).
+
+<ComponentSource name="morph" />
+
+<ComponentSource name="alert-dialog" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+```
+
+```tsx
+<AlertDialog>
+  <AlertDialogTrigger>Delete project</AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Delete project?</AlertDialogTitle>
+      <AlertDialogDescription>This can’t be undone.</AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction variant="destructive">Delete project</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+It looks and moves like the [Dialog](/docs/components/dialog): it grows out of the button that opened it and shrinks back into it. Unlike a Dialog it has no close button, and a click outside doesn't close it. It's answered with Cancel, the action, or <kbd>Esc</kbd>.
+
+## Composition
+
+```text
+AlertDialog
+├── AlertDialogTrigger
+└── AlertDialogContent
+    ├── AlertDialogHeader
+    │   ├── AlertDialogMedia
+    │   ├── AlertDialogTitle
+    │   └── AlertDialogDescription
+    └── AlertDialogFooter
+        ├── AlertDialogCancel
+        └── AlertDialogAction
+```
+
+## Examples
+
+### Basic
+
+<ComponentPreview name="alert-dialog-basic" replay />
+
+### Small
+
+`size="sm"` narrows it to 20rem, centres the header and gives both buttons equal width. For a short yes or no.
+
+<ComponentPreview name="alert-dialog-small" replay />
+
+### Media
+
+`AlertDialogMedia` puts an icon above the title.
+
+<ComponentPreview name="alert-dialog-media" replay />
+
+### Small with media
+
+<ComponentPreview name="alert-dialog-small-media" replay />
+
+### Destructive
+
+The action and the media take the destructive color. Focus starts on Cancel, so pressing <kbd>Enter</kbd> straight away never deletes anything.
+
+<ComponentPreview name="alert-dialog-destructive" replay />
+
+## API reference
+
+### AlertDialogContent
+
+<PropsTable
+  path="src/registry/perception/ui/alert-dialog.tsx"
+  name="AlertDialogContentOwnProps"
+  baseUi={{ part: "AlertDialog.Popup", href: "https://base-ui.com/react/components/alert-dialog#popup" }}
+/>
+
+### AlertDialogCancel and AlertDialogAction
+
+Both render a [Button](/docs/components/button) and take its `variant` and `size`. Cancel is `outline` by default, Action is `default`. Both close the dialog after their click. For an action that has to finish first, such as a request, use a plain Button and close the dialog from code with `open` and `onOpenChange`.
+
+### Other parts
+
+These add no props of their own; each accepts everything its Base UI part does.
+
+| Part | Base UI part |
+| --- | --- |
+| `AlertDialog` | [`AlertDialog.Root`](https://base-ui.com/react/components/alert-dialog#root) |
+| `AlertDialogTrigger` | [`AlertDialog.Trigger`](https://base-ui.com/react/components/alert-dialog#trigger) |
+| `AlertDialogTitle` | [`AlertDialog.Title`](https://base-ui.com/react/components/alert-dialog#title) |
+| `AlertDialogDescription` | [`AlertDialog.Description`](https://base-ui.com/react/components/alert-dialog#description) |
+
+`AlertDialogHeader`, `AlertDialogMedia` and `AlertDialogFooter` are plain `div`s.
+
+## Accessibility
+
+| Key | Does |
+| --- | --- |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Opens the dialog from its trigger, or presses the focused button |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves focus between the buttons, staying inside the dialog |
+| <kbd>Esc</kbd> | Closes the dialog, as Cancel would |
+
+Base UI provides:
+
+- The `alertdialog` role, named by the title and described by the description.
+- A focus trap while it's open, starting on the first button, and focus returned to the trigger when it closes.
+- An inert page behind it, with scroll locked. A click outside doesn't close it.
+
+PerceptionUI adds:
+
+- The Morph, which falls back to a fade from the centre when there's no trigger to grow from.
+- A plain fade instead of any movement when the system asks for reduced motion.
+- A footer that stacks its buttons on narrow screens, except in `sm`, where they sit side by side at equal width.

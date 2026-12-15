@@ -183,12 +183,13 @@ describe("every component page", () => {
   });
 });
 
-test("previews offer Replay only where there is an entrance to replay: the Dialog's", () => {
-  for (const file of ["content/docs/components/dialog.mdx", "content/docs/utilities/morph.mdx"]) {
+test("previews offer Replay only where there is an entrance to replay: the Morph's", () => {
+  const morphPages = ["dialog.mdx", "alert-dialog.mdx"];
+  for (const file of [...morphPages.map((f) => `content/docs/components/${f}`), "content/docs/utilities/morph.mdx"]) {
     const previews = readFileSync(file, "utf8").match(/<ComponentPreview [^>]*\/>/g) ?? [];
     for (const preview of previews) expect(preview, file).toContain(" replay");
   }
-  for (const file of readdirSync("content/docs/components").filter((f) => f.endsWith(".mdx") && f !== "dialog.mdx")) {
+  for (const file of readdirSync("content/docs/components").filter((f) => f.endsWith(".mdx") && !morphPages.includes(f))) {
     expect(readFileSync(`content/docs/components/${file}`, "utf8"), file).not.toMatch(/<ComponentPreview [^>]* replay/);
   }
 });
@@ -428,6 +429,14 @@ const requiredExamples: Record<string, string[]> = {
   "scroll-area": [
     "scroll-area-demo",
     "scroll-area-horizontal",
+  ],
+  "alert-dialog": [
+    "alert-dialog-demo",
+    "alert-dialog-basic",
+    "alert-dialog-small",
+    "alert-dialog-media",
+    "alert-dialog-small-media",
+    "alert-dialog-destructive",
   ],
 };
 
