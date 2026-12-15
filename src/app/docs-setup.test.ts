@@ -111,7 +111,7 @@ describe("the Morph page", () => {
 
   test("Utilities follows Components in the docs tree and holds the Morph", () => {
     expect(json("content/docs/meta.json").pages).toEqual(["index", "installation", "components", "utilities"]);
-    expect(json("content/docs/utilities/meta.json")).toEqual({ title: "Utilities", pages: ["morph"] });
+    expect(json("content/docs/utilities/meta.json")).toEqual({ title: "Utilities", pages: ["morph", "scroll-fade"] });
   });
 
   test("has a title, a one-line description, the demo and every section, in order", () => {
@@ -183,12 +183,49 @@ describe("every component page", () => {
   });
 });
 
-test("previews offer Replay only where there is an entrance to replay: the Dialog's", () => {
-  for (const file of ["content/docs/components/dialog.mdx", "content/docs/utilities/morph.mdx"]) {
+describe("the Scroll Fade page", () => {
+  const read = (path: string) => (existsSync(path) ? readFileSync(path, "utf8") : "");
+  const page = read("content/docs/utilities/scroll-fade.mdx");
+  const section = (name: string) => {
+    const start = page.indexOf(`## ${name}\n`);
+    const next = page.indexOf("\n## ", start + 1);
+    return start < 0 ? "" : page.slice(start, next < 0 ? undefined : next);
+  };
+
+  test("has a title, a one-line description, the demo and every section, in order", () => {
+    expect(page).toMatch(/^---\ntitle: Scroll Fade\ndescription: [^\n]+\n---/);
+    expect(page).toContain('<ComponentPreview name="scroll-fade-demo" />');
+    const headings = [...page.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
+    expect(headings).toEqual(["Installation", "Usage", "Examples", "Notes"]);
+  });
+
+  test("Usage names every utility", () => {
+    const utilities = [
+      "scroll-fade", "scroll-fade-y", "scroll-fade-x", "scroll-fade-t", "scroll-fade-b", "scroll-fade-l",
+      "scroll-fade-r", "scroll-fade-s", "scroll-fade-e", "scroll-fade-<number>", "scroll-fade-[<length>]", "scroll-fade-none",
+    ];
+    for (const name of utilities) expect(section("Usage"), name).toContain(`\`${name}\``);
+  });
+
+  test("Installation shows the package and the import", () => {
+    expect(section("Installation")).toContain("npm install perceptionui");
+    expect(section("Installation")).toContain('@import "perceptionui/tailwind.css";');
+  });
+
+  test("every example is on the page", () => {
+    for (const name of ["scroll-fade-demo", "scroll-fade-horizontal", "scroll-fade-edges", "scroll-fade-overflow"]) {
+      expect(page, name).toContain(`<ComponentPreview name="${name}" />`);
+    }
+  });
+});
+
+test("previews offer Replay only where there is an entrance to replay: the Morph's", () => {
+  const morphPages = ["dialog.mdx", "alert-dialog.mdx"];
+  for (const file of [...morphPages.map((f) => `content/docs/components/${f}`), "content/docs/utilities/morph.mdx"]) {
     const previews = readFileSync(file, "utf8").match(/<ComponentPreview [^>]*\/>/g) ?? [];
     for (const preview of previews) expect(preview, file).toContain(" replay");
   }
-  for (const file of readdirSync("content/docs/components").filter((f) => f.endsWith(".mdx") && f !== "dialog.mdx")) {
+  for (const file of readdirSync("content/docs/components").filter((f) => f.endsWith(".mdx") && !morphPages.includes(f))) {
     expect(readFileSync(`content/docs/components/${file}`, "utf8"), file).not.toMatch(/<ComponentPreview [^>]* replay/);
   }
 });
@@ -337,6 +374,8 @@ const requiredExamples: Record<string, string[]> = {
     "separator-vertical",
     "separator-menu",
     "separator-list",
+    "separator-dashed",
+    "separator-dotted",
   ],
   skeleton: [
     "skeleton-demo",
@@ -369,6 +408,7 @@ const requiredExamples: Record<string, string[]> = {
     "progress-label",
     "progress-controlled",
     "progress-indeterminate",
+    "progress-circular",
   ],
   breadcrumb: [
     "breadcrumb-demo",
@@ -428,6 +468,61 @@ const requiredExamples: Record<string, string[]> = {
   "scroll-area": [
     "scroll-area-demo",
     "scroll-area-horizontal",
+    "scroll-area-no-fade",
+  ],
+  "alert-dialog": [
+    "alert-dialog-demo",
+    "alert-dialog-basic",
+    "alert-dialog-small",
+    "alert-dialog-media",
+    "alert-dialog-small-media",
+    "alert-dialog-destructive",
+  ],
+  drawer: [
+    "drawer-demo",
+    "drawer-swipe-handle",
+    "drawer-position",
+    "drawer-nested",
+    "drawer-non-modal",
+    "drawer-snap-points",
+    "drawer-responsive",
+    "drawer-floating",
+  ],
+  sheet: [
+    "sheet-demo",
+    "sheet-side",
+    "sheet-no-close-button",
+    "sheet-floating",
+  ],
+  "hover-card": [
+    "hover-card-demo",
+    "hover-card-basic",
+    "hover-card-trigger-delays",
+    "hover-card-sides",
+    "hover-card-positioning",
+  ],
+  "context-menu": [
+    "context-menu-demo",
+    "context-menu-basic",
+    "context-menu-submenu",
+    "context-menu-shortcuts",
+    "context-menu-groups",
+    "context-menu-icons",
+    "context-menu-checkboxes",
+    "context-menu-radio",
+    "context-menu-destructive",
+    "context-menu-sides",
+  ],
+  spinner: [
+    "spinner-demo",
+    "spinner-sizes",
+    "spinner-button",
+    "spinner-arc",
+    "spinner-ticks",
+    "spinner-dots",
+    "spinner-bars",
+    "spinner-pulse",
+    "spinner-grid",
   ],
 };
 

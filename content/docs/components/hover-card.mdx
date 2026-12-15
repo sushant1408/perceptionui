@@ -1,0 +1,110 @@
+---
+title: Hover Card
+description: A preview of what a link leads to, shown while the link is hovered or focused.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/preview-card" />
+
+<ComponentPreview name="hover-card-demo" controls="hover-card" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/hover-card.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="hover-card" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+```
+
+```tsx
+<HoverCard>
+  <HoverCardTrigger href="/people/ana">@ana</HoverCardTrigger>
+  <HoverCardContent>Ana Lima, design engineer.</HoverCardContent>
+</HoverCard>
+```
+
+A hover card only adds to a link. On a touch screen, or for anyone who doesn't hover, the link simply goes where it points, so never put anything in the card that can't be found on the other side of the link. For buttons and inputs inside a floating panel, use a [Popover](/docs/components/popover).
+
+## Composition
+
+```text
+HoverCard
+├── HoverCardTrigger
+└── HoverCardContent
+```
+
+## Examples
+
+### Basic
+
+<ComponentPreview name="hover-card-basic" />
+
+### Trigger delays
+
+`delay` on the trigger sets how long the cursor rests before the card opens (600ms by default); `closeDelay` sets how long it stays after the cursor leaves (300ms by default).
+
+<ComponentPreview name="hover-card-trigger-delays" />
+
+### Sides
+
+<ComponentPreview name="hover-card-sides" />
+
+### Positioning
+
+`side` and `align` together place the card around its link.
+
+<ComponentPreview name="hover-card-positioning" />
+
+## API reference
+
+### HoverCardContent
+
+<PropsTable
+  path="src/registry/perception/ui/hover-card.tsx"
+  name="HoverCardContentOwnProps"
+  baseUi={{ part: "PreviewCard.Popup", href: "https://base-ui.com/react/components/preview-card#popup" }}
+/>
+
+### Other parts
+
+These add no props of their own; each accepts everything its Base UI part does.
+
+| Part | Base UI part |
+| --- | --- |
+| `HoverCard` | [`PreviewCard.Root`](https://base-ui.com/react/components/preview-card#root) |
+| `HoverCardTrigger` | [`PreviewCard.Trigger`](https://base-ui.com/react/components/preview-card#trigger); takes `delay` and `closeDelay` |
+
+## Accessibility
+
+| Key | Does |
+| --- | --- |
+| <kbd>Tab</kbd> | Focusing the link opens the card after its delay |
+| <kbd>Enter</kbd> | Follows the link |
+| <kbd>Esc</kbd> | Closes the card |
+
+Base UI provides:
+
+- A real link as the trigger, so it works without hover, on touch and with a screen reader.
+- Opening on keyboard focus as well as hover.
+
+PerceptionUI adds:
+
+- The same surface and fade as every other popup, with no arrow; the arrow stays the tooltip's signal.

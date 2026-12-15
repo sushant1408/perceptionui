@@ -7,13 +7,45 @@ const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/&gt;/g, ">").rep
 const tag = (html: string, name: string) => html.match(new RegExp(`<[^>]*data-slot="${name}"[^>]*>`))?.[0] ?? "";
 const slot = (html: string, name: string) => decode(tag(html, name).match(/class="([^"]*)"/)?.[1] ?? "").split(" ");
 
-test("the viewport has the Bloom ring, drawn inside since the viewport fills its clipped box, and rounds with its container", () => {
+test("the focus ring sits on the root, outside the fade, and the box rounds with its container", () => {
   const html = renderToStaticMarkup(<ScrollArea className="h-72 rounded-lg border">Tags</ScrollArea>);
-  expect(slot(html, "scroll-area")).toEqual(expect.arrayContaining(["relative", "overflow-hidden", "h-72", "rounded-lg", "border"]));
-  const viewport = slot(html, "scroll-area-viewport");
-  for (const name of ["size-full", "rounded-[inherit]", "outline-1", "-outline-offset-1", "outline-transparent", "focus-visible:outline-ring", "focus-visible:ring-2", "focus-visible:ring-ring/20", "focus-visible:ring-inset", "transition-[outline-color,box-shadow]"]) {
-    expect(viewport, name).toContain(name);
+  const root = slot(html, "scroll-area");
+  expect(root).toEqual(expect.arrayContaining(["relative", "overflow-hidden", "h-72", "rounded-lg", "border"]));
+  const focused = "has-[[data-slot=scroll-area-viewport]:focus-visible]";
+  for (const name of [
+    "outline-1",
+    "-outline-offset-1",
+    "outline-transparent",
+    `${focused}:outline-ring`,
+    `${focused}:ring-2`,
+    `${focused}:ring-ring/20`,
+    "transition-[outline-color,box-shadow]",
+  ]) {
+    expect(root, name).toContain(name);
   }
+  const viewport = slot(html, "scroll-area-viewport");
+  expect(viewport).toEqual(expect.arrayContaining(["size-full", "rounded-[inherit]", "outline-none"]));
+  expect(viewport.filter((c) => c.includes("ring") || c.includes("outline-ring"))).toEqual([]);
+});
+
+test("the viewport fades vertically by default", () => {
+  const fades = (fade?: "vertical" | "horizontal" | "none") =>
+    slot(renderToStaticMarkup(<ScrollArea fade={fade}>Tags</ScrollArea>), "scroll-area-viewport").filter((c) =>
+      c.startsWith("scroll-fade"),
+    );
+  expect(fades()).toEqual(["scroll-fade"]);
+  expect(fades("vertical")).toEqual(["scroll-fade"]);
+  expect(fades("horizontal")).toEqual(["scroll-fade-x"]);
+  expect(fades("none")).toEqual([]);
+});
+
+test("the scroll area installs Base UI and the perceptionui package", () => {
+  const registry = JSON.parse(readFileSync("registry.json", "utf8")) as {
+    items: { name: string; dependencies?: string[]; css?: Record<string, unknown> }[];
+  };
+  const item = registry.items.find((i) => i.name === "scroll-area");
+  expect(item?.dependencies).toEqual(["@base-ui/react@1.9.0", "perceptionui"]);
+  expect(Object.keys(item?.css ?? {})).toContain('@import "perceptionui/tailwind.css"');
 });
 
 test("a label names the scrolling region", () => {
