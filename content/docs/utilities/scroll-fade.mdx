@@ -63,7 +63,7 @@ Three names fit in the box, so there is nothing to scroll and nothing fades.
 
 ## Notes
 
-- The fade is a mask, so it dissolves the content itself and works on any background. It also masks the container's own background and border: put those on a wrapper around the element that scrolls.
+- The fade is a mask, so it dissolves the content itself and works on any background. It also masks the element's own background, border and focus ring: put those on a wrapper around the element that scrolls, as these examples do.
 - It follows scrolling with scroll-driven animations, so it needs no JavaScript. Firefox doesn't support them yet, so it shows the content with no fade rather than a fade that never lifts.
 - Make a scrolling region reachable by keyboard: give it `tabIndex={0}`, a `role="region"` and an `aria-label`, and a visible focus style. [Scroll Area](/docs/components/scroll-area) does this for you.
 - `scroll-fade-x`, `scroll-fade-s` and `scroll-fade-e` mirror in right-to-left text; `scroll-fade-l` and `scroll-fade-r` don't.
