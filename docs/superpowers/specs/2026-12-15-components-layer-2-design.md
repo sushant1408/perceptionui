@@ -237,3 +237,24 @@ Rejected:
 Calls I made from this decision:
 - **Sheet is built on Base UI `Drawer`, not `Dialog`** (this replaces the Sheet line above). Only drawers tell the receding wrapper they are open, and Drawer gives sheets swipe-to-dismiss toward their own edge (`swipeDirection` follows `side`). The parts and props listed for Sheet stay the same.
 - **`variant` is a prop on `SheetContent` and `DrawerContent`** (`default` | `floating`).
+
+## Decided in Batch 4 (prototype round, 2026-12-15)
+
+Sidebar: **all three directions ship**, as shadcn's `variant` and `collapsible` props (decided from `/proto/sidebar`). The user's call: Rail, Inset and Peek are each a legitimate sidebar, the way shadcn offers several.
+
+- **Looks (`variant`):**
+  - `sidebar` (default, Rail's look): flush to its edge, the `sidebar` surface, a 1px `sidebar-border` on its inner side.
+  - `inset` (Inset's look): the sidebar has no border and sits on the `sidebar` surface; `SidebarInset` is a card with an 8px margin and 12px corners, a 1px `sidebar-border` ring and a faint shadow. Its surface is `color-mix(in oklch, var(--background), var(--card) 75%)`, because in dark mode `--sidebar` and `--background` are the same color and the card must still lift. When the sidebar is open, the card's inner-side margin is 0.
+  - `floating` (Peek's look): a card 8px from the window's edges, 12px corners, a 1px `sidebar-border` ring and a faint shadow; a larger shadow while it peeks over the page.
+- **Collapse modes (`collapsible`):**
+  - `offcanvas` (default, as in shadcn): slides fully off its edge; the page widens.
+  - `icon`: narrows to a 48px rail of icons (`--sidebar-width-icon: 3rem`), every icon centered. Labels, group labels, badges, actions and sub-menus fade out with the width; each menu button shows its `tooltip` on the far side only while collapsed. Rows become 32px squares, so a hover never shows a cut-off bar. A sub-menu opened from the rail expands the sidebar first.
+  - `peek` (new, not in shadcn): collapses like `icon`, and then opens **over** the page without moving it: after the pointer rests on it for 120ms, or at once when keyboard focus enters it. It closes 300ms after the pointer leaves, on Escape, or on a click outside, and stays open while a menu from it is open or focus is inside it. `SidebarPin` (a header button, "Keep open" / "Unpin") switches between pinned open and peeking. On touch screens there is no hover, so it behaves like `icon`.
+  - `none`: fixed open.
+  - Any look works with any mode.
+- **Timing:** width and position ease over 220ms, `cubic-bezier(0.32, 0.72, 0, 1)` (shadcn uses 200ms linear); labels fade on the same timing. Reduced motion: no transition.
+- **Sizes:** 256px open (`--sidebar-width: 16rem`), 48px icon rail, 18rem as a Sheet on phones. Rows are 32px (44px on touch); the header and footer buttons are 48px.
+- **Phones (below 768px):** every look becomes a Sheet from its side, with the page receding behind it when the app is wrapped, as decided in Batch 3. Cmd+B toggles the Sheet there.
+- **Rail:** `SidebarRail` is a 16px strip on the inner edge that collapses or expands on click, fine pointers only, out of the tab order (Cmd+B and the trigger cover the keyboard).
+
+Rejected: nothing. All three directions ship; the only change from the prototype is that its looks and collapse behaviors become independent props, so Peek's floating card can also collapse off-canvas, and Rail's look can also peek.
