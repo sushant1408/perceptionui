@@ -5852,6 +5852,58 @@
       ]
     },
     {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A bar of site links whose panels glide from one trigger to the next.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu-demo",
+      "type": "registry:example",
+      "title": "Navigation Menu",
+      "description": "Panels of links with a featured card, two columns, a plain link and icons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/navigation-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/navigation-menu-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "navigation-menu-link",
+      "type": "registry:example",
+      "title": "Navigation Menu link component",
+      "description": "Bar links rendered through your router's link component.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/navigation-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/navigation-menu-link.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "scroll-fade-demo",
       "type": "registry:example",
       "title": "Scroll fade demo",

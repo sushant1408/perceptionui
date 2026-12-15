@@ -239,6 +239,7 @@ test("pages use InstallCommand, not npm fences", () => {
 // shadcn's examples for each component, plus Base UI's for the two shadcn doesn't document
 // (Number Field and Autocomplete).
 const requiredExamples: Record<string, string[]> = {
+  "navigation-menu": ["navigation-menu-demo", "navigation-menu-link"],
   button: [
     "button-demo",
     "button-variants",

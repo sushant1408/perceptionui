@@ -4,7 +4,7 @@ import { expect } from "vitest";
  * The one look every popup shares: Popover, Select, Dropdown Menu, Combobox and Autocomplete. Each
  * popup's tests call `expectPopupLook` on its open popup, so a class that drifts in one file fails there.
  */
-export const popupSurfaceClasses = [
+export const popupSurfaceClasses: string[] = [
   "rounded-xl",
   "bg-popover",
   "text-popover-foreground",
@@ -15,7 +15,7 @@ export const popupSurfaceClasses = [
   "ease-out",
   "data-starting-style:opacity-0",
   "data-ending-style:opacity-0",
-] as const;
+];
 
 export const popupItemClasses = [
   "h-8",
@@ -35,9 +35,17 @@ function classesOf(element: Element) {
   return (element.getAttribute("class") ?? "").split(/\s+/);
 }
 
-export function expectPopupLook(popup: Element, options: { item?: Element; padding?: string } = {}) {
+const fadeClasses = ["transition-opacity", "duration-120", "ease-out"];
+
+/**
+ * `fade: false` is for a popup that also animates its size (Navigation Menu): Tailwind gives one
+ * element one duration, so it writes the 120ms fade into its own `transition` value instead.
+ */
+export function expectPopupLook(popup: Element, options: { item?: Element; padding?: string | null; fade?: boolean } = {}) {
   const surface = classesOf(popup);
-  for (const name of [...popupSurfaceClasses, options.padding ?? "p-1"]) {
+  const expected = popupSurfaceClasses.filter((name) => options.fade !== false || !fadeClasses.includes(name));
+  if (options.padding !== null) expected.push(options.padding ?? "p-1");
+  for (const name of expected) {
     expect(surface, `popup: ${name}`).toContain(name);
   }
   if (options.item) {

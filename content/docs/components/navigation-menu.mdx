@@ -1,0 +1,129 @@
+---
+title: Navigation Menu
+description: A bar of site links whose panels glide from one trigger to the next.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/navigation-menu" />
+
+<ComponentPreview name="navigation-menu-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/navigation-menu.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="navigation-menu" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
+```
+
+```tsx
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Guides</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="/docs/installation">Installation</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/docs" className={navigationMenuTriggerStyle()}>
+        Docs
+      </NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+`NavigationMenu` renders the floating panel itself, so there is nothing else to place. Moving from one trigger to the next keeps the panel open and glides it to its new place and size.
+
+## Composition
+
+```text
+NavigationMenu
+└── NavigationMenuList
+    └── NavigationMenuItem
+        ├── NavigationMenuTrigger
+        ├── NavigationMenuContent
+        │   └── NavigationMenuLink
+        └── NavigationMenuLink
+```
+
+## Examples
+
+### Link component
+
+Pass your router's link through `render`, so client-side navigation keeps working. In a Next.js app that is `render={<Link href="/docs" />}` with `Link` from `next/link`.
+
+<ComponentPreview name="navigation-menu-link" />
+
+## API reference
+
+### NavigationMenu
+
+<PropsTable
+  path="src/registry/perception/ui/navigation-menu.tsx"
+  name="NavigationMenuOwnProps"
+  baseUi={{ part: "NavigationMenu.Root", href: "https://base-ui.com/react/components/navigation-menu#root" }}
+/>
+
+### Other parts
+
+These add no props of their own; each accepts everything its Base UI part does.
+
+| Part | Base UI part |
+| --- | --- |
+| `NavigationMenuList` | [`NavigationMenu.List`](https://base-ui.com/react/components/navigation-menu#list) |
+| `NavigationMenuItem` | [`NavigationMenu.Item`](https://base-ui.com/react/components/navigation-menu#item) |
+| `NavigationMenuTrigger` | [`NavigationMenu.Trigger`](https://base-ui.com/react/components/navigation-menu#trigger) |
+| `NavigationMenuContent` | [`NavigationMenu.Content`](https://base-ui.com/react/components/navigation-menu#content) |
+| `NavigationMenuLink` | [`NavigationMenu.Link`](https://base-ui.com/react/components/navigation-menu#link) |
+| `NavigationMenuIndicator` | [`NavigationMenu.Arrow`](https://base-ui.com/react/components/navigation-menu#arrow) |
+
+`navigationMenuTriggerStyle()` returns the trigger's classes, for a plain link in the bar.
+
+## Accessibility
+
+| Key | Does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves between triggers and links in the bar, then into an open panel |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Opens or closes a trigger's panel |
+| <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> | Moves between items in the bar |
+| <kbd>ArrowDown</kbd> | Moves into an open panel |
+| <kbd>Esc</kbd> | Closes the panel and returns focus to its trigger |
+
+Base UI provides:
+
+- A `<nav>` landmark, with panels announced as expanded or collapsed on their triggers.
+- Opening on hover with a short delay, and a safe path from a trigger to its panel.
+
+PerceptionUI adds:
+
+- The same surface and 120ms fade as every other popup, with no arrow unless you pass `indicator`.
+- Two-column panels that become one column below 500px, and a panel 8px from each edge on a phone.
+- With reduced motion, the panel fades without gliding or sliding, and the chevron doesn't turn.
