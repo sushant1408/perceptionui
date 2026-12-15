@@ -396,6 +396,7 @@ const requiredExamples: Record<string, string[]> = {
   highlight: ["highlight-demo", "highlight-search", "highlight-multiple", "highlight-custom"],
   rating: ["rating-demo", "rating-readonly", "rating-half", "rating-sizes", "rating-icon", "rating-form", "rating-summary"],
   pagination: ["pagination-demo", "pagination-simple", "pagination-icons"],
+  "code-block": ["code-block-demo", "code-block-filename", "code-block-line-numbers", "code-block-highlight", "code-block-tabs", "code-block-wrap"],
   separator: [
     "separator-demo",
     "separator-vertical",

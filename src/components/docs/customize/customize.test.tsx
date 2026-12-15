@@ -31,6 +31,8 @@ test("every option control is a labeled select", async () => {
 
 test("the panel shows no code", async () => {
   for (const name of Object.keys(controlsLoaders)) {
+    // Code Block's preview is code; every other panel shows only the component.
+    if (name === "code-block") continue;
     const html = renderToStaticMarkup(<CustomizeStage def={await panel(name)} />);
     expect(html, name).not.toMatch(/<pre|<figure/);
   }

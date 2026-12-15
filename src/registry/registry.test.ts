@@ -26,11 +26,14 @@ test("registry files live under the perception style folder", () => {
       expect(file.path).toMatch(/^src\/registry\/perception\/(lib|ui|examples)\/[\w.-]+$/);
 });
 
+/** The source with the text of every backtick string blanked, so code shown inside a string isn't read as the file's own. */
+const withoutTemplateText = (source: string) => source.replace(/`(?:\\[\s\S]|[^`\\])*`/g, "``");
+
 test("registry files import only packages, siblings or perception paths", () => {
   for (const item of registry().items)
     for (const file of item.files ?? []) {
       if (!/\.tsx?$/.test(file.path)) continue;
-      const source = readFileSync(file.path, "utf8");
+      const source = withoutTemplateText(readFileSync(file.path, "utf8"));
       const specifiers = [...source.matchAll(/from\s+["']([^"']+)["']|import\s+["']([^"']+)["']/g)].map(
         (m) => m[1] ?? m[2],
       );
@@ -225,7 +228,7 @@ test("examples that pass a function to a component are client components, since 
   const passesFunction = /\{\([^\n]{0,80}?\)\s*=>/;
   const offenders = readdirSync(dir).filter((file) => {
     const source = readFileSync(`${dir}/${file}`, "utf8");
-    return passesFunction.test(source) && !source.startsWith('"use client";');
+    return passesFunction.test(withoutTemplateText(source)) && !source.startsWith('"use client";');
   });
   expect(offenders).toEqual([]);
 });

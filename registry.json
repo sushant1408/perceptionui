@@ -6798,6 +6798,117 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Highlighted code with copy, file names, line numbers and tabs.",
+      "dependencies": [
+        "shiki@4.6.1",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block-demo",
+      "type": "registry:example",
+      "title": "Code Block demo",
+      "description": "A React component, highlighted.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/code-block-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "code-block-filename",
+      "type": "registry:example",
+      "title": "Code Block file name",
+      "description": "A header with the file name and copy.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/code-block-filename.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "code-block-line-numbers",
+      "type": "registry:example",
+      "title": "Code Block line numbers",
+      "description": "Numbered lines that never copy.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/code-block-line-numbers.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "code-block-highlight",
+      "type": "registry:example",
+      "title": "Code Block highlighted lines",
+      "description": "Lines 3 and 6 to 8 marked.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/code-block-highlight.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "code-block-tabs",
+      "type": "registry:example",
+      "title": "Code Block tabs",
+      "description": "Three files in one card.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/code-block-tabs.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "code-block-wrap",
+      "type": "registry:example",
+      "title": "Code Block wrap",
+      "description": "A long line wrapped instead of scrolled.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/code-block-wrap.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,100 @@
+---
+title: Code Block
+description: Highlighted code with copy, file names, line numbers and tabs.
+---
+
+<ComponentPreview name="code-block-demo" controls="code-block" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/code-block.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Shiki and Lucide:
+
+<InstallCommand command="npm install shiki@4.6.1 lucide-react" />
+
+Add the [Button](/docs/components/button) and [Tabs](/docs/components/tabs) components, then copy this one into your components folder:
+
+<ComponentSource name="code-block" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { CodeBlock } from "@/components/ui/code-block";
+```
+
+```tsx
+<CodeBlock code={source} lang="tsx" filename="button.tsx" />
+```
+
+The code shows plain at once and colors in when Shiki has loaded, with nothing shifting. Shiki loads in the browser on first use, with only the languages your blocks use, and the colors follow light and dark mode. An unknown `lang` stays plain.
+
+## Composition
+
+```text
+CodeBlock
+├── figcaption, with the file name and copy button
+└── pre
+    └── a line per source line
+
+CodeBlockTabs
+└── Tabs, with a CodeBlock per file
+```
+
+## Examples
+
+### File name
+
+<ComponentPreview name="code-block-filename" />
+
+### Line numbers
+
+The numbers are never read out by screen readers, and copying skips them.
+
+<ComponentPreview name="code-block-line-numbers" />
+
+### Highlighted lines
+
+`highlightLines` takes line numbers and ranges, here `[3, "6-8"]`.
+
+<ComponentPreview name="code-block-highlight" />
+
+### Tabs
+
+`CodeBlockTabs` puts several files in one card.
+
+<ComponentPreview name="code-block-tabs" />
+
+### Wrap
+
+`wrap` wraps long lines instead of scrolling sideways.
+
+<ComponentPreview name="code-block-wrap" />
+
+## API reference
+
+### CodeBlock
+
+<PropsTable path="src/registry/perception/ui/code-block.tsx" name="CodeBlockOwnProps" />
+
+It also accepts every prop of a `figure`.
+
+### CodeBlockTabs
+
+<PropsTable path="src/registry/perception/ui/code-block.tsx" name="CodeBlockTabsOwnProps" />
+
+## Accessibility
+
+- The copy button is named "Copy code". After a copy it shows a check for 1.5 seconds, and screen readers hear "Copied". If the browser refuses, nothing claims it worked.
+- A block that scrolls sideways is a tab stop, so the keyboard can scroll it. Its focus ring goes around the whole card.
+- Line numbers are hidden from screen readers and from copying.
+- Marked lines have a bar at the start as well as a tint, so they're not told by color alone.
