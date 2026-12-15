@@ -379,6 +379,14 @@ test("third-party libraries are pinned exactly, and listed only where imported",
   }
   const pkg = JSON.parse(readFileSync("package.json", "utf8"));
   expect(pkg.dependencies.shiki).toBe("4.6.1");
+  expect(pkg.dependencies["react-day-picker"]).toBe("10.0.3");
+});
+
+test("registry code formats dates with Intl, never date-fns", () => {
+  const offenders = registry()
+    .items.flatMap((item) => (item.files ?? []).map((file) => file.path))
+    .filter((path) => /from "(date-fns|@date-fns\/[^"]+)(\/[^"]*)?"/.test(readFileSync(path, "utf8")));
+  expect(offenders).toEqual([]);
 });
 
 test("registry code never reads a palette color variable, which Tailwind only emits when a class uses it", () => {
