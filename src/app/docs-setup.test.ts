@@ -364,6 +364,12 @@ const requiredExamples: Record<string, string[]> = {
     "alert-action",
     "alert-colors",
   ],
+  progress: [
+    "progress-demo",
+    "progress-label",
+    "progress-controlled",
+    "progress-indeterminate",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {

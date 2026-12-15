@@ -1,0 +1,76 @@
+---
+title: Progress
+description: How far a task has got, as a bar with an optional label and value.
+---
+
+<ComponentPreview name="progress-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/progress.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="progress" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress";
+```
+
+```tsx
+<Progress value={33} locale="en-US" aria-label="Upload progress" />
+```
+
+## Composition
+
+```text
+Progress
+├── ProgressLabel
+├── ProgressValue
+└── track and indicator, drawn for you
+```
+
+## Examples
+
+### Label and value
+
+`ProgressLabel` names the bar for screen readers, and `ProgressValue` shows the formatted number at the end of the row.
+
+<ComponentPreview name="progress-label" />
+
+### Controlled
+
+The bar eases to each new value, and jumps straight there when the user asks for reduced motion.
+
+<ComponentPreview name="progress-controlled" />
+
+### Indeterminate
+
+Pass `value={null}` while the amount is unknown. The bar fills and pulses gently, and stands still with reduced motion.
+
+<ComponentPreview name="progress-indeterminate" />
+
+## API reference
+
+`Progress` is Base UI's [Progress](https://base-ui.com/react/components/progress) root and accepts all of its props: `value`, `min`, `max`, `format` and `locale`. It draws the track and indicator itself. `ProgressLabel` and `ProgressValue` accept the props of Base UI's Label and Value parts.
+
+## Accessibility
+
+- It renders `role="progressbar"` with `aria-valuenow` and a formatted `aria-valuetext`, and drops `aria-valuenow` while the value is unknown.
+- Name every bar: with a `ProgressLabel`, or with `aria-label` when there is no visible label.
+- Set `locale` so the number is formatted the same on the server and in the browser.

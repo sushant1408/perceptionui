@@ -4019,6 +4019,85 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "How far a task has got, as a bar with an optional label and value.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-demo",
+      "type": "registry:example",
+      "title": "Progress demo",
+      "description": "A bar that moves from 13 to 66.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/progress-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "progress-label",
+      "type": "registry:example",
+      "title": "Progress with label",
+      "description": "A label and the formatted value.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/progress-label.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "progress-controlled",
+      "type": "registry:example",
+      "title": "Controlled progress",
+      "description": "A slider driving the bar.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/progress.json",
+        "https://perceptionui.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/progress-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "progress-indeterminate",
+      "type": "registry:example",
+      "title": "Indeterminate progress",
+      "description": "A bar while the amount is unknown.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/progress-indeterminate.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }
