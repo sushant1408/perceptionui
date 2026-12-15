@@ -417,6 +417,14 @@ const requiredExamples: Record<string, string[]> = {
     "collapsible-settings",
     "collapsible-file-tree",
   ],
+  accordion: [
+    "accordion-demo",
+    "accordion-basic",
+    "accordion-multiple",
+    "accordion-disabled",
+    "accordion-borders",
+    "accordion-card",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {

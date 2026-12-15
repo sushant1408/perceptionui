@@ -1,0 +1,100 @@
+---
+title: Accordion
+description: A stack of questions whose answers ease open one at a time, or several at once.
+---
+
+<ComponentPreview name="accordion-demo" controls="accordion" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/accordion.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="accordion" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+```
+
+```tsx
+<Accordion defaultValue={["shipping"]}>
+  <AccordionItem value="shipping">
+    <AccordionTrigger>How long does shipping take?</AccordionTrigger>
+    <AccordionContent>Orders ship within 2 business days.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+## Composition
+
+```text
+Accordion
+└── AccordionItem
+    ├── AccordionTrigger
+    └── AccordionContent
+```
+
+## Examples
+
+### Basic
+
+`defaultValue` opens the first item. Opening another closes it.
+
+<ComponentPreview name="accordion-basic" />
+
+### Multiple
+
+`multiple` lets several items stay open at once.
+
+<ComponentPreview name="accordion-multiple" />
+
+### Disabled
+
+A disabled item can't be opened. It stays in the tab order, so screen readers still announce it.
+
+<ComponentPreview name="accordion-disabled" />
+
+### Borders
+
+A border and rounded corners on the accordion, and padding on each item.
+
+<ComponentPreview name="accordion-borders" />
+
+### Card
+
+An accordion inside a card, under its title and description.
+
+<ComponentPreview name="accordion-card" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/accordion.tsx"
+  name="AccordionOwnProps"
+  baseUi={{ part: "Accordion.Root", href: "https://base-ui.com/react/components/accordion#root" }}
+/>
+
+`Accordion` takes `value`, `defaultValue`, `onValueChange`, `multiple` and `disabled`; `AccordionItem` takes `value` and `disabled`. Every part passes the rest to its [Base UI Accordion](https://base-ui.com/react/components/accordion) part.
+
+## Accessibility
+
+- Each trigger is a button inside a heading, with `aria-expanded`, and `aria-controls` points at its answer. Enter and Space open and close it; Tab moves between triggers.
+- Closed answers stay in the page as `hidden="until-found"`: the browser's find searches them and opens the item on a match.
+- The chevron is decoration and hidden from screen readers; `aria-expanded` says whether the item is open.
+- With reduced motion on, the height and chevron change at once and the answer only fades.

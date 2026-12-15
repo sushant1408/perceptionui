@@ -7,6 +7,12 @@ import { type ComponentType, lazy } from "react";
  * front would send every example to every page. A page downloads only the examples it shows.
  */
 export const exampleLoaders: Record<string, () => Promise<{ default: ComponentType }>> = {
+  "accordion-basic": () => import("@/registry/perception/examples/accordion-basic"),
+  "accordion-borders": () => import("@/registry/perception/examples/accordion-borders"),
+  "accordion-card": () => import("@/registry/perception/examples/accordion-card"),
+  "accordion-demo": () => import("@/registry/perception/examples/accordion-demo"),
+  "accordion-disabled": () => import("@/registry/perception/examples/accordion-disabled"),
+  "accordion-multiple": () => import("@/registry/perception/examples/accordion-multiple"),
   "alert-action": () => import("@/registry/perception/examples/alert-action"),
   "alert-basic": () => import("@/registry/perception/examples/alert-basic"),
   "alert-colors": () => import("@/registry/perception/examples/alert-colors"),

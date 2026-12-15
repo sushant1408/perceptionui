@@ -4827,6 +4827,116 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A stack of questions whose answers ease open one at a time, or several at once.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion-demo",
+      "type": "registry:example",
+      "title": "Accordion demo",
+      "description": "Three support questions, the first open.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/accordion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/accordion-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "accordion-basic",
+      "type": "registry:example",
+      "title": "Basic accordion",
+      "description": "Questions from an array, one long answer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/accordion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/accordion-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "accordion-multiple",
+      "type": "registry:example",
+      "title": "Multiple open",
+      "description": "Several items open at once.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/accordion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/accordion-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "accordion-disabled",
+      "type": "registry:example",
+      "title": "Disabled item",
+      "description": "An item that can't be opened.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/accordion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/accordion-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "accordion-borders",
+      "type": "registry:example",
+      "title": "Bordered accordion",
+      "description": "A border around the accordion, padding on each item.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/accordion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/accordion-borders.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "accordion-card",
+      "type": "registry:example",
+      "title": "Accordion in a card",
+      "description": "An accordion under a card's title.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/accordion.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/accordion-card.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

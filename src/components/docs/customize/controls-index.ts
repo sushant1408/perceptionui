@@ -5,6 +5,7 @@ import type { ControlsDef } from "./types";
  * the components that panel renders.
  */
 export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
+  "accordion": () => import("./accordion.controls").then((m) => m.accordionControls),
   "alert": () => import("./alert.controls").then((m) => m.alertControls),
   "avatar": () => import("./avatar.controls").then((m) => m.avatarControls),
   "button": () => import("./button.controls").then((m) => m.buttonControls),
