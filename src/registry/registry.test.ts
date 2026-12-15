@@ -107,9 +107,17 @@ test("every component pins Base UI if it imports it, and depends on utils", () =
   }
 });
 
-const packageUsers = ["dialog", "alert-dialog", "spinner", "scroll-area"];
+const packageUsers = ["dialog", "alert-dialog", "spinner", "scroll-area", "textarea", "input-group"];
 
-test("only Dialog, Alert Dialog, Spinner and Scroll Area depend on the perceptionui package or ship CSS", () => {
+test("Textarea and Input Group install the package for their scroll fade", () => {
+  for (const name of ["textarea", "input-group"]) {
+    const item = registry().items.find((i) => i.name === name)!;
+    expect(item.dependencies, name).toContain("perceptionui");
+    expect(Object.keys(item.css ?? {}), name).toContain('@import "perceptionui/tailwind.css"');
+  }
+});
+
+test("only the components that use its utilities depend on the perceptionui package or ship CSS", () => {
   for (const item of registry().items.filter((i) => !packageUsers.includes(i.name) && !isUtilityExample(i.name))) {
     expect(item.dependencies ?? [], item.name).not.toContain("perceptionui");
     expect(item.css, item.name).toBeUndefined();

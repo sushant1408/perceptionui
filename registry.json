@@ -378,7 +378,8 @@
       "title": "Textarea",
       "description": "A multi-line text field that grows with its content and submits with Cmd+Enter.",
       "dependencies": [
-        "@base-ui/react@1.9.0"
+        "@base-ui/react@1.9.0",
+        "perceptionui"
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json"
@@ -388,7 +389,10 @@
           "path": "src/registry/perception/ui/textarea.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
     },
     {
       "name": "textarea-demo",
@@ -402,6 +406,22 @@
       "files": [
         {
           "path": "src/registry/perception/examples/textarea-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-limit",
+      "type": "registry:example",
+      "title": "Textarea limit",
+      "description": "A textarea that grows to six lines, then scrolls under a fade.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/textarea.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/textarea-limit.tsx",
           "type": "registry:example"
         }
       ]
@@ -536,7 +556,8 @@
       "title": "Input Group",
       "description": "A field with text, icons or buttons inside its border.",
       "dependencies": [
-        "@base-ui/react@1.9.0"
+        "@base-ui/react@1.9.0",
+        "perceptionui"
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json",
@@ -547,7 +568,10 @@
           "path": "src/registry/perception/ui/input-group.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
     },
     {
       "name": "input-group-demo",

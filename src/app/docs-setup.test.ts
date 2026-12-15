@@ -327,7 +327,7 @@ const requiredExamples: Record<string, string[]> = {
     "field-dropdown",
     "field-popover",
   ],
-  textarea: ["textarea-demo", "textarea-field", "textarea-disabled", "textarea-invalid", "textarea-button"],
+  textarea: ["textarea-demo", "textarea-limit", "textarea-field", "textarea-disabled", "textarea-invalid", "textarea-button"],
   label: ["label-demo", "label-field"],
   popover: ["popover-demo", "popover-align", "popover-form"],
   select: ["select-demo", "select-align-item", "select-groups", "select-scrollable", "select-disabled", "select-invalid"],
@@ -616,4 +616,10 @@ test("navigation menu demo panels never outgrow a 500 to 560px screen", () => {
   const demo = readFileSync("src/registry/perception/examples/navigation-menu-demo.tsx", "utf8");
   expect(demo).not.toMatch(/w-\[520px\]/);
   expect(demo).toContain("min-[500px]:w-[min(520px,calc(100vw-1.5rem))]");
+});
+
+test.each(["textarea", "input-group"])("the %s page installs the package for its scroll fade", (name) => {
+  const page = readFileSync(`content/docs/components/${name}.mdx`, "utf8");
+  expect(page).toContain("npm install @base-ui/react@1.9.0 perceptionui");
+  expect(page).toContain('@import "perceptionui/tailwind.css";');
 });

@@ -308,6 +308,7 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "tabs-vertical": () => import("@/registry/perception/examples/tabs-vertical"),
   "textarea-button": () => import("@/registry/perception/examples/textarea-button"),
   "textarea-counter": () => import("@/registry/perception/examples/textarea-counter"),
+  "textarea-limit": () => import("@/registry/perception/examples/textarea-limit"),
   "textarea-demo": () => import("@/registry/perception/examples/textarea-demo"),
   "textarea-disabled": () => import("@/registry/perception/examples/textarea-disabled"),
   "textarea-field": () => import("@/registry/perception/examples/textarea-field"),

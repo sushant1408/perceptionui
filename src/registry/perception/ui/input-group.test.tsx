@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { FIELD_LOOK } from "../../field-look";
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText } from "./input-group";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea } from "./input-group";
 
 const unescape = (text: string) => text.replace(/&amp;/g, "&").replace(/&gt;/g, ">").replace(/&lt;/g, "<");
 const classOf = (html: string, slot: string) =>
@@ -86,4 +86,23 @@ test("a className padding on the input wins", () => {
   const control = classOf(renderToStaticMarkup(<InputGroupInput className="pl-4" />), "input-group-control");
   expect(control).toContain("pl-4");
   expect(control.join(" ")).not.toContain("pl-[var(");
+});
+
+test("a group textarea grows to maxRows lines and scrolls under a one-line fade", () => {
+  const html = renderToStaticMarkup(
+    <InputGroup>
+      <InputGroupTextarea />
+    </InputGroup>,
+  );
+  const got = classOf(html, "input-group-control");
+  for (const name of ["field-sizing-content", "max-h-[calc(var(--field-leading,1.5rem)*var(--max-rows)+1rem)]", "scroll-fade", "[--scroll-fade-size:var(--field-leading,1.5rem)]"])
+    expect(got, name).toContain(name);
+  expect(html).toMatch(/style="--max-rows:10"/);
+  const four = renderToStaticMarkup(
+    <InputGroup>
+      <InputGroupTextarea maxRows={4} fade={false} />
+    </InputGroup>,
+  );
+  expect(four).toMatch(/style="--max-rows:4"/);
+  expect(classOf(four, "input-group-control")).not.toContain("scroll-fade");
 });
