@@ -1,5 +1,5 @@
 import { Anchor, Bird, Gem, Leaf, Orbit, Star, Sun, Wind } from "lucide-react";
-import { Marquee, MarqueeContent, MarqueeItem, MarqueePause } from "@/registry/perception/ui/marquee";
+import { Marquee, MarqueeContent, MarqueeItem } from "@/registry/perception/ui/marquee";
 
 const logos = [
   { name: "Northwind", icon: Wind },
@@ -23,7 +23,6 @@ export default function MarqueeDemo() {
           </MarqueeItem>
         ))}
       </MarqueeContent>
-      <MarqueePause />
     </Marquee>
   );
 }

@@ -17,7 +17,7 @@ description: Content that scrolls past on a loop, and eases to a stop when someo
 
 Install Lucide and PerceptionUI's shared utilities:
 
-<InstallCommand command="npm install lucide-react perceptionui" />
+<InstallCommand command="npm install perceptionui" />
 
 Import the utilities in your global CSS file, right after Tailwind. They carry the marquee animation.
 
@@ -26,7 +26,7 @@ Import the utilities in your global CSS file, right after Tailwind. They carry t
 @import "perceptionui/tailwind.css";
 ```
 
-Then copy the component into your components folder. It uses [Button](/docs/components/button) for the pause button.
+Then copy the component into your components folder.
 
 <ComponentSource name="marquee" />
 
@@ -36,7 +36,7 @@ Then copy the component into your components folder. It uses [Button](/docs/comp
 ## Usage
 
 ```tsx
-import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem, MarqueePause } from "@/components/ui/marquee";
+import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem } from "@/components/ui/marquee";
 ```
 
 ```tsx
@@ -46,22 +46,22 @@ import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem, MarqueePause } from 
     <MarqueeItem>Northwind</MarqueeItem>
     <MarqueeItem>Lumen</MarqueeItem>
   </MarqueeContent>
-  <MarqueePause />
 </Marquee>
 ```
 
 Write the content once. Marquee measures it and lays enough copies end to end to fill the box with one to spare, so the loop never shows a gap. `speed` is in pixels per second, so a longer row takes longer to come round rather than moving faster.
 
-When the pointer rests on it, focus moves into it, or someone presses `MarqueePause`, the marquee eases to a stop over 600ms and eases back up when they leave. Set `pauseOnHover={false}` for a ticker people only watch; focus still stops it.
+When the pointer rests on it, or keyboard focus moves into it, the marquee eases to a stop over 600ms and eases back up when they leave. Set `pauseOnHover={false}` for a ticker people only watch; keyboard focus still stops it.
+
+Give it a fixed size along the way it runs: a width for `left` and `right`, a height for `up` and `down`. A box that grows with its content stops at 20 copies and warns in development.
 
 ## Composition
 
 ```text
 Marquee
 ├── MarqueeFade
-├── MarqueeContent
-│   └── MarqueeItem
-└── MarqueePause
+└── MarqueeContent
+    └── MarqueeItem
 ```
 
 ## Examples
@@ -102,17 +102,17 @@ Give each image its width and height, so the copies line up before the photos lo
 
 <PropsTable path="src/registry/perception/ui/marquee.tsx" name="MarqueeOwnProps" />
 
-It also accepts every prop of a `div`. Give it an `aria-label`: it names the region and the pause button.
+It also accepts every prop of a `div`. Give it an `aria-label`: it names the region.
 
 ### MarqueeFade
 
 <PropsTable path="src/registry/perception/ui/marquee.tsx" name="MarqueeFadeOwnProps" />
 
-`MarqueeContent` and `MarqueeItem` accept every prop of a `div`, and `MarqueePause` every prop of a [Button](/docs/components/button).
+`MarqueeContent` and `MarqueeItem` accept every prop of a `div`.
 
 ## Accessibility
 
-- Anything that moves for more than five seconds needs a way to stop it ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)). Keep `MarqueePause` in every marquee; it's labelled "Pause" or "Play" with the marquee's name.
+- Anything that moves for more than five seconds needs a way to stop it ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)). Marquee stops on hover and keyboard focus, and stands still with reduced motion. For a marquee that carries information people must read, such as news, add your own pause control.
 - The marquee is a `region` with your label. Screen readers read the content once: the copies are hidden from them and from the keyboard.
-- Focus inside the marquee stops it, so a link in it holds still while someone tabs to it.
-- With reduced motion on, nothing moves. The copies and the pause button go away, and the row becomes one you scroll by hand.
+- Keyboard focus inside the marquee stops it, so a link in it holds still while someone tabs to it. Focus from a mouse click doesn't, so clicking a link in it never leaves it frozen.
+- With reduced motion on, nothing moves. The copies go away, and the row becomes one you scroll by hand.

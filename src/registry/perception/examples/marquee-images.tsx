@@ -1,4 +1,4 @@
-import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem, MarqueePause } from "@/registry/perception/ui/marquee";
+import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem } from "@/registry/perception/ui/marquee";
 
 const photos = [
   { id: "1618005182384-a83a8bd57fbe", alt: "Soft waves of violet and blue" },
@@ -25,7 +25,6 @@ export default function MarqueeImages() {
           </MarqueeItem>
         ))}
       </MarqueeContent>
-      <MarqueePause />
     </Marquee>
   );
 }

@@ -7604,12 +7604,10 @@
       "title": "Marquee",
       "description": "Content that scrolls past on a loop, and eases to a stop.",
       "dependencies": [
-        "lucide-react",
         "perceptionui"
       ],
       "registryDependencies": [
-        "https://perceptionui.dev/r/utils.json",
-        "https://perceptionui.dev/r/button.json"
+        "https://perceptionui.dev/r/utils.json"
       ],
       "files": [
         {

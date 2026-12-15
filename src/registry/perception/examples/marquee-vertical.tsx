@@ -1,5 +1,5 @@
 import { Bug, Gauge, Globe, KeyRound, Moon, Sparkles, Zap } from "lucide-react";
-import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem, MarqueePause } from "@/registry/perception/ui/marquee";
+import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem } from "@/registry/perception/ui/marquee";
 
 const updates = [
   { icon: Zap, title: "Faster cold starts", detail: "Pages open 40% sooner" },
@@ -28,7 +28,6 @@ export default function MarqueeVertical() {
           </MarqueeItem>
         ))}
       </MarqueeContent>
-      <MarqueePause className="self-center" />
     </Marquee>
   );
 }

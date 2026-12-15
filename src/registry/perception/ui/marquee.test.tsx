@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
-import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem, MarqueePause, type MarqueeOwnProps } from "./marquee";
+import * as marquee from "./marquee";
+import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem, type MarqueeOwnProps } from "./marquee";
 
 /** Every opening tag carrying this data-slot, in order. */
 const tags = (html: string, name: string) => html.match(new RegExp(`<[^>]*data-slot="${name}"[^>]*>`, "g")) ?? [];
@@ -15,7 +16,6 @@ const render = (props: MarqueeOwnProps = {}, fade = false) =>
         <MarqueeItem>Northwind</MarqueeItem>
         <MarqueeItem>Lumen</MarqueeItem>
       </MarqueeContent>
-      <MarqueePause />
     </Marquee>,
   );
 
@@ -46,19 +46,19 @@ test("left and right run across, up and down run down the page", () => {
   expect(copy("down")).toEqual(expect.arrayContaining(["animate-marquee-y", "[animation-direction:reverse]"]));
 });
 
-test("with reduced motion nothing moves, the row scrolls by hand, the pause button hides", () => {
+test("with reduced motion nothing moves and the row scrolls by hand", () => {
   const html = render();
   const copies = tags(html, "marquee-copy");
   for (const copy of copies) expect(classes(copy)).toContain("motion-reduce:animate-none");
   for (const copy of copies.slice(1)) expect(classes(copy)).toContain("motion-reduce:hidden");
   expect(classes(tags(html, "marquee-content")[0])).toContain("motion-reduce:overflow-auto");
-  expect(classes(tags(html, "marquee-pause")[0])).toContain("motion-reduce:hidden");
 });
 
-test("the pause button is labelled by what it pauses", () => {
-  const [pause] = tags(render(), "marquee-pause");
-  expect(pause).toContain('aria-label="Pause customer logos"');
-  expect(render()).toContain("lucide-pause");
+// Removed at the user's request: hover and keyboard focus stop it, and reduced motion holds it still.
+test("there is no pause button", () => {
+  expect(Object.keys(marquee)).not.toContain("MarqueePause");
+  expect(render()).not.toContain("marquee-pause");
+  expect(readFileSync("src/registry/perception/ui/marquee.tsx", "utf8")).not.toMatch(/lucide-react|\/ui\/button/);
 });
 
 test("a fade masks the edges at its size", () => {

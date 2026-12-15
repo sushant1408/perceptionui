@@ -2,7 +2,7 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem, MarqueePause, type MarqueeOwnProps } from "./marquee";
+import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem, type MarqueeOwnProps } from "./marquee";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -44,7 +44,6 @@ async function mount(props: MarqueeOwnProps = {}, fade?: number) {
           </MarqueeItem>
           <MarqueeItem>Lumen</MarqueeItem>
         </MarqueeContent>
-        <MarqueePause />
       </Marquee>,
     ),
   );
@@ -71,25 +70,43 @@ test("hover eases every copy to a stop in 600ms and back", async () => {
   expect(new Set(rates(host))).toEqual(new Set([1]));
 });
 
-test("focus inside stops it too, and so does the pause button", async () => {
+// A mouse click focuses what it clicks in most browsers; only keyboard focus should hold it.
+test("keyboard focus inside stops it; focus from a mouse click doesn't", async () => {
   const host = await mount({ pauseOnHover: false });
   const link = host.querySelector("a")!;
+  const visible = vi.spyOn(link, "matches").mockImplementation((selector) => selector !== ":focus-visible");
+  await act(async () => void link.dispatchEvent(new FocusEvent("focusin", { bubbles: true })));
+  await wait(620);
+  expect(new Set(rates(host))).toEqual(new Set([1]));
+
+  visible.mockImplementation((selector) => selector === ":focus-visible");
   await act(async () => void link.dispatchEvent(new FocusEvent("focusin", { bubbles: true })));
   await wait(620);
   expect(new Set(rates(host))).toEqual(new Set([0]));
   await act(async () => void link.dispatchEvent(new FocusEvent("focusout", { bubbles: true, relatedTarget: document.body })));
   await wait(620);
   expect(new Set(rates(host))).toEqual(new Set([1]));
-
-  const pause = host.querySelector<HTMLButtonElement>("[data-slot=marquee-pause]")!;
-  await act(async () => pause.click());
-  await wait(620);
-  expect(new Set(rates(host))).toEqual(new Set([0]));
-  expect(pause.getAttribute("aria-label")).toBe("Play customer logos");
-  await act(async () => pause.click());
-  await wait(620);
-  expect(new Set(rates(host))).toEqual(new Set([1]));
 });
+
+// Without a fixed size, more copies make the box longer, which asks for more copies.
+test("a box that grows with its content stops at 20 copies and warns", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  const rect = HTMLElement.prototype.getBoundingClientRect;
+  HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement) {
+    const slot = this.getAttribute("data-slot");
+    const height = slot === "marquee-copy" ? 40 : slot === "marquee-content" ? 100000 : 0;
+    return { x: 0, y: 0, top: 0, left: 0, right: 0, bottom: height, width: 0, height, toJSON() {} } as DOMRect;
+  };
+  try {
+    const host = await mount({ direction: "up" });
+    expect(host.querySelectorAll("[data-slot=marquee-copy]")).toHaveLength(20);
+    expect(warn.mock.calls.flat().join(" ")).toContain("height");
+  } finally {
+    HTMLElement.prototype.getBoundingClientRect = rect;
+    warn.mockRestore();
+  }
+});
+
 
 test("pauseOnHover={false} keeps it running under the pointer", async () => {
   const host = await mount({ pauseOnHover: false });

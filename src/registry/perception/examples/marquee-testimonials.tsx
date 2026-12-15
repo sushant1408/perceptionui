@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/registry/perception/ui/card";
-import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem, MarqueePause } from "@/registry/perception/ui/marquee";
+import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem } from "@/registry/perception/ui/marquee";
 
 const rows = [
   [
@@ -35,7 +35,6 @@ export default function MarqueeTestimonials() {
               </MarqueeItem>
             ))}
           </MarqueeContent>
-          <MarqueePause />
         </Marquee>
       ))}
     </div>

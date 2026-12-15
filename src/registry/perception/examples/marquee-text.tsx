@@ -1,5 +1,5 @@
 import { Asterisk } from "lucide-react";
-import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem, MarqueePause } from "@/registry/perception/ui/marquee";
+import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem } from "@/registry/perception/ui/marquee";
 
 const phrases = ["Every detail matters", "Motion with purpose", "Accessible by default", "Built on Base UI", "Dark and light", "Copy it, own it"];
 
@@ -15,7 +15,6 @@ export default function MarqueeText() {
           </MarqueeItem>
         ))}
       </MarqueeContent>
-      <MarqueePause />
     </Marquee>
   );
 }

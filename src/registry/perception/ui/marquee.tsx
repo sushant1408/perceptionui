@@ -1,6 +1,5 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
 import {
   type ComponentProps,
   type CSSProperties,
@@ -14,21 +13,30 @@ import {
   useState,
 } from "react";
 import { cn } from "@/registry/perception/lib/utils";
-import { Button } from "@/registry/perception/ui/button";
 
 type MarqueeDirection = "left" | "right" | "up" | "down";
 
 /** How long a pause or resume takes to ease the speed to or from a stop. */
 const EASE_MS = 600;
 
+/** The most copies a marquee lays end to end, so a box that grows with its content can't grow forever. */
+const MAX_COPIES = 20;
+
+/** Whether focus came from the keyboard. Mouse clicks focus buttons and links too, and shouldn't hold it. */
+function keyboardFocus(target: EventTarget | null) {
+  if (!(target instanceof Element)) return false;
+  try {
+    return target.matches(":focus-visible");
+  } catch {
+    return true;
+  }
+}
+
 type MarqueeContextValue = {
   direction: MarqueeDirection;
   speed: number;
   gap: number;
   repeat?: number;
-  label: string;
-  paused: boolean;
-  togglePaused: () => void;
   setFade: (size: number) => void;
   /** Gives new copies the current speed and lines them up with the first. */
   sync: () => void;
@@ -57,16 +65,16 @@ export interface MarqueeOwnProps {
   speed?: number;
   /** Pixels between items, and between one copy of the content and the next. */
   gap?: number;
-  /** Eases to a stop while the pointer is over it. Focus inside always stops it. */
+  /** Eases to a stop while the pointer is over it. Keyboard focus inside always stops it. */
   pauseOnHover?: boolean;
   /** How many copies of the content to lay end to end. By default, enough to fill the box with one to spare. */
   repeat?: number;
 }
 
 /**
- * Content that scrolls past on a loop: logos, quotes, images or text. It eases to a stop on hover,
- * on focus and from `MarqueePause`, and with reduced motion it stands still as a row you scroll by
- * hand. Give it an `aria-label`.
+ * Content that scrolls past on a loop: logos, quotes, images or text. It eases to a stop on hover
+ * and on keyboard focus, and with reduced motion it stands still as a row you scroll by hand. Give it
+ * an `aria-label`.
  */
 function Marquee({
   direction = "left",
@@ -82,7 +90,6 @@ function Marquee({
   const reasons = useRef(new Set<string>());
   const rate = useRef(1);
   const frame = useRef(0);
-  const [paused, setPaused] = useState(false);
   const [fade, setFade] = useState(48);
   const label = props["aria-label"] ?? "";
   const labelledBy = props["aria-labelledby"];
@@ -121,15 +128,15 @@ function Marquee({
     }
   }, []);
 
-  useEffect(() => hold("user", paused), [hold, paused]);
-
   useEffect(() => {
     const box = root.current!;
     const enter = (event: PointerEvent) => {
       if (pauseOnHover && event.pointerType !== "touch") hold("hover", true);
     };
     const leave = () => hold("hover", false);
-    const focusIn = () => hold("focus", true);
+    const focusIn = (event: FocusEvent) => {
+      if (keyboardFocus(event.target)) hold("focus", true);
+    };
     const focusOut = (event: FocusEvent) => {
       if (!box.contains(event.relatedTarget as Node | null)) hold("focus", false);
     };
@@ -150,13 +157,13 @@ function Marquee({
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" && !label && !labelledBy) {
-      console.warn("Marquee: give it an aria-label, such as \"Customer logos\", so its region and pause button have a name.");
+      console.warn("Marquee: give it an aria-label, such as \"Customer logos\", so its region has a name.");
     }
   }, [label, labelledBy]);
 
   const context = useMemo<MarqueeContextValue>(
-    () => ({ direction, speed, gap, repeat, label, paused, togglePaused: () => setPaused((was) => !was), setFade, sync }),
-    [direction, speed, gap, repeat, label, paused, sync],
+    () => ({ direction, speed, gap, repeat, setFade, sync }),
+    [direction, speed, gap, repeat, sync],
   );
 
   return (
@@ -194,8 +201,12 @@ function MarqueeContent({ className, style, children, ...props }: ComponentProps
       const length = along(first.getBoundingClientRect());
       if (!length) return;
       const slot = length + gap;
+      const wanted = Math.max(2, Math.ceil(along(box.getBoundingClientRect()) / slot) + 1);
+      if (wanted > MAX_COPIES && process.env.NODE_ENV !== "production") {
+        console.warn(`Marquee: its box grows with its content. Give it a fixed ${vertical ? "height" : "width"}, such as ${vertical ? "h-80" : "w-full"}.`);
+      }
       setMeasured({
-        copies: Math.max(2, Math.ceil(along(box.getBoundingClientRect()) / slot) + 1),
+        copies: Math.min(MAX_COPIES, wanted),
         duration: `${Math.round((slot / speed) * 1000) / 1000}s`,
       });
     };
@@ -260,26 +271,4 @@ function MarqueeFade({ size = 48 }: MarqueeFadeOwnProps) {
   return <span data-slot="marquee-fade" aria-hidden="true" hidden />;
 }
 
-/** Stops and restarts the marquee. Anything that moves for more than five seconds needs one. */
-function MarqueePause({ className, onClick, ...props }: ComponentProps<typeof Button>) {
-  const { paused, togglePaused, label } = useMarquee();
-  const what = label ? ` ${label.charAt(0).toLowerCase()}${label.slice(1)}` : "";
-  return (
-    <Button
-      data-slot="marquee-pause"
-      variant="ghost"
-      size="icon-sm"
-      aria-label={`${paused ? "Play" : "Pause"}${what}`}
-      onClick={(event) => {
-        onClick?.(event);
-        togglePaused();
-      }}
-      className={cn("shrink-0 text-muted-foreground motion-reduce:hidden", className)}
-      {...props}
-    >
-      {paused ? <Play /> : <Pause />}
-    </Button>
-  );
-}
-
-export { Marquee, MarqueeContent, MarqueeFade, MarqueeItem, MarqueePause };
+export { Marquee, MarqueeContent, MarqueeFade, MarqueeItem };
