@@ -454,6 +454,25 @@ const requiredExamples: Record<string, string[]> = {
     "sheet-no-close-button",
     "sheet-floating",
   ],
+  "hover-card": [
+    "hover-card-demo",
+    "hover-card-basic",
+    "hover-card-trigger-delays",
+    "hover-card-sides",
+    "hover-card-positioning",
+  ],
+  "context-menu": [
+    "context-menu-demo",
+    "context-menu-basic",
+    "context-menu-submenu",
+    "context-menu-shortcuts",
+    "context-menu-groups",
+    "context-menu-icons",
+    "context-menu-checkboxes",
+    "context-menu-radio",
+    "context-menu-destructive",
+    "context-menu-sides",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {

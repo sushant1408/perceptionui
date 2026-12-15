@@ -5378,6 +5378,279 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A preview of what a link leads to, shown on hover or focus.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card-demo",
+      "type": "registry:example",
+      "title": "Hover Card",
+      "description": "An account preview on a link.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/hover-card.json",
+        "https://perceptionui.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/hover-card-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "hover-card-basic",
+      "type": "registry:example",
+      "title": "Basic",
+      "description": "A short note on a link.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/hover-card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/hover-card-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "hover-card-trigger-delays",
+      "type": "registry:example",
+      "title": "Trigger delays",
+      "description": "Cards that open after 0, 300 and 1000ms.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/hover-card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/hover-card-trigger-delays.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "hover-card-sides",
+      "type": "registry:example",
+      "title": "Sides",
+      "description": "Cards on all four sides.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/hover-card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/hover-card-sides.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "hover-card-positioning",
+      "type": "registry:example",
+      "title": "Positioning",
+      "description": "Side and align together.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/hover-card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/hover-card-positioning.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "A menu of actions opened with a right click or a long press.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-demo",
+      "type": "registry:example",
+      "title": "Context Menu",
+      "description": "A browser-style menu with shortcuts, a submenu, checkboxes and radio items.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/context-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/context-menu-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-basic",
+      "type": "registry:example",
+      "title": "Basic",
+      "description": "Three actions.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/context-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/context-menu-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-submenu",
+      "type": "registry:example",
+      "title": "Submenu",
+      "description": "Move to another project.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/context-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/context-menu-submenu.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-shortcuts",
+      "type": "registry:example",
+      "title": "Shortcuts",
+      "description": "Edit actions with Kbd shortcuts.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/context-menu.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/context-menu-shortcuts.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-groups",
+      "type": "registry:example",
+      "title": "Groups",
+      "description": "Labelled groups of actions.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/context-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/context-menu-groups.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-icons",
+      "type": "registry:example",
+      "title": "Icons",
+      "description": "Actions with icons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/context-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/context-menu-icons.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "context-menu-checkboxes",
+      "type": "registry:example",
+      "title": "Checkboxes",
+      "description": "View settings that turn on and off.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/context-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/context-menu-checkboxes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-radio",
+      "type": "registry:example",
+      "title": "Radio group",
+      "description": "One zoom level at a time.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/context-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/context-menu-radio.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-destructive",
+      "type": "registry:example",
+      "title": "Destructive",
+      "description": "A red delete action.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/context-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/context-menu-destructive.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "context-menu-sides",
+      "type": "registry:example",
+      "title": "Sides",
+      "description": "Menus on all four sides of the pointer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/context-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/context-menu-sides.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }
