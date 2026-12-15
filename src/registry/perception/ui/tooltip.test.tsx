@@ -22,6 +22,10 @@ test("content is a small inverted label that fades", () => {
   }
 });
 
+test("it sits 6px from its trigger, or 8px with the arrow in the gap", () => {
+  expect(source).toMatch(/sideOffset = arrow \? 8 : 6/);
+});
+
 test("the first tooltip waits 500ms", () => {
   expect(source).toMatch(/delay = 500/);
 });

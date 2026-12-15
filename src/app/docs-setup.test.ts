@@ -523,6 +523,14 @@ const requiredExamples: Record<string, string[]> = {
     "spinner-bars",
     "spinner-pulse",
     "spinner-grid",
+    "spinner-icons",
+  ],
+  tooltip: [
+    "tooltip-demo",
+    "tooltip-side",
+    "tooltip-shortcut",
+    "tooltip-arrow",
+    "tooltip-disabled",
   ],
 };
 

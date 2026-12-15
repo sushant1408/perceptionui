@@ -28,8 +28,8 @@ export interface TooltipContentOwnProps {
    */
   side?: BaseTooltip.Positioner.Props["side"];
   /**
-   * Distance from the trigger, in pixels. The arrow sits inside this gap.
-   * @defaultValue 8
+   * Distance from the trigger, in pixels. With the arrow, it sits inside this gap.
+   * @defaultValue 6, or 8 with the arrow
    */
   sideOffset?: number;
   /**
@@ -38,12 +38,18 @@ export interface TooltipContentOwnProps {
    * @defaultValue "center"
    */
   align?: BaseTooltip.Positioner.Props["align"];
+  /**
+   * Show a small arrow pointing at the trigger.
+   * @defaultValue false
+   */
+  arrow?: boolean;
 }
 
-/** The hint itself: a small inverted label with an arrow toward its trigger, that fades in. */
+/** The hint itself: a small inverted label that fades in, with an optional arrow toward its trigger. */
 function TooltipContent({
   side = "top",
-  sideOffset = 8,
+  arrow = false,
+  sideOffset = arrow ? 8 : 6,
   align = "center",
   className,
   children,
@@ -56,19 +62,24 @@ function TooltipContent({
           data-slot="tooltip-content"
           className={(state) =>
             cn(
-              "flex max-w-64 items-center gap-1.5 rounded-md bg-foreground px-2 py-1 text-xs text-balance text-background shadow-sm transition-opacity duration-120 ease-out data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0 [&_[data-slot=kbd]]:bg-background/15 [&_[data-slot=kbd]]:text-background",
+              "isolate flex max-w-64 items-center gap-1.5 rounded-md bg-foreground px-2 py-1 text-xs text-balance text-background shadow-sm transition-opacity duration-120 ease-out data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0 [&_[data-slot=kbd]]:bg-background/15 [&_[data-slot=kbd]]:text-background",
               typeof className === "function" ? className(state) : className,
             )
           }
           {...props}
         >
           {children}
-          {/* A square turned 45 degrees, half of it outside the label, so a 4px point shows on the trigger's side. */}
-          <BaseTooltip.Arrow
-            data-slot="tooltip-arrow"
-            aria-hidden
-            className="size-2 rotate-45 rounded-[2px] bg-foreground data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1 data-[side=top]:-bottom-1"
-          />
+          {/*
+           * A square turned 45 degrees, half of it outside the label, so a 4px point shows on the
+           * trigger's side. It sits behind the label's content, so the inner half never covers a Kbd.
+           */}
+          {arrow && (
+            <BaseTooltip.Arrow
+              data-slot="tooltip-arrow"
+              aria-hidden
+              className="-z-10 size-2 rotate-45 rounded-[2px] bg-foreground data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1 data-[side=top]:-bottom-1"
+            />
+          )}
         </BaseTooltip.Popup>
       </BaseTooltip.Positioner>
     </BaseTooltip.Portal>

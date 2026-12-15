@@ -880,6 +880,21 @@
       ]
     },
     {
+      "name": "spinner-icons",
+      "type": "registry:example",
+      "title": "Icon spinners",
+      "description": "Six Lucide icons that turn.",
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spinner-icons.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spinner.json"
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -1075,6 +1090,26 @@
           "path": "src/registry/perception/examples/tooltip-disabled.tsx",
           "type": "registry:example"
         }
+      ]
+    },
+    {
+      "name": "tooltip-arrow",
+      "type": "registry:example",
+      "title": "Tooltip with an arrow",
+      "description": "Formatting buttons whose tooltips point at them.",
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tooltip-arrow.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tooltip.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     },
     {
