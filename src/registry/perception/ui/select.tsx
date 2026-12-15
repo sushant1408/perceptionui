@@ -90,8 +90,9 @@ export interface SelectContentOwnProps {
   align?: BaseSelect.Positioner.Props["align"];
 }
 
+// 1px inside the popup: an opaque arrow flush with the edge would paint over its inset hairline.
 const scrollArrow =
-  "absolute inset-x-0 z-10 flex h-6 cursor-default items-center justify-center bg-popover text-muted-foreground [&_svg]:size-4";
+  "absolute inset-x-px z-10 flex h-6 cursor-default items-center justify-center bg-popover text-muted-foreground [&_svg]:size-4";
 
 /** The list of choices. It fades in, at least as wide as its trigger. */
 function SelectContent({
@@ -116,7 +117,8 @@ function SelectContent({
           data-slot="select-content"
           className={(state) =>
             cn(
-              "relative max-w-(--available-width) min-w-(--anchor-width) overflow-hidden rounded-xl bg-popover p-1 text-popover-foreground outline-none",
+              // A column capped at the window: the list shrinks to fit, so a max-h- className caps what scrolls.
+              "relative flex max-h-(--available-height) max-w-(--available-width) min-w-(--anchor-width) flex-col overflow-hidden rounded-xl bg-popover p-1 text-popover-foreground outline-none",
               "shadow-[0_0_0_1px_oklch(0_0_0/0.06),0_2px_4px_oklch(0_0_0/0.04),0_12px_32px_-8px_oklch(0_0_0/0.18)] dark:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.09)]",
               "transition-opacity duration-120 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0",
               typeof className === "function" ? className(state) : className,
@@ -124,16 +126,16 @@ function SelectContent({
           }
           {...props}
         >
-          <BaseSelect.ScrollUpArrow data-slot="select-scroll-up" className={cn(scrollArrow, "top-0 rounded-t-xl")}>
+          <BaseSelect.ScrollUpArrow data-slot="select-scroll-up" className={cn(scrollArrow, "top-px rounded-t-[11px]")}>
             <ChevronUpIcon aria-hidden />
           </BaseSelect.ScrollUpArrow>
           <BaseSelect.List
             data-slot="select-list"
-            className="-mx-1 max-h-[calc(var(--available-height)-0.5rem)] scroll-py-6 overflow-y-auto overscroll-contain px-1"
+            className="-mx-1 max-h-[calc(var(--available-height)-0.5rem)] min-h-0 scroll-py-6 overflow-y-auto overscroll-contain px-1"
           >
             {children}
           </BaseSelect.List>
-          <BaseSelect.ScrollDownArrow data-slot="select-scroll-down" className={cn(scrollArrow, "bottom-0 rounded-b-xl")}>
+          <BaseSelect.ScrollDownArrow data-slot="select-scroll-down" className={cn(scrollArrow, "bottom-px rounded-b-[11px]")}>
             <ChevronDownIcon aria-hidden />
           </BaseSelect.ScrollDownArrow>
         </BaseSelect.Popup>

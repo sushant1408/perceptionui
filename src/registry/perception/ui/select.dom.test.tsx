@@ -138,3 +138,12 @@ test("inside a Dialog, Escape closes the Select and leaves the Dialog open", asy
   expect(isOpen()).toBe(false);
   expect(document.querySelector("[data-slot=dialog-content]")?.hasAttribute("data-open")).toBe(true);
 });
+
+test("a height given to the popup caps the list inside it, so nothing is clipped below the scroll arrow", async () => {
+  await openWithKeyboard();
+  const classes = (element: Element | null) => element?.className.split(" ") ?? [];
+  // The popup is a column with the window as its default cap; the list may shrink to fit it, so a
+  // className like max-h-72 on SelectContent limits what scrolls, not just what shows.
+  expect(classes(popup())).toEqual(expect.arrayContaining(["flex", "flex-col", "max-h-(--available-height)"]));
+  expect(classes(document.querySelector("[data-slot=select-list]"))).toContain("min-h-0");
+});
