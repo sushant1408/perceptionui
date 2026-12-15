@@ -378,6 +378,14 @@ const requiredExamples: Record<string, string[]> = {
     "breadcrumb-collapsed",
     "breadcrumb-link",
   ],
+  empty: [
+    "empty-demo",
+    "empty-outline",
+    "empty-background",
+    "empty-avatar",
+    "empty-avatar-group",
+    "empty-input-group",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {

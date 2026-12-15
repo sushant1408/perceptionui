@@ -4217,6 +4217,136 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "A space with nothing in it yet, saying what belongs there and how to fill it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-demo",
+      "type": "registry:example",
+      "title": "Empty demo",
+      "description": "No projects yet, with actions.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/empty.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/empty-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "empty-outline",
+      "type": "registry:example",
+      "title": "Empty outline",
+      "description": "A dashed outline.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/empty.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/empty-outline.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "empty-background",
+      "type": "registry:example",
+      "title": "Empty background",
+      "description": "A muted background with a refresh button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/empty.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/empty-background.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "empty-avatar",
+      "type": "registry:example",
+      "title": "Empty avatar",
+      "description": "An offline teammate.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/empty.json",
+        "https://perceptionui.dev/r/avatar.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/empty-avatar.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "empty-avatar-group",
+      "type": "registry:example",
+      "title": "Empty avatar group",
+      "description": "Invite your team.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/empty.json",
+        "https://perceptionui.dev/r/avatar.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/empty-avatar-group.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "empty-input-group",
+      "type": "registry:example",
+      "title": "Empty input group",
+      "description": "A not-found page with search.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/empty.json",
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/empty-input-group.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }
