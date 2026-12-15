@@ -11,6 +11,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuLinkItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
@@ -168,4 +169,22 @@ test("a radio item checks one at a time", async () => {
 test("the open popup has the popup look", async () => {
   await openWithKeyboard(<Account />);
   expectPopupLook(openMenus()[0], { item: document.querySelector("[data-slot=dropdown-menu-item]")! });
+});
+
+test("a link item is a menu item anchor with the item look", async () => {
+  const trigger = await mount(
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>Open</DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuLinkItem href="/docs/components">Components</DropdownMenuLinkItem>
+      </DropdownMenuContent>
+    </DropdownMenu>,
+  );
+  await act(async () => trigger.click());
+  await wait(50);
+  const link = document.querySelector<HTMLAnchorElement>("[data-slot=dropdown-menu-link-item]")!;
+  expect(link.tagName).toBe("A");
+  expect(link.getAttribute("href")).toBe("/docs/components");
+  expect(link.getAttribute("role")).toBe("menuitem");
+  expect(link.className).toContain("h-8");
 });

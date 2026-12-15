@@ -4098,6 +4098,125 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "The trail of pages above the current one, with a link back to each.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb-demo",
+      "type": "registry:example",
+      "title": "Breadcrumb demo",
+      "description": "A trail with hidden levels in a menu.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/breadcrumb.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/breadcrumb-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb-basic",
+      "type": "registry:example",
+      "title": "Basic breadcrumb",
+      "description": "Links and the current page.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/breadcrumb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/breadcrumb-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb-separator",
+      "type": "registry:example",
+      "title": "Breadcrumb separator",
+      "description": "A dot between levels.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/breadcrumb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/breadcrumb-separator.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "breadcrumb-dropdown",
+      "type": "registry:example",
+      "title": "Breadcrumb dropdown",
+      "description": "A level that opens a menu.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/breadcrumb.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/breadcrumb-dropdown.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "breadcrumb-collapsed",
+      "type": "registry:example",
+      "title": "Collapsed breadcrumb",
+      "description": "An ellipsis for left-out levels.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/breadcrumb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/breadcrumb-collapsed.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb-link",
+      "type": "registry:example",
+      "title": "Breadcrumb link component",
+      "description": "A router link passed through render.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/breadcrumb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/breadcrumb-link.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

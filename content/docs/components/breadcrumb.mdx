@@ -1,0 +1,107 @@
+---
+title: Breadcrumb
+description: The trail of pages above the current one, with a link back to each.
+---
+
+<ComponentPreview name="breadcrumb-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/breadcrumb.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="breadcrumb" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+```
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+## Composition
+
+```text
+Breadcrumb
+└── BreadcrumbList
+    ├── BreadcrumbItem
+    │   ├── BreadcrumbLink
+    │   ├── BreadcrumbEllipsis
+    │   └── BreadcrumbPage
+    └── BreadcrumbSeparator
+```
+
+## Examples
+
+### Basic
+
+<ComponentPreview name="breadcrumb-basic" />
+
+### Custom separator
+
+Anything inside `BreadcrumbSeparator` replaces the chevron.
+
+<ComponentPreview name="breadcrumb-separator" />
+
+### Dropdown
+
+A level can open a menu of its siblings. Use `DropdownMenuLinkItem` for items that go to a page.
+
+<ComponentPreview name="breadcrumb-dropdown" />
+
+### Collapsed
+
+`BreadcrumbEllipsis` stands in for levels the trail leaves out on narrow screens. Put the hidden levels in a menu, as in the demo above, when people need to reach them.
+
+<ComponentPreview name="breadcrumb-collapsed" />
+
+### Link component
+
+Pass your router's link to `render`. The link keeps the breadcrumb's look, and your component handles navigation.
+
+<ComponentPreview name="breadcrumb-link" />
+
+## API reference
+
+`BreadcrumbLink` takes Base UI's [`render`](https://base-ui.com/react/utils/use-render) prop to render your own link component. Every other part is a plain element (`nav`, `ol`, `li` or `span`) and accepts every prop one does.
+
+## Accessibility
+
+- The trail is a `nav` named "Breadcrumb", with an ordered list inside, so screen readers announce it as a landmark and count its levels.
+- The current page is plain text with `aria-current="page"`, not a link to itself.
+- Separators and the ellipsis are hidden from screen readers. When the ellipsis opens a menu, its button needs a name, such as "Show hidden levels".
+- Links reach 44px tall to a finger through an invisible tap area, without changing how they look.

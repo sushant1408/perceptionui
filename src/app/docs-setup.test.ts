@@ -370,6 +370,14 @@ const requiredExamples: Record<string, string[]> = {
     "progress-controlled",
     "progress-indeterminate",
   ],
+  breadcrumb: [
+    "breadcrumb-demo",
+    "breadcrumb-basic",
+    "breadcrumb-separator",
+    "breadcrumb-dropdown",
+    "breadcrumb-collapsed",
+    "breadcrumb-link",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {

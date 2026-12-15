@@ -132,6 +132,17 @@ function DropdownMenuItem({
   );
 }
 
+/** A link to another page, with the same look as an item. Use it when choosing the item navigates. */
+function DropdownMenuLinkItem({ inset: indent, className, ...props }: Pick<DropdownMenuItemOwnProps, "inset"> & Menu.LinkItem.Props) {
+  return (
+    <Menu.LinkItem
+      data-slot="dropdown-menu-link-item"
+      className={merge(cn(item, indent && inset), className)}
+      {...props}
+    />
+  );
+}
+
 /** The 16px slot at the start of checkbox and radio items, where the mark appears. */
 const indicatorSlot = "pointer-events-none absolute left-2 flex size-4 items-center justify-center";
 
@@ -239,6 +250,7 @@ export {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuLinkItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,

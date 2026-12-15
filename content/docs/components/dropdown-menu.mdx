@@ -65,8 +65,9 @@ DropdownMenu
 └── DropdownMenuContent
     ├── DropdownMenuGroup
     │   ├── DropdownMenuLabel
-    │   └── DropdownMenuItem
-    │       └── DropdownMenuShortcut
+    │   ├── DropdownMenuItem
+    │   │   └── DropdownMenuShortcut
+    │   └── DropdownMenuLinkItem
     ├── DropdownMenuCheckboxItem
     ├── DropdownMenuRadioGroup
     │   └── DropdownMenuRadioItem
@@ -76,7 +77,7 @@ DropdownMenu
     └── DropdownMenuSeparator
 ```
 
-A `DropdownMenuLabel` names a group, so it goes inside a `DropdownMenuGroup`.
+A `DropdownMenuLabel` names a group, so it goes inside a `DropdownMenuGroup`. Use `DropdownMenuLinkItem` for an item that goes to another page: it renders a link with the same look as an item.
 
 ## Examples
 
@@ -138,7 +139,7 @@ Use `variant="destructive"` for an action that deletes or can't be undone, and s
   baseUi={{ part: "Menu.Item", href: "https://base-ui.com/react/components/menu#item" }}
 />
 
-The other parts take every prop of their Base UI `Menu` part: `Root`, `Trigger`, `Group`, `GroupLabel`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Separator`, `SubmenuRoot` and `SubmenuTrigger`. `DropdownMenuShortcut` is a `span`.
+The other parts take every prop of their Base UI `Menu` part: `Root`, `Trigger`, `Group`, `GroupLabel`, `LinkItem` (which also takes `inset`), `CheckboxItem`, `RadioGroup`, `RadioItem`, `Separator`, `SubmenuRoot` and `SubmenuTrigger`. `DropdownMenuShortcut` is a `span`.
 
 ## Accessibility
 
