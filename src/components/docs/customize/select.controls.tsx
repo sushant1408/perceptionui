@@ -2,6 +2,7 @@
 
 import { Field, FieldLabel } from "@/registry/perception/ui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/perception/ui/select";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 const fruits = [
@@ -15,9 +16,9 @@ const fruits = [
 /** The Select demo with the panel's values applied. At defaults it renders exactly `select-demo.tsx`. */
 export const selectControls: ControlsDef = {
   controls: [
-    { kind: "select", prop: "size", label: "Size", options: ["sm", "default"], default: "default" },
-    { kind: "toggle", prop: "disabled", label: "Disabled", default: false },
-    { kind: "toggle", prop: "invalid", label: "Invalid", default: false },
+    { kind: "select", prop: "size", label: "Size", options: ["sm", "default"], default: "default", code: [{ tag: "SelectTrigger", value: unless("default") }] },
+    { kind: "toggle", prop: "disabled", label: "Disabled", default: false, code: [{ tag: "Field" }] },
+    { kind: "toggle", prop: "invalid", label: "Invalid", default: false, code: [{ tag: "Field" }] },
   ],
   render: (values) => (
     <Field

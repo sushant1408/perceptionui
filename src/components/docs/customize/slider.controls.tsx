@@ -6,8 +6,15 @@ import type { ControlsDef } from "./types";
 /** The Slider demo with the panel's values applied. At defaults it renders exactly `slider-demo.tsx`. */
 export const sliderControls: ControlsDef = {
   controls: [
-    { kind: "select", prop: "kind", label: "Kind", options: ["single", "range"], default: "single" },
-    { kind: "toggle", prop: "disabled", label: "Disabled", default: false },
+    { kind: "select", prop: "kind", label: "Kind", options: ["single", "range"], default: "single", code: [
+        { tag: "Slider", prop: "defaultValue", value: (choice) => ({ expr: choice === "range" ? "[25, 75]" : "75" }) },
+        {
+          tag: "Slider",
+          prop: "thumbLabels",
+          value: (choice) => (choice === "range" ? { expr: '["Minimum volume", "Maximum volume"]' } : null),
+        },
+      ] },
+    { kind: "toggle", prop: "disabled", label: "Disabled", default: false, code: [{ tag: "Slider" }] },
   ],
   render: (values) => {
     const range = values.kind === "range";

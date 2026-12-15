@@ -7,8 +7,8 @@ import type { ControlsDef } from "./types";
 /** The Number Field demo with the panel's values applied. At defaults it renders exactly `number-field-demo.tsx`. */
 export const numberFieldControls: ControlsDef = {
   controls: [
-    { kind: "toggle", prop: "disabled", label: "Disabled", default: false },
-    { kind: "toggle", prop: "invalid", label: "Invalid", default: false },
+    { kind: "toggle", prop: "disabled", label: "Disabled", default: false, code: [{ tag: "Field" }] },
+    { kind: "toggle", prop: "invalid", label: "Invalid", default: false, code: [{ tag: "Field" }] },
   ],
   render: (values) => (
     <Field

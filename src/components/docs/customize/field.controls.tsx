@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/registry/perception/ui/button";
 import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from "@/registry/perception/ui/field";
 import { Input } from "@/registry/perception/ui/input";
+import { addImport } from "./code";
 import type { ControlsDef } from "./types";
 
 /** `field-demo.tsx`, or its horizontal composition. At the default it renders exactly the demo. */
@@ -46,9 +47,30 @@ function FieldPlayground({ orientation }: { orientation?: "horizontal" }) {
   );
 }
 
+/** The demo's field, rewritten beside its control: label and description in FieldContent, the error under the input. */
+function horizontalField(source: string): string {
+  const field =
+    /^( *)<Field name="name">\n\1 {2}(<FieldLabel>.*)\n\1 {2}(<Input .*)\n\1 {2}(<FieldDescription>.*)\n\1 {2}(<FieldError .*)\n\1<\/Field>/m;
+  const rewritten = source.replace(field, (_, i: string, label: string, input: string, description: string, error: string) =>
+    [
+      `${i}<Field name="name" orientation="horizontal">`,
+      `${i}  <FieldContent>`,
+      `${i}    ${label}`,
+      `${i}    ${description}`,
+      `${i}  </FieldContent>`,
+      `${i}  <div className="flex w-44 shrink-0 flex-col gap-2">`,
+      `${i}    ${input}`,
+      `${i}    ${error}`,
+      `${i}  </div>`,
+      `${i}</Field>`,
+    ].join("\n"),
+  );
+  return addImport(rewritten, "@/registry/perception/ui/field", "FieldContent");
+}
+
 export const fieldControls: ControlsDef = {
   controls: [
-    { kind: "select", prop: "orientation", label: "Orientation", options: ["vertical", "horizontal"], default: "vertical" },
+    { kind: "select", prop: "orientation", label: "Orientation", options: ["vertical", "horizontal"], default: "vertical", code: horizontalField },
   ],
   render: (values) => <FieldPlayground orientation={values.orientation === "horizontal" ? "horizontal" : undefined} />,
 };

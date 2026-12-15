@@ -3,6 +3,7 @@
 import { CalendarDays } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/registry/perception/ui/avatar";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/registry/perception/ui/hover-card";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 type PlaygroundProps = {
@@ -48,8 +49,8 @@ function HoverCardPlayground({ side, align }: PlaygroundProps) {
 
 export const hoverCardControls: ControlsDef = {
   controls: [
-    { kind: "select", prop: "side", label: "Side", options: ["top", "right", "bottom", "left"], default: "bottom" },
-    { kind: "select", prop: "align", label: "Align", options: ["start", "center", "end"], default: "center" },
+    { kind: "select", prop: "side", label: "Side", options: ["top", "right", "bottom", "left"], default: "bottom", code: [{ tag: "HoverCardContent", value: unless("bottom") }] },
+    { kind: "select", prop: "align", label: "Align", options: ["start", "center", "end"], default: "center", code: [{ tag: "HoverCardContent", value: unless("center") }] },
   ],
   render: (values) => (
     <HoverCardPlayground side={values.side as PlaygroundProps["side"]} align={values.align as PlaygroundProps["align"]} />

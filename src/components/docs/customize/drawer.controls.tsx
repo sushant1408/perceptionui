@@ -13,6 +13,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/registry/perception/ui/drawer";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 type PlaygroundProps = { variant: "default" | "floating"; showSwipeHandle: boolean };
@@ -83,8 +84,8 @@ function DrawerPlayground({ variant, showSwipeHandle }: PlaygroundProps) {
 
 export const drawerControls: ControlsDef = {
   controls: [
-    { kind: "select", prop: "variant", label: "Variant", options: ["default", "floating"], default: "default" },
-    { kind: "toggle", prop: "showSwipeHandle", label: "Swipe handle", default: true },
+    { kind: "select", prop: "variant", label: "Variant", options: ["default", "floating"], default: "default", code: [{ tag: "DrawerContent", value: unless("default") }] },
+    { kind: "toggle", prop: "showSwipeHandle", label: "Swipe handle", default: true, code: [{ tag: "DrawerContent" }] },
   ],
   render: (values) => (
     <DrawerPlayground

@@ -2,6 +2,7 @@
 
 import { Bold, Italic, Underline } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/registry/perception/ui/toggle-group";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 type Variant = "default" | "outline";
@@ -10,10 +11,10 @@ type Size = "xs" | "sm" | "default" | "lg";
 /** The ToggleGroup demo with the panel's values applied. At defaults it renders exactly `toggle-group-demo.tsx`. */
 export const toggleGroupControls: ControlsDef = {
   controls: [
-    { kind: "select", prop: "variant", label: "Variant", options: ["default", "outline"], default: "outline" },
-    { kind: "select", prop: "size", label: "Size", options: ["xs", "sm", "default", "lg"], default: "default" },
-    { kind: "slider", prop: "spacing", label: "Spacing", min: 0, max: 2, default: 2 },
-    { kind: "toggle", prop: "multiple", label: "Multiple", default: true },
+    { kind: "select", prop: "variant", label: "Variant", options: ["default", "outline"], default: "outline", code: [{ tag: "ToggleGroup", value: unless("default") }] },
+    { kind: "select", prop: "size", label: "Size", options: ["xs", "sm", "default", "lg"], default: "default", code: [{ tag: "ToggleGroup", value: unless("default") }] },
+    { kind: "slider", prop: "spacing", label: "Spacing", min: 0, max: 2, default: 2, code: [{ tag: "ToggleGroup", value: unless(2) }] },
+    { kind: "toggle", prop: "multiple", label: "Multiple", default: true, code: [{ tag: "ToggleGroup", value: (choice) => choice || null }] },
   ],
   render: (values) => (
     <ToggleGroup

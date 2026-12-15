@@ -14,6 +14,7 @@ import {
 } from "@/registry/perception/ui/dialog";
 import { Field, FieldError, FieldLabel } from "@/registry/perception/ui/field";
 import { Input } from "@/registry/perception/ui/input";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 type PlaygroundProps = { size: "sm" | "default" | "lg"; showCloseButton: boolean; dismissible: boolean };
@@ -82,9 +83,9 @@ function DialogPlayground({ size, showCloseButton, dismissible }: PlaygroundProp
 
 export const dialogControls: ControlsDef = {
   controls: [
-    { kind: "select", prop: "size", label: "Size", options: ["sm", "default", "lg"], default: "default" },
-    { kind: "toggle", prop: "showCloseButton", label: "Close button", default: true },
-    { kind: "toggle", prop: "dismissible", label: "Close on outside click", default: true },
+    { kind: "select", prop: "size", label: "Size", options: ["sm", "default", "lg"], default: "default", code: [{ tag: "DialogContent", value: unless("default") }] },
+    { kind: "toggle", prop: "showCloseButton", label: "Close button", default: true, code: [{ tag: "DialogContent" }] },
+    { kind: "toggle", prop: "dismissible", label: "Close on outside click", default: true, code: [{ tag: "Dialog", prop: "disablePointerDismissal", value: (choice) => (choice ? null : true) }] },
   ],
   render: (values) => (
     <DialogPlayground

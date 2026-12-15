@@ -12,11 +12,12 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/registry/perception/ui/alert-dialog";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 /** The Alert Dialog demo with the panel's size. At defaults it renders exactly `alert-dialog-demo.tsx`. */
 export const alertDialogControls: ControlsDef = {
-  controls: [{ kind: "select", prop: "size", label: "Size", options: ["default", "sm"], default: "default" }],
+  controls: [{ kind: "select", prop: "size", label: "Size", options: ["default", "sm"], default: "default", code: [{ tag: "AlertDialogContent", value: unless("default") }] }],
   render: (values) => (
     <AlertDialog>
       <AlertDialogTrigger render={<Button variant="outline" />}>Delete project</AlertDialogTrigger>

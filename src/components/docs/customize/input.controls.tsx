@@ -7,8 +7,8 @@ import type { ControlsDef } from "./types";
 /** The Input demo with the panel's values applied. At defaults it renders exactly `input-demo.tsx`. */
 export const inputControls: ControlsDef = {
   controls: [
-    { kind: "toggle", prop: "disabled", label: "Disabled", default: false },
-    { kind: "toggle", prop: "invalid", label: "Invalid", default: false },
+    { kind: "toggle", prop: "disabled", label: "Disabled", default: false, code: [{ tag: "Input" }] },
+    { kind: "toggle", prop: "invalid", label: "Invalid", default: false, code: [{ tag: "Input", prop: "aria-invalid" }] },
   ],
   render: (values) => (
     <div className="flex w-full max-w-sm flex-col gap-2">

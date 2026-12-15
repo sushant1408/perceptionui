@@ -2,6 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/registry/perception/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/perception/ui/tabs";
+import { unless } from "./code";
 import type { ControlsDef } from "./types";
 
 const panels = [
@@ -37,7 +38,7 @@ const panels = [
 
 /** The Tabs demo with the panel's list variant. At defaults it renders exactly `tabs-demo.tsx`. */
 export const tabsControls: ControlsDef = {
-  controls: [{ kind: "select", prop: "variant", label: "Variant", options: ["default", "line"], default: "default" }],
+  controls: [{ kind: "select", prop: "variant", label: "Variant", options: ["default", "line"], default: "default", code: [{ tag: "TabsList", value: unless("default") }] }],
   render: (values) => (
     <Tabs defaultValue="overview" className="w-full max-w-md">
       <TabsList variant={values.variant === "default" ? undefined : "line"} className="w-full">

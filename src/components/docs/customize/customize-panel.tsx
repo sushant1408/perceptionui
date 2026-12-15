@@ -10,6 +10,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/perception/u
 import { DocsSelect } from "../docs-select";
 import { PreviewStage } from "../preview-stage";
 import { loadPanel, warmPanelsOnServer } from "./controls-index";
+import { useSharedChoices } from "./customized-code";
 import { defaults } from "./defaults";
 import type { Control, ControlsDef, ControlValue, ControlValues } from "./types";
 
@@ -26,7 +27,11 @@ export function CustomizableStage({ controls, replay = false }: { controls: stri
 /** The stage and its panel for one set of controls. */
 export function CustomizeStage({ def, replay = false }: { def: ControlsDef; replay?: boolean }) {
   const initial = defaults(def);
-  const [values, setValues] = useState<ControlValues>(initial);
+  const [ownValues, setOwnValues] = useState<ControlValues>(initial);
+  // Inside a CustomizeProvider the choices live above the tabs, so the Code tab can show them.
+  const shared = useSharedChoices(def);
+  const values = shared ? shared.values : ownValues;
+  const setValues = shared ? shared.setValues : setOwnValues;
   const dirty = def.controls.some((control) => values[control.prop] !== control.default);
   const set = (prop: string, value: ControlValue) => setValues((current) => ({ ...current, [prop]: value }));
   const panel = useRef<HTMLDivElement>(null);
