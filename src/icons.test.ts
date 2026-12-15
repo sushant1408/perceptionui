@@ -2,8 +2,15 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
 
-/** Brand marks are drawn by hand; everything else that's an icon comes from Lucide. */
-const BRAND_MARKS = ["src/components/brand/logo.tsx", "src/components/brand/logo-animated.tsx"];
+/**
+ * Brand marks and the Spinner's animated looks are drawn by hand (Lucide has no animated loaders);
+ * everything else that's an icon comes from Lucide.
+ */
+const BRAND_MARKS = [
+  "src/components/brand/logo.tsx",
+  "src/components/brand/logo-animated.tsx",
+  "src/registry/perception/ui/spinner.tsx",
+];
 
 function uiFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {

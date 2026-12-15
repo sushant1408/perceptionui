@@ -473,6 +473,17 @@ const requiredExamples: Record<string, string[]> = {
     "context-menu-destructive",
     "context-menu-sides",
   ],
+  spinner: [
+    "spinner-demo",
+    "spinner-sizes",
+    "spinner-button",
+    "spinner-arc",
+    "spinner-ticks",
+    "spinner-dots",
+    "spinner-bars",
+    "spinner-pulse",
+    "spinner-grid",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {

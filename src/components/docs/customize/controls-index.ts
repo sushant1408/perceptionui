@@ -26,6 +26,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "select": () => import("./select.controls").then((m) => m.selectControls),
   "sheet": () => import("./sheet.controls").then((m) => m.sheetControls),
   "slider": () => import("./slider.controls").then((m) => m.sliderControls),
+  "spinner": () => import("./spinner.controls").then((m) => m.spinnerControls),
   "switch": () => import("./switch.controls").then((m) => m.switchControls),
   "tabs": () => import("./tabs.controls").then((m) => m.tabsControls),
   "toggle": () => import("./toggle.controls").then((m) => m.toggleControls),

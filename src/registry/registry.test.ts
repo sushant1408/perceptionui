@@ -89,8 +89,10 @@ test("every component pins Base UI if it imports it, and depends on utils", () =
   }
 });
 
-test("only Dialog and Alert Dialog depend on the perceptionui package or ship CSS", () => {
-  for (const item of registry().items.filter((i) => i.name !== "dialog" && i.name !== "alert-dialog")) {
+const packageUsers = ["dialog", "alert-dialog", "spinner", "scroll-area"];
+
+test("only Dialog, Alert Dialog, Spinner and Scroll Area depend on the perceptionui package or ship CSS", () => {
+  for (const item of registry().items.filter((i) => !packageUsers.includes(i.name))) {
     expect(item.dependencies ?? [], item.name).not.toContain("perceptionui");
     expect(item.css, item.name).toBeUndefined();
   }
@@ -322,4 +324,10 @@ test("registry components without 'use client' never always pass a function clas
       return !/^\s*["']use client["']/.test(source) && /from "@base-ui\/react\//.test(source) && /className=\{\s*\(/.test(source);
     });
   expect(offenders).toEqual([]);
+});
+
+test("the spinner installs one file, Lucide and the perceptionui package", () => {
+  const item = registry().items.find((i) => i.name === "spinner");
+  expect(item?.dependencies).toEqual(["lucide-react", "perceptionui"]);
+  expect(Object.keys(item?.css ?? {})).toContain('@import "perceptionui/tailwind.css"');
 });
