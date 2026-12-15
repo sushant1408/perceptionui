@@ -41,7 +41,7 @@ import { Editable, EditableInput, EditablePreview } from "@/components/ui/editab
 
 Click the text, or press Enter or F2 on it, and it becomes a field with the text selected. Enter saves, Escape puts the old text back, and leaving the field saves too. Focus returns to the text after Enter or Escape.
 
-The field takes the text's exact font, padding and width, so starting to edit moves nothing on the page. Name the field with `aria-label` or `aria-labelledby` on `Editable`.
+The field takes the text's exact font, padding and width, so starting to edit moves nothing on the page. A one-line field can't wrap, though: if a long title wraps on a narrow screen, it becomes one line that scrolls while editing. Use `EditableTextarea` for text that should wrap. On touch screens the text is at least 16px, so iOS doesn't zoom into the field. Name the field with `aria-label` or `aria-labelledby` on `Editable`.
 
 `activationMode` sets what starts editing (`"click"`, `"dblclick"`, `"focus"` or `"none"`), and `submitMode` what saves it (`"both"`, `"enter"` or `"blur"`). With `"enter"`, leaving the field keeps the edit open and nothing is lost or saved until Enter or Escape.
 

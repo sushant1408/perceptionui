@@ -85,6 +85,30 @@ test("the field sizes to a hidden copy of its text", async () => {
   expect(preview()).toBeNull();
 });
 
+test("on touch, the field's text is at least 16px, in one line or many, so iOS doesn't zoom", async () => {
+  for (const Field of [EditableInput, EditableTextarea]) {
+    const { preview, host } = await render(
+      <Editable defaultValue="Q3 launch plan" aria-label="Project name">
+        <EditablePreview />
+        <Field />
+      </Editable>,
+    );
+    await act(async () => preview()!.click());
+    const wrapper = host.querySelector<HTMLElement>("[data-slot=editable-field]")!;
+    expect(wrapper.className.split(" "), Field.name).toContain("pointer-coarse:text-[max(1em,1rem)]");
+  }
+});
+
+test("a long one-line field never grows past its box: its text scrolls inside instead", async () => {
+  const { preview, host } = await render(<Title />);
+  await act(async () => preview()!.click());
+  // Grid items default to their content's width as a minimum; without min-w-0 the hidden copy
+  // of a long title would push the field wider than its container.
+  for (const slot of ["editable-sizer", "editable-input"]) {
+    expect(host.querySelector(`[data-slot=${slot}]`)!.className.split(" "), slot).toContain("min-w-0");
+  }
+});
+
 test("dblclick mode ignores a single click", async () => {
   const { preview, field } = await render(<Title activationMode="dblclick" />);
   await act(async () => preview()!.click());

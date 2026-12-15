@@ -109,3 +109,24 @@ test("a pinned today is marked from the start", () => {
 test("no site-only tokens", () => {
   expect(readFileSync("src/registry/perception/ui/calendar.tsx", "utf8")).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b/);
 });
+
+test("a pinned month renders on the server without reading the clock", () => {
+  // Next.js won't prerender a page whose server render asks for the current time.
+  const RealDate = Date;
+  class NoClock extends RealDate {
+    constructor(...args: ConstructorParameters<typeof Date> | []) {
+      if (args.length === 0) throw new Error("Calendar read the clock on the server");
+      super(...(args as ConstructorParameters<typeof Date>));
+    }
+    static now(): number {
+      throw new Error("Calendar read the clock on the server");
+    }
+  }
+  const month = new RealDate(2026, 5, 1);
+  globalThis.Date = NoClock as DateConstructor;
+  try {
+    expect(() => renderToStaticMarkup(<Calendar mode="single" defaultMonth={month} />)).not.toThrow();
+  } finally {
+    globalThis.Date = RealDate;
+  }
+});

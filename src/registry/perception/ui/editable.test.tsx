@@ -53,6 +53,11 @@ test("the preview takes the text's font and adds no height, so starting to edit 
   expect(list.some((name) => /^(py|my|h)-/.test(name))).toBe(false);
 });
 
+test("on touch, the preview's text is at least 16px, as the field's is", () => {
+  const unescape = (text: string) => text.replaceAll("&amp;", "&").replaceAll("&gt;", ">");
+  expect(classes(unescape(preview(title())))).toContain("pointer-coarse:text-[max(1em,1rem)]");
+});
+
 test("no site-only tokens", () => {
   expect(readFileSync("src/registry/perception/ui/editable.tsx", "utf8")).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b/);
 });

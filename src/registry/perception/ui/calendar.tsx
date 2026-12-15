@@ -6,7 +6,6 @@ import {
   use,
   useEffect,
   useRef,
-  useState,
   useSyncExternalStore,
   type ChangeEvent,
   type ComponentProps,
@@ -41,8 +40,20 @@ export interface CalendarOwnProps {
 const LiveContext = createContext(true);
 
 const noop = () => () => {};
-/** False on the server and while hydrating, true from then on (and at once in a client-only mount). */
-const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
+let cachedToday: Date | undefined;
+/** The start of today, the same object until the date changes. */
+function readToday() {
+  const now = new Date();
+  if (cachedToday?.toDateString() !== now.toDateString()) {
+    cachedToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+  return cachedToday;
+}
+/**
+ * Today in the browser; undefined on the server and while hydrating. The clock is never read on
+ * the server, which can't know the visitor's date (and Next.js won't prerender a page that asks).
+ */
+const useToday = () => useSyncExternalStore(noop, readToday, () => undefined);
 
 const firstOfMonth = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 1);
 const shortMonth = new Intl.DateTimeFormat("en-US", { month: "short" });
@@ -65,12 +76,12 @@ function Calendar({
   defaultMonth,
   ...props
 }: CalendarOwnProps & ComponentProps<typeof DayPicker>) {
-  const hydrated = useHydrated();
-  const [now] = useState(() => new Date());
-  const live = hydrated || today !== undefined;
+  const clientToday = useToday();
+  const live = clientToday !== undefined || today !== undefined;
   // Before the page is live, DayPicker still needs a date for its first month, its weekday row and
-  // its year range: the first of the shown month stands in, and nothing shows it as today.
-  const shownToday = today ?? (hydrated ? now : firstOfMonth(month ?? defaultMonth ?? now));
+  // its year range: the first of the shown month stands in, and nothing shows it as today. Only an
+  // unpinned calendar has to read the clock on the server.
+  const shownToday = today ?? clientToday ?? firstOfMonth(month ?? defaultMonth ?? new Date());
   const nav = cn(buttonVariants({ variant: buttonVariant, size: "icon" }), "size-(--cell-size) p-0 aria-disabled:opacity-50");
 
   return (

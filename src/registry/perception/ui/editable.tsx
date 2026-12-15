@@ -214,7 +214,10 @@ function Editable({
 
 // The text and the field share one box: same padding, a negative margin that keeps the text where
 // it sat, and the font they inherit. Neither adds height, so starting to edit moves nothing.
-const surface = "rounded-md px-1.5 -mx-1.5 text-left";
+// On touch, at least 16px (iOS zooms into smaller fields); a larger inherited size stays. The
+// preview and the field share it, so starting to edit still moves nothing.
+const touchText = "pointer-coarse:text-[max(1em,1rem)]";
+const surface = `rounded-md px-1.5 -mx-1.5 text-left ${touchText}`;
 const bloom =
   "outline-1 -outline-offset-1 outline-transparent transition-[background-color,outline-color,box-shadow] duration-150 ease-out focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20";
 
@@ -310,8 +313,9 @@ function EditableInput({ className, ...props }: Omit<ComponentProps<"input">, "v
   const { editable, props: fieldProps } = useField(false);
   if (!editable.editing) return null;
   return (
-    <span data-slot="editable-field" className="inline-grid max-w-[calc(100%+0.75rem)] min-w-0 -mx-1.5 align-top">
-      <span data-slot="editable-sizer" aria-hidden="true" className="invisible col-start-1 row-start-1 px-1.5 whitespace-pre">
+    <span data-slot="editable-field" className={cn("inline-grid max-w-[calc(100%+0.75rem)] min-w-0 -mx-1.5 align-top", touchText)}>
+      {/* min-w-0 lets a long title's copy shrink to the box, so the field never spills past it. */}
+      <span data-slot="editable-sizer" aria-hidden="true" className="invisible col-start-1 row-start-1 min-w-0 overflow-hidden px-1.5 whitespace-pre">
         {editable.draft || editable.placeholder || " "}
       </span>
       <input
@@ -332,7 +336,7 @@ function EditableTextarea({ className, ...props }: Omit<ComponentProps<"textarea
   const { editable, props: fieldProps } = useField(true);
   if (!editable.editing) return null;
   return (
-    <span data-slot="editable-field" className="-mx-1.5 grid w-[calc(100%+0.75rem)] min-w-0">
+    <span data-slot="editable-field" className={cn("-mx-1.5 grid w-[calc(100%+0.75rem)] min-w-0", touchText)}>
       {/* The trailing space keeps a final empty line's height. */}
       <span data-slot="editable-sizer" aria-hidden="true" className="invisible col-start-1 row-start-1 px-1.5 break-words whitespace-pre-wrap">
         {`${editable.draft || editable.placeholder || ""} `}

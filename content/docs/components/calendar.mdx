@@ -63,7 +63,7 @@ Calendar
 
 ### Selected date with time zone
 
-`timeZone` shows and picks dates in one zone, whatever the visitor's clock says. Make the dates with `TZDate` in that zone.
+`timeZone` shows and picks dates in one zone, whatever the visitor's clock says. Make the dates with `TZDate` in that zone. A `TZDate` reads the clock when it's made, which a prerendered page can't do, so render a time-zone calendar once the page is live; this example shows the same month with plain dates until then, so nothing visibly changes.
 
 <ComponentPreview name="calendar-timezone" />
 
