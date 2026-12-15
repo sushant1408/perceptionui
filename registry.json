@@ -3874,6 +3874,191 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month grid for picking a date or a range.",
+      "dependencies": [
+        "react-day-picker@10.0.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar-demo",
+      "type": "registry:example",
+      "title": "Calendar demo",
+      "description": "A month with one day selected.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "calendar-timezone",
+      "type": "registry:example",
+      "title": "Calendar time zone",
+      "description": "A selected date in a fixed time zone.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-timezone.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "react-day-picker@10.0.3"
+      ]
+    },
+    {
+      "name": "calendar-basic",
+      "type": "registry:example",
+      "title": "Calendar basic",
+      "description": "A month with no selection.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "calendar-range",
+      "type": "registry:example",
+      "title": "Calendar range",
+      "description": "A range across two months.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-range.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "react-day-picker@10.0.3"
+      ]
+    },
+    {
+      "name": "calendar-dropdown",
+      "type": "registry:example",
+      "title": "Calendar month and year selector",
+      "description": "Dropdowns for the month and the year.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-dropdown.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "calendar-presets",
+      "type": "registry:example",
+      "title": "Calendar presets",
+      "description": "Buttons that jump to a date.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-presets.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "calendar-datetime",
+      "type": "registry:example",
+      "title": "Calendar date and time",
+      "description": "A date with start and end times.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json",
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-datetime.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "calendar-booked",
+      "type": "registry:example",
+      "title": "Calendar booked dates",
+      "description": "Booked and closed days that can't be picked.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-booked.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "calendar-cell-size",
+      "type": "registry:example",
+      "title": "Calendar custom cell size",
+      "description": "Larger cells with a price under each day.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-cell-size.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "react-day-picker@10.0.3"
+      ]
+    },
+    {
+      "name": "calendar-week-numbers",
+      "type": "registry:example",
+      "title": "Calendar week numbers",
+      "description": "Week numbers beside each row.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/calendar-week-numbers.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",

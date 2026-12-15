@@ -130,6 +130,16 @@ test("the choices land where the preview puts them", async () => {
   expect(tall).toContain("<AspectRatio ratio={9 / 16}");
   expect(tall).toContain('<div className="w-full max-w-48">');
 
+  // Switching the calendar to range reshapes the selection, not just the mode prop.
+  const dates = await code("calendar", { mode: "range", caption: "dropdown", months: "2", weekNumbers: true });
+  expect(dates).toContain('import type { DateRange } from "react-day-picker";');
+  expect(dates).toContain("useState<DateRange | undefined>({");
+  expect(dates).toMatch(/<Calendar\s[^>]*mode="range"[^>]*selected=\{range\}[^>]*onSelect=\{setRange\}/);
+  expect(dates).toMatch(/captionLayout="dropdown"/);
+  expect(dates).toMatch(/numberOfMonths=\{2\}/);
+  expect(dates).toMatch(/showWeekNumber[\s/>]/);
+  expect(dates).not.toContain("setDate");
+
   const range = await code("slider", { kind: "range" });
   expect(range).toContain("defaultValue={[25, 75]}");
   expect(range).toContain('thumbLabels={["Minimum volume", "Maximum volume"]}');

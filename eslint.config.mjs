@@ -11,6 +11,10 @@ const eslintConfig = defineConfig([
     files: ["src/registry/**", "src/components/docs/customize/**"],
     rules: { "@next/next/no-img-element": "off" },
   },
+  {
+    // Pulling props out of a rest spread so they don't reach the DOM is how a wrapper drops them.
+    rules: { "@typescript-eslint/no-unused-vars": ["warn", { ignoreRestSiblings: true }] },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

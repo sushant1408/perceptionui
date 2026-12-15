@@ -11,6 +11,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "aspect-ratio": () => import("./aspect-ratio.controls").then((m) => m.aspectRatioControls),
   "avatar": () => import("./avatar.controls").then((m) => m.avatarControls),
   "button": () => import("./button.controls").then((m) => m.buttonControls),
+  "calendar": () => import("./calendar.controls").then((m) => m.calendarControls),
   "card": () => import("./card.controls").then((m) => m.cardControls),
   "checkbox": () => import("./checkbox.controls").then((m) => m.checkboxControls),
   "code-block": () => import("./code-block.controls").then((m) => m.codeBlockControls),
