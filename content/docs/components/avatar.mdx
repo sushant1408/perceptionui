@@ -1,0 +1,114 @@
+---
+title: Avatar
+description: A person's picture, with their initials in its place until it loads or when it can't.
+---
+
+<ComponentPreview name="avatar-demo" controls="avatar" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/avatar.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="avatar" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+```
+
+```tsx
+<Avatar>
+  <AvatarImage src="/ana.jpg" alt="Ana Lima" />
+  <AvatarFallback delay={600}>AL</AvatarFallback>
+</Avatar>
+```
+
+## Composition
+
+```text
+Avatar
+├── AvatarImage
+├── AvatarFallback
+└── AvatarBadge
+
+AvatarGroup
+├── Avatar
+└── AvatarGroupCount
+```
+
+## Examples
+
+### Basic
+
+The fallback shows while the picture loads and if it fails. A `delay` keeps a picture that loads quickly from flashing the initials first.
+
+<ComponentPreview name="avatar-basic" />
+
+### Badge
+
+A status dot in the corner, ringed in the page color so it reads as cut out. Say what it means in a screen-reader-only label.
+
+<ComponentPreview name="avatar-badge" />
+
+### Badge with icon
+
+An icon in the badge grows it to fit.
+
+<ComponentPreview name="avatar-badge-icon" />
+
+### Avatar group
+
+<ComponentPreview name="avatar-group" />
+
+### Avatar group count
+
+`AvatarGroupCount` matches the size of the avatars beside it.
+
+<ComponentPreview name="avatar-group-count" />
+
+### Avatar group with icon
+
+<ComponentPreview name="avatar-group-icon" />
+
+### Sizes
+
+<ComponentPreview name="avatar-sizes" />
+
+### Dropdown
+
+An avatar as the trigger of an account menu. The button carries the name of what it opens; the picture inside it has empty alt text.
+
+<ComponentPreview name="avatar-dropdown" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/avatar.tsx"
+  name="AvatarOwnProps"
+  baseUi={{ part: "Avatar", href: "https://base-ui.com/react/components/avatar" }}
+/>
+
+`AvatarFallback` takes `delay`, in milliseconds. `AvatarBadge`, `AvatarGroup` and `AvatarGroupCount` are plain elements and accept every prop one does.
+
+## Accessibility
+
+- Give the picture `alt` text with the person's name, unless their name is already written beside it; then use `alt=""` so it isn't read twice.
+- A failed picture never shows a broken-image icon: it stays invisible and the fallback shows through.
+- A badge's color alone says nothing to a screen reader. Put its meaning, such as "Online", in a visually hidden span inside it.
+- Write a group's count out for screen readers ("and 12 more"), and hide the "+12" itself.

@@ -3748,6 +3748,170 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person's picture, with their initials in its place until it loads or when it can't.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar-demo",
+      "type": "registry:example",
+      "title": "Avatar demo",
+      "description": "A grayscale avatar, one with a status badge, and a group with a count.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/avatar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "avatar-basic",
+      "type": "registry:example",
+      "title": "Basic avatar",
+      "description": "A picture with initials as its fallback.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/avatar-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "avatar-badge",
+      "type": "registry:example",
+      "title": "Avatar badge",
+      "description": "A status dot in the corner.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/avatar-badge.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "avatar-badge-icon",
+      "type": "registry:example",
+      "title": "Avatar badge with icon",
+      "description": "An icon in the badge.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/avatar-badge-icon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "avatar-group",
+      "type": "registry:example",
+      "title": "Avatar group",
+      "description": "Overlapping avatars.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/avatar-group.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "avatar-group-count",
+      "type": "registry:example",
+      "title": "Avatar group count",
+      "description": "A group with how many more.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/avatar-group-count.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "avatar-group-icon",
+      "type": "registry:example",
+      "title": "Avatar group with icon",
+      "description": "A group ending in an icon.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/avatar-group-icon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "avatar-sizes",
+      "type": "registry:example",
+      "title": "Avatar sizes",
+      "description": "Small, default and large.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/avatar-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "avatar-dropdown",
+      "type": "registry:example",
+      "title": "Avatar dropdown",
+      "description": "An avatar as an account menu's trigger.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/avatar.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/avatar-dropdown.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }

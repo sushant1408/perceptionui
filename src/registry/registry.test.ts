@@ -275,3 +275,18 @@ test("focus blooms: the edge rests invisible, then the edge and glow fade and gr
   );
   expect(offenders).toEqual([]);
 });
+
+// The site removes Tailwind's default palette (src/app/reset-colors.css), but copied examples run in
+// projects that have it. Every palette color an example uses is put back, with Tailwind's own value.
+test("every Tailwind palette color an example uses is defined on the site", () => {
+  const palette = "red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone";
+  const used = new Set<string>();
+  for (const file of readdirSync("src/registry/perception/examples")) {
+    const source = readFileSync(`src/registry/perception/examples/${file}`, "utf8");
+    for (const match of source.matchAll(new RegExp(`(?<![\\w-])(?:[a-z]+-)+?(${palette})-(\\d{2,3})(?![\\w])`, "g"))) {
+      used.add(`--color-${match[1]}-${match[2]}`);
+    }
+  }
+  const defined = readFileSync("src/app/reset-colors.css", "utf8");
+  expect([...used].filter((name) => !defined.includes(`${name}:`))).toEqual([]);
+});

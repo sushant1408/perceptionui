@@ -346,6 +346,17 @@ const requiredExamples: Record<string, string[]> = {
     "skeleton-form",
     "skeleton-table",
   ],
+  avatar: [
+    "avatar-demo",
+    "avatar-basic",
+    "avatar-badge",
+    "avatar-badge-icon",
+    "avatar-group",
+    "avatar-group-count",
+    "avatar-group-icon",
+    "avatar-sizes",
+    "avatar-dropdown",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {
