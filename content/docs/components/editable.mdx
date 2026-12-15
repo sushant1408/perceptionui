@@ -101,5 +101,7 @@ The text keeps whatever type it sits in.
 - The text is a button named by its own words, so it's reachable with Tab and starts editing with Enter, Space or F2. Read-only, disabled or `activationMode="none"` text is plain text.
 - The field is named by the `aria-label` or `aria-labelledby` on `Editable`.
 - An invalid edit sets `aria-invalid`, and the field points to `EditableError` with `aria-describedby`; the message is announced when it appears.
+- Tab moves from the field to its Save and Cancel buttons without saving; leaving the Editable altogether saves, unless `submitMode` is `"enter"`.
+- The Enter that confirms a word in an input method (Japanese, Chinese, Korean) never saves the edit, in Safari too.
 - The trigger, submit and cancel buttons have default names ("Edit", "Save", "Cancel"); pass `aria-label` for more specific ones.
 - Keyboard focus blooms around the text and the field.

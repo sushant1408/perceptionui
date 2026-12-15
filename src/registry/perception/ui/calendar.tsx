@@ -13,6 +13,7 @@ import {
 import {
   DayPicker,
   labelDayButton,
+  labelGridcell,
   type ChevronProps,
   type DayButtonProps,
   type DayProps,
@@ -34,10 +35,11 @@ export interface CalendarOwnProps {
 }
 
 /**
- * Whether the calendar may mark today. The server can't know the visitor's date, so until the page
- * is live no day is marked, unless `today` is pinned.
+ * `live`: whether the calendar may mark today. The server can't know the visitor's date, so until
+ * the page is live no day is marked, unless `today` is pinned. `holding`: no month is pinned and the
+ * page isn't live yet, so the grid only holds its space.
  */
-const LiveContext = createContext(true);
+const LiveContext = createContext({ live: true, holding: false });
 
 const noop = () => () => {};
 let cachedToday: Date | undefined;
@@ -56,6 +58,8 @@ function readToday() {
 const useToday = () => useSyncExternalStore(noop, readToday, () => undefined);
 
 const firstOfMonth = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 1);
+/** The month an unpinned calendar draws, invisibly, to hold its space until the page is live. */
+const holdingMonth = new Date(2026, 5, 1);
 const shortMonth = new Intl.DateTimeFormat("en-US", { month: "short" });
 
 /**
@@ -74,30 +78,40 @@ function Calendar({
   today,
   month,
   defaultMonth,
+  timeZone,
   ...props
 }: CalendarOwnProps & ComponentProps<typeof DayPicker>) {
   const clientToday = useToday();
   const live = clientToday !== undefined || today !== undefined;
-  // Before the page is live, DayPicker still needs a date for its first month, its weekday row and
-  // its year range: the first of the shown month stands in, and nothing shows it as today. Only an
-  // unpinned calendar has to read the clock on the server.
-  const shownToday = today ?? clientToday ?? firstOfMonth(month ?? defaultMonth ?? new Date());
+  // With no month pinned, the server can't know which month the visitor is in: until the page is
+  // live, a fixed month holds the space, invisibly, and the browser then draws the visitor's.
+  const holding = !live && month === undefined && defaultMonth === undefined;
+  // Before the page is live, DayPicker still needs a date for its weekday row and year range: the
+  // first of the shown month stands in, and nothing shows it as today. Once live, a time-zone
+  // calendar works out today in its own zone (local midnight can be another day there).
+  const shownToday =
+    today ?? (live ? (timeZone ? undefined : clientToday) : firstOfMonth(month ?? defaultMonth ?? holdingMonth));
   const nav = cn(buttonVariants({ variant: buttonVariant, size: "icon" }), "size-(--cell-size) p-0 aria-disabled:opacity-50");
 
   return (
-    <LiveContext value={live}>
+    <LiveContext value={{ live, holding }}>
       <DayPicker
+        // A fresh grid once the space-holder goes, so it starts on the visitor's month.
+        key={holding ? "holding" : "live"}
         showOutsideDays={showOutsideDays}
         captionLayout={captionLayout}
         today={shownToday}
-        month={month}
+        month={holding ? holdingMonth : month}
         defaultMonth={defaultMonth}
+        timeZone={timeZone}
         className={cn("w-fit p-3 [--cell-size:2rem] pointer-coarse:[--cell-size:2.75rem]", className)}
         formatters={{ formatMonthDropdown: (date) => shortMonth.format(date), ...formatters }}
         labels={{
           ...labels,
           labelDayButton: (date, modifiers, options, dateLib) =>
             (labels?.labelDayButton ?? labelDayButton)(date, live ? modifiers : { ...modifiers, today: false }, options, dateLib),
+          labelGridcell: (date, modifiers, options, dateLib) =>
+            (labels?.labelGridcell ?? labelGridcell)(date, live || !modifiers ? modifiers : { ...modifiers, today: false }, options, dateLib),
         }}
         classNames={{
           months: "relative flex flex-col gap-4 sm:flex-row",
@@ -143,7 +157,17 @@ function Calendar({
 }
 
 function CalendarRoot({ className, rootRef, ...props }: RootProps) {
-  return <div data-slot="calendar" ref={rootRef} className={className} {...props} />;
+  const { holding } = use(LiveContext);
+  return (
+    <div
+      data-slot="calendar"
+      ref={rootRef}
+      className={cn(className, holding && "invisible")}
+      aria-hidden={holding || undefined}
+      inert={holding || undefined}
+      {...props}
+    />
+  );
 }
 
 function CalendarChevron({ className, orientation }: ChevronProps) {
@@ -153,7 +177,7 @@ function CalendarChevron({ className, orientation }: ChevronProps) {
 
 /** A day's cell. Drops the today marker until the page is live. */
 function CalendarDay({ day, modifiers, ...props }: DayProps) {
-  const live = use(LiveContext);
+  const { live } = use(LiveContext);
   return <td {...props} data-today={live ? (props as Record<string, unknown>)["data-today"] as boolean : undefined} />;
 }
 
@@ -170,7 +194,7 @@ const dayButton = cn(
 
 /** A day's button: Acid when selected, a ring for today, a tint across a range's middle. */
 function CalendarDayButton({ className, day, modifiers, ...props }: DayButtonProps) {
-  const live = use(LiveContext);
+  const { live } = use(LiveContext);
   const ref = useRef<HTMLButtonElement>(null);
   // DayPicker moves focus by marking the day focused; the button takes it.
   useEffect(() => {

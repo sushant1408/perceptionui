@@ -97,3 +97,52 @@ test("a range selects start, middle and end", async () => {
   expect(button(host, new Date(2026, 5, 10)).getAttribute("data-range-middle")).toBe("true");
   expect(button(host, new Date(2026, 5, 12)).getAttribute("data-range-end")).toBe("true");
 });
+
+test("with no month pinned, the server holds the space and the browser draws the visitor's month", async () => {
+  // A page built or served in another month (or time zone) must not disagree with the visitor.
+  const node = <Calendar mode="single" />;
+  const host = document.body.appendChild(document.createElement("div"));
+  const RealDate = Date;
+  class NoClock extends RealDate {
+    constructor(...args: ConstructorParameters<typeof Date> | []) {
+      if (args.length === 0) throw new Error("read the clock on the server");
+      super(...(args as ConstructorParameters<typeof Date>));
+    }
+    static now(): number {
+      throw new Error("read the clock on the server");
+    }
+  }
+  globalThis.Date = NoClock as DateConstructor;
+  try {
+    host.innerHTML = renderToString(node);
+  } finally {
+    globalThis.Date = RealDate;
+  }
+  const placeholder = host.querySelector<HTMLElement>("[data-slot=calendar]")!;
+  expect(placeholder.className.split(" ")).toContain("invisible");
+  expect(placeholder.getAttribute("aria-hidden")).toBe("true");
+  expect(placeholder.hasAttribute("inert")).toBe(true);
+
+  const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+  await act(async () => {
+    roots.push(hydrateRoot(host, node));
+  });
+  expect(errors).not.toHaveBeenCalled();
+  const calendar = host.querySelector<HTMLElement>("[data-slot=calendar]")!;
+  expect(calendar.className.split(" ")).not.toContain("invisible");
+  expect(calendar.hasAttribute("aria-hidden")).toBe(false);
+  const month = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" }).format(new Date());
+  expect(host.querySelector("[role=grid]")?.getAttribute("aria-label")).toBe(month);
+  expect(host.querySelector("button[data-today]")).not.toBeNull();
+});
+
+test("with a time zone, today is that zone's date, not the visitor's", async () => {
+  // 10:00 UTC on June 15 is already June 16 in UTC+14, whatever zone the test runs in.
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(Date.UTC(2026, 5, 15, 10)) });
+  try {
+    const host = await mount(<Calendar mode="single" timeZone="Etc/GMT-14" />);
+    expect(host.querySelector("td[data-today]")?.getAttribute("data-day")).toBe("2026-06-16");
+  } finally {
+    vi.useRealTimers();
+  }
+});

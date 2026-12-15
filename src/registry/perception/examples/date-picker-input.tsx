@@ -9,12 +9,38 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/registry/perception/u
 
 const long = new Intl.DateTimeFormat("en-US", { dateStyle: "long" });
 
-/** A date typed as "July 4, 2026", "2026-07-04" or "7/4/2026", or nothing for anything else. */
+const months = Array.from({ length: 12 }, (_, month) =>
+  new Intl.DateTimeFormat("en-US", { month: "long" }).format(new Date(2026, month, 1)).toLowerCase(),
+);
+
+/** A real day, or nothing: Feb 30 doesn't roll over into March. */
+function day(year: number, month: number, date: number): Date | undefined {
+  const result = new Date(year, month, date);
+  return result.getFullYear() === year && result.getMonth() === month && result.getDate() === date ? result : undefined;
+}
+
+/** A month from its name or a 3+ letter start of it: "Sep", "sept", "September". */
+const monthFrom = (name: string) => {
+  const start = name.toLowerCase().replace(/\.$/, "");
+  return start.length >= 3 ? months.findIndex((month) => month.startsWith(start)) : -1;
+};
+
+/**
+ * A whole date typed as "2026-07-04", "7/4/2026", "July 4, 2026" or "4 July 2026", or nothing.
+ * Partial dates ("2026", "2026-07") and impossible ones select nothing, so the calendar stays put
+ * while you type.
+ */
 function parse(text: string): Date | undefined {
-  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text.trim());
-  const date = iso ? new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])) : new Date(text);
-  if (Number.isNaN(date.getTime()) || !/\d{4}/.test(text)) return undefined;
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const value = text.trim();
+  let match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value);
+  if (match) return day(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
+  if (match) return day(Number(match[3]), Number(match[1]) - 1, Number(match[2]));
+  match = /^([a-z]+\.?)\s+(\d{1,2}),?\s+(\d{4})$/i.exec(value);
+  if (match && monthFrom(match[1]) >= 0) return day(Number(match[3]), monthFrom(match[1]), Number(match[2]));
+  match = /^(\d{1,2})\s+([a-z]+\.?),?\s+(\d{4})$/i.exec(value);
+  if (match && monthFrom(match[2]) >= 0) return day(Number(match[3]), monthFrom(match[2]), Number(match[1]));
+  return undefined;
 }
 
 export default function DatePickerInput() {

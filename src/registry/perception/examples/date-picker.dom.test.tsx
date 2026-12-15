@@ -98,3 +98,34 @@ test("with nothing selected, focus still lands in the grid", async () => {
   await settle();
   expect(document.querySelector("[role=grid]")?.contains(document.activeElement)).toBe(true);
 });
+
+test("only a whole, real date selects anything; partial and impossible dates leave the calendar alone", async () => {
+  const host = await render(<DatePickerInput />);
+  const input = host.querySelector<HTMLInputElement>("input")!;
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+  const shown = async (text: string) => {
+    await act(async () => {
+      setter.call(input, text);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await act(async () => host.querySelector<HTMLButtonElement>("button[aria-label='Select date']")!.click());
+    await settle();
+    const result = {
+      month: document.querySelector("[role=grid]")?.getAttribute("aria-label"),
+      day: document.querySelector("[data-selected-single=true]")?.closest("td")?.getAttribute("data-day") ?? null,
+    };
+    await act(async () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+    await settle();
+    return result;
+  };
+
+  // Typed on the way to a full date, or impossible: nothing selected, the month stays put.
+  for (const text of ["2026", "2026-0", "2026-07", "2026-02-31", "12345", "13/1/2026", "Feb 30, 2026"]) {
+    expect(await shown(text), text).toEqual({ month: "June 2026", day: null });
+  }
+  // Whole dates in the forms the field accepts.
+  expect(await shown("2026-07-04")).toEqual({ month: "July 2026", day: "2026-07-04" });
+  expect(await shown("7/4/2026")).toEqual({ month: "July 2026", day: "2026-07-04" });
+  expect(await shown("Sep 9, 2026")).toEqual({ month: "September 2026", day: "2026-09-09" });
+  expect(await shown("4 July 2026")).toEqual({ month: "July 2026", day: "2026-07-04" });
+}, 20_000);

@@ -255,6 +255,54 @@ test("trigger, submit and cancel buttons do their jobs", async () => {
   expect(preview()!.textContent).toBe("Saved by button");
 });
 
+test("Tab moves between the field and its buttons without saving, so Cancel is reachable by keyboard", async () => {
+  const { host, field, preview } = await render(
+    <>
+      <Editable defaultValue="Q3 launch plan" aria-label="Project name">
+        <EditablePreview />
+        <EditableInput />
+        <EditableTrigger aria-label="Rename" />
+        <EditableSubmit aria-label="Save name" />
+        <EditableCancel aria-label="Cancel rename" />
+      </Editable>
+      <button type="button">Elsewhere</button>
+    </>,
+  );
+  const button = (label: string) => host.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`);
+  await act(async () => preview()!.click());
+  await type(field()!, "Half typed");
+  await blurTo(button("Save name")!);
+  await blurTo(button("Cancel rename")!);
+  expect(field()!.value).toBe("Half typed");
+  expect(document.activeElement).toBe(button("Cancel rename"));
+  await act(async () => button("Cancel rename")!.click());
+  expect(preview()!.textContent).toBe("Q3 launch plan");
+
+  // Leaving the whole thing from a button still saves, as leaving the field does.
+  await act(async () => button("Rename")!.click());
+  await type(field()!, "Renamed");
+  await blurTo(button("Save name")!);
+  await blurTo([...host.querySelectorAll("button")].find((b) => b.textContent === "Elsewhere")!);
+  expect(preview()!.textContent).toBe("Renamed");
+});
+
+test("Safari's Enter that confirms an IME word doesn't save", async () => {
+  const { preview, field } = await render(<Title />);
+  await act(async () => preview()!.click());
+  await type(field()!, "日本");
+  // Safari reports the confirming Enter with isComposing false but keyCode 229.
+  await key(field()!, "Enter", { keyCode: 229 } as KeyboardEventInit);
+  expect(field()).not.toBeNull();
+});
+
+test("the error region stays in the accessibility tree while empty, so its message is announced", async () => {
+  const { host } = await render(<Title required />);
+  const region = host.querySelector<HTMLElement>("[data-slot=editable-error]")!;
+  expect(region.getAttribute("aria-live")).toBe("polite");
+  expect(region.className.split(" ")).not.toContain("empty:hidden");
+  expect(region.className.split(" ")).toContain("empty:sr-only");
+});
+
 test("disabled and readOnly never start editing", async () => {
   for (const props of [{ disabled: true }, { readOnly: true }]) {
     const { preview, field } = await render(<Title {...props} />);

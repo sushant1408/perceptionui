@@ -33,17 +33,18 @@ import { Calendar } from "@/components/ui/calendar";
 ```
 
 ```tsx
-const [date, setDate] = useState<Date | undefined>(new Date());
+const [date, setDate] = useState<Date>();
 
 <Calendar mode="single" selected={date} onSelect={setDate} className="rounded-lg border" />;
 ```
 
 Calendar is [react-day-picker](https://daypicker.dev) in the Hairline look, so every DayPicker prop works: `mode` (`"single"`, `"multiple"` or `"range"`), `selected` and `onSelect`, `disabled`, `numberOfMonths`, `captionLayout`, `startMonth` and `endMonth`, `timeZone` and the rest. Its docs cover them all.
 
-Two things are different from a bare DayPicker:
+Three things are different from a bare DayPicker:
 
 - **Today is marked once the page is live.** The server can't know the visitor's date, so no day is marked as today in the server's HTML; the browser marks it after loading, with nothing else moving. Pass `today` to pin it, as the Presets example does.
-- **Pin the month when the page is pre-rendered.** Without `month` or `defaultMonth`, the first month shown is the one the page was built in. Pass `defaultMonth` (or a selected date's month) so every visitor sees the same one.
+- **Without a pinned month, the grid is drawn in the browser.** The server can't know which month the visitor is in, so a Calendar with no `month` or `defaultMonth` holds its space, invisibly, until the page is live, then shows the visitor's month. Pass `defaultMonth` to have the grid in the server's HTML.
+- **The clock is only read in the browser.** Next.js won't prerender a page that reads the current time on the server, so set initial dates with numbers (`new Date(2026, 5, 12)`), not `new Date()`.
 
 Days are 32px, 44px on touch screens. Set `--cell-size` in `className` for another size.
 

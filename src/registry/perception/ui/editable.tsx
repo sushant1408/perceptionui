@@ -110,6 +110,7 @@ function Editable({
   "aria-labelledby": ariaLabelledby,
   className,
   children,
+  onBlur,
   ...props
 }: EditableOwnProps & Omit<ComponentProps<"div">, "defaultValue" | "onSubmit">) {
   const [inner, setInner] = useState(defaultValue);
@@ -204,6 +205,13 @@ function Editable({
         data-invalid={invalid || undefined}
         data-disabled={disabled || undefined}
         className={cn("flex min-w-0 items-center gap-1", className)}
+        // Leaving saves, unless submitMode is "enter". Moving between the field and its own buttons
+        // doesn't count, so Tab reaches Save and Cancel without saving on the way.
+        onBlur={(event) => {
+          onBlur?.(event);
+          if (!editing || event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+          if (submitMode !== "enter") context.submit(false);
+        }}
         {...props}
       >
         {children}
@@ -290,7 +298,8 @@ function useField(multiline: boolean) {
       "aria-describedby": editable.invalid ? editable.errorId : undefined,
       onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => editable.setDraft(event.target.value),
       onKeyDown: (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        if (event.nativeEvent.isComposing) return;
+        // Safari ends an IME word with an Enter that isn't flagged as composing, only as keyCode 229.
+        if (event.nativeEvent.isComposing || event.keyCode === 229) return;
         if (event.key === "Escape") {
           event.preventDefault();
           editable.cancel();
@@ -300,9 +309,6 @@ function useField(multiline: boolean) {
           event.preventDefault();
           editable.submit(true);
         }
-      },
-      onBlur: () => {
-        if (editable.submitMode !== "enter") editable.submit(false);
       },
     },
   };
@@ -433,7 +439,9 @@ function EditableError({ className, children, ...props }: ComponentProps<"p">) {
       data-slot="editable-error"
       id={editable.errorId}
       aria-live="polite"
-      className={cn("text-[13px] text-destructive empty:hidden", className)}
+      // Empty, it's visually hidden but stays in the accessibility tree, so screen readers announce
+      // the message when it arrives (a region added with its text often isn't).
+      className={cn("text-[13px] text-destructive empty:sr-only", className)}
       {...props}
     >
       {editable.invalid ? children : null}
