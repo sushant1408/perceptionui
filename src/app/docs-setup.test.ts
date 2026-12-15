@@ -428,6 +428,8 @@ const requiredExamples: Record<string, string[]> = {
     "skeleton-text",
     "skeleton-form",
     "skeleton-table",
+    "skeleton-wave",
+    "skeleton-shimmer",
   ],
   avatar: [
     "avatar-demo",
@@ -646,4 +648,15 @@ test.each(["textarea", "input-group"])("the %s page installs the package for its
   const page = readFileSync(`content/docs/components/${name}.mdx`, "utf8");
   expect(page).toContain("npm install @base-ui/react@1.9.0 perceptionui");
   expect(page).toContain('@import "perceptionui/tailwind.css";');
+});
+
+test("the Skeleton page installs the package, offers the variants and names Shimmer's two costs", () => {
+  const page = readFileSync("content/docs/components/skeleton.mdx", "utf8");
+  const installation = page.slice(page.indexOf("## Installation"), page.indexOf("## Usage"));
+  expect(installation).toContain("npm install perceptionui");
+  expect(installation).toContain('@import "perceptionui/tailwind.css";');
+  expect(page).toContain('<ComponentPreview name="skeleton-demo" controls="skeleton" />');
+  expect(page).toContain("repaints");
+  expect(page).toContain("iOS Safari");
+  expect(page).toContain("SkeletonGroup");
 });

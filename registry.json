@@ -4509,6 +4509,37 @@
       ]
     },
     {
+      "name": "skeleton-wave",
+      "type": "registry:example",
+      "title": "Skeleton wave",
+      "description": "A loading list that ripples in reading order.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/skeleton.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/skeleton-wave.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-shimmer",
+      "type": "registry:example",
+      "title": "Skeleton shimmer",
+      "description": "A card with one band sweeping across it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/skeleton.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/skeleton-shimmer.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
