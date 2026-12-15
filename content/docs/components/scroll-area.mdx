@@ -1,0 +1,81 @@
+---
+title: Scroll Area
+description: A box that scrolls its content behind a thin scrollbar that matches the page.
+---
+
+<ComponentPreview name="scroll-area-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/scroll-area.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and PerceptionUI's shared utilities:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 perceptionui" />
+
+Import the utilities in your global CSS file, right after Tailwind. They carry the [scroll fade](/docs/utilities/scroll-fade).
+
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```
+
+Then copy the component into your components folder:
+
+<ComponentSource name="scroll-area" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { ScrollArea } from "@/components/ui/scroll-area";
+```
+
+```tsx
+<ScrollArea aria-label="Release notes" className="h-64 w-80 rounded-lg border">
+  <div className="p-4">Every release since 1.0, newest first.</div>
+</ScrollArea>
+```
+
+## Composition
+
+```text
+ScrollArea
+└── ScrollBar
+```
+
+## Examples
+
+### Horizontal
+
+Add `<ScrollBar orientation="horizontal" />` for content that scrolls sideways, keep it on one line with `whitespace-nowrap`, and set `fade="horizontal"` so the start and end fade instead.
+
+<ComponentPreview name="scroll-area-horizontal" />
+
+### Without the fade
+
+The edges fade by default wherever there is more to scroll, and the fade lifts at either end. Pass `fade="none"` for text people read line by line, such as terms or a log.
+
+<ComponentPreview name="scroll-area-no-fade" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/scroll-area.tsx" name="ScrollAreaOwnProps" />
+
+`ScrollArea` passes its props to Base UI's [ScrollArea.Root](https://base-ui.com/react/components/scroll-area#root), apart from `fade`, `aria-label` and `aria-labelledby`, which name the scrolling region. `ScrollBar` takes `orientation`, `"vertical"` by default, and passes the rest to [ScrollArea.Scrollbar](https://base-ui.com/react/components/scroll-area#scrollbar).
+
+## Accessibility
+
+- Give the area a name with `aria-label`, or point `aria-labelledby` at its heading. The scrolling region then reads as a named region.
+- When the content overflows, the region joins the tab order, so keyboard users can focus it and scroll with the arrow keys. When nothing overflows, it stays out of the way.
+- The scrollbar is for the pointer: it ignores taps and text selection, and touch scrolling works on the content itself.
+- The fade covers only edges with more content beyond them and lifts at either end, so nothing stays hidden. Firefox doesn't support scroll-driven animations yet, so it shows no fade at all.
+- The focus ring is drawn on the outer box, outside the fade, so it stays crisp at the edges.

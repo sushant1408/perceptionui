@@ -5,14 +5,18 @@ import type { ControlsDef } from "./types";
  * the components that panel renders.
  */
 export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
+  "accordion": () => import("./accordion.controls").then((m) => m.accordionControls),
   "alert": () => import("./alert.controls").then((m) => m.alertControls),
+  "alert-dialog": () => import("./alert-dialog.controls").then((m) => m.alertDialogControls),
   "avatar": () => import("./avatar.controls").then((m) => m.avatarControls),
   "button": () => import("./button.controls").then((m) => m.buttonControls),
   "card": () => import("./card.controls").then((m) => m.cardControls),
   "checkbox": () => import("./checkbox.controls").then((m) => m.checkboxControls),
   "combobox": () => import("./combobox.controls").then((m) => m.comboboxControls),
   "dialog": () => import("./dialog.controls").then((m) => m.dialogControls),
+  "drawer": () => import("./drawer.controls").then((m) => m.drawerControls),
   "field": () => import("./field.controls").then((m) => m.fieldControls),
+  "hover-card": () => import("./hover-card.controls").then((m) => m.hoverCardControls),
   "input": () => import("./input.controls").then((m) => m.inputControls),
   "input-otp": () => import("./input-otp.controls").then((m) => m.inputOTPControls),
   "item": () => import("./item.controls").then((m) => m.itemControls),
@@ -20,8 +24,11 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "popover": () => import("./popover.controls").then((m) => m.popoverControls),
   "radio-group": () => import("./radio-group.controls").then((m) => m.radioGroupControls),
   "select": () => import("./select.controls").then((m) => m.selectControls),
+  "sheet": () => import("./sheet.controls").then((m) => m.sheetControls),
   "slider": () => import("./slider.controls").then((m) => m.sliderControls),
+  "spinner": () => import("./spinner.controls").then((m) => m.spinnerControls),
   "switch": () => import("./switch.controls").then((m) => m.switchControls),
+  "tabs": () => import("./tabs.controls").then((m) => m.tabsControls),
   "toggle": () => import("./toggle.controls").then((m) => m.toggleControls),
   "toggle-group": () => import("./toggle-group.controls").then((m) => m.toggleGroupControls),
 };

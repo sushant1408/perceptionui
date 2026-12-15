@@ -1,0 +1,197 @@
+---
+title: Drawer
+description: A panel that slides in from an edge and swipes away. The page recedes behind it.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/drawer" />
+
+<ComponentPreview name="drawer-demo" controls="drawer" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/drawer.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="drawer" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
+```
+
+```tsx
+<Drawer>
+  <DrawerTrigger>Open</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Move goal</DrawerTitle>
+      <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerFooter>
+      <DrawerClose>Cancel</DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+The drawer slides fully in from its edge over 450ms and sits flush against it. Drag it back toward its edge to close it: it follows your finger, the backdrop fades as you go, and a quick flick closes it faster.
+
+### Receding page
+
+Wrap your app in the three receding parts, and the page shrinks back behind any open drawer or [Sheet](/docs/components/sheet): it scales to 96%, drops 10px and rounds its top corners against black. While a drawer is dragged away, the page grows back with your finger. This site is wrapped, which is why the page behind every preview here recedes.
+
+```tsx title="app/layout.tsx"
+import { DrawerIndent, DrawerIndentBackground, DrawerProvider } from "@/components/ui/drawer";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <DrawerProvider>
+          <DrawerIndentBackground />
+          <DrawerIndent>{children}</DrawerIndent>
+        </DrawerProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+On a scrolled page it recedes around what's on screen, not the top of the document. Without the wrapper, drawers work just the same and the page stays put.
+
+While the page recedes, anything inside `DrawerIndent` with `position: fixed` is positioned against the page instead of the screen, so a fixed header on a scrolled page would jump out of view. Keep fixed elements outside `DrawerIndent`, or make them `sticky`, which recedes with the page.
+
+## Composition
+
+```text
+Drawer
+├── DrawerTrigger
+└── DrawerContent
+    ├── DrawerHeader
+    │   ├── DrawerTitle
+    │   └── DrawerDescription
+    └── DrawerFooter
+        └── DrawerClose
+```
+
+`DrawerContent` brings its own portal, backdrop and swipe handle.
+
+## Examples
+
+### Swipe handle
+
+`showSwipeHandle={false}` removes the pill. On a touch screen the drawer still swipes away from anywhere on it. A mouse drags a drawer only by its handle, so text inside stays selectable.
+
+<ComponentPreview name="drawer-swipe-handle" />
+
+### Position
+
+`swipeDirection` on `Drawer` sets the edge: `down` (the default), `up`, `left` or `right`.
+
+<ComponentPreview name="drawer-position" />
+
+### Nested
+
+A drawer opened from inside another. The one behind steps back and dims until the new one closes.
+
+<ComponentPreview name="drawer-nested" />
+
+### Non-modal
+
+`modal={false}` leaves the page usable while the drawer is open, with no backdrop. `disablePointerDismissal` keeps it open while you click the page.
+
+<ComponentPreview name="drawer-non-modal" />
+
+### Snap points
+
+`snapPoints` lets the drawer rest at set heights. This one peeks at 20rem; drag it up for the full height.
+
+<ComponentPreview name="drawer-snap-points" />
+
+### Responsive
+
+A Dialog on wide screens and a Drawer on narrow ones, with the same form inside.
+
+<ComponentPreview name="drawer-responsive" />
+
+### Floating
+
+`variant="floating"` makes the drawer a card 8px from the screen's edges, with all its corners rounded. It rises 24px as it fades in, over a softly blurred backdrop.
+
+<ComponentPreview name="drawer-floating" />
+
+## API reference
+
+### DrawerContent
+
+<PropsTable
+  path="src/registry/perception/ui/drawer.tsx"
+  name="DrawerContentOwnProps"
+  baseUi={{ part: "Drawer.Popup", href: "https://base-ui.com/react/components/drawer#popup" }}
+/>
+
+### Drawer
+
+`Drawer` adds no props of its own. It takes everything Base UI's `Drawer.Root` does, including `swipeDirection`, `snapPoints`, `snapPoint`, `onSnapPointChange`, `modal` and `disablePointerDismissal`.
+
+### Other parts
+
+These add no props of their own; each accepts everything its Base UI part does.
+
+| Part | Base UI part |
+| --- | --- |
+| `Drawer` | [`Drawer.Root`](https://base-ui.com/react/components/drawer#root) |
+| `DrawerTrigger` | [`Drawer.Trigger`](https://base-ui.com/react/components/drawer#trigger) |
+| `DrawerTitle` | [`Drawer.Title`](https://base-ui.com/react/components/drawer#title) |
+| `DrawerDescription` | [`Drawer.Description`](https://base-ui.com/react/components/drawer#description) |
+| `DrawerClose` | [`Drawer.Close`](https://base-ui.com/react/components/drawer#close) |
+| `DrawerOverlay` | [`Drawer.Backdrop`](https://base-ui.com/react/components/drawer#backdrop) |
+| `DrawerProvider` | [`Drawer.Provider`](https://base-ui.com/react/components/drawer#provider) |
+| `DrawerIndentBackground` | [`Drawer.IndentBackground`](https://base-ui.com/react/components/drawer#indentbackground) |
+| `DrawerIndent` | [`Drawer.Indent`](https://base-ui.com/react/components/drawer#indent) |
+
+`DrawerHeader`, `DrawerFooter` and `DrawerSwipeHandle` are plain `div`s.
+
+## Accessibility
+
+| Key | Does |
+| --- | --- |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Opens the drawer from its trigger |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves focus between controls, staying inside a modal drawer |
+| <kbd>Esc</kbd> | Closes the drawer; in a nested drawer, only the top one |
+
+Base UI provides:
+
+- A dialog role named by the title, a focus trap while a modal drawer is open, and focus returned to the trigger when it closes.
+- Swiping, snap points and nested stacking, and text in the content that can still be selected with a mouse.
+- An inert page behind a modal drawer, with scroll locked.
+
+PerceptionUI adds:
+
+- On a touch screen, focus goes to the panel itself on open, so the keyboard doesn't pop up over it.
+- With reduced motion, nothing slides and the page doesn't recede: the drawer only fades. It still follows your finger.
+- A swipe handle that's hidden from screen readers; it only says the panel can be dragged.

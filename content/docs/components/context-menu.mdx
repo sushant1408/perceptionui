@@ -1,0 +1,138 @@
+---
+title: Context Menu
+description: A menu of actions for an area, opened with a right click or a long press.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/context-menu" />
+
+<ComponentPreview name="context-menu-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/context-menu.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="context-menu" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from "@/components/ui/context-menu";
+```
+
+```tsx
+<ContextMenu>
+  <ContextMenuTrigger>Right click here</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>Open</ContextMenuItem>
+    <ContextMenuItem>Rename</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+A context menu opens at the pointer, so it suits actions on a thing someone is already looking at: a file, a row, a spot on a canvas. Nobody can see that it's there, so every action in it should also be reachable another way, like a [Dropdown Menu](/docs/components/dropdown-menu) on a button.
+
+It shares the Dropdown Menu's look and parts. On a touch screen it opens with a long press; the examples change their hint from "Right click here" to "Long press here" with `pointer-coarse:`.
+
+## Composition
+
+```text
+ContextMenu
+├── ContextMenuTrigger
+└── ContextMenuContent
+    ├── ContextMenuGroup
+    │   ├── ContextMenuLabel
+    │   └── ContextMenuItem
+    │       └── ContextMenuShortcut
+    ├── ContextMenuCheckboxItem
+    ├── ContextMenuRadioGroup
+    │   └── ContextMenuRadioItem
+    ├── ContextMenuSeparator
+    └── ContextMenuSub
+        ├── ContextMenuSubTrigger
+        └── ContextMenuSubContent
+```
+
+## Examples
+
+### Basic
+
+<ComponentPreview name="context-menu-basic" />
+
+### Submenu
+
+<ComponentPreview name="context-menu-submenu" />
+
+### Shortcuts
+
+<ComponentPreview name="context-menu-shortcuts" />
+
+### Groups
+
+<ComponentPreview name="context-menu-groups" />
+
+### Icons
+
+<ComponentPreview name="context-menu-icons" />
+
+### Checkboxes
+
+<ComponentPreview name="context-menu-checkboxes" />
+
+### Radio group
+
+<ComponentPreview name="context-menu-radio" />
+
+### Destructive
+
+<ComponentPreview name="context-menu-destructive" />
+
+### Sides
+
+`side` places the menu around the pointer. It flips when there isn't room.
+
+<ComponentPreview name="context-menu-sides" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/context-menu.tsx"
+  name="ContextMenuContentOwnProps"
+  baseUi={{ part: "ContextMenu.Popup", href: "https://base-ui.com/react/components/context-menu#popup" }}
+/>
+
+<PropsTable
+  path="src/registry/perception/ui/context-menu.tsx"
+  name="ContextMenuItemOwnProps"
+  baseUi={{ part: "ContextMenu.Item", href: "https://base-ui.com/react/components/context-menu#item" }}
+/>
+
+The other parts take every prop of their Base UI `ContextMenu` part: `Root`, `Trigger`, `Group`, `GroupLabel`, `LinkItem` (which also takes `inset`), `CheckboxItem`, `RadioGroup`, `RadioItem`, `Separator`, `SubmenuRoot` and `SubmenuTrigger`. `ContextMenuShortcut` is a `span`.
+
+## Accessibility
+
+- A right click, a long press, or Shift+F10 on the focused trigger opens the menu with the first item highlighted.
+- The arrows move between items, typing a letter jumps to one, and Enter chooses it.
+- Escape closes the menu. ArrowRight opens a submenu and ArrowLeft closes it.
+- Checkbox and radio items are announced with their state, and stay open when changed.
+- The trigger doesn't select text on a long press, so the menu opens cleanly on touch.
+- Items grow to 44px on touch screens, with 16px text.
