@@ -6730,6 +6730,74 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "A row of page links, with Previous and Next.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination-demo",
+      "type": "registry:example",
+      "title": "Pagination demo",
+      "description": "Previous, pages, an ellipsis and Next.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pagination.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pagination-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pagination-simple",
+      "type": "registry:example",
+      "title": "Pagination simple",
+      "description": "Five pages, no Previous or Next.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pagination.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pagination-simple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pagination-icons",
+      "type": "registry:example",
+      "title": "Pagination icons",
+      "description": "Icon-only steps around the page count.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pagination.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pagination-icons.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }

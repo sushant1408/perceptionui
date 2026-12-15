@@ -395,6 +395,7 @@ const requiredExamples: Record<string, string[]> = {
   image: ["image-demo", "image-ratio", "image-fallback", "image-caption"],
   highlight: ["highlight-demo", "highlight-search", "highlight-multiple", "highlight-custom"],
   rating: ["rating-demo", "rating-readonly", "rating-half", "rating-sizes", "rating-icon", "rating-form", "rating-summary"],
+  pagination: ["pagination-demo", "pagination-simple", "pagination-icons"],
   separator: [
     "separator-demo",
     "separator-vertical",
