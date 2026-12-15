@@ -9,7 +9,7 @@ const works = [
 
 export default function ScrollAreaHorizontal() {
   return (
-    <ScrollArea aria-label="Artwork" className="w-96 max-w-full rounded-lg border whitespace-nowrap">
+    <ScrollArea fade="horizontal" aria-label="Artwork" className="w-96 max-w-full rounded-lg border whitespace-nowrap">
       <div className="flex w-max gap-4 p-4">
         {works.map((work) => (
           <figure key={work.title} className="shrink-0">

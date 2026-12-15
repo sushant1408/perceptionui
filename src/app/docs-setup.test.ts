@@ -432,6 +432,7 @@ const requiredExamples: Record<string, string[]> = {
   "scroll-area": [
     "scroll-area-demo",
     "scroll-area-horizontal",
+    "scroll-area-no-fade",
   ],
   "alert-dialog": [
     "alert-dialog-demo",

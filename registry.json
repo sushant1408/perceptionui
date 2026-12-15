@@ -5102,7 +5102,8 @@
       "title": "Scroll Area",
       "description": "A box that scrolls its content behind a thin scrollbar that matches the page.",
       "dependencies": [
-        "@base-ui/react@1.9.0"
+        "@base-ui/react@1.9.0",
+        "perceptionui"
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json"
@@ -5112,7 +5113,10 @@
           "path": "src/registry/perception/ui/scroll-area.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
     },
     {
       "name": "scroll-area-demo",
@@ -5141,6 +5145,21 @@
       "files": [
         {
           "path": "src/registry/perception/examples/scroll-area-horizontal.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area-no-fade",
+      "type": "registry:example",
+      "title": "Scroll area without the fade",
+      "description": "Billing terms that scroll with crisp edges.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scroll-area-no-fade.tsx",
           "type": "registry:example"
         }
       ]

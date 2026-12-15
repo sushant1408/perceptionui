@@ -228,6 +228,7 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "radio-group-invalid": () => import("@/registry/perception/examples/radio-group-invalid"),
   "scroll-area-demo": () => import("@/registry/perception/examples/scroll-area-demo"),
   "scroll-area-horizontal": () => import("@/registry/perception/examples/scroll-area-horizontal"),
+  "scroll-area-no-fade": () => import("@/registry/perception/examples/scroll-area-no-fade"),
   "select-align-item": () => import("@/registry/perception/examples/select-align-item"),
   "select-demo": () => import("@/registry/perception/examples/select-demo"),
   "select-disabled": () => import("@/registry/perception/examples/select-disabled"),
