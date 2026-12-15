@@ -1,0 +1,85 @@
+---
+title: Resizable
+description: Panels you resize by dragging the line between them, or with the arrow keys.
+---
+
+<ComponentPreview name="resizable-demo" controls="resizable" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/resizable.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install the dependencies:
+
+<InstallCommand command="npm install react-resizable-panels@4.27.3 lucide-react" />
+
+Copy the component into your components folder:
+
+<ComponentSource name="resizable" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
+```
+
+```tsx
+<ResizablePanelGroup orientation="horizontal">
+  <ResizablePanel defaultSize="50%">One</ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel defaultSize="50%">Two</ResizablePanel>
+</ResizablePanelGroup>
+```
+
+Give sizes as strings with a unit: `defaultSize="50%"` or `minSize="200px"`. A plain number is pixels, so `defaultSize={50}` makes a 50px panel. Write the `%`: a bare `"50"` also means 50 percent once the page is running, but the server can't render it, so the panels jump when the page loads.
+
+To keep a layout between visits, save it from `onLayoutChange` into a cookie, read the cookie on the server, and pass it back as the group's `defaultLayout`. Reading it on the server means the page renders at the saved sizes, with no jump after it loads. Saving to `localStorage` instead makes the panels jump on every reload.
+
+## Composition
+
+```text
+ResizablePanelGroup
+├── ResizablePanel
+├── ResizableHandle
+└── ResizablePanel
+    └── ResizablePanelGroup (nested, the other way)
+```
+
+## Examples
+
+### Vertical
+
+`orientation="vertical"` stacks the panels.
+
+<ComponentPreview name="resizable-vertical" />
+
+### Handle
+
+`withHandle` shows a grip on the line, so it reads as something to drag. `minSize` stops a panel from shrinking past a useful width.
+
+<ComponentPreview name="resizable-handle" />
+
+## API reference
+
+### ResizableHandle
+
+<PropsTable path="src/registry/perception/ui/resizable.tsx" name="ResizableHandleOwnProps" />
+
+`ResizablePanelGroup`, `ResizablePanel` and `ResizableHandle` accept every prop of react-resizable-panels' `Group`, `Panel` and `Separator`; see [its docs](https://react-resizable-panels.vercel.app/) for `defaultLayout`, `collapsible`, `onLayoutChange` and the rest.
+
+The group's `resizeTargetMinimumSize` defaults to 16px for a mouse and 44px on touch, so the 1px line is easy to grab.
+
+## Accessibility
+
+- Each handle is a focusable `separator` with its current size as `aria-valuenow`. The arrow keys resize, and Home and End jump to the smallest and largest size.
+- The line lights up while you point at it or drag it, and focus shows the same glow as every other control.
+- Give panels content that still makes sense when narrow, or set a `minSize`, since a keyboard user can shrink them as far as a mouse user can.
