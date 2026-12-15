@@ -5815,6 +5815,78 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "scroll-fade-demo",
+      "type": "registry:example",
+      "title": "Scroll fade demo",
+      "description": "A release list whose edges fade where there is more to scroll.",
+      "dependencies": [
+        "perceptionui"
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      },
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scroll-fade-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "scroll-fade-horizontal",
+      "type": "registry:example",
+      "title": "Horizontal scroll fade",
+      "description": "A row of tags that fades at the start and end.",
+      "dependencies": [
+        "perceptionui"
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      },
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scroll-fade-horizontal.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "scroll-fade-edges",
+      "type": "registry:example",
+      "title": "Scroll fade on one edge",
+      "description": "Logs that fade only at the top, or only at the bottom.",
+      "dependencies": [
+        "perceptionui"
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      },
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scroll-fade-edges.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "scroll-fade-overflow",
+      "type": "registry:example",
+      "title": "Scroll fade when content fits",
+      "description": "A short list that fits, so nothing fades.",
+      "dependencies": [
+        "perceptionui"
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      },
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scroll-fade-overflow.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

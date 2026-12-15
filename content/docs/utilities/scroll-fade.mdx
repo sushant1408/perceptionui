@@ -1,0 +1,69 @@
+---
+title: Scroll Fade
+description: Dissolve the edges of a scroll container where there is more to scroll.
+---
+
+<ComponentPreview name="scroll-fade-demo" />
+
+## Installation
+
+If you added Scroll Area or Spinner with the CLI, you already have it: the CLI installs the `perceptionui` package and imports it in your global CSS file.
+
+Otherwise, install the package:
+
+<InstallCommand command="npm install perceptionui" />
+
+Then import it in your global CSS file, right after Tailwind:
+
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```
+
+## Usage
+
+Put a fade utility on the element that scrolls. An edge fades only while there is more content beyond it, so a list at the top fades only at the bottom, and content that fits doesn't fade at all.
+
+```tsx
+<div className="scroll-fade h-64 overflow-y-auto">{items}</div>
+```
+
+| Class | Fades |
+| --- | --- |
+| `scroll-fade`, `scroll-fade-y` | The top and bottom edges |
+| `scroll-fade-x` | The start and end edges, following the reading direction |
+| `scroll-fade-t`, `scroll-fade-b` | Only the top, or only the bottom |
+| `scroll-fade-l`, `scroll-fade-r` | Only the left, or only the right |
+| `scroll-fade-s`, `scroll-fade-e` | Only the start, or only the end, mirrored in right-to-left text |
+| `scroll-fade-<number>` | Sets the fade size from the spacing scale, such as `scroll-fade-16` for 4rem. The default is 3rem. |
+| `scroll-fade-[<value>]` | Sets any size, such as `scroll-fade-[40px]` |
+| `scroll-fade-none` | Turns the fade off, for example at a breakpoint: `scroll-fade md:scroll-fade-none` |
+
+Size one edge with `scroll-fade-t-<number>`, `scroll-fade-b-<number>`, `scroll-fade-s-<number>` or `scroll-fade-e-<number>`.
+
+## Examples
+
+### Horizontal
+
+`scroll-fade-x` fades the start and end of a row that scrolls sideways.
+
+<ComponentPreview name="scroll-fade-horizontal" />
+
+### One edge
+
+Fade a single edge, and size it. Here the first log fades only at the top, and the second only at the bottom, over 4rem.
+
+<ComponentPreview name="scroll-fade-edges" />
+
+### Content that fits
+
+Three names fit in the box, so there is nothing to scroll and nothing fades.
+
+<ComponentPreview name="scroll-fade-overflow" />
+
+## Notes
+
+- The fade is a mask, so it dissolves the content itself and works on any background. It also masks the container's own background and border: put those on a wrapper around the element that scrolls.
+- It follows scrolling with scroll-driven animations, so it needs no JavaScript. Firefox doesn't support them yet, so it shows the content with no fade rather than a fade that never lifts.
+- Make a scrolling region reachable by keyboard: give it `tabIndex={0}`, a `role="region"` and an `aria-label`, and a visible focus style. [Scroll Area](/docs/components/scroll-area) does this for you.
+- `scroll-fade-x`, `scroll-fade-s` and `scroll-fade-e` mirror in right-to-left text; `scroll-fade-l` and `scroll-fade-r` don't.
