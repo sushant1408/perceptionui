@@ -3756,6 +3756,36 @@
       ]
     },
     {
+      "name": "separator-dashed",
+      "type": "registry:example",
+      "title": "Dashed separator",
+      "description": "A dashed line above an order total.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/separator-dashed.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "separator-dotted",
+      "type": "registry:example",
+      "title": "Dotted separator",
+      "description": "Dotted vertical lines in a status line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/separator-dotted.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",

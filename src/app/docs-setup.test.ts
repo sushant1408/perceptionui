@@ -338,6 +338,8 @@ const requiredExamples: Record<string, string[]> = {
     "separator-vertical",
     "separator-menu",
     "separator-list",
+    "separator-dashed",
+    "separator-dotted",
   ],
   skeleton: [
     "skeleton-demo",
