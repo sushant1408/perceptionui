@@ -78,3 +78,9 @@ test("the row hugs its stars inside a stretching column, so the focus ring does 
 test("read-only stars stay tight on touch, since there is nothing to tap", () => {
   expect(renderToStaticMarkup(<Rating readOnly value={4} />)).not.toContain("pointer-coarse:");
 });
+
+test("read-only always names the value, even when an input's aria-label is passed along", () => {
+  const html = renderToStaticMarkup(<Rating readOnly defaultValue={3} aria-label="Rate this template" />);
+  expect(html).toContain('aria-label="3 out of 5 stars"');
+  expect(html).not.toContain("Rate this template");
+});

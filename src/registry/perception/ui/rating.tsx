@@ -120,12 +120,14 @@ function Rating({
     const shown = clamp(current ?? 0, 0, max);
     return (
       <div
+        {...props}
         data-slot="rating"
         data-size={size}
         role="img"
+        // The name carries the value, so an input's aria-label passed along can't hide it. getLabel customizes it.
         aria-label={getLabel ? getLabel(shown, max) : `${tidy(shown)} out of ${max} stars`}
+        aria-labelledby={undefined}
         className={cn("inline-flex w-fit items-center gap-0.5 [--rating-color:var(--color-primary)]", className)}
-        {...props}
       >
         {stars.map((index) => (
           <RatingStar key={index} index={index} fraction={clamp(shown - index, 0, 1)} size={sizes[size]} icon={icon} />
