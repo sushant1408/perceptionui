@@ -142,7 +142,9 @@ test("examples that show a formatted number pin a locale, so the server and the 
     const sliderUnpinned = /\bformat=\{|<SliderValue|<Slider\b/.test(source) && !/\blocale=/.test(source);
     // A NumberField formats every value it shows, so each one pins its own locale.
     const numberFieldUnpinned = [...source.matchAll(/<NumberField\b[^>]*>/g)].some((tag) => !/\blocale=/.test(tag[0]));
-    return sliderUnpinned || numberFieldUnpinned;
+    // A Progress formats its value for ProgressValue and aria-valuetext, so each one pins its own locale too.
+    const progressUnpinned = [...source.matchAll(/<Progress\b[^>]*>/g)].some((tag) => !/\blocale=/.test(tag[0]));
+    return sliderUnpinned || numberFieldUnpinned || progressUnpinned;
   });
   expect(unpinned).toEqual([]);
 });
