@@ -357,6 +357,13 @@ const requiredExamples: Record<string, string[]> = {
     "avatar-sizes",
     "avatar-dropdown",
   ],
+  alert: [
+    "alert-demo",
+    "alert-basic",
+    "alert-destructive",
+    "alert-action",
+    "alert-colors",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {

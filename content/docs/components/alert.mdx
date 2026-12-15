@@ -1,0 +1,85 @@
+---
+title: Alert
+description: A message in the flow of the page, with an icon, a title and an optional action.
+---
+
+<ComponentPreview name="alert-demo" controls="alert" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/alert.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Copy the component into your components folder:
+
+<ComponentSource name="alert" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+```
+
+```tsx
+<Alert>
+  <CircleCheck aria-hidden />
+  <AlertTitle>Your changes were saved</AlertTitle>
+  <AlertDescription>Everyone in the workspace sees them now.</AlertDescription>
+</Alert>
+```
+
+## Composition
+
+```text
+Alert
+├── Icon
+├── AlertTitle
+├── AlertDescription
+└── AlertAction
+```
+
+## Examples
+
+### Basic
+
+An icon as the first child lines up with the title, and the text starts after it.
+
+<ComponentPreview name="alert-basic" />
+
+### Destructive
+
+For something that went wrong. The text turns red, and screen readers announce it right away.
+
+<ComponentPreview name="alert-destructive" />
+
+### Action
+
+`AlertAction` puts a small button in the top-right corner, and the text leaves room for it.
+
+<ComponentPreview name="alert-action" />
+
+### Custom colors
+
+Color an alert with classes. Pick the text and background together for both themes, and check they pass 4.5:1; these do.
+
+<ComponentPreview name="alert-colors" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/alert.tsx" name="AlertOwnProps" />
+
+Every part is a `<div>` and accepts every prop one does.
+
+## Accessibility
+
+- A `destructive` alert has `role="alert"`, so screen readers announce it when it appears. A `default` alert has `role="status"`, which waits for a pause. Pass your own `role` to change either.
+- An alert that is on the page when it loads isn't announced; it is read in order with the rest of the page. Render it when the event happens if it needs announcing.
+- The icon is decoration: give it `aria-hidden` and say everything in the title and description.

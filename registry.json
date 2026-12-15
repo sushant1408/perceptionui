@@ -3912,6 +3912,113 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message in the flow of the page, with an icon, a title and an optional action.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-demo",
+      "type": "registry:example",
+      "title": "Alert demo",
+      "description": "A success message and an announcement.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/alert.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/alert-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "alert-basic",
+      "type": "registry:example",
+      "title": "Basic alert",
+      "description": "An icon, a title and a description.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/alert.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/alert-basic.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "alert-destructive",
+      "type": "registry:example",
+      "title": "Destructive alert",
+      "description": "A failed payment.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/alert.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/alert-destructive.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "alert-action",
+      "type": "registry:example",
+      "title": "Alert with action",
+      "description": "A small button in the top-right corner.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/alert.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/alert-action.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "alert-colors",
+      "type": "registry:example",
+      "title": "Alert colors",
+      "description": "An amber warning in both themes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/alert.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/alert-colors.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }

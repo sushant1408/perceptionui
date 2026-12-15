@@ -7,6 +7,11 @@ import { type ComponentType, lazy } from "react";
  * front would send every example to every page. A page downloads only the examples it shows.
  */
 export const exampleLoaders: Record<string, () => Promise<{ default: ComponentType }>> = {
+  "alert-action": () => import("@/registry/perception/examples/alert-action"),
+  "alert-basic": () => import("@/registry/perception/examples/alert-basic"),
+  "alert-colors": () => import("@/registry/perception/examples/alert-colors"),
+  "alert-demo": () => import("@/registry/perception/examples/alert-demo"),
+  "alert-destructive": () => import("@/registry/perception/examples/alert-destructive"),
   "autocomplete-async": () => import("@/registry/perception/examples/autocomplete-async"),
   "autocomplete-auto-highlight": () => import("@/registry/perception/examples/autocomplete-auto-highlight"),
   "autocomplete-demo": () => import("@/registry/perception/examples/autocomplete-demo"),
