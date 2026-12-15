@@ -45,3 +45,18 @@ test("the trigger is a link that works without hover", async () => {
   expect(trigger?.tagName).toBe("A");
   expect(trigger?.getAttribute("href")).toBe("https://perceptionui.dev");
 });
+
+test("the trigger carries the Bloom focus ring, so a copied component never falls back to the browser's", async () => {
+  await mount(
+    <HoverCard>
+      <HoverCardTrigger href="https://perceptionui.dev" className="font-medium">
+        @perception-labs
+      </HoverCardTrigger>
+      <HoverCardContent>Components that refuse to be boring.</HoverCardContent>
+    </HoverCard>,
+  );
+  const names = (document.querySelector('[data-slot="hover-card-trigger"]')?.getAttribute("class") ?? "").split(/\s+/);
+  for (const name of ["rounded-sm", "outline-1", "-outline-offset-1", "outline-transparent", "focus-visible:outline-ring", "focus-visible:ring-2", "focus-visible:ring-ring/20", "font-medium"]) {
+    expect(names, name).toContain(name);
+  }
+});

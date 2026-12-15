@@ -79,6 +79,8 @@ test("the handle hides for sideways drawers and can be turned off", async () => 
 test("touch opens focus the panel, others focus the first field", () => {
   const panel = document.createElement("div");
   expect(focusOnOpen("touch", panel)).toBe(panel);
+  // An Apple Pencil on an iPad would bring up the keyboard just the same.
+  expect(focusOnOpen("pen", panel)).toBe(panel);
   expect(focusOnOpen("mouse", panel)).toBe(true);
   expect(focusOnOpen("keyboard", panel)).toBe(true);
 });
@@ -101,6 +103,53 @@ test("the page recedes around the scroll position, and stands still with reduced
     expect(names, name).toContain(name);
   }
   expect(classes('[data-slot="drawer-indent-background"]')).toContain("bg-black");
+  Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
+});
+
+test("the page is its own stacking context, closes in 337ms, and drops its rounded corners with reduced motion", async () => {
+  await render(
+    <DrawerProvider>
+      <DrawerIndent>page</DrawerIndent>
+    </DrawerProvider>,
+  );
+  const names = classes('[data-slot="drawer-indent"]');
+  // Negative z-index content inside the page would otherwise paint behind the page's own background.
+  expect(names).toContain("isolate");
+  expect(names).toContain("duration-[calc(337ms*var(--recede-follow))]");
+  expect(names).toContain("data-active:duration-[calc(450ms*var(--recede-follow))]");
+  expect(names).toContain("motion-reduce:[--recede-radius:0px]");
+});
+
+test("the page keeps its clip until it has settled back, so the top strip doesn't fill in as the close starts", async () => {
+  Object.defineProperty(window, "scrollY", { value: 800, configurable: true });
+  await render(
+    <DrawerProvider>
+      <DrawerIndentBackground />
+      <DrawerIndent>
+        <Drawer>
+          <DrawerTrigger>Open</DrawerTrigger>
+          <DrawerContent>
+            <DrawerTitle>Move goal</DrawerTitle>
+            <button type="button">Save</button>
+          </DrawerContent>
+        </Drawer>
+      </DrawerIndent>
+    </DrawerProvider>,
+  );
+  const indent = document.querySelector('[data-slot="drawer-indent"]') as HTMLElement;
+  const trigger = document.querySelector('[data-slot="drawer-trigger"]') as HTMLElement;
+  await act(async () => trigger.click());
+  expect(indent.style.clipPath).toContain("800px");
+  expect(indent.style.clipPath).toContain("var(--recede-radius)");
+  await act(async () => {
+    document.activeElement?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  });
+  expect(indent.hasAttribute("data-active")).toBe(false);
+  expect(indent.style.clipPath, "still settling").toContain("800px");
+  await act(async () => {
+    indent.dispatchEvent(new Event("transitionend", { bubbles: true }));
+  });
+  expect(indent.style.clipPath, "settled").toBe("");
   Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
 });
 
@@ -178,4 +227,41 @@ test("the trigger opens it", async () => {
   );
   await act(async () => (document.querySelector('[data-slot="drawer-trigger"]') as HTMLElement).click());
   expect(document.querySelector('[data-slot="drawer-content"]')).not.toBeNull();
+});
+
+function Tapped() {
+  return (
+    <Drawer>
+      <DrawerTrigger>Move goal</DrawerTrigger>
+      <DrawerContent>
+        <DrawerTitle>Move goal</DrawerTitle>
+        <input aria-label="Calories" />
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+test("opened by a tap, the panel takes focus, not the first field", async () => {
+  await render(<Tapped />);
+  const trigger = document.querySelector('[data-slot="drawer-trigger"]') as HTMLElement;
+  await act(async () => {
+    trigger.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerType: "touch", isPrimary: true }));
+    trigger.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerType: "touch", isPrimary: true }));
+    // A real tap's click is a PointerEvent; a bare click() reads as a keyboard press (detail 0).
+    trigger.dispatchEvent(new PointerEvent("click", { bubbles: true, cancelable: true, pointerType: "touch", detail: 1 }));
+  });
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
+  expect(document.activeElement).toBe(document.querySelector('[data-slot="drawer-content"]'));
+  await reset();
+});
+
+test("opened with a mouse, the first field takes focus", async () => {
+  await render(<Tapped />);
+  const trigger = document.querySelector('[data-slot="drawer-trigger"]') as HTMLElement;
+  await act(async () => {
+    trigger.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerType: "mouse", isPrimary: true }));
+    trigger.dispatchEvent(new PointerEvent("click", { bubbles: true, cancelable: true, pointerType: "mouse", detail: 1 }));
+  });
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
+  expect(document.activeElement?.getAttribute("aria-label")).toBe("Calories");
 });

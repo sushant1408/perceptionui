@@ -7,7 +7,7 @@ export default function HoverCardTriggerDelays() {
     <div className="flex flex-wrap gap-6">
       {delays.map((delay) => (
         <HoverCard key={delay}>
-          <HoverCardTrigger href="https://perceptionui.dev" delay={delay} closeDelay={100} className="rounded-sm text-sm font-medium underline decoration-foreground/30 underline-offset-4 transition-[text-decoration-color] duration-150 ease-out hover:decoration-foreground">
+          <HoverCardTrigger href="https://perceptionui.dev" delay={delay} closeDelay={100} className="text-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
             {delay}ms
           </HoverCardTrigger>
           <HoverCardContent className="w-56">

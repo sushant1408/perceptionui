@@ -3,7 +3,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/registry/percep
 export default function HoverCardBasic() {
   return (
     <HoverCard>
-      <HoverCardTrigger href="https://base-ui.com" className="rounded-sm text-sm font-medium underline decoration-foreground/30 underline-offset-4 transition-[text-decoration-color] duration-150 ease-out hover:decoration-foreground">
+      <HoverCardTrigger href="https://base-ui.com" className="text-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
         Base UI
       </HoverCardTrigger>
       <HoverCardContent>

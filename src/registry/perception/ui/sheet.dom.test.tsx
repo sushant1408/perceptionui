@@ -3,6 +3,7 @@ import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
 import { floatingBackdropClasses, floatingPanelClasses, recedeBackdropClasses, recedePanelClasses } from "../../overlay-look";
+import { DrawerIndent, DrawerProvider } from "./drawer";
 import { focusOnOpen, Sheet, SheetContent, SheetTitle, SheetTrigger } from "./sheet";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -84,6 +85,8 @@ test("a sheet swipes away toward its own side", async () => {
 test("touch opens focus the panel", () => {
   const panel = document.createElement("div");
   expect(focusOnOpen("touch", panel)).toBe(panel);
+  // An Apple Pencil on an iPad would bring up the keyboard just the same.
+  expect(focusOnOpen("pen", panel)).toBe(panel);
   expect(focusOnOpen("mouse", panel)).toBe(true);
 });
 
@@ -116,4 +119,58 @@ test("Escape closes it and focus returns to the trigger", async () => {
   });
   expect(document.querySelector('[data-slot="sheet-content"]')).toBeNull();
   expect(document.activeElement).toBe(trigger);
+});
+
+function Tapped() {
+  return (
+    <Sheet>
+      <SheetTrigger>Edit profile</SheetTrigger>
+      <SheetContent>
+        <SheetTitle>Edit profile</SheetTitle>
+        <input aria-label="Name" />
+      </SheetContent>
+    </Sheet>
+  );
+}
+
+test("opened by a tap, the panel takes focus, not the first field", async () => {
+  await render(<Tapped />);
+  const trigger = document.querySelector('[data-slot="sheet-trigger"]') as HTMLElement;
+  await act(async () => {
+    trigger.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerType: "touch", isPrimary: true }));
+    trigger.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerType: "touch", isPrimary: true }));
+    // A real tap's click is a PointerEvent; a bare click() reads as a keyboard press (detail 0).
+    trigger.dispatchEvent(new PointerEvent("click", { bubbles: true, cancelable: true, pointerType: "touch", detail: 1 }));
+  });
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
+  expect(document.activeElement).toBe(document.querySelector('[data-slot="sheet-content"]'));
+  await reset();
+});
+
+test("opened with a mouse, the first field takes focus", async () => {
+  await render(<Tapped />);
+  const trigger = document.querySelector('[data-slot="sheet-trigger"]') as HTMLElement;
+  await act(async () => {
+    trigger.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerType: "mouse", isPrimary: true }));
+    trigger.dispatchEvent(new PointerEvent("click", { bubbles: true, cancelable: true, pointerType: "mouse", detail: 1 }));
+  });
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
+  expect(document.activeElement?.getAttribute("aria-label")).toBe("Name");
+});
+
+test("a non-modal sheet has no backdrop and leaves the page where it is", async () => {
+  await render(
+    <DrawerProvider>
+      <DrawerIndent>
+        <Sheet defaultOpen modal={false}>
+          <SheetContent>
+            <SheetTitle>Filters</SheetTitle>
+          </SheetContent>
+        </Sheet>
+      </DrawerIndent>
+    </DrawerProvider>,
+  );
+  expect(document.querySelector('[data-slot="sheet-content"]')).not.toBeNull();
+  expect(document.querySelector('[data-slot="sheet-overlay"]')).toBeNull();
+  expect(document.querySelector('[data-slot="drawer-indent"]')?.hasAttribute("data-active")).toBe(false);
 });

@@ -34,3 +34,18 @@ test("snap points and swipes move the panel", () => {
 test("no site-only tokens", () => {
   expect(source).not.toMatch(/\b(brand|primary-hover|logo-)/);
 });
+
+test("panels move with transform, never translate, so Base UI's inline drag transform replaces it instead of adding to it", () => {
+  for (const file of ["drawer", "sheet"]) {
+    const ui = readFileSync(`src/registry/perception/ui/${file}.tsx`, "utf8");
+    expect(ui, file).not.toContain("[translate:var(--drawer-tx)");
+    expect(ui, file).toContain("[transform:translate(var(--drawer-tx),var(--drawer-ty))");
+  }
+});
+
+test("the receding page docs warn that fixed elements belong outside DrawerIndent", () => {
+  const docs = readFileSync("content/docs/components/drawer.mdx", "utf8");
+  const section = docs.slice(docs.indexOf("### Receding page"), docs.indexOf("## Composition"));
+  expect(section).toContain("`position: fixed`");
+  expect(section).toContain("`sticky`");
+});

@@ -83,6 +83,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 On a scrolled page it recedes around what's on screen, not the top of the document. Without the wrapper, drawers work just the same and the page stays put.
 
+While the page recedes, anything inside `DrawerIndent` with `position: fixed` is positioned against the page instead of the screen, so a fixed header on a scrolled page would jump out of view. Keep fixed elements outside `DrawerIndent`, or make them `sticky`, which recedes with the page.
+
 ## Composition
 
 ```text

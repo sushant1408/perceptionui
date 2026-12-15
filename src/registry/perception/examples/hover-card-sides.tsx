@@ -7,7 +7,7 @@ export default function HoverCardSides() {
     <div className="flex flex-wrap gap-6">
       {sides.map((side) => (
         <HoverCard key={side}>
-          <HoverCardTrigger href="https://perceptionui.dev" className="rounded-sm text-sm font-medium underline decoration-foreground/30 underline-offset-4 transition-[text-decoration-color] duration-150 ease-out hover:decoration-foreground capitalize">
+          <HoverCardTrigger href="https://perceptionui.dev" className="text-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground capitalize">
             {side}
           </HoverCardTrigger>
           <HoverCardContent side={side} className="w-48">

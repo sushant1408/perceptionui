@@ -11,8 +11,20 @@ function HoverCard(props: PreviewCard.Root.Props) {
  * A link that shows the card while it's hovered or focused. It stays a real link: on touch, or
  * without hover, it simply goes where it points. `delay` and `closeDelay` set the timing.
  */
-function HoverCardTrigger(props: PreviewCard.Trigger.Props) {
-  return <PreviewCard.Trigger data-slot="hover-card-trigger" {...props} />;
+function HoverCardTrigger({ className, ...props }: PreviewCard.Trigger.Props) {
+  return (
+    <PreviewCard.Trigger
+      data-slot="hover-card-trigger"
+      className={(state) =>
+        cn(
+          "rounded-sm transition-[color,text-decoration-color,outline-color,box-shadow] duration-150 ease-out",
+          "outline-1 -outline-offset-1 outline-transparent focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
+          typeof className === "function" ? className(state) : className,
+        )
+      }
+      {...props}
+    />
+  );
 }
 
 export interface HoverCardContentOwnProps {
