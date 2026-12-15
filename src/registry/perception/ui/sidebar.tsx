@@ -2,7 +2,7 @@
 
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { PanelLeft, Pin, PinOff } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen, Pin, PinOff } from "lucide-react";
 import {
   createContext,
   useCallback,
@@ -459,6 +459,10 @@ function Sidebar({
 }
 
 /** Opens and closes the sidebar, or the sheet on phones. Cmd+B does the same. */
+/** The trigger's two icons: an icon swap, 200ms out of the Glide ease, instant with reduced motion. */
+const triggerIcon =
+  "absolute inset-0 size-4 transition-[opacity,scale,filter] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
+
 function SidebarTrigger({ className, onClick, ...props }: ComponentProps<typeof Button>) {
   const { toggleSidebar, open, openMobile, isMobile } = useSidebar();
   return (
@@ -468,14 +472,28 @@ function SidebarTrigger({ className, onClick, ...props }: ComponentProps<typeof 
       size="icon-sm"
       aria-label="Toggle sidebar"
       aria-expanded={isMobile ? openMobile : open}
-      className={className}
+      className={cn("group/sidebar-trigger", className)}
       onClick={(event) => {
         onClick?.(event);
         toggleSidebar();
       }}
       {...props}
     >
-      <PanelLeft aria-hidden className="size-4" strokeWidth={1.75} />
+      {/* Both icons stay mounted and cross-fade, so a quick second click reverses the swap mid-way. */}
+      <span className="relative size-4">
+        <PanelLeftClose
+          data-slot="sidebar-trigger-close"
+          aria-hidden
+          strokeWidth={1.75}
+          className={cn(triggerIcon, "scale-50 opacity-0 blur-[2px]", "group-aria-expanded/sidebar-trigger:opacity-100 group-aria-expanded/sidebar-trigger:scale-100 group-aria-expanded/sidebar-trigger:blur-none")}
+        />
+        <PanelLeftOpen
+          data-slot="sidebar-trigger-open"
+          aria-hidden
+          strokeWidth={1.75}
+          className={cn(triggerIcon, "group-aria-expanded/sidebar-trigger:opacity-0 group-aria-expanded/sidebar-trigger:scale-50 group-aria-expanded/sidebar-trigger:blur-[2px]")}
+        />
+      </span>
     </Button>
   );
 }

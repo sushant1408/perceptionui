@@ -96,6 +96,23 @@ test("every change writes the sidebar_state cookie", async () => {
   expect(document.cookie).toContain("sidebar_state=true");
 });
 
+test("the trigger shows a close icon while open and an open icon while closed, and swaps them with a fade", async () => {
+  const host = await mount(<App />);
+  const trigger = host.querySelector<HTMLButtonElement>('[data-slot="sidebar-trigger"]')!;
+  const close = trigger.querySelector('[data-slot="sidebar-trigger-close"]')!;
+  const open = trigger.querySelector('[data-slot="sidebar-trigger-open"]')!;
+  expect(close).not.toBeNull();
+  expect(open).not.toBeNull();
+  // Both icons stay mounted, so the swap can transition both ways.
+  expect(close.getAttribute("class")).toContain("group-aria-expanded/sidebar-trigger:opacity-100");
+  expect(open.getAttribute("class")).toContain("group-aria-expanded/sidebar-trigger:opacity-0");
+  for (const icon of [close, open]) {
+    expect(icon.getAttribute("class")).toContain("transition-[opacity,scale,filter]");
+    expect(icon.getAttribute("class")).toContain("motion-reduce:transition-none");
+    expect(icon.getAttribute("aria-hidden")).toBe("true");
+  }
+});
+
 test("the trigger names itself and says whether the sidebar is open", async () => {
   const host = await mount(<App />);
   const trigger = host.querySelector<HTMLButtonElement>('[data-slot="sidebar-trigger"]')!;
