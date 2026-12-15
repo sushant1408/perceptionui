@@ -7855,6 +7855,132 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "A hierarchy you open, close and select in, such as files and folders.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/checkbox.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/tree-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-demo",
+      "type": "registry:example",
+      "title": "Tree View demo",
+      "description": "A file tree with folder and file icons.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-single",
+      "type": "registry:example",
+      "title": "Tree View single selection",
+      "description": "Settings sections, one selected at a time.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-single.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-multiple",
+      "type": "registry:example",
+      "title": "Tree View multiple selection",
+      "description": "Permissions with checkboxes, where a group shows mixed.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-controlled",
+      "type": "registry:example",
+      "title": "Tree View controlled expansion",
+      "description": "Expand all and Collapse all buttons.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-lazy",
+      "type": "registry:example",
+      "title": "Tree View lazy loading",
+      "description": "A folder that loads its files when it opens.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json",
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-lazy.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-disabled",
+      "type": "registry:example",
+      "title": "Tree View disabled items",
+      "description": "Rows that can't be selected or opened.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

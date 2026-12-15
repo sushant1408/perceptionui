@@ -406,6 +406,12 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "tooltip-disabled": () => import("@/registry/perception/examples/tooltip-disabled"),
   "tooltip-shortcut": () => import("@/registry/perception/examples/tooltip-shortcut"),
   "tooltip-side": () => import("@/registry/perception/examples/tooltip-side"),
+  "tree-view-controlled": () => import("@/registry/perception/examples/tree-view-controlled"),
+  "tree-view-demo": () => import("@/registry/perception/examples/tree-view-demo"),
+  "tree-view-disabled": () => import("@/registry/perception/examples/tree-view-disabled"),
+  "tree-view-lazy": () => import("@/registry/perception/examples/tree-view-lazy"),
+  "tree-view-multiple": () => import("@/registry/perception/examples/tree-view-multiple"),
+  "tree-view-single": () => import("@/registry/perception/examples/tree-view-single"),
 };
 
 type ExampleModule = { default: ComponentType };

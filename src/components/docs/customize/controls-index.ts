@@ -42,6 +42,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "tabs": () => import("./tabs.controls").then((m) => m.tabsControls),
   "toggle": () => import("./toggle.controls").then((m) => m.toggleControls),
   "toggle-group": () => import("./toggle-group.controls").then((m) => m.toggleGroupControls),
+  "tree-view": () => import("./tree-view.controls").then((m) => m.treeViewControls),
 };
 
 const panels = new Map<string, Promise<ControlsDef>>();
