@@ -4612,6 +4612,103 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "A set of panels shown one at a time, switched by a row of tabs.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs-demo",
+      "type": "registry:example",
+      "title": "Tabs demo",
+      "description": "Four tabs, each panel a card.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tabs.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tabs-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tabs-line",
+      "type": "registry:example",
+      "title": "Line tabs",
+      "description": "Tabs marked by a bar under the active one.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tabs-line.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tabs-vertical",
+      "type": "registry:example",
+      "title": "Vertical tabs",
+      "description": "Tabs in a column beside their panels.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tabs-vertical.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tabs-disabled",
+      "type": "registry:example",
+      "title": "Disabled tab",
+      "description": "A tab that can be reached but not selected.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tabs-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tabs-icons",
+      "type": "registry:example",
+      "title": "Tabs with icons",
+      "description": "An icon before each label.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tabs-icons.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }

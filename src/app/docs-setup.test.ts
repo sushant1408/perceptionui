@@ -403,6 +403,13 @@ const requiredExamples: Record<string, string[]> = {
     "table-footer",
     "table-actions",
   ],
+  tabs: [
+    "tabs-demo",
+    "tabs-line",
+    "tabs-vertical",
+    "tabs-disabled",
+    "tabs-icons",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {

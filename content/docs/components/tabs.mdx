@@ -1,0 +1,96 @@
+---
+title: Tabs
+description: A set of panels shown one at a time, switched by a row of tabs.
+---
+
+<ComponentPreview name="tabs-demo" controls="tabs" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/tabs.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="tabs" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+```
+
+```tsx
+<Tabs defaultValue="account">
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">Change your name and email.</TabsContent>
+  <TabsContent value="password">Change your password.</TabsContent>
+</Tabs>
+```
+
+## Composition
+
+```text
+Tabs
+├── TabsList
+│   └── TabsTrigger
+└── TabsContent
+```
+
+## Examples
+
+### Line
+
+`variant="line"` drops the track and marks the active tab with a bar underneath.
+
+<ComponentPreview name="tabs-line" />
+
+### Vertical
+
+`orientation="vertical"` puts the tabs in a column beside the panels. The up and down arrow keys move between them.
+
+<ComponentPreview name="tabs-vertical" />
+
+### Disabled
+
+A disabled tab can still be reached with the arrow keys, so screen readers announce it, but it can't be selected.
+
+<ComponentPreview name="tabs-disabled" />
+
+### Icons
+
+An icon before the label. Icons get `aria-hidden`, since the label already says what the tab is.
+
+<ComponentPreview name="tabs-icons" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/tabs.tsx"
+  name="TabsListOwnProps"
+  baseUi={{ part: "Tabs.List", href: "https://base-ui.com/react/components/tabs#list" }}
+/>
+
+`Tabs` takes `value`, `defaultValue`, `onValueChange` and `orientation`; `TabsTrigger` takes `value` and `disabled`. Every part passes the rest to its [Base UI Tabs](https://base-ui.com/react/components/tabs) part.
+
+## Accessibility
+
+- The tabs are a `tablist`, each tab is a `tab` with `aria-selected`, and each panel is a `tabpanel` labelled by its tab.
+- Arrow keys move between tabs and select them as they go; Home and End jump to the first and last. Set `activateOnFocus={false}` on `TabsList` when a panel is slow to show, so people select with Enter or Space instead.
+- Tab moves focus from the active tab into its panel, then on through the page.
+- The sliding indicator stands still when the system asks for reduced motion.
