@@ -394,6 +394,7 @@ const requiredExamples: Record<string, string[]> = {
   "aspect-ratio": ["aspect-ratio-demo", "aspect-ratio-square", "aspect-ratio-portrait"],
   image: ["image-demo", "image-ratio", "image-fallback", "image-caption"],
   highlight: ["highlight-demo", "highlight-search", "highlight-multiple", "highlight-custom"],
+  editable: ["editable-demo", "editable-buttons", "editable-dblclick", "editable-multiline", "editable-validation", "editable-heading"],
   "password-input": ["password-input-demo", "password-input-field", "password-input-no-toggle", "password-input-new", "password-input-controlled", "password-input-sign-in"],
   rating: ["rating-demo", "rating-readonly", "rating-half", "rating-sizes", "rating-icon", "rating-form", "rating-summary"],
   pagination: ["pagination-demo", "pagination-simple", "pagination-icons"],

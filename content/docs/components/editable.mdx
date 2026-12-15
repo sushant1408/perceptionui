@@ -1,0 +1,105 @@
+---
+title: Editable
+description: Text that turns into a field for inline renaming, then back.
+---
+
+<ComponentPreview name="editable-demo" controls="editable" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/editable.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Lucide:
+
+<InstallCommand command="npm install lucide-react" />
+
+Add [Button](/docs/components/button), then copy the component into your components folder:
+
+<ComponentSource name="editable" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Editable, EditableInput, EditablePreview } from "@/components/ui/editable";
+```
+
+```tsx
+<Editable defaultValue="Q3 launch plan" aria-label="Project name">
+  <EditablePreview />
+  <EditableInput />
+</Editable>
+```
+
+Click the text, or press Enter or F2 on it, and it becomes a field with the text selected. Enter saves, Escape puts the old text back, and leaving the field saves too. Focus returns to the text after Enter or Escape.
+
+The field takes the text's exact font, padding and width, so starting to edit moves nothing on the page. Name the field with `aria-label` or `aria-labelledby` on `Editable`.
+
+`activationMode` sets what starts editing (`"click"`, `"dblclick"`, `"focus"` or `"none"`), and `submitMode` what saves it (`"both"`, `"enter"` or `"blur"`). With `"enter"`, leaving the field keeps the edit open and nothing is lost or saved until Enter or Escape.
+
+## Composition
+
+```text
+Editable
+├── EditablePreview (the text, hidden while editing)
+├── EditableInput or EditableTextarea (shown while editing)
+├── EditableTrigger (optional: hidden while editing)
+├── EditableSubmit and EditableCancel (optional: shown while editing)
+└── EditableError (optional)
+```
+
+`useEditable()` gives parts of your own the state: `{ editing, value, edit, submit, cancel }`.
+
+## Examples
+
+### With buttons
+
+A pencil starts editing; a check and an x save and cancel. Pressing them keeps focus in the field, so the save isn't triggered twice.
+
+<ComponentPreview name="editable-buttons" />
+
+### Double-click
+
+`activationMode="dblclick"` for rows in a list, where a single click selects or opens.
+
+<ComponentPreview name="editable-dblclick" />
+
+### Multi-line
+
+`EditableTextarea` grows with its text. Enter adds a line; Cmd or Ctrl+Enter saves.
+
+<ComponentPreview name="editable-multiline" />
+
+### Validation
+
+`required` keeps an empty name from saving: the field stays open, marked invalid, and `EditableError` explains. `maxLength` caps the name.
+
+<ComponentPreview name="editable-validation" />
+
+### Heading
+
+The text keeps whatever type it sits in.
+
+<ComponentPreview name="editable-heading" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/editable.tsx" name="EditableOwnProps" />
+
+`Editable` also accepts every prop of a `div`. `EditableInput` and `EditableTextarea` take the props of an `input` and a `textarea`; `EditableTrigger`, `EditableSubmit` and `EditableCancel` take [Button](/docs/components/button)'s.
+
+## Accessibility
+
+- The text is a button named by its own words, so it's reachable with Tab and starts editing with Enter, Space or F2. Read-only, disabled or `activationMode="none"` text is plain text.
+- The field is named by the `aria-label` or `aria-labelledby` on `Editable`.
+- An invalid edit sets `aria-invalid`, and the field points to `EditableError` with `aria-describedby`; the message is announced when it appears.
+- The trigger, submit and cancel buttons have default names ("Edit", "Save", "Cancel"); pass `aria-label` for more specific ones.
+- Keyboard focus blooms around the text and the field.

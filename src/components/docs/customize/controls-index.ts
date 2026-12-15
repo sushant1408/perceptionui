@@ -17,6 +17,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "combobox": () => import("./combobox.controls").then((m) => m.comboboxControls),
   "dialog": () => import("./dialog.controls").then((m) => m.dialogControls),
   "drawer": () => import("./drawer.controls").then((m) => m.drawerControls),
+  "editable": () => import("./editable.controls").then((m) => m.editableControls),
   "field": () => import("./field.controls").then((m) => m.fieldControls),
   "hover-card": () => import("./hover-card.controls").then((m) => m.hoverCardControls),
   "image": () => import("./image.controls").then((m) => m.imageControls),

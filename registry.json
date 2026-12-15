@@ -256,6 +256,118 @@
       ]
     },
     {
+      "name": "editable",
+      "type": "registry:ui",
+      "title": "Editable",
+      "description": "Text that turns into a field for inline renaming, then back.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/editable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "editable-demo",
+      "type": "registry:example",
+      "title": "Editable demo",
+      "description": "A project title you click to rename.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/editable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/editable-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "editable-buttons",
+      "type": "registry:example",
+      "title": "Editable with buttons",
+      "description": "Rename, save and cancel buttons.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/editable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/editable-buttons.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "editable-dblclick",
+      "type": "registry:example",
+      "title": "Editable double-click",
+      "description": "File names renamed with a double-click.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/editable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/editable-dblclick.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "editable-multiline",
+      "type": "registry:example",
+      "title": "Editable multi-line",
+      "description": "A description edited in a growing textarea.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/editable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/editable-multiline.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "editable-validation",
+      "type": "registry:example",
+      "title": "Editable validation",
+      "description": "A required name of up to 40 characters.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/editable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/editable-validation.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "editable-heading",
+      "type": "registry:example",
+      "title": "Editable heading",
+      "description": "A page title renamed in place.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/editable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/editable-heading.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
