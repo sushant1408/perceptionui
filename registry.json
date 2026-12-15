@@ -4347,6 +4347,205 @@
       "dependencies": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "One row of content, with media, a title and description, and actions.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item-demo",
+      "type": "registry:example",
+      "title": "Item demo",
+      "description": "An item with an action and a link item.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/item.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/item-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "item-variant",
+      "type": "registry:example",
+      "title": "Item variants",
+      "description": "Default, outline and muted.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/item.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/item-variant.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "item-size",
+      "type": "registry:example",
+      "title": "Item sizes",
+      "description": "Default, small and extra small.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/item.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/item-size.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "item-icon",
+      "type": "registry:example",
+      "title": "Item with icon",
+      "description": "A security alert.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/item.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/item-icon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "item-avatar",
+      "type": "registry:example",
+      "title": "Item with avatar",
+      "description": "A person and a team.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/item.json",
+        "https://perceptionui.dev/r/avatar.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/item-avatar.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "item-image",
+      "type": "registry:example",
+      "title": "Item with image",
+      "description": "A list of tracks as links.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/item.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/item-image.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "item-group",
+      "type": "registry:example",
+      "title": "Item group",
+      "description": "People with separators.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/item.json",
+        "https://perceptionui.dev/r/avatar.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/item-group.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "item-header",
+      "type": "registry:example",
+      "title": "Item header",
+      "description": "Cards with cover images.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/item.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/item-header.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "item-link",
+      "type": "registry:example",
+      "title": "Item link",
+      "description": "Rows that are links.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/item.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/item-link.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "item-dropdown",
+      "type": "registry:example",
+      "title": "Item dropdown",
+      "description": "Items inside a menu.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/item.json",
+        "https://perceptionui.dev/r/avatar.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/item-dropdown.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
     }
   ]
 }

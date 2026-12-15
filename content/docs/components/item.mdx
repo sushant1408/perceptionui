@@ -1,0 +1,131 @@
+---
+title: Item
+description: One row of content, with media, a title and description, and actions.
+---
+
+<ComponentPreview name="item-demo" controls="item" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/item.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="item" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
+```
+
+```tsx
+<Item variant="outline">
+  <ItemMedia variant="icon">
+    <Inbox aria-hidden />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Inbox</ItemTitle>
+    <ItemDescription>12 unread messages</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Button size="sm">Open</Button>
+  </ItemActions>
+</Item>
+```
+
+## Composition
+
+```text
+ItemGroup
+├── Item
+│   ├── ItemHeader
+│   ├── ItemMedia
+│   ├── ItemContent
+│   │   ├── ItemTitle
+│   │   └── ItemDescription
+│   ├── ItemActions
+│   └── ItemFooter
+└── ItemSeparator
+```
+
+## Examples
+
+### Variant
+
+<ComponentPreview name="item-variant" />
+
+### Size
+
+<ComponentPreview name="item-size" />
+
+### Icon
+
+`ItemMedia variant="icon"` sets an icon in a bordered tile.
+
+<ComponentPreview name="item-icon" />
+
+### Avatar
+
+<ComponentPreview name="item-avatar" />
+
+### Image
+
+`ItemMedia variant="image"` crops a picture to a rounded square with a faint edge. These rows are links: pass one to `render` and the whole row becomes it.
+
+<ComponentPreview name="item-image" />
+
+### Group
+
+`ItemGroup` is announced as a list, and `ItemSeparator` draws a hairline between rows.
+
+<ComponentPreview name="item-group" />
+
+### Header
+
+`ItemHeader` spans the full width above the content, here holding a cover image.
+
+<ComponentPreview name="item-header" />
+
+### Link
+
+A row rendered as a link brightens on hover. Keep buttons and other links out of it: everything inside is part of one link.
+
+<ComponentPreview name="item-link" />
+
+### Dropdown
+
+Items inside menu items, for choices that need more than a label.
+
+<ComponentPreview name="item-dropdown" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/item.tsx"
+  name="ItemOwnProps"
+/>
+
+<PropsTable path="src/registry/perception/ui/item.tsx" name="ItemMediaOwnProps" />
+
+`Item` takes Base UI's [`render`](https://base-ui.com/react/utils/use-render) prop to render as a link or another element. The other parts are plain elements and accept every prop one does.
+
+## Accessibility
+
+- `ItemGroup` has `role="list"` and each item in it is a list item, so screen readers count the rows. A row rendered as a link keeps its link role, inside a list item wrapper.
+- A link row reads its whole content as the link's name. Never put a button or another link inside one; give the row a separate action instead.
+- Give icons and decorative images `aria-hidden` or `alt=""`; the title says what the row is.
+- Mark a link that opens a new tab, in text a screen reader reads.

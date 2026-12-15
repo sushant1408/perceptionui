@@ -386,6 +386,18 @@ const requiredExamples: Record<string, string[]> = {
     "empty-avatar-group",
     "empty-input-group",
   ],
+  item: [
+    "item-demo",
+    "item-variant",
+    "item-size",
+    "item-icon",
+    "item-avatar",
+    "item-image",
+    "item-group",
+    "item-header",
+    "item-link",
+    "item-dropdown",
+  ],
 };
 
 test.each(Object.entries(requiredExamples))("the %s page shows shadcn's examples", (page, names) => {
