@@ -395,6 +395,10 @@ test("third-party libraries are pinned exactly, and listed only where imported",
   const pkg = JSON.parse(readFileSync("package.json", "utf8"));
   expect(pkg.dependencies.shiki).toBe("4.6.1");
   expect(pkg.dependencies["react-day-picker"]).toBe("10.0.3");
+  expect(pkg.dependencies["react-resizable-panels"]).toBe("4.27.3");
+  expect(pkg.dependencies["embla-carousel-react"]).toBe("8.6.0");
+  // Carousel runs its own autoplay timer: the plugin restarts the wait after every pause.
+  expect(pkg.dependencies["embla-carousel-autoplay"]).toBeUndefined();
 });
 
 test("registry code formats dates with Intl, never date-fns", () => {
