@@ -9,7 +9,7 @@ export default function EmptyBackground() {
         <EmptyMedia variant="icon">
           <Bell aria-hidden />
         </EmptyMedia>
-        <EmptyTitle>You're all caught up</EmptyTitle>
+        <EmptyTitle>You&apos;re all caught up</EmptyTitle>
         <EmptyDescription>New comments, mentions and invitations will show up here.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>

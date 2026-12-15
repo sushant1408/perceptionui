@@ -10,7 +10,7 @@ export default function ItemIcon() {
       </ItemMedia>
       <ItemContent>
         <ItemTitle>Security alert</ItemTitle>
-        <ItemDescription>A new device signed in to your account. Review it if this wasn't you.</ItemDescription>
+        <ItemDescription>A new device signed in to your account. Review it if this wasn&apos;t you.</ItemDescription>
       </ItemContent>
       <ItemActions>
         <Button size="sm" variant="outline">
