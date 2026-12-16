@@ -295,7 +295,7 @@ function ColorPicker({
         {...props}
       >
         {children}
-        {name ? <input type="hidden" name={name} value={current} disabled={disabled} /> : null}
+        {name ? <input type="hidden" name={name} value={current} disabled={disabled || fieldDisabled} /> : null}
       </div>
     </ColorPickerContext.Provider>
   );
@@ -429,6 +429,7 @@ function ColorSlider({
   max,
   step,
   onValueChange,
+  onValueCommit,
   track,
   thumb,
   checkered,
@@ -441,6 +442,7 @@ function ColorSlider({
   max: number;
   step: number;
   onValueChange: (value: number) => void;
+  onValueCommit: (value: number) => void;
   track: string;
   thumb: string;
   checkered?: boolean;
@@ -462,7 +464,9 @@ function ColorSlider({
         disabled={picker.disabled}
         thumbAlignment="edge"
         onValueChange={(next) => onValueChange(next as number)}
-        onValueCommitted={() => picker.commit()}
+        // Base UI commits in the same key press as the change, before the picker re-renders, so the commit
+        // carries its own value instead of reading the picker's.
+        onValueCommitted={(next) => onValueCommit(next as number)}
         className={cn(vertical ? "flex self-stretch" : "w-full", "data-disabled:opacity-50", className)}
       >
         <BaseSlider.Control
@@ -510,6 +514,7 @@ function ColorPickerHue({ orientation = "horizontal", className }: ColorPickerSl
       max={360}
       step={1}
       onValueChange={(next) => picker.setActive({ ...picker.active, h: next })}
+      onValueCommit={(next) => picker.setActive({ ...picker.active, h: next }, { commit: true })}
       track={`linear-gradient(${orientation === "vertical" ? "to top" : "to right"}, ${hues})`}
       thumb={`hsl(${h} 100% 50%)`}
       orientation={orientation}
@@ -531,6 +536,7 @@ function ColorPickerAlpha({ orientation = "horizontal", className }: ColorPicker
       max={1}
       step={0.01}
       onValueChange={(next) => picker.setActive({ ...picker.active, alpha: next })}
+      onValueCommit={(next) => picker.setActive({ ...picker.active, alpha: next }, { commit: true })}
       track={`linear-gradient(${orientation === "vertical" ? "to top" : "to right"}, transparent, ${opaque})`}
       thumb={formatColor(picker.active, "hex")}
       checkered
@@ -681,13 +687,13 @@ function ColorPickerChannels({ className, ...props }: ComponentProps<"div">) {
   const channels = picker.alpha ? [...CHANNELS[picker.format], OPACITY] : CHANNELS[picker.format];
   const values = [...channelsOf(picker.active, picker.format), Math.round(picker.active.alpha * 100)];
 
-  const change = (index: number, next: number | null) => {
+  const change = (index: number, next: number | null, commit = false) => {
     if (next === null || !Number.isFinite(next)) return;
     const channel = channels[index];
     const value = channel.wraps ? ((next % 360) + 360) % 360 : next;
     const updated = values.map((n, i) => (i === index ? value : n));
     const color = fromChannels(updated.slice(0, 3), picker.alpha ? updated[3] / 100 : 1, picker.format, picker.active);
-    if (color) picker.setActive(color);
+    if (color) picker.setActive(color, { commit });
   };
 
   return (
@@ -707,8 +713,12 @@ function ColorPickerChannels({ className, ...props }: ComponentProps<"div">) {
             locale="en-US"
             format={{ maximumFractionDigits: channel.digits }}
             disabled={picker.disabled}
-            onValueChange={(next) => change(index, next)}
-            onValueCommitted={() => picker.commit()}
+            // Typed text applies when it's done: half-typed, "0" on the way to "0.6" is black and would wipe the
+            // chroma. Arrows, wheel and scrubbing apply as they go.
+            onValueChange={(next, details) => {
+              if (details.reason !== "input-change") change(index, next);
+            }}
+            onValueCommitted={(next) => change(index, next, true)}
           >
             <NumberFieldGroup>
               <span aria-hidden className="ps-2 font-mono text-[11px] text-muted-foreground">
@@ -917,8 +927,9 @@ function ColorPickerGradientStops({ className, ...props }: ComponentProps<"div">
             className={cn("absolute inset-0 rounded-[inherit]", hairline)}
             style={{ background: formatGradient({ ...g, type: "linear", angle: 90 }, "hex") }}
           />
-          {g.stops.map((stop) => {
-            const rank = sorted.findIndex((s) => s.id === stop.id) + 1;
+          {/* In position order, so Tab follows the bar. Keys are ids, so a moving stop keeps its node and focus. */}
+          {sorted.map((stop, index) => {
+            const rank = index + 1;
             const at = Math.round(stop.position);
             const selected = stop.id === picker.selected;
             return (

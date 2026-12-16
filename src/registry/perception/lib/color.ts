@@ -98,10 +98,13 @@ export function formatColor(color: Hsva, format: Format, options?: { alpha?: boo
   return `oklch(${round(o.l, 4)} ${round(o.c, 5)} ${round(o.h, 2)}${alpha < 1 ? ` / ${round(alpha, 3)}` : ""})`;
 }
 
-/** The color in OKLCH. A gray reports the hue its thumb sits at. */
+/**
+ * The color in OKLCH. A gray has no hue of its own, so it reports the OKLCH hue of the full color its thumb
+ * sits at: HSV and OKLCH number hues differently (blue is 217 in one and 260 in the other).
+ */
 export function toOklch(color: Hsva): Oklch {
   const o = toOklchColor(rgbOf(color));
-  const h = o.c > EPSILON && Number.isFinite(o.h) ? (o.h as number) : color.h;
+  const h = o.c > EPSILON && Number.isFinite(o.h) ? (o.h as number) : (toOklchColor(rgbOf({ h: color.h, s: 1, v: 1, alpha: 1 })).h ?? 0);
   return { l: o.l, c: o.c, h, alpha: color.alpha };
 }
 

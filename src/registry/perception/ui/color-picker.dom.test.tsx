@@ -521,3 +521,47 @@ test("disabled reaches the stops and the add button", async () => {
   expect(addButton(host).disabled || addButton(host).getAttribute("aria-disabled") === "true").toBe(true);
   expect(input(host, "Angle in degrees").disabled).toBe(true);
 });
+
+test("a key press commits the value it made, not the one before it", async () => {
+  const onValueChange = vi.fn();
+  const onValueCommit = vi.fn();
+  const host = await render(<Full defaultValue="#3b82f6" defaultFormat="rgb" onValueChange={onValueChange} onValueCommit={onValueCommit} />);
+  const hue = input(host, "Hue");
+  await act(async () => hue.focus());
+  await key(hue, "ArrowRight");
+  expect(onValueCommit).toHaveBeenLastCalledWith(onValueChange.mock.calls.at(-1)![0]);
+  expect(onValueCommit.mock.calls.at(-1)![0]).not.toBe("rgb(59, 130, 246)");
+  const red = input(host, "Red channel");
+  await act(async () => red.focus());
+  await key(red, "ArrowUp");
+  expect(onValueCommit.mock.calls.at(-1)![0]).toBe(onValueChange.mock.calls.at(-1)![0]);
+  expect(onValueCommit.mock.calls.at(-1)![0]).toMatch(/^rgb\(60, /);
+});
+
+test("typing an OKLCH lightness keeps the chroma", async () => {
+  const onValueCommit = vi.fn();
+  const host = await render(<Full defaultValue="#3b82f6" defaultFormat="oklch" onValueCommit={onValueCommit} />);
+  const lightness = input(host, "Lightness channel");
+  await act(async () => lightness.focus());
+  for (const text of ["", "0", "0.", "0.6"]) await type(input(host, "Lightness channel"), text);
+  await blur(input(host, "Lightness channel"));
+  const chroma = Number(input(host, "Chroma channel").value);
+  expect(chroma).toBeGreaterThan(0.15);
+  expect(onValueCommit.mock.calls.at(-1)![0]).toMatch(/^oklch\(0\.6\d* 0\.1[5-9]/);
+});
+
+test("a disabled Field's picker submits nothing", async () => {
+  const host = await render(
+    <Field disabled>
+      <FieldLabel>Brand color</FieldLabel>
+      <Full name="brand" defaultValue="#3b82f6" />
+    </Field>,
+  );
+  expect(host.querySelector<HTMLInputElement>('input[type=hidden][name="brand"]')!.disabled).toBe(true);
+});
+
+test("stops follow their position in the tab order", async () => {
+  const host = await render(<Both defaultValue="linear-gradient(90deg, #ff0000 0%, #0000ff 100%)" />);
+  await act(async () => addButton(host).click());
+  expect(stops(host).map((s) => s.getAttribute("aria-label"))).toEqual(["Stop 1 of 3", "Stop 2 of 3", "Stop 3 of 3"]);
+});

@@ -105,3 +105,13 @@ test("channels write back a color, keeping the hue on grays", () => {
   expect(fromChannels([128, 128, 128], 1, "rgb", previous)!.h).toBe(previous.h);
   expect(formatColor(fromChannels([0.623, 0.188, 259.8], 1, "oklch", previous)!, "hex")).toMatch(/^#3[ab]8[12]f[56]$/);
 });
+
+test("a gray reports the OKLCH hue of the hue its thumb sits at, not the HSV number", () => {
+  const blue = parseColor("#3b82f6")!;
+  const gray = parseColor("#808080", blue)!;
+  expect(gray.h).toBeCloseTo(blue.h, 1);
+  const pure = toOklch(parseColor(`hsl(${blue.h} 100% 50%)`)!).h;
+  expect(toOklch(gray).h).toBeCloseTo(pure, 1);
+  expect(channelsOf(gray, "oklch")[2]).toBeCloseTo(pure, 0);
+  expect(Math.abs(toOklch(gray).h - blue.h)).toBeGreaterThan(20);
+});
