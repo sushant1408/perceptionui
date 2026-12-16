@@ -227,6 +227,27 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
+  menubar: () => (
+    <div className="flex flex-col items-start gap-1">
+      <div className={`${panel} flex gap-1 p-1`}>
+        {["w-6", "w-5", "w-6"].map((w, i) => (
+          <div key={i} className={`rounded-sm px-2 py-1 ${i === 1 ? `bg-(--sk-2) ${hl}` : ""}`}>
+            {bar(w, "bg-(--sk-0)", "h-1")}
+          </div>
+        ))}
+      </div>
+      <div className={`${panel} ml-9 flex w-24 flex-col p-1 shadow-sm`}>
+        <Rows n={3}>
+          {(i) => (
+            <div key={i} className="flex items-center justify-between rounded-sm px-2 py-1.5">
+              {bar(["w-10", "w-12", "w-8"][i], "bg-(--sk-0)", "h-1")}
+              {bar("w-3", "bg-(--sk-1)", "h-1")}
+            </div>
+          )}
+        </Rows>
+      </div>
+    </div>
+  ),
   "context-menu": () => (
     <div className="relative h-24 w-40">
       <MousePointer2 className="absolute top-1 left-2 size-4 fill-(--sk-3) text-(--sk-3)" />

@@ -8487,6 +8487,104 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A row of menus, like a desktop app's File, Edit and View.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar-demo",
+      "type": "registry:example",
+      "title": "Menubar demo",
+      "description": "File, Edit, View and Profiles, with shortcuts, submenus, checkboxes and radios.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/menubar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/menubar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "menubar-checkbox",
+      "type": "registry:example",
+      "title": "Menubar checkbox",
+      "description": "Settings that turn on and off.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/menubar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/menubar-checkbox.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "menubar-radio",
+      "type": "registry:example",
+      "title": "Menubar radio",
+      "description": "Choices where one is on at a time.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/menubar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/menubar-radio.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "menubar-submenu",
+      "type": "registry:example",
+      "title": "Menubar submenu",
+      "description": "Menus inside menus, two levels deep.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/menubar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/menubar-submenu.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "menubar-icons",
+      "type": "registry:example",
+      "title": "Menubar with icons",
+      "description": "Items with Lucide icons, shortcuts and a destructive action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/menubar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/menubar-icons.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }
