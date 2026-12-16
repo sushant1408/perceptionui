@@ -8050,6 +8050,208 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Pick a color, or a gradient, by dragging, typing or choosing a swatch.",
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/color.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/tabs.json",
+        "https://perceptionui.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-demo",
+      "type": "registry:example",
+      "title": "Color Picker demo",
+      "description": "The square, hue and opacity, a format switcher, the eyedropper and swatches.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json",
+        "https://perceptionui.dev/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-popover",
+      "type": "registry:example",
+      "title": "Color Picker in a popover",
+      "description": "A swatch button that opens the picker.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/popover.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-popover.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-minimal",
+      "type": "registry:example",
+      "title": "Minimal Color Picker",
+      "description": "Only the square and the hue slider.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-minimal.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-no-alpha",
+      "type": "registry:example",
+      "title": "Color Picker without transparency",
+      "description": "Opaque colors only.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-no-alpha.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-formats",
+      "type": "registry:example",
+      "title": "Color Picker formats",
+      "description": "Starts in oklch, with a field per channel.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-formats.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-swatches",
+      "type": "registry:example",
+      "title": "Color Picker swatches",
+      "description": "Preset colors, and a button that saves the current one.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-swatches.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-form",
+      "type": "registry:example",
+      "title": "Color Picker in a form",
+      "description": "A labeled field that submits its value.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-form.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-controlled",
+      "type": "registry:example",
+      "title": "Controlled Color Picker",
+      "description": "The live and committed values, and a reset.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-gradient",
+      "type": "registry:example",
+      "title": "Color Picker with gradients",
+      "description": "Color and Gradient tabs.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json",
+        "https://perceptionui.dev/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-gradient.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-gradient-only",
+      "type": "registry:example",
+      "title": "Gradient only",
+      "description": "A picker that edits a gradient and nothing else.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-gradient-only.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-compact",
+      "type": "registry:example",
+      "title": "Compact Color Picker",
+      "description": "Upright hue and opacity beside the square, for tight spaces.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-compact.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

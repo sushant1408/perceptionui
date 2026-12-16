@@ -796,8 +796,9 @@ function ColorPickerSwatches({ colors, className, ...props }: ColorPickerSwatche
             className={cn(
               "relative aspect-square cursor-pointer rounded-md disabled:cursor-not-allowed disabled:opacity-50",
               checker,
-              "outline-transparent transition-[outline-color,box-shadow] duration-150 ease-out aria-pressed:outline-2 aria-pressed:outline-offset-2 aria-pressed:outline-foreground",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:ring-4 focus-visible:ring-ring/20",
+              // Pressed: a 2px gap in the page color, then a 2px ring in the text color, outside the swatch.
+              "aria-pressed:shadow-[0_0_0_2px_var(--color-background),0_0_0_4px_var(--color-foreground)]",
+              "outline-1 -outline-offset-1 outline-transparent transition-[outline-color,box-shadow] duration-150 ease-out focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
               // 6px gaps: each swatch reaches 3px into them, 44px on touch without overlapping its neighbors.
               "pointer-coarse:before:absolute pointer-coarse:before:-inset-[3px]",
             )}
@@ -858,7 +859,9 @@ function ColorPickerGradientStops({ className, ...props }: ComponentProps<"div">
     const index = sorted.findIndex((stop) => stop.id === id);
     const neighbor = (sorted[index + 1] ?? sorted[index - 1]).id;
     picker.setGradient(withoutStop(g, id), { commit: true, selected: neighbor });
-    requestAnimationFrame(() => bar.current?.querySelector<HTMLElement>(`[data-stop-id="${neighbor}"]`)?.focus());
+    requestAnimationFrame(() =>
+      [...(bar.current?.querySelectorAll<HTMLElement>("[data-stop-id]") ?? [])].find((el) => el.dataset.stopId === String(neighbor))?.focus(),
+    );
   };
   const add = () => {
     if (full || picker.disabled) return;
@@ -963,9 +966,9 @@ function ColorPickerGradientStops({ className, ...props }: ComponentProps<"div">
                 className={cn(
                   "absolute top-1/2 -translate-x-1/2 -translate-y-1/2 cursor-grab active:cursor-grabbing",
                   thumbLook,
-                  "transition-[opacity,scale,outline-color,box-shadow] duration-150 ease-out motion-reduce:transition-none",
-                  "outline-hidden data-selected:z-10 data-selected:outline-2 data-selected:outline-offset-1 data-selected:outline-foreground data-selected:outline-solid",
-                  "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid focus-visible:ring-4 focus-visible:ring-ring/20",
+                  // Selected: a 1px gap in the page color, then a 2px ring in the text color.
+                  "data-selected:z-10 data-selected:shadow-[0_0_0_1px_var(--color-background),0_0_0_3px_var(--color-foreground),0_1px_3px_oklch(0_0_0/0.3)]",
+                  "outline-1 -outline-offset-1 outline-transparent transition-[opacity,scale,outline-color,box-shadow] duration-150 ease-out motion-reduce:transition-none focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
                   "data-leaving:scale-90 data-leaving:opacity-40",
                   "aria-disabled:cursor-not-allowed",
                   "pointer-coarse:before:absolute pointer-coarse:before:top-1/2 pointer-coarse:before:left-1/2 pointer-coarse:before:size-11 pointer-coarse:before:-translate-1/2",

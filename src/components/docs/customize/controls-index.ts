@@ -16,6 +16,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "carousel": () => import("./carousel.controls").then((m) => m.carouselControls),
   "checkbox": () => import("./checkbox.controls").then((m) => m.checkboxControls),
   "code-block": () => import("./code-block.controls").then((m) => m.codeBlockControls),
+  "color-picker": () => import("./color-picker.controls").then((m) => m.colorPickerControls),
   "combobox": () => import("./combobox.controls").then((m) => m.comboboxControls),
   "dialog": () => import("./dialog.controls").then((m) => m.dialogControls),
   "drawer": () => import("./drawer.controls").then((m) => m.drawerControls),
