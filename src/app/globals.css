@@ -200,6 +200,13 @@ body {
  * The site-wide focus ring lives in the base layer so components can replace it: an
  * unlayered rule outranks every utility, which drew a box inside Fumadocs' search field.
  */
+/* The closing line's caret blinks while its word rests (src/components/home/refuse-line.tsx). */
+@keyframes refuse-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* Same-page links, like the home page's chapter links, glide; route changes and reduced motion jump. */
 @media (prefers-reduced-motion: no-preference) {
   html {
