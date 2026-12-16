@@ -1,6 +1,6 @@
 # PerceptionUI
 
-Components for people who notice. A library of 63 React components built on [Base UI](https://base-ui.com) and [Tailwind CSS v4](https://tailwindcss.com), with motion that has manners, light and dark themes in OKLCH, and accessibility built in.
+Components for people who notice. A library of 66 React components built on [Base UI](https://base-ui.com) and [Tailwind CSS v4](https://tailwindcss.com), with motion that has manners, light and dark themes in OKLCH, and accessibility built in.
 
 **[perceptionui.dev](https://perceptionui.dev)** · [Docs](https://perceptionui.dev/docs) · [Components](https://perceptionui.dev/components)
 
@@ -36,8 +36,8 @@ npm install perceptionui
 
 - **Inputs:** Button, Input, Textarea, Select, Combobox, Checkbox, Radio Group, Switch, Slider, Date Picker, Color Picker, Theme Switcher and more.
 - **Overlays:** Dialog, Alert Dialog, Drawer, Sheet, Popover, Tooltip, Hover Card, Dropdown and Context Menus.
-- **Display and feedback:** Card, Table, Avatar, Badge, Alert, Progress, Skeleton, Spinner, Empty.
-- **Navigation and layout:** Sidebar, Tabs, Accordion, Navigation Menu, Breadcrumb, Pagination, Carousel, Marquee, Tree View, Resizable.
+- **Display and feedback:** Card, Table, Avatar, Badge, Alert, Progress, Skeleton, Spinner, Empty, Toast.
+- **Navigation and layout:** Sidebar, Tabs, Accordion, Navigation Menu, Breadcrumb, Pagination, Carousel, Marquee, Tree View, Resizable, Menubar, Command.
 
 Browse them all, live, at [perceptionui.dev/components](https://perceptionui.dev/components). For dark mode in Next.js, React Router, Vite, TanStack Start or Astro, see the [Dark mode guides](https://perceptionui.dev/docs/dark-mode).
 
