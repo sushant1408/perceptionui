@@ -16,8 +16,8 @@ test("the footer signs off with the name, hidden from screen readers, and a them
   expect(html).toContain('aria-label="Theme"');
 });
 
-test("letters lift toward the pointer only when motion is welcome", () => {
-  expect(html).toContain("motion-reduce:translate-y-0");
+test("the footer ends with the wordmark", () => {
+  expect(html.match(/data-slot="wordmark-letter"/g)).toHaveLength(12);
 });
 
 test("the footer takes extra controls from the page", () => {
