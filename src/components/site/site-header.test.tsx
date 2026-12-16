@@ -9,3 +9,9 @@ test("the header stays in view as the page scrolls", () => {
   // Content scrolls under it, so it needs its own surface.
   expect(header.some((name) => name.startsWith("bg-"))).toBe(true);
 });
+
+test("the header has the Theme Switcher as a menu", () => {
+  const html = renderToStaticMarkup(<SiteHeader />);
+  expect(html).toContain('data-slot="theme-switcher-trigger"');
+  expect(html).toContain('data-variant="menu"');
+});

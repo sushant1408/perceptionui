@@ -23,3 +23,9 @@ test("letters lift toward the pointer only when motion is welcome", () => {
 test("the footer takes extra controls from the page", () => {
   expect(renderToStaticMarkup(<SiteFooter>extra controls</SiteFooter>)).toContain("extra controls");
 });
+
+test("the footer's theme control is the Theme Switcher's switch, with System", () => {
+  const html = renderToStaticMarkup(<SiteFooter />);
+  expect(html).toContain('data-slot="theme-switcher"');
+  expect(html).toContain('data-theme-option="system"');
+});

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { applyTheme, resolveTheme, themeScript } from "@/brand/theme";
+import { applyChoice, resolveChoice, resolveTheme, themeScript } from "@/brand/theme";
 
 type StubStorage = { getItem: (key: string) => string | null };
 type StubRoot = {
@@ -35,18 +35,38 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function run(storage: StubStorage) {
-  new Function("document", "localStorage", themeScript)(doc, storage);
+function run(storage: StubStorage, prefersDark = false) {
+  const matchMedia = (query: string) => ({ matches: query.includes("dark") ? prefersDark : false });
+  new Function("document", "localStorage", "matchMedia", themeScript)(doc, storage, matchMedia);
 }
 
 test.each([
   [null, "dark"],
   ["dark", "dark"],
   ["light", "light"],
+  ["system", "system"],
   ["Light", "dark"],
   ["blue", "dark"],
-])("resolveTheme(%s) is %s", (stored, expected) => {
-  expect(resolveTheme(stored)).toBe(expected);
+])("resolveChoice(%s) is %s", (stored, expected) => {
+  expect(resolveChoice(stored)).toBe(expected);
+});
+
+test.each([
+  ["dark", false, "dark"],
+  ["light", true, "light"],
+  ["system", true, "dark"],
+  ["system", false, "light"],
+] as const)("resolveTheme(%s, computer dark %s) is %s", (choice, prefersDark, expected) => {
+  expect(resolveTheme(choice, prefersDark)).toBe(expected);
+});
+
+test.each([
+  [true, "dark"],
+  [false, "light"],
+])("script follows the computer for stored system (computer dark %s)", (prefersDark, expected) => {
+  run({ getItem: () => "system" }, prefersDark);
+  expect(doc.documentElement.dataset.theme).toBe(expected);
+  expect(classes.has("dark")).toBe(expected === "dark");
 });
 
 test("script applies stored light", () => {
@@ -76,7 +96,7 @@ test("script survives storage that throws", () => {
 });
 
 test("script is small enough to inline", () => {
-  expect(themeScript.length).toBeLessThan(300);
+  expect(themeScript.length).toBeLessThan(400);
 });
 
 test("script adds the dark class for dark", () => {
@@ -98,16 +118,33 @@ test("script survives throwing storage with the dark class on", () => {
   expect(classes.has("dark")).toBe(true);
 });
 
-test("applyTheme switches the class with the attribute", () => {
+test("applyChoice shows the theme and remembers the choice", () => {
+  const stored: Record<string, string> = {};
   vi.stubGlobal("document", doc);
-  vi.stubGlobal("localStorage", { setItem: () => {} });
+  vi.stubGlobal("localStorage", { setItem: (k: string, v: string) => (stored[k] = v) });
+  vi.stubGlobal("matchMedia", () => ({ matches: true }));
   vi.stubGlobal("requestAnimationFrame", () => 0);
-  applyTheme("light");
+  vi.stubGlobal("dispatchEvent", () => true);
+  applyChoice("light");
   expect(classes.has("dark")).toBe(false);
   expect(doc.documentElement.dataset.theme).toBe("light");
-  applyTheme("dark");
+  applyChoice("system");
   expect(classes.has("dark")).toBe(true);
-  expect(doc.documentElement.dataset.theme).toBe("dark");
+  expect(stored.theme).toBe("system");
+});
+
+test("applyChoice still applies when storage throws", () => {
+  vi.stubGlobal("document", doc);
+  vi.stubGlobal("localStorage", {
+    setItem: () => {
+      throw new Error("SecurityError");
+    },
+  });
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  vi.stubGlobal("requestAnimationFrame", () => 0);
+  vi.stubGlobal("dispatchEvent", () => true);
+  expect(() => applyChoice("light")).not.toThrow();
+  expect(doc.documentElement.dataset.theme).toBe("light");
 });
 
 test("dark variant follows the class", () => {

@@ -2,7 +2,7 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
-import { FrameTheme } from "@/app/preview/[name]/frame-theme";
+import { ThemeFollow } from "@/components/site/theme-follow";
 import { FramedPreview } from "./framed-preview";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -37,7 +37,7 @@ test("a framed preview is a lazy iframe at the example's route, sized from the l
 test("a theme change in another tab or the parent page reaches the frame", async () => {
   document.documentElement.dataset.theme = "dark";
   document.documentElement.classList.add("dark");
-  await mount(<FrameTheme />);
+  await mount(<ThemeFollow />);
   await act(async () => {
     window.dispatchEvent(new StorageEvent("storage", { key: "theme", newValue: "light" }));
   });

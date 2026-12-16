@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "@/components/brand/logo";
-import { ThemeToggle } from "@/components/brand/theme-toggle";
+import { SiteThemeSwitcher } from "@/components/site/site-theme-switcher";
 import { cn } from "@/registry/perception/lib/utils";
 import { GitHubStars, GitHubStarsLink } from "./github-stars";
 
@@ -38,7 +38,7 @@ export function SiteHeader({ current }: { current?: (typeof SITE_LINKS)[number][
         <Suspense fallback={<GitHubStarsLink stars={null} />}>
           <GitHubStars />
         </Suspense>
-        <ThemeToggle />
+        <SiteThemeSwitcher variant="menu" />
       </div>
       </div>
     </header>
