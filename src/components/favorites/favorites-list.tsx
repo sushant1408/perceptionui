@@ -2,6 +2,7 @@
 
 import { Heart, Trash2 } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { InstallCopyButton, toManager, usePackageManager } from "@/components/docs/package-manager";
 import { CatalogCard } from "@/components/site/catalog-grid";
 import { removeFavorite, restoreFavorite, useFavorites } from "@/lib/favorites";
@@ -11,7 +12,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 import { toast } from "@/registry/perception/ui/toast";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/perception/ui/tooltip";
 
-function RemoveButton({ entry }: { entry: FavoriteEntry }) {
+function RemoveButton({ entry, onRemove }: { entry: FavoriteEntry; onRemove: (button: HTMLButtonElement) => void }) {
   return (
     <Tooltip>
       <TooltipTrigger
@@ -19,12 +20,20 @@ function RemoveButton({ entry }: { entry: FavoriteEntry }) {
           <Button
             variant="ghost"
             size="icon-xs"
-            aria-label="Remove from favorites"
-            onClick={() => {
+            aria-label={`Remove ${entry.title} from favorites`}
+            data-remove-favorite=""
+            onClick={(event) => {
+              onRemove(event.currentTarget);
               removeFavorite(entry.slug);
-              toast.add({
+              const id = toast.add({
                 title: `Removed ${entry.title}`,
-                actionProps: { children: "Undo", onClick: () => restoreFavorite(entry.slug) },
+                actionProps: {
+                  children: "Undo",
+                  onClick: () => {
+                    restoreFavorite(entry.slug);
+                    toast.close(id);
+                  },
+                },
               });
             }}
           />
@@ -44,6 +53,24 @@ function RemoveButton({ entry }: { entry: FavoriteEntry }) {
 export function FavoritesList({ entries }: { entries: FavoriteEntry[] }) {
   const favorites = useFavorites();
   const manager = usePackageManager();
+  // When the last card goes, its button goes with it: focus lands on Browse components instead.
+  const focusBrowse = useRef(false);
+  const browse = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    if (focusBrowse.current && browse.current) {
+      focusBrowse.current = false;
+      browse.current.focus();
+    }
+  });
+
+  // A removed card takes its focused button with it, so focus moves to the next card's, or the previous one's.
+  const moveFocus = (button: HTMLButtonElement) => {
+    const buttons = [...(button.closest("ul")?.querySelectorAll<HTMLButtonElement>("[data-remove-favorite]") ?? [])];
+    const at = buttons.indexOf(button);
+    const neighbour = buttons[at + 1] ?? buttons[at - 1];
+    if (neighbour) neighbour.focus();
+    else focusBrowse.current = true;
+  };
 
   // Until the page hydrates the list is unknown: hold one row of cards' height so nothing jumps.
   if (favorites === null) return <div aria-hidden className="h-[318px]" />;
@@ -62,7 +89,7 @@ export function FavoritesList({ entries }: { entries: FavoriteEntry[] }) {
           <EmptyDescription>Save components with the heart on their page or card, then install them all from here.</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Link href="/components" className={buttonVariants({ variant: "outline" })}>
+          <Link ref={browse} href="/components" className={buttonVariants({ variant: "outline" })}>
             Browse components
           </Link>
         </EmptyContent>
@@ -80,7 +107,7 @@ export function FavoritesList({ entries }: { entries: FavoriteEntry[] }) {
       </div>
       <ul className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {saved.map((entry) => (
-          <CatalogCard key={entry.slug} entry={entry} n={entry.n} action={<RemoveButton entry={entry} />} />
+          <CatalogCard key={entry.slug} entry={entry} n={entry.n} action={<RemoveButton entry={entry} onRemove={moveFocus} />} />
         ))}
       </ul>
     </div>

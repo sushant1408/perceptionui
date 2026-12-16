@@ -28,7 +28,8 @@ export function FavoriteButton({
   const saved = favorites?.includes(slug) ?? false;
   // The pop plays only after a click that saves, never on load.
   const [popped, setPopped] = useState(false);
-  const label = saved ? "Remove from favorites" : "Add to favorites";
+  // The name stays put and aria-pressed carries the state; the tooltip says what a click does.
+  const hint = saved ? "Remove from favorites" : "Add to favorites";
   return (
     <Tooltip>
       <TooltipTrigger
@@ -36,10 +37,9 @@ export function FavoriteButton({
           <Button
             variant={variant}
             size={size}
-            aria-label={label}
+            aria-label={`Favorite ${title}`}
             aria-pressed={saved}
             data-favorite-slug={slug}
-            data-favorite-title={title}
             data-pop={popped && saved ? "" : undefined}
             style={favorites === null ? undefined : ({ "--saved": saved ? 1 : 0 } as CSSProperties)}
             className={cn("group/favorite", className)}
@@ -55,7 +55,7 @@ export function FavoriteButton({
           />
         </span>
       </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
+      <TooltipContent>{hint}</TooltipContent>
     </Tooltip>
   );
 }
