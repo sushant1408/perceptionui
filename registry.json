@@ -651,6 +651,27 @@
       }
     },
     {
+      "name": "theme-switcher",
+      "type": "registry:ui",
+      "title": "Theme Switcher",
+      "description": "Shows and changes the theme: a switch of icons, a menu, or one button that cycles.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/theme-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "textarea-demo",
       "type": "registry:example",
       "title": "Textarea demo",
@@ -2712,6 +2733,96 @@
       "files": [
         {
           "path": "src/registry/perception/examples/textarea-button.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "theme-switcher-demo",
+      "type": "registry:example",
+      "title": "Theme Switcher demo",
+      "description": "The switch: System, Light and Dark.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/theme-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/theme-switcher-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "theme-switcher-menu",
+      "type": "registry:example",
+      "title": "Theme Switcher menu",
+      "description": "An icon button that opens the themes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/theme-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/theme-switcher-menu.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "theme-switcher-cycle",
+      "type": "registry:example",
+      "title": "Theme Switcher cycle",
+      "description": "One button that steps to the next theme.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/theme-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/theme-switcher-cycle.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "theme-switcher-two-themes",
+      "type": "registry:example",
+      "title": "Theme Switcher two themes",
+      "description": "Light and Dark only.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/theme-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/theme-switcher-two-themes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "theme-switcher-sizes",
+      "type": "registry:example",
+      "title": "Theme Switcher sizes",
+      "description": "Small and default, as a switch and a cycle button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/theme-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/theme-switcher-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "theme-switcher-custom",
+      "type": "registry:example",
+      "title": "Theme Switcher custom themes",
+      "description": "A theme of your own beside Light and Dark.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/theme-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/theme-switcher-custom.tsx",
           "type": "registry:example"
         }
       ]

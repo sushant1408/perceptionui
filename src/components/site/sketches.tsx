@@ -679,6 +679,19 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       <div className="absolute right-1 bottom-1 size-2 border-r-2 border-b-2 border-(--sk-2)" />
     </div>
   ),
+  "theme-switcher": () => (
+    <div className="flex items-center gap-0.5 rounded-lg bg-(--sk-1) p-1">
+      <div className="flex size-8 items-center justify-center">
+        <div className="h-2.5 w-3.5 rounded-[2px] border-[1.5px] border-(--sk-3)" />
+      </div>
+      <div className={`flex size-8 items-center justify-center rounded-md bg-(--sk-3) ${hl}`}>
+        <div className="size-2.5 rounded-full bg-(--sk-stage)" />
+      </div>
+      <div className="flex size-8 items-center justify-center">
+        <div className="size-3 rounded-full border-[1.5px] border-(--sk-3) border-r-transparent" />
+      </div>
+    </div>
+  ),
   toggle: () => (
     <div className="flex gap-1.5">
       <div className={`flex size-9 items-center justify-center rounded-md bg-(--sk-1) ${hl}`}>

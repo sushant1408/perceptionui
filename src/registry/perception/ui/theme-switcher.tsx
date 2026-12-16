@@ -94,7 +94,8 @@ function ThemeSwitch({ value, onValueChange, themes, size, disabled, label, clas
   const known = value !== undefined && themes.includes(value);
 
   useLayoutEffect(() => {
-    const item = known ? track.current?.querySelector<HTMLElement>(`[data-theme-option="${CSS.escape(value)}"]`) : null;
+    const options = track.current ? [...track.current.querySelectorAll<HTMLElement>("[data-theme-option]")] : [];
+    const item = known ? options.find((option) => option.dataset.themeOption === value) : undefined;
     setThumb(item ? { x: item.offsetLeft, w: item.offsetWidth } : null);
   }, [known, value, themes, size]);
 
