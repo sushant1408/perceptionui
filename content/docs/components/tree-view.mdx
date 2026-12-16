@@ -1,0 +1,120 @@
+---
+title: Tree View
+description: A hierarchy you open, close and select in, such as files and folders.
+---
+
+<ComponentPreview name="tree-view-demo" controls="tree-view" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/tree-view.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Lucide:
+
+<InstallCommand command="npm install lucide-react" />
+
+Copy the component into your components folder. It uses [Checkbox](/docs/components/checkbox) for multiple selection.
+
+<ComponentSource name="tree-view" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Tree, TreeItem } from "@/components/ui/tree-view";
+```
+
+```tsx
+<Tree aria-label="Files" selectionMode="single" defaultExpanded={["src"]}>
+  <TreeItem value="src" label="src">
+    <TreeItem value="src/page.tsx" label="page.tsx" />
+  </TreeItem>
+  <TreeItem value="README.md" label="README.md" />
+</Tree>
+```
+
+Nest `TreeItem`s to make a branch. Every item needs a unique `value`, which selection, checking and `expanded` refer to.
+
+`icon` takes an element, or a function of whether the branch is open, such as `({ expanded }) => (expanded ? <FolderOpen /> : <Folder />)`.
+
+## Composition
+
+```text
+Tree
+└── TreeItem
+    └── TreeItem (nested, for a branch)
+```
+
+## Examples
+
+### Single selection
+
+`selectionMode="single"` with `value` and `onValueChange`. Clicking a row selects it, and opens or closes it if it's a branch. The chevron alone only opens and closes.
+
+<ComponentPreview name="tree-view-single" />
+
+### Multiple selection
+
+`selectionMode="multiple"` gives every row a checkbox. Checking a branch checks everything inside it, a branch with only some of its items checked shows a dash, and `value` lists every checked item, branches included.
+
+<ComponentPreview name="tree-view-multiple" />
+
+### Controlled expansion
+
+Pass `expanded` and `onExpandedChange` to open and close branches from outside.
+
+<ComponentPreview name="tree-view-controlled" />
+
+### Lazy loading
+
+Set `branch` on a `TreeItem` whose children aren't loaded yet, and load them in `onExpandedChange`. `empty` is what the branch shows until they arrive.
+
+<ComponentPreview name="tree-view-lazy" />
+
+### Disabled items
+
+A `disabled` item can't be selected, checked, opened or focused, and the arrow keys skip it.
+
+<ComponentPreview name="tree-view-disabled" />
+
+### Custom icons
+
+`expandIcon` replaces the chevron on every branch. On its own it turns a quarter as the branch opens; add `collapseIcon` and the two swap instead, like a plus and a minus. A single `TreeItem` can set its own.
+
+<ComponentPreview name="tree-view-icons" />
+
+### Without chevrons
+
+`expandIcon={null}` hides the chevron and the space it takes, so every row lines up at the edge. Show whether a branch is open some other way, such as an open and a closed folder. Clicking a row, or Right and Left on the keyboard, still opens and closes it.
+
+<ComponentPreview name="tree-view-no-chevron" />
+
+## API reference
+
+### Tree
+
+<PropsTable path="src/registry/perception/ui/tree-view.tsx" name="TreeOwnProps" />
+
+It also accepts every prop of a `div`. Give it an `aria-label`.
+
+### TreeItem
+
+<PropsTable path="src/registry/perception/ui/tree-view.tsx" name="TreeItemOwnProps" />
+
+`TreeItemCheckbox` is the checkbox `TreeItem` renders in multiple mode, exported for rows you build yourself.
+
+## Accessibility
+
+- The tree follows the [WAI-ARIA tree pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/). One row is in the tab order at a time: the one you last used, else the selected one, else the first.
+- Up and Down move between rows, skipping closed branches and disabled rows. Right opens a branch, then moves into it; Left closes it, then moves to its parent. Home and End jump to the ends, typing jumps to a row that starts with what you typed, and `*` opens every branch beside the current one.
+- Enter and Space select a row, or check it in multiple mode.
+- Each row is announced with its level and place, such as "level 2, 1 of 3", and whether it's open, selected or checked.
+- Rows are 44px tall on touch screens. Branches open and close with a short glide, and instantly with reduced motion.

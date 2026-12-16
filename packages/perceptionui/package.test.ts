@@ -9,7 +9,7 @@ const json = (path: string) => JSON.parse(read(path));
 test("the package publishes one stylesheet under the MIT license", () => {
   const pkg = json(`${dir}/package.json`);
   expect(pkg.name).toBe("perceptionui");
-  expect(pkg.version).toBe("0.3.0");
+  expect(pkg.version).toBe("0.4.0");
   expect(pkg.license).toBe("MIT");
   expect(pkg.exports).toEqual({ "./tailwind.css": "./tailwind.css" });
   expect(pkg.files).toEqual(["tailwind.css", "README.md", "LICENSE"]);

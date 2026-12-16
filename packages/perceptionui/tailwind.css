@@ -177,6 +177,37 @@
 }
 
 /*
+ * Marquee animations: animate-marquee-x, -y.
+ *
+ * Each copy of a Marquee's content slides by its own length plus the gap, so the next copy lands
+ * where it started and the loop has no seam. The Marquee component measures one copy and writes
+ * --marquee-duration (length plus gap, over its speed) and --marquee-gap; it plays the animation
+ * in reverse for right and down, eases playbackRate to pause, and removes it with reduced motion.
+ * Inline, so both variables resolve on each copy rather than on :root where theme variables live.
+ */
+@theme inline {
+  --animate-marquee-x: marquee-x var(--marquee-duration, 20s) linear infinite;
+  --animate-marquee-y: marquee-y var(--marquee-duration, 20s) linear infinite;
+
+  @keyframes marquee-x {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: calc(-100% - var(--marquee-gap, 0px)) 0;
+    }
+  }
+  @keyframes marquee-y {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 calc(-100% - var(--marquee-gap, 0px));
+    }
+  }
+}
+
+/*
  * Spinner animations: animate-spinner-turn, -arc, -fade, -dot, -dot-fade, -bar, -pulse, -cell.
  *
  * Theme animations, so a project only ships the keyframes it uses. The Spinner component staggers

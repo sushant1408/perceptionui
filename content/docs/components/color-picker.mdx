@@ -1,0 +1,178 @@
+---
+title: Color Picker
+description: Pick a color, or a gradient, by dragging, typing or choosing a swatch.
+---
+
+<ComponentPreview name="color-picker-demo" controls="color-picker" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/color-picker.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI, Lucide and culori:
+
+<InstallCommand command="npm install @base-ui/react lucide-react culori" />
+
+<InstallCommand command="npm install -D @types/culori" />
+
+Copy the color library into your `lib` folder:
+
+<ComponentSource name="color" />
+
+Copy the component into your components folder. It uses [Button](/docs/components/button), [Input Group](/docs/components/input-group), [Number Field](/docs/components/number-field), [Select](/docs/components/select), [Tabs](/docs/components/tabs) and [Tooltip](/docs/components/tooltip).
+
+<ComponentSource name="color-picker" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  ColorPicker,
+  ColorPickerArea,
+  ColorPickerHue,
+  ColorPickerInput,
+} from "@/components/ui/color-picker";
+```
+
+```tsx
+<ColorPicker defaultValue="#3b82f6" onValueChange={(value) => console.log(value)}>
+  <ColorPickerArea />
+  <ColorPickerHue />
+  <ColorPickerInput />
+</ColorPicker>
+```
+
+The value is a CSS color string in the current format: `#3b82f6`, `rgb(59, 130, 246)`, `hsl(217.22, 91.22%, 59.8%)` or `oklch(0.6231 0.18801 259.81)`. Any CSS color works as `value` or `defaultValue`, including names like `rebeccapurple`.
+
+`onValueChange` fires as you drag. `onValueCommit` fires once you let go, press a key, pick a swatch or apply a typed color, which is the moment to save.
+
+Colors are kept as OKLCH inside the picker, so switching formats never drifts: a hex color comes back out exactly as it went in. A color outside sRGB, such as a vivid `oklch()`, is brought into range by lowering its chroma, keeping its lightness and hue.
+
+## Composition
+
+```text
+ColorPicker
+├── ColorPickerModes          (Color and Gradient tabs)
+├── ColorPickerGradient       (stops, type, angle, position)
+├── ColorPickerArea
+├── ColorPickerPreview
+├── ColorPickerHue
+├── ColorPickerAlpha
+├── ColorPickerFormat
+├── ColorPickerInput
+│   └── ColorPickerEyeDropper
+├── ColorPickerChannels
+└── ColorPickerSwatches
+```
+
+Use only the parts you need, in any order. Each reads the color from the `ColorPicker` around it.
+
+## Examples
+
+### Popover
+
+Open the picker from a button that shows the color. The popover sizes itself to the picker.
+
+<ComponentPreview name="color-picker-popover" />
+
+### Minimal
+
+Only the square and the hue slider.
+
+<ComponentPreview name="color-picker-minimal" />
+
+### Without transparency
+
+`alpha={false}` hides the opacity slider and its channel field, and reports opaque colors only: hex is always 6 digits.
+
+<ComponentPreview name="color-picker-no-alpha" />
+
+### Formats and channels
+
+`defaultFormat` picks the starting format, and `ColorPickerChannels` adds a field per channel: R G B for hex and rgb, H S L for hsl, and L C H for oklch. Hue wraps around past 360. Shift and the arrow keys step by ten.
+
+<ComponentPreview name="color-picker-formats" />
+
+### Swatches
+
+`ColorPickerSwatches` takes any CSS colors. The one matching the current color is marked pressed. Picking white or black keeps the hue, so the square doesn't jump.
+
+<ComponentPreview name="color-picker-swatches" />
+
+### Form
+
+Inside a [Field](/docs/components/field), the label and description belong to the text field, and `name` submits the value in the current format. A disabled Field disables every part.
+
+<ComponentPreview name="color-picker-form" />
+
+### Controlled
+
+`value` and `onValueChange` for the live color, `onValueCommit` for the one to save.
+
+<ComponentPreview name="color-picker-controlled" />
+
+### Gradients
+
+`modes={["solid", "gradient"]}` adds Color and Gradient tabs. Gradients have two to five stops and blend in OKLCH, so the middle never turns gray.
+
+Click the bar to add a stop with the color at that point. Drag a stop to move it, or drag it away from the bar and let go to remove it. Select a stop to edit its color with the rest of the picker.
+
+<ComponentPreview name="color-picker-gradient" />
+
+### Gradient only
+
+`modes={["gradient"]}` edits a gradient and nothing else. The value is a CSS gradient, such as `linear-gradient(135deg in oklch, #f97316 0%, #6366f1 100%)`.
+
+Hand-written gradients are read the way CSS draws them: missing positions are spread evenly, and a position before an earlier one moves up to it. A few things are written back in the picker's own terms: a radial gradient becomes a `circle`, and a corner like `to top right` becomes an angle (45deg), which matches CSS in a square box. Repeating gradients, several layers, color hints, positions outside 0% to 100%, and more than five stops can't be edited, so such a value is ignored with a warning in development.
+
+<ComponentPreview name="color-picker-gradient-only" />
+
+### Compact
+
+Upright hue and opacity beside the square, for toolbars and tight popovers. `ColorPickerGradientStops` and `ColorPickerGradientOptions` are the two halves of `ColorPickerGradient`, for layouts that place them apart.
+
+<ComponentPreview name="color-picker-compact" />
+
+## API reference
+
+### ColorPicker
+
+<PropsTable path="src/registry/perception/ui/color-picker.tsx" name="ColorPickerOwnProps" />
+
+It also accepts every prop of a `div`.
+
+### ColorPickerHue and ColorPickerAlpha
+
+<PropsTable path="src/registry/perception/ui/color-picker.tsx" name="ColorPickerSliderOwnProps" />
+
+### ColorPickerSwatches
+
+<PropsTable path="src/registry/perception/ui/color-picker.tsx" name="ColorPickerSwatchesOwnProps" />
+
+### ColorPickerGradient
+
+<PropsTable path="src/registry/perception/ui/color-picker.tsx" name="ColorPickerGradientOptionsOwnProps" />
+
+`ColorPickerGradientOptions` takes the same props.
+
+### useColorPicker
+
+Returns the picker's state for parts you build yourself: the current `value`, `format`, `mode`, the active color, and setters for each.
+
+## Accessibility
+
+- The square is two sliders, Saturation and Brightness. Arrow keys move the thumb 1%, Shift 10%, and Home and End jump to the edges.
+- Hue, Opacity, each gradient stop and each channel are sliders or number fields with their own names, such as "Hue channel" or "Stop 2 of 3". A stop also announces its color and position, such as "#3b82f6 at 50%".
+- On a stop, Delete or Backspace removes it, and focus moves to its neighbor. The add button stays focusable at five stops, so its tooltip can say why it's disabled.
+- The text field marks a color it can't read as invalid, and Escape puts back the last good one.
+- The eyedropper only appears in browsers that have one.
+- On touch screens every slider and swatch has a 44px target.

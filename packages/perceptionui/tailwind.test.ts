@@ -165,7 +165,7 @@ test("the utilities set no layout at rest", () => {
 test("only its own variables, and Tailwind's spacing", () => {
   const names = [...source.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]);
   expect(names.length).toBeGreaterThan(0);
-  for (const name of names) expect(name).toMatch(/^--(morph-|scroll-fade-|skeleton-|spacing$)/);
+  for (const name of names) expect(name).toMatch(/^--(morph-|scroll-fade-|skeleton-|marquee-|spacing$)/);
 });
 
 describe("spinner animations and scroll-fade", () => {
@@ -195,6 +195,7 @@ describe("spinner animations and scroll-fade", () => {
     const compiled = await compile(`${source}\n@tailwind utilities;`);
     out = compiled.build([
       ...Object.keys(spinners).map((name) => `animate-${name}`),
+      "animate-marquee-x", "animate-marquee-y",
       ...fades,
       "scroll-fade-6", "scroll-fade-[40px]", "scroll-fade-t-4", "scroll-fade-e-[2rem]", "scroll-fade-none",
       ...Object.keys(skeletons).map((name) => `animate-${name}`),
@@ -232,6 +233,21 @@ describe("spinner animations and scroll-fade", () => {
     expect(out).toContain("@keyframes skeleton-shimmer {");
     expect(shimmer.slice(0, 200)).toContain("-420px 0");
     expect(shimmer.slice(0, 200)).toContain("100vw 0");
+  });
+
+  test("each marquee animation is written into its utility", () => {
+    // Inline, so --marquee-duration and --marquee-gap resolve on each copy rather than on :root.
+    for (const axis of ["x", "y"]) {
+      const rule = body(`.animate-marquee-${axis}`);
+      expect(rule, axis).toContain(`marquee-${axis} var(--marquee-duration, 20s) linear infinite`);
+      expect(rule, axis).not.toContain(`var(--animate-marquee-${axis})`);
+    }
+    const x = out.slice(out.indexOf("@keyframes marquee-x {"));
+    const y = out.slice(out.indexOf("@keyframes marquee-y {"));
+    expect(out).toContain("@keyframes marquee-x {");
+    expect(out).toContain("@keyframes marquee-y {");
+    expect(x.slice(0, 200)).toContain("translate: calc(-100% - var(--marquee-gap, 0px)) 0");
+    expect(y.slice(0, 200)).toContain("translate: 0 calc(-100% - var(--marquee-gap, 0px))");
   });
 
   /** The text of every @supports (animation-timeline: scroll()) block, and the CSS outside them. */

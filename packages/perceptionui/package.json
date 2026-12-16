@@ -1,7 +1,7 @@
 {
   "name": "perceptionui",
-  "version": "0.3.0",
-  "description": "Shared Tailwind CSS utilities for PerceptionUI components: the Morph, spinner and skeleton animations, and scroll fades.",
+  "version": "0.4.0",
+  "description": "Shared Tailwind CSS utilities for PerceptionUI components: the Morph, spinner, skeleton and marquee animations, and scroll fades.",
   "license": "MIT",
   "homepage": "https://perceptionui.dev/docs/utilities/morph",
   "repository": {

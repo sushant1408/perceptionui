@@ -1,0 +1,127 @@
+---
+title: Carousel
+description: Slides you move through with buttons, swipes, dots or the arrow keys.
+---
+
+<ComponentPreview name="carousel-demo" controls="carousel" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/carousel.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install the dependencies:
+
+<InstallCommand command="npm install embla-carousel-react@8.6.0 embla-carousel-wheel-gestures@8.1.0 lucide-react" />
+
+Copy the component into your components folder. It uses [Button](/docs/components/button) for the arrows.
+
+<ComponentSource name="carousel" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+```
+
+```tsx
+<Carousel aria-label="Featured work">
+  <CarouselContent>
+    <CarouselItem>...</CarouselItem>
+    <CarouselItem>...</CarouselItem>
+    <CarouselItem>...</CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
+Carousel is built on [Embla](https://www.embla-carousel.com/). Pass its options through `opts`, such as `{ loop: true }` or `{ align: "start" }`, and its plugins through `plugins`.
+
+The arrows sit outside the slides, 48px to each side, so leave that much room around the carousel.
+
+## Composition
+
+```text
+Carousel
+├── CarouselContent
+│   └── CarouselItem
+├── CarouselPrevious
+├── CarouselNext
+├── CarouselDots
+└── CarouselPause
+```
+
+## Examples
+
+### Sizes
+
+Set a basis on each `CarouselItem` to show more than one slide at a time.
+
+<ComponentPreview name="carousel-sizes" />
+
+### Spacing
+
+The space between slides is the item's start padding, pulled back by the same margin on `CarouselContent`. Change both together.
+
+<ComponentPreview name="carousel-spacing" />
+
+### Orientation
+
+`orientation="vertical"` runs the slides up and down. Give `CarouselContent` a height.
+
+<ComponentPreview name="carousel-orientation" />
+
+### API
+
+`setApi` hands you Embla's API, to read the current slide or move from outside.
+
+<ComponentPreview name="carousel-api" />
+
+### Autoplay
+
+`autoplay={5000}` moves on every five seconds, and the current dot fills while it waits. Pointing at the carousel, focus inside it and `CarouselPause` all hold the dot where it is, and it picks up from there when they let go.
+
+<ComponentPreview name="carousel-autoplay" />
+
+Carousel runs its own timer instead of Embla's Autoplay plugin, because the plugin starts the wait over after every pause.
+
+### Dots
+
+`CarouselDots` shows where you are and jumps to a slide.
+
+<ComponentPreview name="carousel-dots" />
+
+### Wheel
+
+`wheel` moves the slides with a trackpad swipe, or Shift and the mouse wheel, along the way they run. Scrolling the other way still scrolls the page, and pushing past the first or last slide hands the scroll back to it. It's off by default, so a page that scrolls past a carousel never gets stuck on it.
+
+On a vertical carousel the plain mouse wheel moves the slides while the pointer is over it, until either end.
+
+<ComponentPreview name="carousel-wheel" />
+
+## API reference
+
+### Carousel
+
+<PropsTable path="src/registry/perception/ui/carousel.tsx" name="CarouselOwnProps" />
+
+It also accepts every prop of a `div`. Give it an `aria-label`.
+
+`useCarousel()` returns the carousel's state and controls (`selected`, `count`, `scrollPrev`, `scrollNext`, `scrollTo`, `canScrollPrev`, `canScrollNext`, `paused`, `togglePaused` and Embla's `api`), for parts you build yourself.
+
+## Accessibility
+
+- The carousel is a `region` described as a carousel, and each slide a group labelled with its place, such as "3 of 5".
+- With focus anywhere inside, the left and right arrow keys move between slides (up and down when vertical).
+- Autoplay waits while the pointer rests on the carousel, while focus is inside it, while the tab is hidden, and after `CarouselPause`. Keep `CarouselPause` next to any carousel that moves on its own ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)).
+- With reduced motion on, autoplay doesn't run and slides change at once instead of gliding.
+- The arrows are 44px on touch screens, and each dot's tap area is 44px tall.

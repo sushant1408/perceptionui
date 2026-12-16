@@ -13,8 +13,10 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "button": () => import("./button.controls").then((m) => m.buttonControls),
   "calendar": () => import("./calendar.controls").then((m) => m.calendarControls),
   "card": () => import("./card.controls").then((m) => m.cardControls),
+  "carousel": () => import("./carousel.controls").then((m) => m.carouselControls),
   "checkbox": () => import("./checkbox.controls").then((m) => m.checkboxControls),
   "code-block": () => import("./code-block.controls").then((m) => m.codeBlockControls),
+  "color-picker": () => import("./color-picker.controls").then((m) => m.colorPickerControls),
   "combobox": () => import("./combobox.controls").then((m) => m.comboboxControls),
   "dialog": () => import("./dialog.controls").then((m) => m.dialogControls),
   "drawer": () => import("./drawer.controls").then((m) => m.drawerControls),
@@ -25,11 +27,13 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "input": () => import("./input.controls").then((m) => m.inputControls),
   "input-otp": () => import("./input-otp.controls").then((m) => m.inputOTPControls),
   "item": () => import("./item.controls").then((m) => m.itemControls),
+  "marquee": () => import("./marquee.controls").then((m) => m.marqueeControls),
   "number-field": () => import("./number-field.controls").then((m) => m.numberFieldControls),
   "password-input": () => import("./password-input.controls").then((m) => m.passwordInputControls),
   "popover": () => import("./popover.controls").then((m) => m.popoverControls),
   "radio-group": () => import("./radio-group.controls").then((m) => m.radioGroupControls),
   "rating": () => import("./rating.controls").then((m) => m.ratingControls),
+  "resizable": () => import("./resizable.controls").then((m) => m.resizableControls),
   "select": () => import("./select.controls").then((m) => m.selectControls),
   "sheet": () => import("./sheet.controls").then((m) => m.sheetControls),
   "skeleton": () => import("./skeleton.controls").then((m) => m.skeletonControls),
@@ -39,6 +43,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "tabs": () => import("./tabs.controls").then((m) => m.tabsControls),
   "toggle": () => import("./toggle.controls").then((m) => m.toggleControls),
   "toggle-group": () => import("./toggle-group.controls").then((m) => m.toggleGroupControls),
+  "tree-view": () => import("./tree-view.controls").then((m) => m.treeViewControls),
 };
 
 const panels = new Map<string, Promise<ControlsDef>>();

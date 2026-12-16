@@ -264,3 +264,38 @@ The cases most likely to bite someone using these, and where they're checked:
 - How Code Block lazy-loads Shiki, within "only the languages passed, JavaScript engine, no layout shift".
 - Which logos, testimonials and photos the examples use (Unsplash photos, as earlier examples do; logos drawn as simple SVGs, not real brands).
 - Sample data for Tree View, Command and Calendar examples.
+
+## Decided in Batch 3, round 1: Marquee and Carousel motion (2026-12-15)
+
+From `/proto/motion`, a landing section with a logo marquee, a feature ticker running the other way, and six testimonial slides. The user chose per question rather than one bundled direction ("I don't find any difference" between the three bundles, which differed mostly in numbers).
+
+- **Marquee stops by slowing down:** on hover or focus its `playbackRate` eases from 1 to 0 over 600ms (ease-out cubic) and eases back up the same way. The pause button uses the same easing. With reduced motion it doesn't move at all.
+- **Marquee defaults:** 40px per second, 48px edge fades.
+- **Carousel autoplay shows a filling dot:** the current dot widens from 6px to a 24px pill that fills left to right until the next slide. Pausing (hover, focus, the pause button) holds the fill where it is; resuming continues from there instead of starting the wait over.
+- **Carousel timing (my call):** 5s per slide, so the longest testimonial can be read; Embla's default `duration` of 25.
+- **Room inside the clip:** both clip their content, so each leaves 4px of padding inside the clip (pulled back out with a negative margin) and an item's ring or focus glow is never cut off at the edge. The user caught the cut-off outlines in the prototype.
+
+### Rejected
+
+- **Stopping at once (Drift, Ticker):** the user preferred the gentler stop. Cost they accepted: the row drifts for about half a second after the pointer lands.
+- **A line under the slides (Coast):** the filling dot ties the timer to where you are in the slides.
+- **No progress at all (Drift):** a slide changes without warning.
+- **30px/s with 96px fades, 64px/s with 24px fades:** slower felt static, faster pulled the eye from the headline.
+
+## Decided in Batch 3, round 2: Tree View look (2026-12-15)
+
+From `/proto/tree`, a code editor's file explorer with folders six levels deep, a very long file name and an empty folder. The user picked **Guides** and tuned it: "indent: 16px · row height: 32px · line strength: 0.04".
+
+- **Guide lines:** a 1px rule down every open branch, centered under its chevron, in the text color at 4% opacity. Rules are decorative (`aria-hidden`, no pointer events).
+- **Indent:** 16px per level. **Rows:** 32px, 44px on touch (`pointer-coarse:h-11`).
+- **Selected row:** a neutral `bg-accent` fill and full-strength text. Other rows use muted text.
+- **Hover:** `bg-accent/60` and full-strength text. **Focus:** the Bloom ring, drawn inside the row so the tree's scroll container can't clip it. Hover, focus and selection each read differently.
+- **Chevron:** turns 90 degrees with Glide's 300ms `cubic-bezier(0.32, 0.72, 0, 1)`; branches open and close with the same Glide.
+- **Empty branch:** shows "Empty folder" in muted text at the child indent, so opening it isn't a silent no-op.
+- **Long labels** truncate with an ellipsis; the full label stays in the accessible name.
+- Customize: the "lines" control from the spec becomes a `lines` prop on `Tree` (default true), so a dense sidebar can turn them off.
+
+### Rejected
+
+- **Flat** (no lines, a thin Acid bar and tint on the selected row, 12px indent, 28px rows): deep levels are hard to follow without lines.
+- **Path** (lines only along the selected row's ancestors, a solid Acid selected row): the Acid row pulls the eye away from the page around the tree.

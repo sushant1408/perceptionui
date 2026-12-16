@@ -158,6 +158,24 @@
       ]
     },
     {
+      "name": "color",
+      "type": "registry:lib",
+      "title": "Color",
+      "description": "Color math for the Color Picker: parses any CSS color, writes hex, rgb, hsl and oklch, and reads and writes gradients.",
+      "dependencies": [
+        "culori@4.0.2"
+      ],
+      "devDependencies": [
+        "@types/culori@4.0.1"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/lib/color.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -7530,6 +7548,707 @@
       "files": [
         {
           "path": "src/registry/perception/examples/code-block-wrap.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Panels you resize by dragging the line between them.",
+      "dependencies": [
+        "react-resizable-panels@4.27.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable-demo",
+      "type": "registry:example",
+      "title": "Resizable demo",
+      "description": "A panel beside two stacked panels.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/resizable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/resizable-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "resizable-vertical",
+      "type": "registry:example",
+      "title": "Resizable vertical",
+      "description": "A header over content.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/resizable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/resizable-vertical.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "resizable-handle",
+      "type": "registry:example",
+      "title": "Resizable handle",
+      "description": "A sidebar and content with a grip on the line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/resizable.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/resizable-handle.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "Content that scrolls past on a loop, and eases to a stop.",
+      "dependencies": [
+        "perceptionui"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/marquee.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
+    },
+    {
+      "name": "marquee-demo",
+      "type": "registry:example",
+      "title": "Marquee demo",
+      "description": "A row of customer logos.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/marquee.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/marquee-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "marquee-logos",
+      "type": "registry:example",
+      "title": "Marquee logos",
+      "description": "Customer logos with faded edges.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/marquee.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/marquee-logos.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "marquee-testimonials",
+      "type": "registry:example",
+      "title": "Marquee testimonials",
+      "description": "Two rows of quotes running opposite ways.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/marquee.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/marquee-testimonials.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "marquee-vertical",
+      "type": "registry:example",
+      "title": "Marquee vertical",
+      "description": "Recent updates rising up a column.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/marquee.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/marquee-vertical.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "marquee-text",
+      "type": "registry:example",
+      "title": "Marquee text",
+      "description": "A ticker of short phrases.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/marquee.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/marquee-text.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "marquee-images",
+      "type": "registry:example",
+      "title": "Marquee images",
+      "description": "A strip of photos.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/marquee.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/marquee-images.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides you move through with buttons, swipes, dots or the arrow keys.",
+      "dependencies": [
+        "embla-carousel-react@8.6.0",
+        "embla-carousel-wheel-gestures@8.1.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel-demo",
+      "type": "registry:example",
+      "title": "Carousel demo",
+      "description": "Five numbered cards.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-sizes",
+      "type": "registry:example",
+      "title": "Carousel sizes",
+      "description": "Three slides in view at a time.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-spacing",
+      "type": "registry:example",
+      "title": "Carousel spacing",
+      "description": "Tighter space between slides.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-spacing.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-orientation",
+      "type": "registry:example",
+      "title": "Carousel orientation",
+      "description": "Slides running up and down.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-orientation.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-api",
+      "type": "registry:example",
+      "title": "Carousel API",
+      "description": "A slide counter read from the API.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-api.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-autoplay",
+      "type": "registry:example",
+      "title": "Carousel autoplay",
+      "description": "Quotes that move on every five seconds, with a filling dot.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-autoplay.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-dots",
+      "type": "registry:example",
+      "title": "Carousel dots",
+      "description": "A dot for each slide.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-dots.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "carousel-wheel",
+      "type": "registry:example",
+      "title": "Carousel wheel",
+      "description": "Slides you move with a trackpad swipe or Shift and the mouse wheel.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/carousel.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/carousel-wheel.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "A hierarchy you open, close and select in, such as files and folders.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/checkbox.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/tree-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-demo",
+      "type": "registry:example",
+      "title": "Tree View demo",
+      "description": "A file tree with folder and file icons.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-single",
+      "type": "registry:example",
+      "title": "Tree View single selection",
+      "description": "Settings sections, one selected at a time.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-single.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-multiple",
+      "type": "registry:example",
+      "title": "Tree View multiple selection",
+      "description": "Permissions with checkboxes, where a group shows mixed.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-controlled",
+      "type": "registry:example",
+      "title": "Tree View controlled expansion",
+      "description": "Expand all and Collapse all buttons.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-lazy",
+      "type": "registry:example",
+      "title": "Tree View lazy loading",
+      "description": "A folder that loads its files when it opens.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json",
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-lazy.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-disabled",
+      "type": "registry:example",
+      "title": "Tree View disabled items",
+      "description": "Rows that can't be selected or opened.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-disabled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-icons",
+      "type": "registry:example",
+      "title": "Tree View custom icons",
+      "description": "A plus that swaps to a minus as a branch opens.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-icons.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-no-chevron",
+      "type": "registry:example",
+      "title": "Tree View without chevrons",
+      "description": "Folder icons alone show which branches are open.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tree-view-no-chevron.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Pick a color, or a gradient, by dragging, typing or choosing a swatch.",
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/color.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/input-group.json",
+        "https://perceptionui.dev/r/number-field.json",
+        "https://perceptionui.dev/r/select.json",
+        "https://perceptionui.dev/r/tabs.json",
+        "https://perceptionui.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-demo",
+      "type": "registry:example",
+      "title": "Color Picker demo",
+      "description": "The square, hue and opacity, a format switcher, the eyedropper and swatches.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json",
+        "https://perceptionui.dev/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-popover",
+      "type": "registry:example",
+      "title": "Color Picker in a popover",
+      "description": "A swatch button that opens the picker.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/popover.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-popover.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-minimal",
+      "type": "registry:example",
+      "title": "Minimal Color Picker",
+      "description": "Only the square and the hue slider.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-minimal.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-no-alpha",
+      "type": "registry:example",
+      "title": "Color Picker without transparency",
+      "description": "Opaque colors only.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-no-alpha.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-formats",
+      "type": "registry:example",
+      "title": "Color Picker formats",
+      "description": "Starts in oklch, with a field per channel.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-formats.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-swatches",
+      "type": "registry:example",
+      "title": "Color Picker swatches",
+      "description": "Preset colors, and a button that saves the current one.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-swatches.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-form",
+      "type": "registry:example",
+      "title": "Color Picker in a form",
+      "description": "A labeled field that submits its value.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-form.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-controlled",
+      "type": "registry:example",
+      "title": "Controlled Color Picker",
+      "description": "The live and committed values, and a reset.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-controlled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-gradient",
+      "type": "registry:example",
+      "title": "Color Picker with gradients",
+      "description": "Color and Gradient tabs.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json",
+        "https://perceptionui.dev/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-gradient.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-gradient-only",
+      "type": "registry:example",
+      "title": "Gradient only",
+      "description": "A picker that edits a gradient and nothing else.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-gradient-only.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-compact",
+      "type": "registry:example",
+      "title": "Compact Color Picker",
+      "description": "Upright hue and opacity beside the square, for tight spaces.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/color-picker.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/color-picker-compact.tsx",
           "type": "registry:example"
         }
       ]

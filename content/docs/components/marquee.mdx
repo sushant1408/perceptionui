@@ -1,0 +1,118 @@
+---
+title: Marquee
+description: Content that scrolls past on a loop, and eases to a stop when someone reaches for it.
+---
+
+<ComponentPreview name="marquee-demo" controls="marquee" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/marquee.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Lucide and PerceptionUI's shared utilities:
+
+<InstallCommand command="npm install perceptionui" />
+
+Import the utilities in your global CSS file, right after Tailwind. They carry the marquee animation.
+
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```
+
+Then copy the component into your components folder.
+
+<ComponentSource name="marquee" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem } from "@/components/ui/marquee";
+```
+
+```tsx
+<Marquee aria-label="Customer logos">
+  <MarqueeFade />
+  <MarqueeContent>
+    <MarqueeItem>Northwind</MarqueeItem>
+    <MarqueeItem>Lumen</MarqueeItem>
+  </MarqueeContent>
+</Marquee>
+```
+
+Write the content once. Marquee measures it and lays enough copies end to end to fill the box with one to spare, so the loop never shows a gap. `speed` is in pixels per second, so a longer row takes longer to come round rather than moving faster.
+
+When the pointer rests on it, or keyboard focus moves into it, the marquee eases to a stop over 600ms and eases back up when they leave. Set `pauseOnHover={false}` for a ticker people only watch; keyboard focus still stops it.
+
+Give it a fixed size along the way it runs: a width for `left` and `right`, a height for `up` and `down`. A box that grows with its content stops at 20 copies and warns in development.
+
+## Composition
+
+```text
+Marquee
+├── MarqueeFade
+└── MarqueeContent
+    └── MarqueeItem
+```
+
+## Examples
+
+### Logos
+
+`MarqueeFade` fades both ends, so logos arrive and leave softly. It's a mask, so it works over any background.
+
+<ComponentPreview name="marquee-logos" />
+
+### Testimonials
+
+Two rows running opposite ways, with `direction="right"` on the second.
+
+<ComponentPreview name="marquee-testimonials" />
+
+### Vertical
+
+`direction="up"` or `"down"` runs down a column. Give the marquee a height.
+
+<ComponentPreview name="marquee-vertical" />
+
+### Text
+
+A ticker of short phrases. `MarqueeFade` takes a `size` in pixels.
+
+<ComponentPreview name="marquee-text" />
+
+### Images
+
+Give each image its width and height, so the copies line up before the photos load.
+
+<ComponentPreview name="marquee-images" />
+
+## API reference
+
+### Marquee
+
+<PropsTable path="src/registry/perception/ui/marquee.tsx" name="MarqueeOwnProps" />
+
+It also accepts every prop of a `div`. Give it an `aria-label`: it names the region.
+
+### MarqueeFade
+
+<PropsTable path="src/registry/perception/ui/marquee.tsx" name="MarqueeFadeOwnProps" />
+
+`MarqueeContent` and `MarqueeItem` accept every prop of a `div`.
+
+## Accessibility
+
+- Anything that moves for more than five seconds needs a way to stop it ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)). Marquee stops on hover and keyboard focus, and stands still with reduced motion. For a marquee that carries information people must read, such as news, add your own pause control.
+- The marquee is a `region` with your label. Screen readers read the content once: the copies are hidden from them and from the keyboard.
+- Keyboard focus inside the marquee stops it, so a link in it holds still while someone tabs to it. Focus from a mouse click doesn't, so clicking a link in it never leaves it frozen.
+- With reduced motion on, nothing moves. The copies go away, and the row becomes one you scroll by hand.

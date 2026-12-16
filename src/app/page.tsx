@@ -1,43 +1,119 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { Logo } from "@/components/brand/logo";
-import { LogoAnimated } from "@/components/brand/logo-animated";
-import { ThemeToggle } from "@/components/brand/theme-toggle";
+import { AccentProvider, AccentSwatches } from "@/components/home/accent";
+import { Chapter } from "@/components/home/chapter";
+import { CollectionIndex } from "@/components/home/collection-index";
+import { ColorLab } from "@/components/home/color-lab";
+import { DetailPlates } from "@/components/home/detail-plates";
+import { Faq } from "@/components/home/faq";
+import { Hero } from "@/components/home/hero";
+import { InstallSteps } from "@/components/home/install-steps";
+import { KeyboardLab } from "@/components/home/keyboard-lab";
+import { MotionLab } from "@/components/home/motion-lab";
+import { Showcase } from "@/components/home/showcase";
+import { SiteFooter } from "@/components/site/site-footer";
+import { SiteHeader } from "@/components/site/site-header";
+import { catalogEntries } from "@/lib/catalog";
+import { source } from "@/lib/source";
+import { buttonVariants } from "@/registry/perception/ui/button";
 
 export default function Home() {
+  const components = catalogEntries(source.getPages(), "components");
   return (
-    <div className="flex flex-1 flex-col">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" className="rounded-md">
-          <Logo />
-        </Link>
-        <nav className="flex items-center gap-1">
-          <Link
-            href="/docs"
-            className="inline-flex h-10 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground"
+    <AccentProvider>
+      <div className="flex flex-1 flex-col">
+        <SiteHeader />
+
+        <main className="flex flex-1 flex-col">
+          <Hero count={components.length} />
+          <Chapter
+            id="detail"
+            n="01"
+            title="Detail is the product."
+            lead="Nobody sees a 44px target or a nested radius. Everybody feels them. Four details, under the glass."
           >
-            Docs
-          </Link>
-          <ThemeToggle />
-        </nav>
-      </header>
+            <DetailPlates />
+          </Chapter>
+          <Chapter
+            id="motion"
+            n="02"
+            title="Motion that answers you."
+            lead="Every animation is tuned by hand and can be interrupted midway. Scrub the dialog's opening and watch it ride its curve, then open the real one."
+          >
+            <MotionLab />
+          </Chapter>
+          <Chapter
+            id="color"
+            n="03"
+            title="Your color, everywhere at once."
+            lead="Every color is an OKLCH token, checked for contrast in light and dark. Change one, and every component follows."
+          >
+            <ColorLab />
+          </Chapter>
+          <Chapter
+            id="access"
+            n="04"
+            title="Put the mouse down."
+            lead="Built on Base UI, so keyboard, focus and screen readers come handled. Tab through the form and read what gets announced."
+          >
+            <KeyboardLab />
+          </Chapter>
+          <Chapter
+            id="install"
+            n="05"
+            title="Yours to own."
+            lead="Add a component with the shadcn CLI. The code lands in your project, so nothing is hidden and everything can change."
+          >
+            <InstallSteps />
+          </Chapter>
+          <Chapter
+            id="showcase"
+            n="06"
+            title="See them move."
+            lead="Six components at their liveliest. Some answer your hands; the rest wait until you point at them or press Play."
+          >
+            <Showcase />
+          </Chapter>
+          <Chapter
+            id="collection"
+            n="07"
+            title={`All ${components.length}, at a glance.`}
+            lead="Every component has its own page with live examples, every prop and the code to copy."
+          >
+            <CollectionIndex entries={components} />
+          </Chapter>
+          <Chapter
+            id="faq"
+            title="Before you install."
+            lead="The questions people ask before adding the first component, answered."
+          >
+            <Faq />
+          </Chapter>
+          <section aria-labelledby="closing-title" className="border-t border-border">
+            <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-6 py-28 sm:py-36">
+              <h2 id="closing-title" className="text-[clamp(3rem,8vw,6.5rem)] leading-[0.95] font-semibold tracking-[-0.05em] text-balance">
+                Refuse <span className="text-brand">boring</span>.
+              </h2>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href="/docs/installation" className={buttonVariants({ size: "lg" })}>
+                  Get started
+                  <ArrowRight data-icon="inline-end" aria-hidden />
+                </Link>
+                <Link href="/components" className={buttonVariants({ size: "lg", variant: "outline" })}>
+                  Browse components
+                </Link>
+              </div>
+            </div>
+          </section>
+        </main>
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-10 px-6 pt-12 pb-24">
-        <LogoAnimated size={144} />
-
-        <div className="flex max-w-4xl flex-col gap-6">
-          <span className="inline-flex items-center gap-2 self-start rounded-full bg-brand-tint px-3 py-1 text-sm font-medium text-brand">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
-            Coming soon
-          </span>
-          <h1 className="text-5xl leading-[1.02] font-semibold tracking-[-0.045em] text-balance sm:text-7xl">
-            Components that <span className="text-brand">refuse</span> to be boring.
-          </h1>
-          <p className="max-w-[65ch] text-lg leading-relaxed text-pretty text-muted-foreground">
-            Copy-paste React components built on Base UI and Tailwind, made to get your site
-            noticed.
-          </p>
-        </div>
-      </main>
-    </div>
+        <SiteFooter>
+          <div className="flex flex-col gap-1">
+            <span className="text-xs text-muted-foreground">This page, in your color</span>
+            <AccentSwatches size="sm" label="Page color, from the footer" />
+          </div>
+        </SiteFooter>
+      </div>
+    </AccentProvider>
   );
 }

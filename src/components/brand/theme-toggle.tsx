@@ -1,11 +1,13 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { applyTheme } from "@/brand/theme";
+import type { MouseEvent } from "react";
+import { revealTheme } from "@/components/site/reveal";
 
-function toggleTheme() {
+function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
   const current = document.documentElement.dataset.theme;
-  applyTheme(current === "light" ? "dark" : "light");
+  // The new theme grows out of the button, as a circle.
+  revealTheme(current === "light" ? "dark" : "light", event.currentTarget, event);
 }
 
 /**
