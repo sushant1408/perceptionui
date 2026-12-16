@@ -8,14 +8,16 @@ export const MUTED = "#a3a59f";
 export const ACID = "#bcf610";
 const MARK_FRONT = "#71726e";
 
-const font = (path: string) => readFile(join(process.cwd(), "node_modules/geist/dist/fonts", path));
+// Copies of Geist (SIL OFL, see fonts/LICENSE.txt) kept in the repo: the deploy traces files read
+// from here as they are, while a read through pnpm's symlinked package folder is lost.
+const font = (file: string) => readFile(join(process.cwd(), "src/components/og/fonts", file));
 
 /** Geist SemiBold and Regular, and Geist Mono for the address. The renderer needs TTF or OTF. */
 export async function loadFonts() {
   const [semibold, regular, mono] = await Promise.all([
-    font("geist-sans/Geist-SemiBold.ttf"),
-    font("geist-sans/Geist-Regular.ttf"),
-    font("geist-mono/GeistMono-Regular.ttf"),
+    font("Geist-SemiBold.ttf"),
+    font("Geist-Regular.ttf"),
+    font("GeistMono-Regular.ttf"),
   ]);
   return [
     { name: "Geist", data: semibold, weight: 600 as const, style: "normal" as const },
