@@ -158,6 +158,24 @@
       ]
     },
     {
+      "name": "color",
+      "type": "registry:lib",
+      "title": "Color",
+      "description": "Color math for the Color Picker: parses any CSS color, writes hex, rgb, hsl and oklch, and reads and writes gradients.",
+      "dependencies": [
+        "culori@4.0.2"
+      ],
+      "devDependencies": [
+        "@types/culori@4.0.1"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/lib/color.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",

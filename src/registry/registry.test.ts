@@ -384,6 +384,7 @@ test("third-party libraries are pinned exactly, and listed only where imported",
     "embla-carousel-react": "embla-carousel-react@8.6.0",
     "embla-carousel-autoplay": "embla-carousel-autoplay@8.6.0",
     "embla-carousel-wheel-gestures": "embla-carousel-wheel-gestures@8.1.0",
+    culori: "culori@4.0.2",
   };
   for (const item of registry().items) {
     const source = (item.files ?? []).map((file) => readFileSync(file.path, "utf8")).join("\n");
@@ -401,6 +402,16 @@ test("third-party libraries are pinned exactly, and listed only where imported",
   // Carousel runs its own autoplay timer: the plugin restarts the wait after every pause.
   expect(pkg.dependencies["embla-carousel-autoplay"]).toBeUndefined();
   expect(pkg.dependencies["embla-carousel-wheel-gestures"]).toBe("8.1.0");
+  expect(pkg.dependencies.culori).toBe("4.0.2");
+  expect(pkg.devDependencies["@types/culori"]).toBe("4.0.1");
+});
+
+test("items that import culori list its types as a pinned dev dependency", () => {
+  const items = registry().items.filter((item) =>
+    (item.files ?? []).some((file) => /from "culori(\/[^"]*)?"/.test(readFileSync(file.path, "utf8"))),
+  );
+  expect(items.map((item) => item.name)).toEqual(["color"]);
+  for (const item of items) expect((item as { devDependencies?: string[] }).devDependencies, item.name).toEqual(["@types/culori@4.0.1"]);
 });
 
 test("registry code formats dates with Intl, never date-fns", () => {
