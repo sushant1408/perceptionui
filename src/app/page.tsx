@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AccentProvider } from "@/components/home/accent";
 import { Chapter } from "@/components/home/chapter";
@@ -16,12 +17,32 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { catalogEntries } from "@/lib/catalog";
 import { source } from "@/lib/source";
+import { shareMetadata, SITE } from "@/lib/share";
 import { buttonVariants } from "@/registry/perception/ui/button";
+
+export const metadata: Metadata = shareMetadata({
+  path: "/",
+  title: "PerceptionUI",
+  description: "Components that refuse to be boring. Copy-paste React components built on Base UI and Tailwind.",
+});
+
+// Tells search engines what the site is and which image is its logo.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: SITE.name, url: SITE.url },
+    { "@type": "Organization", name: SITE.name, url: SITE.url, logo: `${SITE.url}/apple-icon` },
+  ],
+};
 
 export default function Home() {
   const components = catalogEntries(source.getPages(), "components");
   return (
     <AccentProvider>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <div className="flex flex-1 flex-col">
         <SiteHeader />
 

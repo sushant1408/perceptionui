@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { shareMetadata } from "@/lib/share";
 import { CatalogPage } from "@/components/site/catalog-page";
 import { catalogEntries } from "@/lib/catalog";
 import { source } from "@/lib/source";
 
+const title = "Components";
+const description = "Every PerceptionUI component: accessible React components built on Base UI and Tailwind CSS.";
+
 export const metadata: Metadata = {
-  title: "Components",
-  description: "Every PerceptionUI component: accessible React components built on Base UI and Tailwind CSS.",
+  title,
+  description,
+  ...shareMetadata({ path: "/components", title, description }),
 };
 
 export default function ComponentsPage() {

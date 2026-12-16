@@ -52,6 +52,14 @@ pnpm dev
 
 Then open http://localhost:3000. Component sources live in `src/registry/perception`, and the docs pages in `content/docs`.
 
+Each component page's share image shows a screenshot of its demo. After adding a component or changing how one looks, retake its screenshot with the dev server running, then commit the PNG in `src/components/og/shots`:
+
+```bash
+pnpm og:shots dialog
+```
+
+Leave out the name to retake every component. The script uses your installed Google Chrome.
+
 ## Issues
 
 Found a bug or have an idea? [Open an issue](https://github.com/sushant1408/perceptionui/issues).

@@ -9,6 +9,7 @@ import { CopyPageButton } from "@/components/docs/copy-page";
 import { InstallCopyButton } from "@/components/docs/package-manager";
 import { TOCPopover } from "@/components/docs/toc-popover";
 import { getMDXComponents } from "@/components/mdx";
+import { ogPath, shareMetadata } from "@/lib/share";
 import { source } from "@/lib/source";
 
 /**
@@ -73,5 +74,10 @@ export async function generateMetadata(
   const params = await props.params;
   const page = source.getPage(params.slug);
   if (!page) notFound();
-  return { title: page.data.title, description: page.data.description };
+  const { title, description } = page.data;
+  return {
+    title,
+    description,
+    ...shareMetadata({ path: page.url, title, description, image: ogPath(page.slugs) }),
+  };
 }
