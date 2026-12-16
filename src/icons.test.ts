@@ -4,8 +4,8 @@ import { expect, test } from "vitest";
 
 /**
  * Brand marks (ours, and GitHub's, since Lucide has no brand icons), the Spinner's animated looks and the
- * circular Progress ring are drawn by hand (Lucide has no animated loaders or data rings); everything else
- * that's an icon comes from Lucide.
+ * circular Progress ring are drawn by hand (Lucide has no animated loaders or data rings), as is the home
+ * page's easing curve chart; everything else that's an icon comes from Lucide.
  */
 const BRAND_MARKS = [
   "src/components/brand/logo.tsx",
@@ -13,6 +13,8 @@ const BRAND_MARKS = [
   "src/components/site/github-stars.tsx",
   "src/registry/perception/ui/spinner.tsx",
   "src/registry/perception/ui/progress.tsx",
+  // The home page's easing curve: a chart, not an icon.
+  "src/components/home/motion-lab.tsx",
 ];
 
 function uiFiles(dir: string): string[] {

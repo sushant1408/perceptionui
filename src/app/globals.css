@@ -285,3 +285,10 @@ body {
     }
   }
 }
+
+/* The accent and theme reveal (src/components/site/reveal.ts) draws its own circle, so no cross-fade. */
+html[data-reveal]::view-transition-old(root),
+html[data-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

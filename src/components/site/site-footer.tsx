@@ -1,26 +1,67 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { Logo } from "@/components/brand/logo";
 import { REPOSITORY_URL } from "./github-stars";
 import { SITE_LINKS } from "./site-header";
+import { ThemeSwitch } from "./theme-switch";
+import { Wordmark } from "./wordmark";
 
 const footerLink =
   "rounded-sm text-sm text-muted-foreground outline-1 -outline-offset-1 outline-transparent transition-[color,outline-color,box-shadow] duration-150 ease-out hover:text-foreground focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20";
 
-/** The site's footer: every section again (the only place they show on phones), GitHub and the license. */
-export function SiteFooter() {
+// The sections are listed again here because on phones the header hides them.
+const columns = [
+  { title: "Product", links: [...SITE_LINKS, { href: "/docs/installation", label: "Installation" }] },
+  {
+    title: "Popular",
+    links: [
+      { href: "/docs/components/dialog", label: "Dialog" },
+      { href: "/docs/components/color-picker", label: "Color Picker" },
+      { href: "/docs/components/date-picker", label: "Date Picker" },
+      { href: "/docs/components/sidebar", label: "Sidebar" },
+    ],
+  },
+  {
+    title: "Project",
+    links: [
+      { href: REPOSITORY_URL, label: "GitHub" },
+      { href: `${REPOSITORY_URL}/issues`, label: "Report an issue" },
+      { href: `${REPOSITORY_URL}/blob/main/LICENSE`, label: "MIT license" },
+    ],
+  },
+];
+
+/** The site's footer: every section, popular components and the project, then the name set huge. `children` adds controls under the blurb. */
+export function SiteFooter({ children }: { children?: ReactNode }) {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">Built on Base UI and Tailwind CSS. MIT licensed.</p>
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          {SITE_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className={footerLink}>
-              {link.label}
-            </Link>
-          ))}
-          <a href={REPOSITORY_URL} className={footerLink}>
-            GitHub
-          </a>
-        </nav>
+    <footer className="overflow-hidden border-t border-border">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-6 pt-16 pb-14 sm:grid-cols-3 md:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
+        <div className="flex flex-col gap-5 sm:col-span-3 md:col-span-1">
+          <Logo />
+          <p className="max-w-[34ch] text-sm leading-relaxed text-pretty text-muted-foreground">
+            Components for people who notice. Built on Base UI and Tailwind CSS, free and MIT licensed.
+          </p>
+          {children}
+        </div>
+        {columns.map((column) => (
+          <nav key={column.title} aria-label={column.title} className="flex flex-col gap-4">
+            <h2 className="text-sm font-medium">{column.title}</h2>
+            <ul className="flex flex-col gap-3">
+              {column.links.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className={footerLink}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <Wordmark />
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-6 text-sm text-muted-foreground">
+        <span>2026 PerceptionUI. MIT licensed.</span>
+        <ThemeSwitch />
       </div>
     </footer>
   );

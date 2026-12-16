@@ -33,8 +33,23 @@ test("the hero sends people to browse the components and to install", () => {
   expect(html()).toMatch(/<a[^>]*href="\/docs\/installation"[^>]*>[\s\S]*?Get started/);
 });
 
-test("the hero counts the components, and the strip links each one", () => {
+test("the hero counts the components, and the collection links each one", () => {
   expect(html()).toContain("2 components, ready to copy");
   expect(html()).toContain('href="/docs/components/dialog"');
   expect(html()).not.toContain('href="/docs/utilities/morph"');
+});
+
+test("the page tells its story in six chapters, each linked from the hero", () => {
+  for (const id of ["detail", "motion", "color", "access", "install", "collection"]) {
+    expect(html()).toContain(`href="#${id}"`);
+    expect(html()).toMatch(new RegExp(`<section[^>]*id="${id}"`));
+  }
+});
+
+test("the visitor can pick the page's color, starting in Acid", () => {
+  expect(html()).toMatch(/role="radio" aria-checked="true" aria-label="Acid"/);
+});
+
+test("the hero's lines move apart only when motion is welcome", () => {
+  expect(html()).toContain("motion-reduce:translate-x-0");
 });
