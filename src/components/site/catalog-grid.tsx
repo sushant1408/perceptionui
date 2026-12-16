@@ -1,13 +1,13 @@
 "use client";
 
-import { ArrowRight, Search, SearchX } from "lucide-react";
+import { ArrowRight, Search, SearchX, X } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import type { CatalogEntry } from "@/lib/catalog";
 import { families } from "@/lib/families";
 import { Button } from "@/registry/perception/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/registry/perception/ui/empty";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/perception/ui/input-group";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/registry/perception/ui/input-group";
 import { ToggleGroup, ToggleGroupItem } from "@/registry/perception/ui/toggle-group";
 import { SKETCHES } from "./sketches";
 
@@ -118,6 +118,20 @@ export function CatalogGrid({ entries, searchLabel }: { entries: CatalogEntry[];
                   spellCheck={false}
                   autoComplete="off"
                 />
+                {query ? (
+                  <InputGroupAddon align="inline-end">
+                    <InputGroupButton
+                      size="icon-xs"
+                      aria-label="Clear search"
+                      onClick={() => {
+                        setQuery("");
+                        field.current?.focus();
+                      }}
+                    >
+                      <X aria-hidden />
+                    </InputGroupButton>
+                  </InputGroupAddon>
+                ) : null}
               </InputGroup>
               <p aria-live="polite" className="shrink-0 text-sm text-muted-foreground tabular-nums">
                 {filtered ? `${shown.length} of ${entries.length}` : `${entries.length} in all`}

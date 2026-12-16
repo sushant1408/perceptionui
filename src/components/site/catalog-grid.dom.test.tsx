@@ -85,3 +85,17 @@ test("utilities have no families, so no chips", () => {
   expect(host.querySelector('[data-slot="family-chip"]')).toBeNull();
   expect(host.querySelectorAll('[data-slot="sketch"]')).toHaveLength(2);
 });
+
+test("a typed search shows our own clear button, which empties the field and refocuses it", () => {
+  act(() => root.render(<CatalogGrid entries={components} searchLabel="Search components" />));
+  const field = host.querySelector<HTMLInputElement>('input[type="search"]')!;
+  expect(host.querySelector('[aria-label="Clear search"]')).toBeNull();
+  act(() => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(field, "zzz");
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  act(() => host.querySelector<HTMLButtonElement>('[aria-label="Clear search"]')!.click());
+  expect(field.value).toBe("");
+  expect(document.activeElement).toBe(field);
+  expect(titles()).toHaveLength(5);
+});

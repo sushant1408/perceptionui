@@ -67,3 +67,12 @@ test("a className text size wins on every pointer", () => {
     expect(got).not.toContain("pointer-fine:text-sm");
   }
 });
+
+// The browser's own clear button on type="search" is blue in Safari and Chrome and can't be styled,
+// so fields hide it; an InputGroupButton is the clear button instead.
+test("search fields hide the browser's own clear button", () => {
+  const name = "[&::-webkit-search-cancel-button]:appearance-none";
+  const html = (node: React.ReactElement) => renderToStaticMarkup(node).replace(/&amp;/g, "&");
+  expect(classes(html(<Input type="search" />))).toContain(name);
+  expect(classes(html(<InputGroupInput type="search" />))).toContain(name);
+});
