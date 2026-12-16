@@ -5,7 +5,7 @@
 
 import {
   AlignCenter, AlignLeft, AlignRight, Bold, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, ChevronUp,
-  Command, Eye, Folder, FolderOpen, GripVertical, ImageIcon, MousePointer2, Pencil, Plus, Minus, Search, Star, X,
+  Command, Eye, Folder, FolderOpen, GripVertical, ImageIcon, MousePointer2, Pencil, Plus, Minus, Search, Star, Underline, X,
 } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -698,7 +698,7 @@ export const SKETCHES: Record<string, () => ReactNode> = {
         <Bold className="size-4 text-(--sk-3)" />
       </div>
       <div className="flex size-9 items-center justify-center rounded-md border border-(--sk-1)">
-        <Bold className="size-4 text-(--sk-2)" />
+        <Underline className="size-4 text-(--sk-2)" />
       </div>
     </div>
   ),
