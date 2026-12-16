@@ -87,3 +87,9 @@ test("a chapter of live components sits between Install and Collection, each lin
   expect(showcase.match(/data-paused=""/g)).toHaveLength(3);
   expect(showcase.match(/aria-pressed="false"/g)).toHaveLength(3);
 });
+
+test("the footer leaves the page color to the hero", () => {
+  expect(html()).not.toContain("This page, in your color");
+  const footer = html().slice(html().lastIndexOf("<footer"));
+  expect(footer).not.toContain('aria-label="Acid"');
+});

@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { AccentProvider, AccentSwatches } from "@/components/home/accent";
+import { AccentProvider } from "@/components/home/accent";
 import { Chapter } from "@/components/home/chapter";
 import { CollectionIndex } from "@/components/home/collection-index";
 import { ColorLab } from "@/components/home/color-lab";
@@ -107,12 +107,7 @@ export default function Home() {
           </section>
         </main>
 
-        <SiteFooter>
-          <div className="flex flex-col gap-1">
-            <span className="text-xs text-muted-foreground">This page, in your color</span>
-            <AccentSwatches size="sm" label="Page color, from the footer" />
-          </div>
-        </SiteFooter>
+        <SiteFooter />
       </div>
     </AccentProvider>
   );

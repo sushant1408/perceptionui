@@ -299,3 +299,8 @@ html[data-reveal]::view-transition-new(root) {
 [data-slot="showcase-tile"][data-paused] *::after {
   animation-play-state: paused;
 }
+
+/* Pages with the sticky site header: anchors and keyboard focus land clear of it. */
+html:has([data-slot="site-header"]) {
+  scroll-padding-top: 5rem;
+}
