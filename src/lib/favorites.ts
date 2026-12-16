@@ -1,21 +1,7 @@
 import { useSyncExternalStore } from "react";
+import { FAVORITES_STORAGE_KEY, parseFavorites } from "./favorites-script";
 
-/** The components a visitor saved, as slugs, kept in this browser only. */
-export const FAVORITES_STORAGE_KEY = "favorites";
-
-const SLUG = /^[a-z0-9-]+$/;
-
-/** Valid, unique slugs in stored order. Anything else (bad JSON, other shapes, unsafe strings) is dropped. */
-export function parseFavorites(raw: string | null): string[] {
-  if (!raw) return [];
-  try {
-    const value: unknown = JSON.parse(raw);
-    if (!Array.isArray(value)) return [];
-    return [...new Set(value.filter((item): item is string => typeof item === "string" && SLUG.test(item)))];
-  } catch {
-    return [];
-  }
-}
+export { FAVORITES_STORAGE_KEY, favoritesScript, parseFavorites } from "./favorites-script";
 
 // When storage refuses a write, the list lives here for the rest of the page's life.
 let unsaved: string | null = null;
@@ -90,13 +76,3 @@ export function restoreFavorite(slug: string) {
   const list = snapshot();
   if (!list.includes(slug)) write([...list, slug]);
 }
-
-/**
- * Inlined in <head>. React only knows the favorites once the page's JavaScript runs, so this writes
- * a style before first paint: saved hearts get --saved:1 and the header count gets --count. After
- * hydration React sets both inline, which wins. Parses with the same rules as parseFavorites, so a
- * crafted value can't reach the CSS.
- */
-export const favoritesScript = `(function(){try{var v=JSON.parse(localStorage.getItem(${JSON.stringify(
-  FAVORITES_STORAGE_KEY,
-)})||"[]");if(!Array.isArray(v))return;var s={},c="",n=0;for(var i=0;i<v.length;i++){var x=v[i];if(typeof x==="string"&&/^[a-z0-9-]+$/.test(x)&&!s[x]){s[x]=1;n++;c+='[data-favorite-slug="'+x+'"]{--saved:1}'}}if(!n)return;c+='[data-favorites-count]{--count:"'+n+'"}';var e=document.createElement("style");e.id="favorites-prepaint";e.textContent=c;document.head.appendChild(e)}catch(e){}})()`;

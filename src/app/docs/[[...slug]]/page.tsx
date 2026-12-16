@@ -35,7 +35,7 @@ export default async function Page({ params }: PageProps<"/docs/[[...slug]]">) {
       {/* On phones the actions move below the title instead of squeezing it. */}
       <div className="flex items-start justify-between gap-4 max-sm:flex-col max-sm:gap-3">
         <DocsTitle>{page.data.title}</DocsTitle>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           {slug?.[0] === "components" && slug.length === 2 ? <PageActions slug={slug[1]} title={page.data.title} /> : null}
           {install ? <InstallCopyButton command={install} /> : null}
           <CopyPageButton markdown={await copyMarkdown(slug)} />

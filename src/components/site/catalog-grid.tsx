@@ -10,6 +10,7 @@ import { Button } from "@/registry/perception/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/registry/perception/ui/empty";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/registry/perception/ui/input-group";
 import { ToggleGroup, ToggleGroupItem } from "@/registry/perception/ui/toggle-group";
+import { cn } from "@/registry/perception/lib/utils";
 import { SKETCHES } from "./sketches";
 
 const ALL = "all";
@@ -44,14 +45,19 @@ export function CatalogCard({ entry, n, action }: { entry: CatalogEntry; n: numb
         aria-hidden="true"
         className="pointer-events-none relative flex h-54 items-center justify-center bg-[radial-gradient(circle_at_center,var(--sk-dot)_1px,transparent_1.2px)] bg-size-[16px_16px] bg-center select-none [perspective:900px]"
       >
-        <div className={`absolute inset-x-4 top-3.5 flex items-center justify-between${action ? " me-8" : ""}`}>
+        <div className="absolute inset-x-4 top-3.5 flex items-center justify-between">
           <span data-slot="card-number" className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground/70 tabular-nums">
             {String(n).padStart(2, "0")}
           </span>
           {family ? (
             <span
               data-slot="family-chip"
-              className="rounded-full bg-foreground/[0.06] px-2 py-0.5 font-mono text-[10px] tracking-[0.06em] text-muted-foreground uppercase shadow-[inset_0_0_0_1px_var(--border)]"
+              className={cn(
+                "rounded-full bg-foreground/[0.06] px-2 py-0.5 font-mono text-[10px] tracking-[0.06em] text-muted-foreground uppercase shadow-[inset_0_0_0_1px_var(--border)]",
+                // Slides aside to make room for the corner button as it appears.
+                action &&
+                  "transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover/card:-translate-x-[22px] group-focus-within/card:-translate-x-[22px] pointer-coarse:-translate-x-[22px] motion-reduce:transition-none",
+              )}
             >
               {family}
             </span>
@@ -63,7 +69,16 @@ export function CatalogCard({ entry, n, action }: { entry: CatalogEntry; n: numb
           </div>
         ) : null}
       </div>
-      {action ? <div className="absolute end-2.5 top-2 z-10">{action}</div> : null}
+      {action ? (
+        // Shown while the card is pointed at or focused, and always on touch, where there's no hover.
+        // Centered on the chip row (its middle is 23.5px down) with the icon at the chip's 16px inset.
+        <div
+          data-slot="card-action"
+          className="absolute end-[11px] top-[11.5px] z-10 opacity-0 transition-opacity duration-150 ease-out group-hover/card:opacity-100 group-focus-within/card:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none"
+        >
+          {action}
+        </div>
+      ) : null}
       <div className="flex flex-col gap-1 px-5 pt-3.5 pb-5">
         {/* The link covers the whole card; its name is the title. */}
         <Link

@@ -8,7 +8,7 @@ import { TooltipProvider } from "@/registry/perception/ui/tooltip";
 import { themeScript } from "@/brand/theme";
 import { ThemeFollow } from "@/components/site/theme-follow";
 import { installScript } from "@/components/docs/install-tabs";
-import { favoritesScript } from "@/lib/favorites";
+import { favoritesScript } from "@/lib/favorites-script";
 import "./globals.css";
 
 const geistSans = Geist({
