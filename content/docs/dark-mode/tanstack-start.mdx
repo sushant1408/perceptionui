@@ -1,0 +1,50 @@
+---
+title: TanStack Start
+description: Dark mode in TanStack Start with the Theme Provider, ScriptOnce and the Theme Switcher.
+---
+
+## Install
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/theme-provider.json https://perceptionui.dev/r/theme-switcher.json" />
+
+## Wrap your root route
+
+`ScriptOnce` runs the no-flash script before the page paints, and only on the first load. The script sets `.dark` on `<html>` before React hydrates, so add `suppressHydrationWarning`.
+
+```tsx title="src/routes/__root.tsx"
+import { createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts } from "@tanstack/react-router";
+import { ThemeProvider, themeScript } from "@/lib/theme-provider";
+
+export const Route = createRootRoute({ component: RootComponent });
+
+function RootComponent() {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        <ScriptOnce children={themeScript()} />
+        <ThemeProvider>
+          <Outlet />
+        </ThemeProvider>
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+```
+
+## Connect the switcher
+
+```tsx title="src/components/mode-switcher.tsx"
+import { useTheme } from "@/lib/theme-provider";
+import { ThemeSwitcher } from "@/components/ui/theme-switcher";
+
+export function ModeSwitcher() {
+  const { theme, resolvedTheme, setTheme } = useTheme();
+  return <ThemeSwitcher value={theme} resolvedTheme={resolvedTheme} onValueChange={setTheme} />;
+}
+```
+
+On the server, and in the first render in the browser, `theme` is `undefined`, so the switcher shows Light or Dark from the `.dark` class. It shows the saved choice as soon as the page hydrates.

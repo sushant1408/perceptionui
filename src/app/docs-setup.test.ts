@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { PATTERNS } from "@/registry/patterns";
+import { themeScript } from "@/registry/perception/lib/theme-provider";
 
 const css = readFileSync("src/app/globals.css", "utf8");
 
@@ -111,7 +112,7 @@ describe("the Morph page", () => {
   };
 
   test("Utilities follows Components in the docs tree and holds the Morph", () => {
-    expect(json("content/docs/meta.json").pages).toEqual(["index", "installation", "components", "utilities"]);
+    expect(json("content/docs/meta.json").pages).toEqual(["index", "installation", "dark-mode", "components", "utilities"]);
     expect(json("content/docs/utilities/meta.json")).toEqual({ title: "Utilities", pages: ["morph", "scroll-fade"] });
   });
 
@@ -665,4 +666,37 @@ test("the Skeleton page installs the package, offers the variants and names Shim
   expect(page).toContain("iOS Safari");
   expect(page).toContain("transformed");
   expect(page).toContain("SkeletonGroup");
+});
+
+describe("the Dark mode guides", () => {
+  const dir = "content/docs/dark-mode";
+  const read = (name: string) => (existsSync(`${dir}/${name}.mdx`) ? readFileSync(`${dir}/${name}.mdx`, "utf8") : "");
+  const guides = ["next", "react-router", "vite", "tanstack-start", "astro"];
+
+  test("sit after Installation, with an overview and one guide per framework", () => {
+    expect(JSON.parse(readFileSync(`${dir}/meta.json`, "utf8"))).toEqual({ title: "Dark mode", pages: ["index", ...guides] });
+  });
+
+  test.each(["index", ...guides])("%s has a title and a one-line description", (name) => {
+    expect(read(name)).toMatch(/^---\ntitle: [^\n]+\ndescription: [^\n]+\n---/);
+  });
+
+  test.each(guides)("%s connects the Theme Switcher", (name) => {
+    expect(read(name)).toContain("<ThemeSwitcher");
+    expect(read(name)).toContain("onValueChange");
+  });
+
+  test("libraries are pinned exactly", () => {
+    expect(read("next")).toContain("npm install next-themes@0.4.6");
+    expect(read("react-router")).toContain("npm install remix-themes@2.0.4");
+    for (const name of ["vite", "tanstack-start", "astro"]) expect(read(name)).toContain("https://perceptionui.dev/r/theme-provider.json");
+  });
+
+  test("the inline scripts are exactly themeScript()'s output", () => {
+    for (const name of ["vite", "astro"]) expect(read(name)).toContain(themeScript());
+  });
+
+  test("the overview links every guide", () => {
+    for (const name of guides) expect(read("index")).toContain(`(/docs/dark-mode/${name})`);
+  });
 });

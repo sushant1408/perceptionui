@@ -62,9 +62,9 @@
   - `switch` renders a group named "Theme" with three icon-only items named "System", "Light", "Dark" (no visible text); `value="dark"` presses Dark only.
   - the `switch` track has `rounded-lg bg-muted p-[3px]` and no ring class; the thumb has `rounded-md bg-background` and `dark:bg-foreground/10`.
   - clicking Light calls `onValueChange("light", event)` once; clicking the pressed Dark calls nothing and Dark stays pressed.
-  - `cycle` with `value="system"` is named "Theme: System. Switch to Light."; a click calls `onValueChange("light", …)`; it shows the Monitor icon as the visible one (the stacked icon for "system" has no `opacity-0` class) even with `resolvedTheme="dark"`.
-  - `cycle` with `value="system"` and `themes={["light","dark"]}` calls `onValueChange("light", …)` (first theme).
-  - `menu` trigger is named "Theme: Dark"; opening it shows radio items Light, Dark, System with Dark checked; choosing System calls `onValueChange("system", …)`; with `value="system", resolvedTheme="light"` the trigger's visible icon is the Sun.
+  - `cycle` with `value="system"` is named "Theme: System. Switch to Light."; a click calls `onValueChange("light", ...)`; it shows the Monitor icon as the visible one (the stacked icon for "system" has no `opacity-0` class) even with `resolvedTheme="dark"`.
+  - `cycle` with `value="system"` and `themes={["light","dark"]}` calls `onValueChange("light", ...)` (first theme).
+  - `menu` trigger is named "Theme: Dark"; opening it shows radio items Light, Dark, System with Dark checked; choosing System calls `onValueChange("system", ...)`; with `value="system", resolvedTheme="light"` the trigger's visible icon is the Sun.
   - `themes={["light","dark","ocean"]}` renders an "Ocean" item with the Palette icon.
   - every stacked icon and the thumb have `motion-reduce:transition-none`; the thumb style uses `translate` and `width`, not `left`.
 
@@ -81,7 +81,7 @@
   - Unknown value: the thumb stays hidden (`data-unknown`), and the Light and Dark items themselves take the pressed look through `not-dark:` and `dark:` classes, so the right one looks pressed with no state.
   - `menu`: registry `DropdownMenu`, trigger `Button variant="ghost" size={size === "sm" ? "icon-sm" : "icon"}` with the icon stack; content `align="end"` with `DropdownMenuRadioGroup` items Light, Dark, System order taken from `themes` reordered so `system` is last; `closeOnClick`.
   - `cycle`: `Button variant="ghost"` icon size; icon stack shows `value` (not `resolvedTheme`); `aria-label` as in the test.
-  - Icon stack: all icons for `themes` mounted in one `inline-grid` cell; the visible one is `value` (cycle) or `resolvedTheme ?? value` (menu); unknown value: Sun with `dark:opacity-0 …`, Moon with `not-dark:opacity-0 …`, others hidden.
+  - Icon stack: all icons for `themes` mounted in one `inline-grid` cell; the visible one is `value` (cycle) or `resolvedTheme ?? value` (menu); unknown value: Sun with `dark:opacity-0 ...`, Moon with `not-dark:opacity-0 ...`, others hidden.
   - Labels: capitalize the first letter of the theme name; known names use "System", "Light", "Dark".
 
 - [ ] **Step 4: Run to verify they pass**
@@ -104,8 +104,8 @@
   Run: `pnpm test src/registry/registry.test src/components/site/catalog-grid src/app/docs-setup`
   Expected: FAIL (no sketch for `theme-switcher`, missing registry item or examples).
 - [ ] **Step 2: Add the registry item** (`dependencies: ["@base-ui/react@1.9.0", "lucide-react"]`, `registryDependencies`: utils, button, toggle-group, dropdown-menu), the six examples (each depending on `theme-switcher.json`), the index entries, the sketch (a small three-icon pill whose middle thumb is `hl`), and the Customize panel (Variant select: switch, menu, cycle; Size select: default, sm; code edits set `variant`/`size` on `ThemeSwitcher` unless default).
-- [ ] **Step 3: Write the docs page**: demo with panel, Installation (CLI and Manual), Usage (the controlled shape), Composition (`ThemeSwitcher`, one part), Examples (Menu, Cycle, Two themes, Sizes, Custom themes), "Connecting it" pointing to `/docs/dark-mode`, API reference (`<PropsTable path=… name="ThemeSwitcherOwnProps" />`), Accessibility (keys for the group and the menu; names; reduced motion; why it renders right before hydration).
-- [ ] **Step 4: Run** `pnpm test src/registry src/components src/app` — Expected: PASS.
+- [ ] **Step 3: Write the docs page**: demo with panel, Installation (CLI and Manual), Usage (the controlled shape), Composition (`ThemeSwitcher`, one part), Examples (Menu, Cycle, Two themes, Sizes, Custom themes), "Connecting it" pointing to `/docs/dark-mode`, API reference (`<PropsTable path=... name="ThemeSwitcherOwnProps" />`), Accessibility (keys for the group and the menu; names; reduced motion; why it renders right before hydration).
+- [ ] **Step 4: Run** `pnpm test src/registry src/components src/app` - Expected: PASS.
 - [ ] **Step 5: Commit** `feat: Theme Switcher docs, examples and Customize panel`.
 
 ### Task 3: `theme-provider` registry item
@@ -125,9 +125,9 @@
   Defaults: `defaultTheme "system"`, `storageKey "theme"`, `themes ["light","dark"]`, `enableSystem true`.
 
 - [ ] **Step 1: Write failing tests**: stored "dark" puts `.dark` on `<html>` and `color-scheme: dark`; stored nothing with matchMedia dark resolves dark and `theme` is "system"; a matchMedia `change` event while on System flips the class; `setTheme("light")` writes storage and removes `.dark`; a `storage` event with key "theme" updates `theme`; `localStorage.setItem` throwing still applies the class; `useTheme` outside the provider throws "useTheme must be used inside ThemeProvider"; `themeScript()` run with `new Function` on a stub document applies the same class as the provider for stored "light", "dark", "system", null and a junk value; `disableTransitionOnChange` adds and later removes a style element that sets `transition: none !important`.
-- [ ] **Step 2: Run** `pnpm test src/registry/perception/lib/theme-provider` — Expected: FAIL, cannot resolve.
+- [ ] **Step 2: Run** `pnpm test src/registry/perception/lib/theme-provider` - Expected: FAIL, cannot resolve.
 - [ ] **Step 3: Implement** with `useSyncExternalStore` over storage plus matchMedia; `theme` is `undefined` on the server snapshot.
-- [ ] **Step 4: Run** the same — Expected: PASS. Then `pnpm test src/registry/registry.test` — Expected: PASS.
+- [ ] **Step 4: Run** the same - Expected: PASS. Then `pnpm test src/registry/registry.test` - Expected: PASS.
 - [ ] **Step 5: Commit** `feat: theme-provider registry item for frameworks without a theme library`.
 
 ### Task 4: Dark mode docs section
@@ -139,14 +139,14 @@
 **Interfaces:**
 - Consumes: `ThemeSwitcher` (Task 1), `ThemeProvider`, `useTheme`, `themeScript` (Task 3).
 
-- [ ] **Step 1: Update the docs-setup expectations** (new top-level order; dark-mode meta exactly as above; every guide page has a title and description) and run `pnpm test src/app/docs-setup` — Expected: FAIL.
+- [ ] **Step 1: Update the docs-setup expectations** (new top-level order; dark-mode meta exactly as above; every guide page has a title and description) and run `pnpm test src/app/docs-setup` - Expected: FAIL.
 - [ ] **Step 2: Write the pages.** Each guide: install (pinned), provider file, root mount, no-flash setup, a `ModeSwitcher` component that maps the library to `ThemeSwitcher` props, and a "Check it" note. Mappings:
   - Next.js: `const { theme, resolvedTheme, setTheme } = useTheme()` from next-themes; `<ThemeSwitcher value={theme} resolvedTheme={resolvedTheme as "light" | "dark"} onValueChange={setTheme} />`; root `<html suppressHydrationWarning>`, provider `attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange`.
   - React Router: remix-themes; `const [theme, setTheme, { definedBy }] = useTheme()`; `value={definedBy === "SYSTEM" ? "system" : (theme ?? undefined)}`, `onValueChange={(t) => setTheme(t === "system" ? null : (t as Theme))}`; cookie session, `action.set-theme.ts`, `PreventFlashOnWrongTheme ssrTheme={Boolean(data.theme)}`, `<html className={clsx(theme)}>`.
   - Vite: `theme-provider` + `<script>` in `index.html` built from `themeScript()` output.
   - TanStack Start: `theme-provider` + `ScriptOnce` with `themeScript()`; `<html suppressHydrationWarning>`.
   - Astro: `<script is:inline>` from `themeScript()` output in the layout head; a React island using `theme-provider` with `client:load`.
-- [ ] **Step 3: Run** `pnpm test src/app/docs-setup src/punctuation` (and the full suite) — Expected: PASS.
+- [ ] **Step 3: Run** `pnpm test src/app/docs-setup src/punctuation` (and the full suite) - Expected: PASS.
 - [ ] **Step 4: Check each guide in a throwaway app** outside the repo (scratchpad): scaffold, follow the page exactly, run, store the theme opposite the OS, hard reload, confirm no wrong-theme first frame (record a screenshot of the first frame or a `performance`-timed check). Fix any page whose app flashes. Ledger one line per guide with the result.
 - [ ] **Step 5: Commit** `docs: Dark mode section with Next.js, React Router, Vite, TanStack Start and Astro guides`.
 
@@ -171,13 +171,13 @@
 - `SiteThemeSwitcher({ variant }: { variant: "switch" | "menu" | "cycle" })` wires `useThemeChoice`, `useTheme` and `revealChoice` to `ThemeSwitcher`, origin = the element under `data-theme-option` or the trigger.
 
 - [ ] **Step 1: Write failing tests**: `resolveChoice` table (null to dark, "system", "light", "dark", junk to dark); `themeScript` with stored "system" and a dark/light matchMedia stub sets the right class and `data-theme`; `ThemeFollow` flips the page when matchMedia changes while the choice is "system" and not when it is "light"; a storage event updates `useThemeChoice`; `applyChoice` survives a throwing `setItem`; site header, docs header and footer render a `[data-slot=theme-switcher]` of the right variant (update the existing header and footer tests).
-- [ ] **Step 2: Run** `pnpm test src/brand src/components/site src/lib` — Expected: FAIL.
+- [ ] **Step 2: Run** `pnpm test src/brand src/components/site src/lib` - Expected: FAIL.
 - [ ] **Step 3: Implement** the theme helpers, `ThemeFollow`, `SiteThemeSwitcher`; replace the old controls; `FrameTheme` follows choices via `resolveChoice` and matchMedia.
-- [ ] **Step 4: Run** the full suite — Expected: PASS.
+- [ ] **Step 4: Run** the full suite - Expected: PASS.
 - [ ] **Step 5: Commit** `feat: the site gains a System theme and uses the Theme Switcher`.
 
 ### Task 6: Polish pass and build
 
 - [ ] In the browser, both themes, 375px and desktop, reduced motion on and off: the switch thumb slides 260ms and never jumps on load; menu and cycle icons swap 200ms; the reveal still grows from the control; a hard reload on System with a light OS shows light from the first frame; no console errors.
-- [ ] Run `pnpm exec tsc --noEmit`, `pnpm exec eslint .`, `pnpm test`, `pnpm build` — Expected: all clean, build exit 0.
+- [ ] Run `pnpm exec tsc --noEmit`, `pnpm exec eslint .`, `pnpm test`, `pnpm build` - Expected: all clean, build exit 0.
 - [ ] Commit any polish fixes `fix: Theme Switcher polish pass`.

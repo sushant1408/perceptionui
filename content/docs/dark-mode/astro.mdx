@@ -1,0 +1,59 @@
+---
+title: Astro
+description: Dark mode in Astro with an inline script and the Theme Switcher in a React island.
+---
+
+Astro pages are HTML first, so an inline script sets the theme, and the switcher runs as a React island.
+
+## Install
+
+Add the React integration if you haven't, then the components:
+
+<InstallCommand command="npx astro add react" />
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/theme-provider.json https://perceptionui.dev/r/theme-switcher.json" />
+
+## Set the theme before the page paints
+
+`is:inline` keeps Astro from bundling the script, so it runs straight away. It's the output of `themeScript()`.
+
+```astro title="src/layouts/Layout.astro"
+---
+import { ModeSwitcher } from "@/components/mode-switcher";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>(function(k,d,o){var t;try{t=localStorage.getItem(k)}catch(e){}if(!t||o.indexOf(t)<0)t=d;var r=t==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t==="dark"?"dark":"light";var h=document.documentElement;h.classList.toggle("dark",r==="dark");h.style.colorScheme=r;h.dataset.theme=t==="system"?r:t})("theme","system",["light","dark","system"])</script>
+  </head>
+  <body>
+    <ModeSwitcher client:load />
+    <slot />
+  </body>
+</html>
+```
+
+## Connect the switcher
+
+Each island is its own React tree, so the provider goes inside the island.
+
+```tsx title="src/components/mode-switcher.tsx"
+import { ThemeProvider, useTheme } from "@/lib/theme-provider";
+import { ThemeSwitcher } from "@/components/ui/theme-switcher";
+
+function Switcher() {
+  const { theme, resolvedTheme, setTheme } = useTheme();
+  return <ThemeSwitcher value={theme} resolvedTheme={resolvedTheme} onValueChange={setTheme} />;
+}
+
+export function ModeSwitcher() {
+  return (
+    <ThemeProvider>
+      <Switcher />
+    </ThemeProvider>
+  );
+}
+```
+
+With view transitions (`<ClientRouter />`), Astro swaps `<html>` on each navigation. Add `data-astro-rerun` to the script so it runs again after every swap.
