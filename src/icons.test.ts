@@ -15,6 +15,8 @@ const BRAND_MARKS = [
   "src/registry/perception/ui/progress.tsx",
   // The home page's easing curve: a chart, not an icon.
   "src/components/home/motion-lab.tsx",
+  // npm, pnpm, Yarn and Bun marks: Lucide has no brand icons.
+  "src/components/docs/package-manager.tsx",
 ];
 
 function uiFiles(dir: string): string[] {

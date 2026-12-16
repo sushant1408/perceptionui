@@ -4,6 +4,11 @@ const fileName = (path: string) => path.split("/").pop() ?? path;
 const fence = ({ path, code }: SourceFile) =>
   `\`\`\`${path.endsWith(".css") ? "css" : "tsx"} title="${fileName(path)}"\n${code.replace(/\n$/, "")}\n\`\`\``;
 
+/** The first install command in a page's MDX source: the one the header's Copy button copies. */
+export function primaryInstallCommand(mdx: string): string | null {
+  return /<InstallCommand\s+command="([^"]+)"/.exec(mdx)?.[1] ?? null;
+}
+
 const attr = (tag: string, name: string) => new RegExp(`${name}="([^"]+)"`).exec(tag)?.[1];
 
 /**

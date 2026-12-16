@@ -6,11 +6,12 @@ import { cn } from "@/registry/perception/lib/utils";
 
 const orientations = {
   // Inner corners go square and touching borders overlap, so outline buttons share one line.
-  // Groups nested inside keep their own joins and sit apart instead.
+  // Groups nested inside keep their own joins and sit apart instead. "Not last" skips the hidden
+  // focus guards an open menu or popover puts after its trigger, so the last button keeps its corners.
   horizontal:
-    "flex-row [&>*:not(:first-child):not([data-slot=button-group])]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none",
+    "flex-row [&>*:not(:first-child):not([data-slot=button-group])]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:has(~:not([data-base-ui-focus-guard],[aria-owns]))]:rounded-r-none",
   vertical:
-    "flex-col [&>*:not(:first-child):not([data-slot=button-group])]:-mt-px [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none",
+    "flex-col [&>*:not(:first-child):not([data-slot=button-group])]:-mt-px [&>*:not(:first-child)]:rounded-t-none [&>*:has(~:not([data-base-ui-focus-guard],[aria-owns]))]:rounded-b-none",
 } as const;
 
 export interface ButtonGroupOwnProps {

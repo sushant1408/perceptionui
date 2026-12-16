@@ -3,7 +3,8 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, test } from "vitest";
-import { InstallCommand, setPackageManager, toManager } from "./install-command";
+import { InstallCommand } from "./install-command";
+import { setPackageManager, toManager } from "./package-manager";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -22,10 +23,12 @@ test.each([
   expect(toManager("npm install @base-ui/react@1.9.0", manager)).toBe(install);
 });
 
-test("the server renders npm", () => {
+test("the server renders npm, and the block names the manager without a picker of its own", () => {
   const html = renderToStaticMarkup(<InstallCommand command="npm install perceptionui" />);
   expect(html).toContain("npm install perceptionui");
-  expect(html).toContain("Package manager");
+  // The choice moved to the page header; each block only shows which manager it's written for.
+  expect(html).not.toContain('aria-label="Package manager"');
+  expect(html).toMatch(/data-manager="npm"/);
 });
 
 test("choosing pnpm changes every block on the page and is remembered", async () => {

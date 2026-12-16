@@ -14,7 +14,7 @@ test("horizontal groups square the inner corners and collapse borders", () => {
   const got = classOf(html, "button-group").join(" ");
   for (const name of [
     "[&>*:not(:first-child)]:rounded-l-none",
-    "[&>*:not(:last-child)]:rounded-r-none",
+    "[&>*:has(~:not([data-base-ui-focus-guard],[aria-owns]))]:rounded-r-none",
     "[&>*:not(:first-child):not([data-slot=button-group])]:-ml-px",
   ])
     expect(got, name).toContain(name);
@@ -33,7 +33,7 @@ test("vertical groups do the same top to bottom", () => {
   for (const name of [
     "flex-col",
     "[&>*:not(:first-child)]:rounded-t-none",
-    "[&>*:not(:last-child)]:rounded-b-none",
+    "[&>*:has(~:not([data-base-ui-focus-guard],[aria-owns]))]:rounded-b-none",
     "[&>*:not(:first-child):not([data-slot=button-group])]:-mt-px",
   ])
     expect(got, name).toContain(name);
@@ -81,4 +81,11 @@ test("the separator paints above the button that overlaps it", () => {
 test("grouped xs buttons grow to 44px on touch", () => {
   const group = classOf(renderToStaticMarkup(<ButtonGroup />), "button-group");
   expect(group).toEqual(expect.arrayContaining(["pointer-coarse:[&>[data-size=xs]]:h-11", "pointer-coarse:[&>[data-size=icon-xs]]:size-11"]));
+});
+
+// An open menu or popover adds hidden focus guards (and an aria-owns span) after its trigger, inside
+// the group. Counting those as buttons squared the last button's outer corners while it was open.
+test("the last button keeps its outer corners while its menu is open", () => {
+  const got = classOf(renderToStaticMarkup(<ButtonGroup />), "button-group").join(" ");
+  expect(got).not.toContain(":not(:last-child)");
 });

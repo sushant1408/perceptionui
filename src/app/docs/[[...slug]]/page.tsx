@@ -4,8 +4,9 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
-import { toCopyMarkdown } from "@/components/docs/copy-markdown";
+import { primaryInstallCommand, toCopyMarkdown } from "@/components/docs/copy-markdown";
 import { CopyPageButton } from "@/components/docs/copy-page";
+import { InstallCopyButton } from "@/components/docs/package-manager";
 import { TOCPopover } from "@/components/docs/toc-popover";
 import { getMDXComponents } from "@/components/mdx";
 import { source } from "@/lib/source";
@@ -24,13 +25,17 @@ export default async function Page({ params }: PageProps<"/docs/[[...slug]]">) {
   if (!page) notFound();
 
   const { body: MDX, toc } = await page.data.load();
+  const install = await installCommand(slug);
 
   return (
     // On narrow screens the heading bar is a breadcrumb trail: Components > Aspect Ratio > Installation.
     <DocsPage toc={toc} full={page.data.full} slots={{ toc: { provider: TOCProvider, main: TOC, popover: TOCPopover } }}>
       <div className="flex items-start justify-between gap-4">
         <DocsTitle>{page.data.title}</DocsTitle>
-        <CopyPageButton markdown={await copyMarkdown(slug)} />
+        <div className="flex shrink-0 items-center gap-2">
+          {install ? <InstallCopyButton command={install} /> : null}
+          <CopyPageButton markdown={await copyMarkdown(slug)} />
+        </div>
       </div>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
@@ -47,6 +52,15 @@ async function copyMarkdown(slug: string[] | undefined) {
   const page = source.getPage(slug);
   if (!page) return "";
   return toCopyMarkdown(await page.data.getText("processed"), page.data);
+}
+
+/** The page's first install command, if it has one, for the header's Copy button. */
+async function installCommand(slug: string[] | undefined) {
+  "use cache";
+  cacheLife("max");
+  const page = source.getPage(slug);
+  if (!page) return null;
+  return primaryInstallCommand(await page.data.getText("raw"));
 }
 
 export function generateStaticParams() {
