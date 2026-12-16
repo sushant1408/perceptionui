@@ -59,7 +59,7 @@ Controlled only:
 
 Styles:
 
-- **switch**: a pill of icon buttons (Monitor, Sun, Moon), one pressed, built on Toggle Group
+- **switch**: a row of icon buttons (Monitor, Sun, Moon), icons only, one pressed, built on Toggle Group
   semantics (a single-choice group; arrow keys move, each item named "System", "Light", "Dark").
   A highlight slides under the pressed item.
 - **menu**: an icon button that opens a Dropdown Menu with Light, Dark and System as radio items,
@@ -151,9 +151,11 @@ For Vite and TanStack Start. Modeled on next-themes' API so the guides read alik
 
 **Glide.**
 
-- **switch:** the pill is a muted track (`bg-muted/70`, a 1px `--border` inset ring) with 2px
-  inset; the highlight is a raised thumb (`bg-background`, `0 1px 3px oklch(0 0 0 / 0.14)` plus a
-  1px `--border` ring; `bg-accent` in dark). It slides between items in **260ms** on
+- **switch:** icons only, no labels (the user, after the round: "there is no need for icon and text
+  variant"). It takes the Tabs look, because the prototype's thumb ring sat too close to the track's
+  ring: track `rounded-lg bg-muted p-[3px]` with no ring of its own; thumb `rounded-md bg-background
+  shadow-[0_1px_2px_oklch(0_0_0/0.08),0_0_0_1px_oklch(0_0_0/0.04)]`, in dark `bg-foreground/10`
+  with a `ring-1 ring-foreground/10` and no shadow, exactly the Tabs indicator. It slides between items in **260ms** on
   `cubic-bezier(0.32, 0.72, 0, 1)`, moving with `transform` (the prototype animated left and right;
   the component uses translate and width so it composites). Pressed item text is `foreground`,
   others `muted-foreground`.
