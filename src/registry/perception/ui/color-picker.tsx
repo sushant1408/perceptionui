@@ -2,7 +2,7 @@
 
 import { Field as BaseField } from "@base-ui/react/field";
 import { Slider as BaseSlider } from "@base-ui/react/slider";
-import { Pipette } from "lucide-react";
+import { Pipette, Plus, RotateCw } from "lucide-react";
 import {
   type ChangeEvent,
   type ComponentProps,
@@ -17,6 +17,7 @@ import {
 } from "react";
 import {
   channelsOf,
+  colorAt,
   FORMATS,
   type Format,
   formatColor,
@@ -26,18 +27,25 @@ import {
   type GradientType,
   type Hsva,
   isGradient,
+  MAX_STOPS,
+  MIN_STOPS,
   type Oklch,
   parseColor,
   parseGradient,
   sameColor,
   seedGradient,
+  stopInWidestGap,
   toOklch,
+  withoutStop,
+  withStop,
 } from "@/registry/perception/lib/color";
 import { cn } from "@/registry/perception/lib/utils";
 import { Button, type ButtonProps } from "@/registry/perception/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/registry/perception/ui/input-group";
 import { NumberField, NumberFieldGroup, NumberFieldInput } from "@/registry/perception/ui/number-field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/perception/ui/select";
+import { Tabs, TabsList, TabsTrigger } from "@/registry/perception/ui/tabs";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/perception/ui/tooltip";
 
 export type ColorPickerMode = "solid" | "gradient";
 
@@ -802,6 +810,328 @@ function ColorPickerSwatches({ colors, className, ...props }: ColorPickerSwatche
   );
 }
 
+const MODE_LABELS: Record<ColorPickerMode, string> = { solid: "Color", gradient: "Gradient" };
+
+/** The Color and Gradient tabs, in the order `modes` gives. Renders nothing when there's one mode. */
+function ColorPickerModes({ className }: { className?: string }) {
+  const picker = useColorPicker();
+  if (picker.modes.length < 2) return null;
+  return (
+    <Tabs value={picker.mode} onValueChange={(mode) => picker.setMode(mode as ColorPickerMode)} data-slot="color-picker-modes">
+      <TabsList aria-label="Fill" className={cn("w-full", className)}>
+        {picker.modes.map((mode) => (
+          <TabsTrigger key={mode} value={mode} disabled={picker.disabled} className="flex-1">
+            {MODE_LABELS[mode]}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
+  );
+}
+
+/** Dragging a stop further than this above or below the bar removes it on release. */
+const REMOVE_DISTANCE = 32;
+const sortedStops = (g: Gradient) => [...g.stops].sort((a, b) => a.position - b.position);
+
+/**
+ * The gradient laid flat with a ring for each stop, and a button to add one. Click the bar to add a stop,
+ * drag a ring to move it, and drag it off or press Delete to remove it. Renders only on the Gradient tab.
+ */
+function ColorPickerGradientStops({ className, ...props }: ComponentProps<"div">) {
+  const picker = useColorPicker();
+  const bar = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ id: number; leaving: boolean } | null>(null);
+  const [leaving, setLeaving] = useState<number | null>(null);
+  const g = picker.gradient;
+  if (picker.mode !== "gradient" || !g) return null;
+
+  const full = g.stops.length >= MAX_STOPS;
+  const sorted = sortedStops(g);
+  const positionAt = (clientX: number) => {
+    const rect = bar.current!.getBoundingClientRect();
+    return Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100));
+  };
+  const move = (id: number, position: number, commit = false) =>
+    picker.setGradient({ ...g, stops: g.stops.map((stop) => (stop.id === id ? { ...stop, position } : stop)) }, { commit });
+  const remove = (id: number) => {
+    if (g.stops.length <= MIN_STOPS) return;
+    const index = sorted.findIndex((stop) => stop.id === id);
+    const neighbor = (sorted[index + 1] ?? sorted[index - 1]).id;
+    picker.setGradient(withoutStop(g, id), { commit: true, selected: neighbor });
+    requestAnimationFrame(() => bar.current?.querySelector<HTMLElement>(`[data-stop-id="${neighbor}"]`)?.focus());
+  };
+  const add = () => {
+    if (full || picker.disabled) return;
+    const stop = stopInWidestGap(g);
+    picker.setGradient(withStop(g, stop), { commit: true, selected: stop.id });
+  };
+
+  return (
+    <div data-slot="color-picker-gradient-stops" className={cn("flex items-center gap-1", className)} {...props}>
+      {/* Inset 8px, so a stop at either end doesn't hang past the picker's edge. */}
+      <div className="min-w-0 flex-1 px-2">
+        <div
+          ref={bar}
+          data-slot="color-picker-stops"
+          data-disabled={picker.disabled || undefined}
+          className={cn(
+            "relative h-3 touch-none rounded-full select-none",
+            checker,
+            full || picker.disabled ? "cursor-default" : "cursor-copy",
+            "data-disabled:opacity-50",
+          )}
+          onPointerDown={(event) => {
+            if (picker.disabled || full || event.button !== 0 || (event.target as HTMLElement).closest("[data-stop-id]")) return;
+            const position = positionAt(event.clientX);
+            const stop = { id: Math.max(...g.stops.map((s) => s.id)) + 1, color: colorAt(g, position), position };
+            picker.setGradient(withStop(g, stop), { selected: stop.id });
+            drag.current = { id: stop.id, leaving: false };
+            event.currentTarget.setPointerCapture?.(event.pointerId);
+          }}
+          onPointerMove={(event) => {
+            const d = drag.current;
+            if (!d) return;
+            const rect = bar.current!.getBoundingClientRect();
+            d.leaving = g.stops.length > MIN_STOPS && (event.clientY < rect.top - REMOVE_DISTANCE || event.clientY > rect.bottom + REMOVE_DISTANCE);
+            setLeaving(d.leaving ? d.id : null);
+            move(d.id, positionAt(event.clientX));
+          }}
+          onPointerUp={() => {
+            const d = drag.current;
+            drag.current = null;
+            setLeaving(null);
+            if (!d) return;
+            if (d.leaving) remove(d.id);
+            else picker.commit();
+          }}
+          onPointerCancel={() => {
+            drag.current = null;
+            setLeaving(null);
+          }}
+        >
+          <span
+            aria-hidden
+            className={cn("absolute inset-0 rounded-[inherit]", hairline)}
+            style={{ background: formatGradient({ ...g, type: "linear", angle: 90 }, "hex") }}
+          />
+          {g.stops.map((stop) => {
+            const rank = sorted.findIndex((s) => s.id === stop.id) + 1;
+            const at = Math.round(stop.position);
+            const selected = stop.id === picker.selected;
+            return (
+              <span
+                key={stop.id}
+                data-slot="color-picker-stop"
+                data-stop-id={stop.id}
+                data-selected={selected || undefined}
+                data-leaving={leaving === stop.id || undefined}
+                role="slider"
+                tabIndex={picker.disabled ? -1 : 0}
+                aria-label={`Stop ${rank} of ${g.stops.length}`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={at}
+                aria-valuetext={`${formatColor(stop.color, picker.format, { alpha: picker.alpha })} at ${at}%`}
+                aria-disabled={picker.disabled || undefined}
+                onFocus={() => picker.setSelected(stop.id)}
+                onPointerDown={(event) => {
+                  if (picker.disabled || event.button !== 0) return;
+                  event.stopPropagation();
+                  picker.setSelected(stop.id);
+                  drag.current = { id: stop.id, leaving: false };
+                  bar.current?.setPointerCapture?.(event.pointerId);
+                }}
+                onKeyDown={(event) => {
+                  if (picker.disabled) return;
+                  const step = event.shiftKey ? 10 : 1;
+                  const target = {
+                    ArrowLeft: stop.position - step,
+                    ArrowDown: stop.position - step,
+                    ArrowRight: stop.position + step,
+                    ArrowUp: stop.position + step,
+                    Home: 0,
+                    End: 100,
+                  }[event.key];
+                  if (target !== undefined) {
+                    event.preventDefault();
+                    move(stop.id, Math.min(100, Math.max(0, Math.round(target))), true);
+                  } else if (event.key === "Delete" || event.key === "Backspace") {
+                    event.preventDefault();
+                    remove(stop.id);
+                  }
+                }}
+                className={cn(
+                  "absolute top-1/2 -translate-x-1/2 -translate-y-1/2 cursor-grab active:cursor-grabbing",
+                  thumbLook,
+                  "transition-[opacity,scale,outline-color,box-shadow] duration-150 ease-out motion-reduce:transition-none",
+                  "outline-hidden data-selected:z-10 data-selected:outline-2 data-selected:outline-offset-1 data-selected:outline-foreground data-selected:outline-solid",
+                  "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid focus-visible:ring-4 focus-visible:ring-ring/20",
+                  "data-leaving:scale-90 data-leaving:opacity-40",
+                  "aria-disabled:cursor-not-allowed",
+                  "pointer-coarse:before:absolute pointer-coarse:before:top-1/2 pointer-coarse:before:left-1/2 pointer-coarse:before:size-11 pointer-coarse:before:-translate-1/2",
+                )}
+                style={{ left: `${stop.position}%`, background: opaqueHex(stop.color) }}
+              />
+            );
+          })}
+        </div>
+      </div>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Add stop"
+              disabled={full || picker.disabled}
+              // At five stops the button stays focusable, so its tooltip can say why.
+              focusableWhenDisabled={full && !picker.disabled}
+              onClick={add}
+              className="shrink-0"
+            />
+          }
+        >
+          <Plus aria-hidden />
+        </TooltipTrigger>
+        <TooltipContent>{full ? `Up to ${MAX_STOPS} stops` : "Add stop"}</TooltipContent>
+      </Tooltip>
+    </div>
+  );
+}
+
+const GRADIENT_TYPES: { value: GradientType; label: string }[] = [
+  { value: "linear", label: "Linear" },
+  { value: "radial", label: "Radial" },
+  { value: "conic", label: "Conic" },
+];
+
+/** A number field typed as text: Enter, blur and the arrow keys apply it; Shift steps by `largeStep`. */
+function NumberText({
+  label,
+  value,
+  onValue,
+  largeStep,
+  disabled,
+  before,
+  after,
+  className,
+}: {
+  label: string;
+  value: number;
+  onValue: (n: number, commit: boolean) => void;
+  largeStep: number;
+  disabled: boolean;
+  before?: React.ReactNode;
+  after?: string;
+  className?: string;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <Isolated disabled={disabled}>
+      <InputGroup className={cn("shrink-0", className)}>
+        {before ? <InputGroupAddon>{before}</InputGroupAddon> : null}
+        <InputGroupInput
+          aria-label={label}
+          inputMode="numeric"
+          disabled={disabled}
+          value={draft ?? String(Math.round(value))}
+          onChange={(event) => {
+            setDraft(event.target.value);
+            const n = Number(event.target.value);
+            if (event.target.value.trim() !== "" && Number.isFinite(n)) onValue(n, false);
+          }}
+          onBlur={() => {
+            if (draft !== null) onValue(value, true);
+            setDraft(null);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") setDraft(null);
+            if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+            event.preventDefault();
+            setDraft(null);
+            onValue(value + (event.shiftKey ? largeStep : 1) * (event.key === "ArrowUp" ? 1 : -1), true);
+          }}
+          className={cn("font-mono tabular-nums pointer-fine:[--field-text:0.75rem]", before ? "ps-0" : after ? "pe-0" : undefined)}
+        />
+        {after ? (
+          <InputGroupAddon align="inline-end">
+            <span className="text-xs text-muted-foreground">{after}</span>
+          </InputGroupAddon>
+        ) : null}
+      </InputGroup>
+    </Isolated>
+  );
+}
+
+export interface ColorPickerGradientOptionsOwnProps {
+  /** Narrower angle and position fields for tight layouts: `deg` after the angle instead of an icon. */
+  dense?: boolean;
+}
+
+/** The gradient's type and angle, and the selected stop's position. Renders only on the Gradient tab. */
+function ColorPickerGradientOptions({ dense, className, ...props }: ColorPickerGradientOptionsOwnProps & ComponentProps<"div">) {
+  const picker = useColorPicker();
+  const g = picker.gradient;
+  if (picker.mode !== "gradient" || !g) return null;
+  const stop = g.stops.find((s) => s.id === picker.selected) ?? g.stops[0];
+  const wrap = (n: number) => ((n % 360) + 360) % 360;
+  return (
+    <div data-slot="color-picker-gradient-options" className={cn("flex gap-2", className)} {...props}>
+      <Isolated disabled={picker.disabled}>
+        <Select
+          value={g.type}
+          onValueChange={(type) => picker.setGradient({ ...g, type: type as GradientType }, { commit: true })}
+          disabled={picker.disabled}
+        >
+          <SelectTrigger aria-label="Gradient type" className="min-w-0 flex-1 pointer-fine:text-xs">
+            <SelectValue>{(type: GradientType) => GRADIENT_TYPES.find((t) => t.value === type)?.label}</SelectValue>
+          </SelectTrigger>
+          <SelectContent>
+            {GRADIENT_TYPES.map((type) => (
+              <SelectItem key={type.value} value={type.value} className="pointer-fine:text-xs">
+                {type.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Isolated>
+      <NumberText
+        label="Angle in degrees"
+        value={g.angle}
+        largeStep={15}
+        onValue={(n, commit) => picker.setGradient({ ...g, angle: wrap(n) }, { commit })}
+        disabled={picker.disabled || g.type === "radial"}
+        before={dense ? undefined : <RotateCw aria-hidden className="size-3.5" />}
+        after={dense ? "deg" : undefined}
+        className={dense ? "w-14" : "w-[4.5rem]"}
+      />
+      <NumberText
+        label="Stop position in percent"
+        value={stop.position}
+        largeStep={10}
+        onValue={(n, commit) =>
+          picker.setGradient({ ...g, stops: g.stops.map((s) => (s.id === stop.id ? { ...s, position: Math.min(100, Math.max(0, n)) } : s)) }, { commit })
+        }
+        disabled={picker.disabled}
+        after="%"
+        className={dense ? "w-14" : "w-[4.25rem]"}
+      />
+    </div>
+  );
+}
+
+/** The whole gradient editor: stops, then type, angle and position, then a hairline. Gradient tab only. */
+function ColorPickerGradient({ dense, className, ...props }: ColorPickerGradientOptionsOwnProps & ComponentProps<"div">) {
+  const picker = useColorPicker();
+  if (picker.mode !== "gradient" || !picker.gradient) return null;
+  return (
+    <div data-slot="color-picker-gradient" className={cn("flex flex-col gap-3 border-b border-border pb-3", className)} {...props}>
+      <ColorPickerGradientStops />
+      <ColorPickerGradientOptions dense={dense} />
+    </div>
+  );
+}
+
 export {
   ColorPicker,
   ColorPickerAlpha,
@@ -809,8 +1139,12 @@ export {
   ColorPickerChannels,
   ColorPickerEyeDropper,
   ColorPickerFormat,
+  ColorPickerGradient,
+  ColorPickerGradientOptions,
+  ColorPickerGradientStops,
   ColorPickerHue,
   ColorPickerInput,
+  ColorPickerModes,
   ColorPickerPreview,
   ColorPickerSwatches,
   useColorPicker,

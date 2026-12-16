@@ -9,8 +9,10 @@ import {
   ColorPickerChannels,
   ColorPickerEyeDropper,
   ColorPickerFormat,
+  ColorPickerGradient,
   ColorPickerHue,
   ColorPickerInput,
+  ColorPickerModes,
   ColorPickerPreview,
   ColorPickerSwatches,
 } from "./color-picker";
@@ -320,4 +322,202 @@ test("inside a Field the label names only the text input, and disabled reaches e
   );
   const enabled = [...off.querySelectorAll<HTMLInputElement | HTMLButtonElement>("input:not([type=hidden]), button")].filter((el) => !el.disabled);
   expect(enabled.map((el) => el.getAttribute("aria-label") ?? el.textContent)).toEqual([]);
+});
+
+/** The stops bar as 200px wide at the origin, 12px tall. */
+function layOutBar() {
+  const original = Element.prototype.getBoundingClientRect;
+  Element.prototype.getBoundingClientRect = function (this: Element) {
+    if (this.getAttribute("data-slot") !== "color-picker-stops") return original.call(this);
+    return { left: 0, top: 0, right: 200, bottom: 12, width: 200, height: 12, x: 0, y: 0, toJSON() {} } as DOMRect;
+  };
+  onTestFinished(() => {
+    Element.prototype.getBoundingClientRect = original;
+  });
+}
+
+const Both = (props: React.ComponentProps<typeof ColorPicker>) => (
+  <ColorPicker modes={["solid", "gradient"]} {...props}>
+    <ColorPickerModes />
+    <ColorPickerGradient />
+    <ColorPickerArea />
+    <ColorPickerHue />
+    <ColorPickerAlpha />
+    <ColorPickerInput />
+  </ColorPicker>
+);
+const tabs = (host: HTMLElement) => [...host.querySelectorAll<HTMLElement>("[role=tab]")];
+const tab = (host: HTMLElement, name: string) => tabs(host).find((t) => t.textContent === name)!;
+const stops = (host: HTMLElement) => [...host.querySelectorAll<HTMLElement>("[data-slot=color-picker-stop]")];
+const bar = (host: HTMLElement) => host.querySelector<HTMLElement>("[data-slot=color-picker-stops]")!;
+const addButton = (host: HTMLElement) => host.querySelector<HTMLButtonElement>('[aria-label="Add stop"]')!;
+const five = "linear-gradient(90deg, #ff0000 0%, #ffff00 25%, #00ff00 50%, #0000ff 75%, #ff00ff 100%)";
+
+test("one mode shows no tabs; two show them in order", async () => {
+  const one = await render(
+    <ColorPicker>
+      <ColorPickerModes />
+    </ColorPicker>,
+  );
+  expect(tabs(one)).toHaveLength(0);
+  const host = await render(<Both modes={["gradient", "solid"]} />);
+  expect(tabs(host).map((t) => t.textContent)).toEqual(["Gradient", "Color"]);
+});
+
+test("a gradient value opens the Gradient tab, a color the Color tab", async () => {
+  function Parent() {
+    const [value, setValue] = useState("#3b82f6");
+    return (
+      <>
+        <button type="button" onClick={() => setValue("linear-gradient(to right, red, blue)")}>
+          Gradient
+        </button>
+        <Both value={value} onValueChange={setValue} />
+      </>
+    );
+  }
+  const host = await render(<Parent />);
+  expect(tab(host, "Color").getAttribute("aria-selected")).toBe("true");
+  expect(stops(host)).toHaveLength(0);
+  await act(async () => host.querySelector<HTMLButtonElement>("button")!.click());
+  expect(tab(host, "Gradient").getAttribute("aria-selected")).toBe("true");
+  expect(stops(host)).toHaveLength(2);
+});
+
+test("a value the picker can't show is ignored with a warning", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  onTestFinished(() => warn.mockRestore());
+  const host = await render(<Both defaultValue="repeating-linear-gradient(red, blue 10%)" />);
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining("repeating-linear-gradient"));
+  expect(text(host).value).toBe("#000000");
+  const solidOnly = await render(<Area defaultValue="linear-gradient(red, blue)" />);
+  expect(warn).toHaveBeenCalledTimes(2);
+  expect(input(solidOnly, "Brightness").value).toBe("0");
+});
+
+test("the first visit to Gradient seeds from the color; Color keeps the last solid color", async () => {
+  const onValueChange = vi.fn();
+  const host = await render(<Both defaultValue="#3b82f6" onValueChange={onValueChange} />);
+  await act(async () => tab(host, "Gradient").click());
+  expect(onValueChange.mock.calls.at(-1)![0]).toMatch(/^linear-gradient\(90deg in oklch, #3b82f6 0%, #[0-9a-f]{6} 100%\)$/);
+  await act(async () => tab(host, "Color").click());
+  expect(onValueChange.mock.calls.at(-1)![0]).toBe("#3b82f6");
+  await act(async () => tab(host, "Gradient").click());
+  expect(stops(host)).toHaveLength(2);
+});
+
+test("the area edits the selected stop only", async () => {
+  const onValueChange = vi.fn();
+  const host = await render(<Both defaultValue="linear-gradient(90deg, #ff0000 0%, #0000ff 100%)" onValueChange={onValueChange} />);
+  await act(async () => stops(host)[1].focus());
+  await type(text(host), "#00ff00");
+  await key(text(host), "Enter");
+  expect(onValueChange.mock.calls.at(-1)![0]).toBe("linear-gradient(90deg in oklch, #ff0000 0%, #00ff00 100%)");
+});
+
+test("clicking the bar adds a stop with the color there and selects it", async () => {
+  layOutBar();
+  const onValueChange = vi.fn();
+  const host = await render(<Both defaultValue="linear-gradient(90deg, #000000 0%, #ffffff 100%)" onValueChange={onValueChange} />);
+  await pointer(bar(host), "pointerdown", 100, 6);
+  await pointer(bar(host), "pointerup", 100, 6);
+  expect(stops(host)).toHaveLength(3);
+  const added = stops(host).find((s) => s.getAttribute("aria-valuenow") === "50")!;
+  expect(added.getAttribute("aria-label")).toBe("Stop 2 of 3");
+  expect(text(host).value).not.toBe("#000000");
+  expect(onValueChange.mock.calls.at(-1)![1].gradient.stops).toHaveLength(3);
+});
+
+test("at five stops the bar adds nothing and the add button is disabled", async () => {
+  layOutBar();
+  const host = await render(<Both defaultValue={five} />);
+  expect(stops(host)).toHaveLength(5);
+  await pointer(bar(host), "pointerdown", 30, 6);
+  await pointer(bar(host), "pointerup", 30, 6);
+  expect(stops(host)).toHaveLength(5);
+  expect(addButton(host).getAttribute("aria-disabled") === "true" || addButton(host).disabled).toBe(true);
+  await act(async () => addButton(host).click());
+  expect(stops(host)).toHaveLength(5);
+});
+
+test("the add button adds a stop in the widest gap", async () => {
+  const host = await render(<Both defaultValue="linear-gradient(90deg, #ff0000 0%, #00ff00 20%, #0000ff 100%)" />);
+  await act(async () => addButton(host).click());
+  expect(stops(host).map((s) => s.getAttribute("aria-valuenow"))).toContain("60");
+});
+
+test("at two stops Delete and dragging off do nothing", async () => {
+  layOutBar();
+  const host = await render(<Both defaultValue="linear-gradient(90deg, #ff0000 0%, #0000ff 100%)" />);
+  await act(async () => stops(host)[0].focus());
+  await key(stops(host)[0], "Delete");
+  expect(stops(host)).toHaveLength(2);
+  await pointer(stops(host)[1], "pointerdown", 200, 6);
+  await pointer(bar(host), "pointermove", 200, 80);
+  await pointer(bar(host), "pointerup", 200, 80);
+  expect(stops(host)).toHaveLength(2);
+});
+
+test("Delete removes the selected stop and selects its neighbor", async () => {
+  const host = await render(<Both defaultValue="linear-gradient(90deg, #ff0000 0%, #00ff00 50%, #0000ff 100%)" />);
+  const middle = stops(host).find((s) => s.getAttribute("aria-valuenow") === "50")!;
+  await act(async () => middle.focus());
+  await key(middle, "Backspace");
+  expect(stops(host)).toHaveLength(2);
+  expect(text(host).value).toBe("#0000ff");
+});
+
+test("dragging a stop 32px off the bar fades it and releasing removes it", async () => {
+  layOutBar();
+  const host = await render(<Both defaultValue="linear-gradient(90deg, #ff0000 0%, #00ff00 50%, #0000ff 100%)" />);
+  const middle = stops(host).find((s) => s.getAttribute("aria-valuenow") === "50")!;
+  await pointer(middle, "pointerdown", 100, 6);
+  await pointer(bar(host), "pointermove", 120, 30);
+  expect(middle.hasAttribute("data-leaving")).toBe(false);
+  expect(middle.getAttribute("aria-valuenow")).toBe("60");
+  await pointer(bar(host), "pointermove", 120, 60);
+  expect(middle.hasAttribute("data-leaving")).toBe(true);
+  await pointer(bar(host), "pointerup", 120, 60);
+  expect(stops(host)).toHaveLength(2);
+});
+
+test("each stop is a slider the arrows move 1% and Shift 10%", async () => {
+  const host = await render(<Both defaultValue="linear-gradient(90deg, #ff0000 0%, #0000ff 100%)" />);
+  const first = stops(host)[0];
+  expect(first.getAttribute("role")).toBe("slider");
+  expect(first.getAttribute("aria-valuetext")).toBe("#ff0000 at 0%");
+  await act(async () => first.focus());
+  await key(first, "ArrowRight");
+  expect(first.getAttribute("aria-valuenow")).toBe("1");
+  await key(first, "ArrowRight", true);
+  expect(first.getAttribute("aria-valuenow")).toBe("11");
+  await key(first, "End");
+  expect(first.getAttribute("aria-valuenow")).toBe("100");
+});
+
+test("radial disables the angle field", async () => {
+  const host = await render(<Both defaultValue="radial-gradient(circle, #ff0000, #0000ff)" />);
+  expect(input(host, "Angle in degrees").disabled).toBe(true);
+  const linear = await render(<Both defaultValue="linear-gradient(45deg, #ff0000, #0000ff)" />);
+  expect(linear.querySelector<HTMLInputElement>('input[aria-label="Angle in degrees"]')!.value).toBe("45");
+});
+
+test("onValueChange reports the gradient with its stops in position order", async () => {
+  const onValueChange = vi.fn();
+  const host = await render(<Both defaultValue="linear-gradient(90deg, #ff0000 0%, #0000ff 50%)" onValueChange={onValueChange} />);
+  const first = stops(host)[0];
+  await act(async () => first.focus());
+  for (let i = 0; i < 6; i++) await key(first, "ArrowRight", true);
+  const [value, details] = onValueChange.mock.calls.at(-1)!;
+  expect(value).toBe("linear-gradient(90deg in oklch, #0000ff 50%, #ff0000 60%)");
+  expect(details.mode).toBe("gradient");
+  expect(details.gradient.type).toBe("linear");
+  expect(details.gradient.stops.map((stop: { position: number }) => stop.position)).toEqual([50, 60]);
+});
+
+test("disabled reaches the stops and the add button", async () => {
+  const host = await render(<Both disabled defaultValue="linear-gradient(90deg, #ff0000 0%, #0000ff 100%)" />);
+  expect(stops(host).every((s) => s.getAttribute("aria-disabled") === "true")).toBe(true);
+  expect(addButton(host).disabled || addButton(host).getAttribute("aria-disabled") === "true").toBe(true);
+  expect(input(host, "Angle in degrees").disabled).toBe(true);
 });
