@@ -146,3 +146,27 @@ For Vite and TanStack Start. Modeled on next-themes' API so the guides read alik
 - Exact motion values (prototype round decides them with the user).
 - File layout inside the registry, example names, sketch for the gallery, Customize panel options.
 - Wording of the guides beyond what's fixed above.
+
+## Decided in the motion round (2026-12-16, from /proto/theme)
+
+**Glide.**
+
+- **switch:** the pill is a muted track (`bg-muted/70`, a 1px `--border` inset ring) with 2px
+  inset; the highlight is a raised thumb (`bg-background`, `0 1px 3px oklch(0 0 0 / 0.14)` plus a
+  1px `--border` ring; `bg-accent` in dark). It slides between items in **260ms** on
+  `cubic-bezier(0.32, 0.72, 0, 1)`, moving with `transform` (the prototype animated left and right;
+  the component uses translate and width so it composites). Pressed item text is `foreground`,
+  others `muted-foreground`.
+- **menu and cycle icons:** all icons stay mounted and stack; the leaving one goes to opacity 0,
+  `scale(0.5) rotate(-90deg)` and `blur(2px)`, the arriving one comes back to none, in **200ms** on
+  the same ease. The Copy Button's swap, plus the quarter turn.
+- **Reduced motion:** no slide, no scale, rotation or blur; changes are instant.
+
+Rejected:
+
+- **Horizon:** the sun set downward as the moon rose, and the highlight stretched with its leading
+  edge first. Playful, but the stretch was the loudest motion of the three for a control people use
+  often.
+- **Eclipse:** one custom sun that turned into a moon (rays spinning away, a disc cutting the
+  crescent) and a springy highlight. The most crafted, but the slowest (420ms) and it needed a custom
+  icon instead of Lucide's Sun and Moon.
