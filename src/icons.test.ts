@@ -3,12 +3,14 @@ import { join } from "node:path";
 import { expect, test } from "vitest";
 
 /**
- * Brand marks, the Spinner's animated looks and the circular Progress ring are drawn by hand (Lucide
- * has no animated loaders or data rings); everything else that's an icon comes from Lucide.
+ * Brand marks (ours, and GitHub's, since Lucide has no brand icons), the Spinner's animated looks and the
+ * circular Progress ring are drawn by hand (Lucide has no animated loaders or data rings); everything else
+ * that's an icon comes from Lucide.
  */
 const BRAND_MARKS = [
   "src/components/brand/logo.tsx",
   "src/components/brand/logo-animated.tsx",
+  "src/components/site/github-stars.tsx",
   "src/registry/perception/ui/spinner.tsx",
   "src/registry/perception/ui/progress.tsx",
 ];
