@@ -463,7 +463,7 @@ function ColorSlider({
         thumbAlignment="edge"
         onValueChange={(next) => onValueChange(next as number)}
         onValueCommitted={() => picker.commit()}
-        className={cn(vertical ? "h-full" : "w-full", "data-disabled:opacity-50", className)}
+        className={cn(vertical ? "flex self-stretch" : "w-full", "data-disabled:opacity-50", className)}
       >
         <BaseSlider.Control
           data-slot={`color-picker-${part}-control`}

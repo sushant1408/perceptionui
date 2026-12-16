@@ -52,3 +52,14 @@ test("the area is drawn in CSS at the hue, and the thumb sits at the color", () 
 test("no site-only tokens", () => {
   expect(source).not.toMatch(/primary-hover|\bbrand\b|\bsubtle\b/);
 });
+
+test("an upright slider stretches to its row instead of a percentage height, which a content-sized row resolves to 0", () => {
+  const html = renderToStaticMarkup(
+    <ColorPicker>
+      <ColorPickerHue orientation="vertical" />
+    </ColorPicker>,
+  );
+  const root = html.match(/data-slot="color-picker-hue"[^>]*class="([^"]*)"/)?.[1] ?? html.match(/class="([^"]*)"[^>]*data-slot="color-picker-hue"/)?.[1] ?? "";
+  expect(root.split(" ")).toContain("self-stretch");
+  expect(root.split(" ")).not.toContain("h-full");
+});
