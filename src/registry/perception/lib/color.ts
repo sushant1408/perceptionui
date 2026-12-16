@@ -70,7 +70,10 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
  */
 export function parseColor(text: string, previous?: Hsva): Hsva | undefined {
   const parsed = parse(text.trim());
-  if (!parsed) return undefined;
+  return parsed ? fromCulori(parsed, previous) : undefined;
+}
+
+function fromCulori(parsed: NonNullable<ReturnType<typeof parse>>, previous?: Hsva): Hsva {
   const hsv = toHsv(insideSrgb(parsed));
   const s = hsv.s ?? 0;
   const v = hsv.v ?? 0;
@@ -104,3 +107,202 @@ export function toOklch(color: Hsva): Oklch {
 
 /** True when both colors write the same 8-digit hex. */
 export const sameColor = (a: Hsva, b: Hsva) => formatHex8(rgbOf(a)) === formatHex8(rgbOf(b));
+
+/* Gradients */
+
+export type GradientType = "linear" | "radial" | "conic";
+/** One color stop: `position` runs 0 to 100. Ids are numbers given in order, so server and browser agree. */
+export type GradientStop = { id: number; color: Hsva; position: number };
+export type Gradient = { type: GradientType; angle: number; stops: GradientStop[] };
+
+export const MIN_STOPS = 2;
+export const MAX_STOPS = 5;
+
+const GRADIENT = /^(linear|radial|conic)-gradient\(([\s\S]*)\)$/;
+
+/** True for a CSS gradient string, false for a color. */
+export const isGradient = (text: string) => /^\s*(repeating-)?(linear|radial|conic)-gradient\(/.test(text);
+
+const byPosition = (stops: GradientStop[]) => [...stops].sort((a, b) => a.position - b.position);
+
+/** The gradient as CSS, its stops in `format` and in position order, always blended in OKLCH. */
+export function formatGradient(g: Gradient, format: Format, options?: { alpha?: boolean }): string {
+  const stops = byPosition(g.stops)
+    .map((stop) => `${formatColor(stop.color, format, options)} ${Math.round(stop.position)}%`)
+    .join(", ");
+  const angle = Math.round(g.angle);
+  if (g.type === "radial") return `radial-gradient(circle in oklch, ${stops})`;
+  if (g.type === "conic") return `conic-gradient(from ${angle}deg in oklch, ${stops})`;
+  return `linear-gradient(${angle}deg in oklch, ${stops})`;
+}
+
+/** Splits at commas outside parentheses. Undefined when the parentheses don't balance. */
+function splitTopLevel(text: string, separator: RegExp): string[] | undefined {
+  const parts: string[] = [];
+  let depth = 0;
+  let current = "";
+  for (const char of text) {
+    if (char === "(") depth++;
+    if (char === ")") depth--;
+    if (depth < 0) return undefined;
+    if (depth === 0 && separator.test(char)) {
+      if (current.trim()) parts.push(current.trim());
+      current = "";
+    } else current += char;
+  }
+  if (depth !== 0) return undefined;
+  if (current.trim()) parts.push(current.trim());
+  return parts;
+}
+
+const SIDES: Record<string, number> = {
+  top: 0,
+  "top right": 45,
+  right: 90,
+  "bottom right": 135,
+  bottom: 180,
+  "bottom left": 225,
+  left: 270,
+  "top left": 315,
+};
+
+/** An angle in deg, turn, rad or grad, in degrees. */
+function readAngle(text: string): number | undefined {
+  const match = /^(-?[\d.]+)(deg|turn|rad|grad)$/.exec(text.trim());
+  if (!match) return undefined;
+  const n = Number(match[1]);
+  const degrees = { deg: n, turn: n * 360, rad: (n * 180) / Math.PI, grad: n * 0.9 }[match[2] as "deg"];
+  return ((degrees % 360) + 360) % 360;
+}
+
+/** The prelude before the stops: the angle, or undefined when it holds something the picker can't keep. */
+function readPrelude(type: GradientType, prelude: string): number | undefined {
+  const words = prelude.replace(/\bin\s+[a-z-]+(\s+(shorter|longer|increasing|decreasing)\s+hue)?/, "").trim();
+  if (type === "radial") return /^(circle|ellipse)?$/.test(words) ? 90 : undefined;
+  if (type === "conic") {
+    if (!words) return 0;
+    const from = /^from\s+(\S+)$/.exec(words);
+    return from ? readAngle(from[1]) : undefined;
+  }
+  if (!words) return 180;
+  const to = /^to\s+(.+)$/.exec(words);
+  if (to) {
+    const sides = to[1].split(/\s+/).sort((a, b) => (["top", "bottom"].includes(a) ? -1 : ["top", "bottom"].includes(b) ? 1 : 0));
+    return SIDES[sides.join(" ")];
+  }
+  return readAngle(words);
+}
+
+/**
+ * A CSS gradient the picker can hold, or undefined: linear, radial (circle or ellipse, no position or size) or
+ * conic (no position), 2 to 5 stops, each a color with at most one percentage. Missing positions are spread
+ * evenly, as CSS does.
+ */
+export function parseGradient(text: string): Gradient | undefined {
+  const match = GRADIENT.exec(text.trim());
+  if (!match) return undefined;
+  const type = match[1] as GradientType;
+  const args = splitTopLevel(match[2], /,/);
+  if (!args || args.length < 2) return undefined;
+
+  let angle = type === "linear" ? 180 : type === "conic" ? 0 : 90;
+  const first = args[0];
+  if (!readStop(first)) {
+    const read = readPrelude(type, first);
+    if (read === undefined) return undefined;
+    angle = read;
+    args.shift();
+  }
+  if (args.length < MIN_STOPS || args.length > MAX_STOPS) return undefined;
+
+  const read = args.map(readStop);
+  if (read.some((stop) => !stop)) return undefined;
+  const positions = read.map((stop) => stop!.position);
+  if (positions[0] === undefined) positions[0] = 0;
+  if (positions[positions.length - 1] === undefined) positions[positions.length - 1] = 100;
+  for (let i = 1; i < positions.length - 1; i++) {
+    if (positions[i] !== undefined) continue;
+    let j = i;
+    while (positions[j] === undefined) j++;
+    const from = positions[i - 1]!;
+    const to = positions[j]!;
+    for (let k = i; k < j; k++) positions[k] = from + ((to - from) * (k - i + 1)) / (j - i + 1);
+  }
+  return {
+    type,
+    angle,
+    stops: read.map((stop, id) => ({ id, color: stop!.color, position: positions[id]! })),
+  };
+}
+
+/** One stop: a color and at most one percentage. */
+function readStop(text: string): { color: Hsva; position?: number } | undefined {
+  const words = splitTopLevel(text, /\s/);
+  if (!words?.length) return undefined;
+  const last = words[words.length - 1];
+  const percent = /^(-?[\d.]+)%$/.exec(last);
+  const colorWords = percent ? words.slice(0, -1) : words;
+  // A second position (`red 10% 20%`), a length (`red 40px`) or a bare hint (`30%`) is more than the picker holds.
+  if (!colorWords.length || colorWords.some((word) => /^-?[\d.]+[a-z%]*$/.test(word))) return undefined;
+  const color = parseColor(colorWords.join(" "));
+  if (!color) return undefined;
+  return { color, position: percent ? Math.min(100, Math.max(0, Number(percent[1]))) : undefined };
+}
+
+/** The color the gradient has at `position`, blended in OKLCH along the shorter hue, as browsers draw it. */
+export function colorAt(g: Gradient, position: number): Hsva {
+  const stops = byPosition(g.stops);
+  if (position <= stops[0].position) return { ...stops[0].color };
+  const last = stops[stops.length - 1];
+  if (position >= last.position) return { ...last.color };
+  const i = stops.findIndex((stop) => stop.position >= position);
+  const [a, b] = [stops[i - 1], stops[i]];
+  const t = b.position === a.position ? 0 : (position - a.position) / (b.position - a.position);
+  const oa = toOklch(a.color);
+  const ob = toOklch(b.color);
+  // A gray has no hue of its own: it takes its neighbor's, so black to blue stays blue.
+  const ha = oa.c > EPSILON ? oa.h : ob.h;
+  const hb = ob.c > EPSILON ? ob.h : ha;
+  const dh = ((((hb - ha) % 360) + 540) % 360) - 180;
+  const mix = (x: number, y: number) => x + (y - x) * t;
+  return fromCulori(
+    { mode: "oklch", l: mix(oa.l, ob.l), c: mix(oa.c, ob.c), h: ha + dh * t, alpha: mix(a.color.alpha, b.color.alpha) },
+    a.color,
+  );
+}
+
+/** The first Gradient tab: the color at 0% to a lighter shade at 100%, or a darker one when it's light. */
+export function seedGradient(color: Hsva): Gradient {
+  const o = toOklch(color);
+  const l = o.l > 0.75 ? o.l - 0.3 : Math.min(0.95, o.l + 0.22);
+  const shade = fromCulori({ mode: "oklch", l, c: o.c * 0.7, h: o.h, alpha: color.alpha }, color);
+  return {
+    type: "linear",
+    angle: 90,
+    stops: [
+      { id: 0, color: { ...color }, position: 0 },
+      { id: 1, color: shade, position: 100 },
+    ],
+  };
+}
+
+/** A new stop in the middle of the widest gap, with the color the gradient has there. */
+export function stopInWidestGap(g: Gradient): GradientStop {
+  const stops = byPosition(g.stops);
+  let from = stops[0].position;
+  let to = stops[1].position;
+  for (let i = 2; i < stops.length; i++) {
+    if (stops[i].position - stops[i - 1].position > to - from) [from, to] = [stops[i - 1].position, stops[i].position];
+  }
+  const position = (from + to) / 2;
+  const id = Math.max(...g.stops.map((stop) => stop.id)) + 1;
+  return { id, color: colorAt(g, position), position };
+}
+
+/** The gradient with one more stop; unchanged at `MAX_STOPS`. */
+export const withStop = (g: Gradient, stop: GradientStop): Gradient =>
+  g.stops.length >= MAX_STOPS ? g : { ...g, stops: [...g.stops, stop] };
+
+/** The gradient without a stop; unchanged at `MIN_STOPS`. */
+export const withoutStop = (g: Gradient, id: number): Gradient =>
+  g.stops.length <= MIN_STOPS ? g : { ...g, stops: g.stops.filter((stop) => stop.id !== id) };
