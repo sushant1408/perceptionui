@@ -4,64 +4,153 @@ import { ArrowRight, Search, SearchX } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import type { CatalogEntry } from "@/lib/catalog";
+import { families } from "@/lib/families";
 import { Button } from "@/registry/perception/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/registry/perception/ui/empty";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/perception/ui/input-group";
+import { ToggleGroup, ToggleGroupItem } from "@/registry/perception/ui/toggle-group";
+import { SKETCHES } from "./sketches";
+
+const ALL = "all";
+const slugOf = (entry: CatalogEntry) => entry.url.split("/").pop() ?? "";
+const familyOf = (entry: CatalogEntry) => families.find((family) => family.slugs.includes(slugOf(entry)))?.name;
 
 const matches = (entry: CatalogEntry, query: string) =>
   `${entry.title} ${entry.description}`.toLowerCase().includes(query.trim().toLowerCase());
 
-/** A grid of docs pages, each a tile with its name and description. With `searchLabel`, a field filters it. */
+// Tilt: the sheet leans back at rest and stands up while the card is pointed at or focused.
+// Hover only exists on real pointers (Tailwind's hover: is gated), so touch keeps the lean.
+// 420ms in, 300ms out; reduced motion keeps it upright and still.
+const sheet = [
+  "flex items-center justify-center rounded-xl bg-(--sk-stage) p-5",
+  "shadow-[0_0_0_1px_var(--sk-edge),0_6px_14px_-8px_oklch(0_0_0/0.2)]",
+  "[transform:rotateX(19deg)_rotateZ(-4.75deg)_translateY(4px)]",
+  "transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
+  "group-hover/card:[transform:rotateX(0deg)_rotateZ(0deg)_translateY(-4px)] group-hover/card:duration-[420ms]",
+  "group-hover/card:shadow-[0_0_0_1px_var(--sk-edge),0_18px_36px_-14px_oklch(0_0_0/0.28)]",
+  "group-has-[:focus-visible]/card:[transform:rotateX(0deg)_rotateZ(0deg)_translateY(-4px)] group-has-[:focus-visible]/card:duration-[420ms]",
+  "motion-reduce:[transform:none] motion-reduce:transition-none",
+].join(" ");
+
+function CatalogCard({ entry, n }: { entry: CatalogEntry; n: number }) {
+  const Sketch = SKETCHES[slugOf(entry)];
+  const family = familyOf(entry);
+  return (
+    <li className="group/card relative isolate flex flex-col overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_oklch(0_0_0/0.07),0_1px_2px_oklch(0_0_0/0.04)] transition-shadow duration-150 ease-out hover:shadow-[0_0_0_1px_oklch(0_0_0/0.12),0_12px_32px_-16px_oklch(0_0_0/0.22)] dark:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.07)] dark:hover:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.14)]">
+      <div
+        data-slot="sketch"
+        aria-hidden="true"
+        className="pointer-events-none relative flex h-54 items-center justify-center bg-[radial-gradient(circle_at_center,var(--sk-dot)_1px,transparent_1.2px)] bg-size-[16px_16px] bg-center select-none [perspective:900px]"
+      >
+        <div className="absolute inset-x-4 top-3.5 flex items-center justify-between">
+          <span data-slot="card-number" className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground/70 tabular-nums">
+            {String(n).padStart(2, "0")}
+          </span>
+          {family ? (
+            <span
+              data-slot="family-chip"
+              className="rounded-full bg-foreground/[0.06] px-2 py-0.5 font-mono text-[10px] tracking-[0.06em] text-muted-foreground uppercase shadow-[inset_0_0_0_1px_var(--border)]"
+            >
+              {family}
+            </span>
+          ) : null}
+        </div>
+        {Sketch ? (
+          <div className={sheet}>
+            <Sketch />
+          </div>
+        ) : null}
+      </div>
+      <div className="flex flex-col gap-1 px-5 pt-3.5 pb-5">
+        {/* The link covers the whole card; its name is the title. */}
+        <Link
+          href={entry.url}
+          className="flex items-center justify-between gap-2 font-medium outline-none after:absolute after:inset-0 after:rounded-[inherit] after:outline-1 after:-outline-offset-1 after:outline-transparent after:transition-[outline-color,box-shadow] after:duration-150 focus-visible:after:outline-ring focus-visible:after:ring-2 focus-visible:after:ring-ring/20"
+        >
+          {entry.title}
+          <ArrowRight
+            aria-hidden
+            className="size-4 shrink-0 text-muted-foreground opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover/card:translate-x-0.5 group-hover/card:opacity-100 group-has-[:focus-visible]/card:opacity-100 motion-reduce:transition-none"
+          />
+        </Link>
+        {entry.description ? <p className="line-clamp-2 text-sm text-pretty text-muted-foreground">{entry.description}</p> : null}
+      </div>
+    </li>
+  );
+}
+
+/**
+ * A grid of docs pages, each a card with a sketch, its name and description. With `searchLabel`, a
+ * field filters it; when the pages belong to families, chips filter by family too.
+ */
 export function CatalogGrid({ entries, searchLabel }: { entries: CatalogEntry[]; searchLabel?: string }) {
   const [query, setQuery] = useState("");
+  const [family, setFamily] = useState(ALL);
   const field = useRef<HTMLInputElement>(null);
-  const shown = query.trim() ? entries.filter((entry) => matches(entry, query)) : entries;
+
+  // Numbers belong to the component, so they stay put while filtering.
+  const numbered = entries.map((entry, i) => ({ entry, n: i + 1, family: familyOf(entry) }));
+  const chips = families
+    .map((f) => ({ name: f.name, count: numbered.filter((item) => item.family === f.name).length }))
+    .filter((f) => f.count > 0);
+  const shown = numbered.filter(
+    (item) => (family === ALL || item.family === family) && (!query.trim() || matches(item.entry, query)),
+  );
+  const filtered = shown.length !== entries.length;
+
   return (
     <div className="flex flex-col gap-6">
-      {searchLabel ? (
-        <div className="flex items-center justify-between gap-4">
-          <InputGroup className="w-full max-w-sm">
-            <InputGroupAddon>
-              <Search aria-hidden />
-            </InputGroupAddon>
-            <InputGroupInput
-              ref={field}
-              type="search"
-              aria-label={searchLabel}
-              placeholder={searchLabel}
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              spellCheck={false}
-              autoComplete="off"
-            />
-          </InputGroup>
-          <p aria-live="polite" className="shrink-0 text-sm text-muted-foreground tabular-nums">
-            {shown.length === entries.length ? `${entries.length} in all` : `${shown.length} of ${entries.length}`}
-          </p>
+      {searchLabel || chips.length ? (
+        <div className="flex flex-col gap-4">
+          {searchLabel ? (
+            <div className="flex items-center justify-between gap-4">
+              <InputGroup className="w-full max-w-sm">
+                <InputGroupAddon>
+                  <Search aria-hidden />
+                </InputGroupAddon>
+                <InputGroupInput
+                  ref={field}
+                  type="search"
+                  aria-label={searchLabel}
+                  placeholder={searchLabel}
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  spellCheck={false}
+                  autoComplete="off"
+                />
+              </InputGroup>
+              <p aria-live="polite" className="shrink-0 text-sm text-muted-foreground tabular-nums">
+                {filtered ? `${shown.length} of ${entries.length}` : `${entries.length} in all`}
+              </p>
+            </div>
+          ) : null}
+          {chips.length ? (
+            <ToggleGroup
+              aria-label="Filter by family"
+              variant="outline"
+              size="sm"
+              value={[family]}
+              onValueChange={(next: string[]) => setFamily(next[0] ?? ALL)}
+              className="flex flex-wrap gap-2"
+            >
+              {[{ name: "All", value: ALL, count: entries.length }, ...chips.map((c) => ({ ...c, value: c.name }))].map((c) => (
+                <ToggleGroupItem key={c.value} value={c.value} className="rounded-full px-3">
+                  {c.name}
+                  <span className="text-xs text-muted-foreground tabular-nums">{c.count}</span>
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          ) : null}
         </div>
       ) : null}
       {shown.length ? (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((entry) => (
-            <li key={entry.url} className="flex">
-              <Link
-                href={entry.url}
-                className="group flex flex-1 flex-col gap-1.5 rounded-xl bg-card p-4 shadow-[0_0_0_1px_oklch(0_0_0/0.06),0_1px_2px_oklch(0_0_0/0.04)] outline-1 -outline-offset-1 outline-transparent transition-[background-color,box-shadow,outline-color] duration-150 ease-out hover:bg-accent focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20 dark:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.08)]"
-              >
-                <span className="flex items-center justify-between gap-2 font-medium">
-                  {entry.title}
-                  <ArrowRight
-                    aria-hidden
-                    className="size-4 shrink-0 text-muted-foreground opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
-                  />
-                </span>
-                {entry.description ? <span className="line-clamp-2 text-sm text-pretty text-muted-foreground">{entry.description}</span> : null}
-              </Link>
-            </li>
+        <ul className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          {shown.map((item) => (
+            <CatalogCard key={item.entry.url} entry={item.entry} n={item.n} />
           ))}
         </ul>
       ) : (
-        <Empty className="rounded-xl border border-dashed border-border">
+        <Empty className="rounded-2xl border border-dashed border-border">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <SearchX aria-hidden />
@@ -74,6 +163,7 @@ export function CatalogGrid({ entries, searchLabel }: { entries: CatalogEntry[];
               variant="outline"
               onClick={() => {
                 setQuery("");
+                setFamily(ALL);
                 field.current?.focus();
               }}
             >
