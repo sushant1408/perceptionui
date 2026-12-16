@@ -696,7 +696,7 @@ describe("the Dark mode guides", () => {
     for (const name of ["vite", "astro"]) expect(read(name)).toContain(themeScript());
   });
 
-  test("the overview links every guide", () => {
-    for (const name of guides) expect(read("index")).toContain(`(/docs/dark-mode/${name})`);
+  test("the overview shows a card per framework", () => {
+    expect(read("index")).toContain("<FrameworkCards />");
   });
 });

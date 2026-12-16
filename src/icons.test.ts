@@ -10,13 +10,10 @@ import { expect, test } from "vitest";
 const BRAND_MARKS = [
   "src/components/brand/logo.tsx",
   "src/components/brand/logo-animated.tsx",
-  "src/components/site/github-stars.tsx",
   "src/registry/perception/ui/spinner.tsx",
   "src/registry/perception/ui/progress.tsx",
   // The home page's easing curve: a chart, not an icon.
   "src/components/home/motion-lab.tsx",
-  // npm, pnpm, Yarn and Bun marks: Lucide has no brand icons.
-  "src/components/docs/package-manager.tsx",
 ];
 
 function uiFiles(dir: string): string[] {
@@ -44,4 +41,14 @@ test("the Dialog's install pulls in Lucide for its close icon", () => {
     items: { name: string; dependencies?: string[] }[];
   };
   expect(registry.items.find((item) => item.name === "dialog")?.dependencies).toContain("lucide-react");
+});
+
+test("brand logos come from svgl, pinned, not drawn by hand", () => {
+  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+  expect(pkg.dependencies["@ridemountainpig/svgl-react"]).toBe("1.0.20");
+  for (const file of ["src/components/docs/package-manager.tsx", "src/components/site/github-stars.tsx", "src/components/docs/framework-cards.tsx"]) {
+    const source = readFileSync(file, "utf8");
+    expect(source, file).not.toMatch(/<svg\b|<path\b/);
+    expect(source, file).toContain("@/components/brand-logo");
+  }
 });
