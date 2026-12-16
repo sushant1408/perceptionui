@@ -5,7 +5,7 @@
 
 import {
   AlignCenter, AlignLeft, AlignRight, Bold, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, ChevronUp,
-  Command, Eye, Folder, FolderOpen, GripVertical, ImageIcon, MousePointer2, Pencil, Plus, Minus, Search, Star, Underline, X,
+  Command, Eye, Folder, Monitor, Moon, Sun, FolderOpen, GripVertical, ImageIcon, MousePointer2, Pencil, Plus, Minus, Search, Star, Underline, X,
 } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -680,15 +680,15 @@ export const SKETCHES: Record<string, () => ReactNode> = {
     </div>
   ),
   "theme-switcher": () => (
-    <div className="flex items-center gap-0.5 rounded-lg bg-(--sk-1) p-1">
+    <div className="flex items-center gap-0.5 rounded-full bg-(--sk-1) p-1">
       <div className="flex size-8 items-center justify-center">
-        <div className="h-2.5 w-3.5 rounded-[2px] border-[1.5px] border-(--sk-3)" />
+        <Monitor className="size-4 text-(--sk-2)" />
       </div>
-      <div className={`flex size-8 items-center justify-center rounded-md bg-(--sk-3) ${hl}`}>
-        <div className="size-2.5 rounded-full bg-(--sk-stage)" />
+      <div className={`flex size-8 items-center justify-center rounded-full bg-(--sk-3) ${hl}`}>
+        <Sun className="size-4 text-(--sk-stage)" />
       </div>
       <div className="flex size-8 items-center justify-center">
-        <div className="size-3 rounded-full border-[1.5px] border-(--sk-3) border-r-transparent" />
+        <Moon className="size-4 text-(--sk-2)" />
       </div>
     </div>
   ),
