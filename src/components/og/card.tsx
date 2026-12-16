@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- the image renderer draws plain img elements */
+import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { IMAGE } from "@/lib/share";
 import { ACID, INK, loadFonts, loadShot, markSrc, MUTED, PAPER, type Shot } from "./assets";
@@ -159,8 +160,20 @@ function Bleed({ card, shot }: { card: CardData; shot: Shot }) {
   );
 }
 
-/** One share image: Bleed when the card has a screenshot on disk, Plain otherwise. */
-export async function renderCard(card: CardData): Promise<ImageResponse> {
+/**
+ * One share image as PNG bytes: Bleed when the card has a screenshot on disk, Plain otherwise.
+ * Cached, so every image is drawn once at build time instead of on each request.
+ */
+async function renderPng(card: CardData): Promise<Uint8Array> {
+  "use cache";
+  cacheLife("max");
   const [fonts, shot] = await Promise.all([loadFonts(), card.shot ? loadShot(card.shot) : null]);
-  return new ImageResponse(shot ? <Bleed card={card} shot={shot} /> : <Plain card={card} />, { ...IMAGE, fonts });
+  const image = new ImageResponse(shot ? <Bleed card={card} shot={shot} /> : <Plain card={card} />, { ...IMAGE, fonts });
+  return new Uint8Array(await image.arrayBuffer());
+}
+
+/** One share image, as a PNG response. */
+export async function renderCard(card: CardData): Promise<Response> {
+  const png = await renderPng(card);
+  return new Response(png as BodyInit, { headers: { "Content-Type": "image/png" } });
 }
