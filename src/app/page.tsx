@@ -5,10 +5,12 @@ import { Chapter } from "@/components/home/chapter";
 import { CollectionIndex } from "@/components/home/collection-index";
 import { ColorLab } from "@/components/home/color-lab";
 import { DetailPlates } from "@/components/home/detail-plates";
+import { Faq } from "@/components/home/faq";
 import { Hero } from "@/components/home/hero";
 import { InstallSteps } from "@/components/home/install-steps";
 import { KeyboardLab } from "@/components/home/keyboard-lab";
 import { MotionLab } from "@/components/home/motion-lab";
+import { Showcase } from "@/components/home/showcase";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { catalogEntries } from "@/lib/catalog";
@@ -65,12 +67,27 @@ export default function Home() {
             <InstallSteps />
           </Chapter>
           <Chapter
-            id="collection"
+            id="showcase"
             n="06"
+            title="See them move."
+            lead="Six components at their liveliest. Some answer your hands; the rest wait until you point at them or press Play."
+          >
+            <Showcase />
+          </Chapter>
+          <Chapter
+            id="collection"
+            n="07"
             title={`All ${components.length}, at a glance.`}
             lead="Every component has its own page with live examples, every prop and the code to copy."
           >
             <CollectionIndex entries={components} />
+          </Chapter>
+          <Chapter
+            id="faq"
+            title="Before you install."
+            lead="The questions people ask before adding the first component, answered."
+          >
+            <Faq />
           </Chapter>
           <section aria-labelledby="closing-title" className="border-t border-border">
             <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-6 py-28 sm:py-36">

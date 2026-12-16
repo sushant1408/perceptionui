@@ -53,3 +53,31 @@ The accent is not remembered; every visit starts in Acid. The theme is remembere
   a directory footer): impressed by volume, told no story.
 - **Round 2, Assembly** (a dashboard that builds itself as you scroll, then a FAQ and a command-builder
   footer): one strong moment, but it pins the page for several screens.
+
+## Additions after comparing Aceternity, React Bits and 21st.dev (2026-12-16)
+
+The user reviewed those three sites against Chapters, kept Chapters, and picked three additions. Rejected
+from the same comparison: scroll-triggered fade-ins, auto-advancing carousels, 3D globes, and
+testimonials, sponsors or "used by" logos (none exist yet). An agent-install tab set in the Install
+chapter was offered and not picked.
+
+1. **Hero depth grid.** A faint grid of small two-layer tiles fills the hero behind the text, drawn on
+   one canvas. Under a mouse pointer the tiles near it pull apart into the logo's proportions: the front
+   layer slides down-left, the accent back layer up-right, by up to 0.44 of the tile (the logo's 22 of 50).
+   - Cell 28px, tile 8px, corner 2px; reach is a Gaussian with radius 120px.
+   - Each tile eases toward its target every frame (factor 0.18); drawing stops once everything settles.
+   - At rest only the front layer shows, at 12% of the muted text color; at full lift it reaches 55% and
+     the back layer 95%, with the back layer's opacity following the lift.
+   - Colors come from the page's tokens, so the accent swatches and theme reveal recolor it.
+   - Touch pointers and reduced motion get the still grid. It is `aria-hidden` and takes no clicks.
+2. **"See them move."** A seventh chapter, between Install and Collection, of six live tiles:
+   - Played by you: Tabs with labels on the active tab, Carousel, Tree View. (Not Dialog: the Motion
+     chapter already opens the real one.)
+   - Ambient, paused until you point at the tile or press its Play button: Marquee, Spinners, Skeleton Wave.
+     Paused means `animation-play-state: paused`, so they hold their pose. The Play button is a toggle
+     with `aria-pressed` and a 44px touch target. Marquee's own hover pause is off inside the tile.
+   - Each tile names its component and links to its docs page.
+3. **"Before you install."** An FAQ after Collection, before the closing, using the Accordion. It is not
+   numbered and not in the chapter nav. Answers stay within what the docs say: MIT license, React 19 and
+   Tailwind v4 with a shadcn-style theme, the shadcn CLI and the `perceptionui` package, agents running the
+   same command and Copy page, Base UI accessibility and reduced motion, OKLCH tokens in light and dark.

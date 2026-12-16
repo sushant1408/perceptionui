@@ -39,8 +39,8 @@ test("the hero counts the components, and the collection links each one", () => 
   expect(html()).not.toContain('href="/docs/utilities/morph"');
 });
 
-test("the page tells its story in six chapters, each linked from the hero", () => {
-  for (const id of ["detail", "motion", "color", "access", "install", "collection"]) {
+test("the page tells its story in seven chapters, each linked from the hero", () => {
+  for (const id of ["detail", "motion", "color", "access", "install", "showcase", "collection"]) {
     expect(html()).toContain(`href="#${id}"`);
     expect(html()).toMatch(new RegExp(`<section[^>]*id="${id}"`));
   }
@@ -52,4 +52,38 @@ test("the visitor can pick the page's color, starting in Acid", () => {
 
 test("the hero's lines move apart only when motion is welcome", () => {
   expect(html()).toContain("motion-reduce:translate-x-0");
+});
+
+test("before the closing, the page answers what people ask before installing", () => {
+  const page = html();
+  expect(page).toMatch(/<section[^>]*id="faq"/);
+  expect(page).toContain("Before you install.");
+  for (const question of [
+    "Is it free to use?",
+    "What does my project need?",
+    "What happens when I install a component?",
+    "Can my AI agent install them?",
+    "Is it accessible?",
+    "How do I make it match my brand?",
+  ]) {
+    expect(page).toContain(question);
+  }
+  expect(page.indexOf('id="faq"')).toBeGreaterThan(page.indexOf('id="collection"'));
+  expect(page.indexOf('id="faq"')).toBeLessThan(page.indexOf('id="closing-title"'));
+  // The FAQ is not a chapter, so it isn't numbered in the hero's chapter nav.
+  expect(page).not.toContain('href="#faq"');
+});
+
+test("a chapter of live components sits between Install and Collection, each linking to its docs", () => {
+  const page = html();
+  expect(page).toContain("See them move.");
+  expect(page.indexOf('id="showcase"')).toBeGreaterThan(page.indexOf('id="install"'));
+  expect(page.indexOf('id="showcase"')).toBeLessThan(page.indexOf('id="collection"'));
+  const showcase = page.slice(page.indexOf('id="showcase"'), page.indexOf('id="collection"'));
+  for (const slug of ["tabs", "carousel", "tree-view", "marquee", "spinner", "skeleton"]) {
+    expect(showcase).toContain(`href="/docs/components/${slug}"`);
+  }
+  // Ambient tiles start paused, with a Play toggle for touch and keyboard.
+  expect(showcase.match(/data-paused=""/g)).toHaveLength(3);
+  expect(showcase.match(/aria-pressed="false"/g)).toHaveLength(3);
 });

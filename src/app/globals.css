@@ -292,3 +292,10 @@ html[data-reveal]::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
+
+/* A paused home page showcase tile holds every animation inside it, pseudo-elements included, in its current pose. */
+[data-slot="showcase-tile"][data-paused] *,
+[data-slot="showcase-tile"][data-paused] *::before,
+[data-slot="showcase-tile"][data-paused] *::after {
+  animation-play-state: paused;
+}
