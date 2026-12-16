@@ -4,8 +4,34 @@
 // pointed at or focused. A test checks every component and utility has one.
 
 import {
-  AlignCenter, AlignLeft, AlignRight, Bold, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, ChevronUp,
-  Command, Eye, Folder, Monitor, Moon, Sun, FolderOpen, GripVertical, ImageIcon, MousePointer2, Pencil, Plus, Minus, Search, Star, Underline, X,
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
+  Bold,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  ChevronsUpDown,
+  CircleCheck,
+  Command,
+  Eye,
+  Folder,
+  FolderOpen,
+  GripVertical,
+  ImageIcon,
+  Minus,
+  Monitor,
+  Moon,
+  MousePointer2,
+  Pencil,
+  Plus,
+  Search,
+  Star,
+  Sun,
+  Underline,
+  X,
 } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -749,6 +775,18 @@ export const SKETCHES: Record<string, () => ReactNode> = {
           <Icon className="size-4 text-(--sk-3)" />
         </div>
       ))}
+    </div>
+  ),
+  toast: () => (
+    <div className="relative h-16 w-40">
+      <div className={`${panel} absolute inset-x-3 top-0 h-10 opacity-60`} />
+      <div className={`${panel} absolute inset-x-0 top-3 flex items-center gap-2 px-2.5 py-2`}>
+        <CircleCheck className="size-3.5 shrink-0 text-(--sk-3) transition-colors duration-200 ease-out group-hover/card:!text-primary group-has-[:focus-visible]/card:!text-primary" />
+        <div className="flex flex-col gap-1">
+          {bar("w-16", "bg-(--sk-0)", "h-1")}
+          {bar("w-24", "bg-(--sk-1)", "h-1")}
+        </div>
+      </div>
     </div>
   ),
   tooltip: () => (

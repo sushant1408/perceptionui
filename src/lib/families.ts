@@ -16,7 +16,7 @@ export const families: Family[] = [
     slugs: ["alert-dialog", "context-menu", "dialog", "drawer", "dropdown-menu", "hover-card", "popover", "sheet", "tooltip"],
   },
   { name: "Navigation", line: "Ways through, at every scale.", slugs: ["breadcrumb", "command", "menubar", "navigation-menu", "pagination", "sidebar", "tabs", "tree-view"] },
-  { name: "Feedback", line: "Status that is clear at a glance and calm while it waits.", slugs: ["alert", "badge", "empty", "progress", "skeleton", "spinner"] },
+  { name: "Feedback", line: "Status that is clear at a glance and calm while it waits.", slugs: ["alert", "badge", "empty", "progress", "skeleton", "spinner", "toast"] },
   {
     name: "Display",
     line: "Structure and media, with nothing jumping as it loads.",

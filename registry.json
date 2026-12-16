@@ -8705,6 +8705,157 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Brief messages that stack in a corner and leave on their own.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast-demo",
+      "type": "registry:example",
+      "title": "Toast demo",
+      "description": "A toast with an Undo action.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-types",
+      "type": "registry:example",
+      "title": "Toast types",
+      "description": "Default, success, info, warning and error toasts.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-types.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-promise",
+      "type": "registry:example",
+      "title": "Toast promise",
+      "description": "A loading toast that turns into success or error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-promise.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-action",
+      "type": "registry:example",
+      "title": "Toast action",
+      "description": "A toast with an action button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-action.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-position",
+      "type": "registry:example",
+      "title": "Toast position",
+      "description": "Toasts in any of six positions, on their own Toaster.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-position.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-heights",
+      "type": "registry:example",
+      "title": "Toast heights",
+      "description": "Toasts of different heights in one stack.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-heights.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-deduplicated",
+      "type": "registry:example",
+      "title": "Toast deduplicated",
+      "description": "Repeating an id updates the toast instead of adding one.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-deduplicated.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-rich-colors",
+      "type": "registry:example",
+      "title": "Toast rich colors",
+      "description": "Each toast colored by its type, on its own Toaster.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-rich-colors.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }
