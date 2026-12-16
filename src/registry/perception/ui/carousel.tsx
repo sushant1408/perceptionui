@@ -256,8 +256,9 @@ function CarouselContent({ className, ...props }: ComponentProps<"div">) {
     <div
       ref={carouselRef}
       data-slot="carousel-content"
-      // 4px of room for rings across the slides only: room along them would let the next slide peek in.
-      className={cn("overflow-hidden", orientation === "horizontal" ? "-my-1 py-1" : "-mx-1 px-1")}
+      // 4px of room across the slides for rings, and 2px along them: enough for a slide's border while
+      // the glide settles a fraction of a pixel off, too little to show a neighbour 3px or more away.
+      className={cn("overflow-hidden", orientation === "horizontal" ? "-mx-0.5 -my-1 px-0.5 py-1" : "-mx-1 -my-0.5 px-1 py-0.5")}
     >
       <div className={cn("flex", orientation === "horizontal" ? "-ms-4 touch-pan-y" : "-mt-4 flex-col touch-pan-x", className)} {...props} />
     </div>

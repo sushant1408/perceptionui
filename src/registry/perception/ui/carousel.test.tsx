@@ -37,13 +37,13 @@ test("previous and next are labelled Lucide icon Buttons", () => {
   expect(html).toContain("lucide-chevron-right");
 });
 
-// Room on every side let the next slide's edge show through the padding; the room is across the slides only.
-test("the viewport leaves 4px for rings across the slides and clips flush along them, so no neighbour peeks", () => {
+// Flush sides clipped a slide's 1px border while the glide settled a fraction of a pixel off its
+// target; 4px sides let a neighbour behind a 4px gap peek in. 2px along the slides covers the border
+// and still hides any neighbour at least 3px away.
+test("the viewport leaves 4px across the slides for rings and 2px along them for borders", () => {
   const content = classes(tags(html, "carousel-content")[0]);
-  expect(content).toEqual(expect.arrayContaining(["-my-1", "overflow-hidden", "py-1"]));
-  expect(content).not.toContain("p-1");
-  expect(content).not.toContain("px-1");
-  expect(readFileSync("src/registry/perception/ui/carousel.tsx", "utf8")).toContain("-mx-1 px-1");
+  expect(content).toEqual(expect.arrayContaining(["overflow-hidden", "-my-1", "py-1", "-mx-0.5", "px-0.5"]));
+  expect(readFileSync("src/registry/perception/ui/carousel.tsx", "utf8")).toContain("-mx-1 -my-0.5 px-1 py-0.5");
 });
 
 // A 6px dot is cheap to resize, and a pill that snaps between dots reads as a glitch.
