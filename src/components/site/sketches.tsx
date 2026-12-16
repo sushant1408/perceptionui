@@ -248,6 +248,24 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
+  command: () => (
+    <div className={`${panel} flex w-40 flex-col overflow-hidden`}>
+      <div className="flex items-center gap-1.5 border-b border-(--sk-1) px-2 py-1.5">
+        <Search className="size-3 text-(--sk-3)" />
+        {bar("w-14", "bg-(--sk-1)", "h-1")}
+      </div>
+      <div className="flex flex-col p-1">
+        <Rows n={3}>
+          {(i) => (
+            <div key={i} className={`flex items-center justify-between rounded-sm px-2 py-1.5 ${i === 1 ? `bg-(--sk-2) ${hl}` : ""}`}>
+              {bar(["w-12", "w-16", "w-10"][i], "bg-(--sk-0)", "h-1")}
+              {bar("w-4", "bg-(--sk-1)", "h-1")}
+            </div>
+          )}
+        </Rows>
+      </div>
+    </div>
+  ),
   "context-menu": () => (
     <div className="relative h-24 w-40">
       <MousePointer2 className="absolute top-1 left-2 size-4 fill-(--sk-3) text-(--sk-3)" />

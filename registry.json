@@ -8585,6 +8585,126 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A search field over a list of commands, inline or as a Cmd+K palette.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/dialog.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-demo",
+      "type": "registry:example",
+      "title": "Command demo",
+      "description": "Suggestions and settings, with icons, shortcuts and a disabled item.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/command.json"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/command-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "command-basic",
+      "type": "registry:example",
+      "title": "Command basic",
+      "description": "A plain list that reports what was picked.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/command.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/command-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "command-shortcuts",
+      "type": "registry:example",
+      "title": "Command shortcuts",
+      "description": "Commands with their keyboard shortcuts.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/command.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/command-shortcuts.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "command-groups",
+      "type": "registry:example",
+      "title": "Command groups",
+      "description": "Groups that hide when a search matches none of their items.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/command.json"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/command-groups.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "command-scrollable",
+      "type": "registry:example",
+      "title": "Command scrollable",
+      "description": "A long list of time zones that scrolls.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/command.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/command-scrollable.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "command-dialog",
+      "type": "registry:example",
+      "title": "Command dialog",
+      "description": "A palette that opens with Cmd+K, or Ctrl+K off Apple devices.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/command.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/command-dialog.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

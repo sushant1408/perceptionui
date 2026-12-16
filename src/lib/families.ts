@@ -15,7 +15,7 @@ export const families: Family[] = [
     line: "Layers that grow out of what opened them, and get out of the way.",
     slugs: ["alert-dialog", "context-menu", "dialog", "drawer", "dropdown-menu", "hover-card", "popover", "sheet", "tooltip"],
   },
-  { name: "Navigation", line: "Ways through, at every scale.", slugs: ["breadcrumb", "menubar", "navigation-menu", "pagination", "sidebar", "tabs", "tree-view"] },
+  { name: "Navigation", line: "Ways through, at every scale.", slugs: ["breadcrumb", "command", "menubar", "navigation-menu", "pagination", "sidebar", "tabs", "tree-view"] },
   { name: "Feedback", line: "Status that is clear at a glance and calm while it waits.", slugs: ["alert", "badge", "empty", "progress", "skeleton", "spinner"] },
   {
     name: "Display",
