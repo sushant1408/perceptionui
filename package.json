@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "registry:build": "shadcn build -o public/r",
-    "prebuild": "pnpm registry:build"
+    "prebuild": "pnpm registry:build",
+    "og:shots": "node scripts/og-shots.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
@@ -45,6 +46,7 @@
     "geist": "^1.9.2",
     "happy-dom": "^21.0.4",
     "lightningcss": "1.32.0",
+    "playwright-core": "1.66.0",
     "shadcn": "4.24.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
