@@ -241,6 +241,20 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
+  "copy-button": () => (
+    <div className="flex items-center gap-2">
+      <div className="flex h-9 items-center gap-2 rounded-md border border-(--sk-2) px-3">
+        <div className="relative size-3.5">
+          <div className="absolute top-0 right-0 size-2.5 rounded-[2px] border-[1.5px] border-(--sk-2)" />
+          <div className="absolute bottom-0 left-0 size-2.5 rounded-[2px] border-[1.5px] border-(--sk-3) bg-(--sk-stage)" />
+        </div>
+        {bar("w-10", "bg-(--sk-3)", "h-1.5")}
+      </div>
+      <div className={`flex size-9 items-center justify-center rounded-md bg-(--sk-3) ${hl}`}>
+        <Check className="size-4 text-(--sk-stage)" strokeWidth={2.5} />
+      </div>
+    </div>
+  ),
   "date-picker": () => (
     <div className="flex w-36 flex-col gap-1">
       <div className={`${panel} flex items-center justify-between px-2.5 py-2`}>

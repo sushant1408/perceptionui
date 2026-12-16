@@ -1,9 +1,10 @@
 "use client";
 
-import { Check, ChevronDown, Copy } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ChevronDown } from "lucide-react";
+import { useSyncExternalStore } from "react";
 import { Button } from "@/registry/perception/ui/button";
 import { ButtonGroup } from "@/registry/perception/ui/button-group";
+import { CopyButton } from "@/registry/perception/ui/copy-button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -102,27 +103,17 @@ export function PackageManagerIcon({ manager, className = "size-3.5" }: { manage
  */
 export function InstallCopyButton({ command }: { command: string }) {
   const manager = usePackageManager();
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  async function copy() {
-    await navigator.clipboard.writeText(toManager(command, manager));
-    setCopied(true);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), 1500);
-  }
-
   return (
     <ButtonGroup aria-label="Install command" className="shrink-0">
-      <Button variant="outline" onClick={copy} aria-label={`Copy install command for ${manager}`}>
+      <CopyButton
+        value={() => toManager(command, manager)}
+        variant="outline"
+        iconPosition="end"
+        aria-label={`Copy install command for ${manager}`}
+      >
         <PackageManagerIcon manager={manager} />
         <span aria-hidden>Copy</span>
-        {copied ? <Check aria-hidden strokeWidth={1.75} /> : <Copy aria-hidden strokeWidth={1.75} />}
-        <span aria-live="polite" className="sr-only">
-          {copied ? "Copied" : ""}
-        </span>
-      </Button>
+      </CopyButton>
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button variant="outline" size="icon" aria-label="Package manager" />}>
           <ChevronDown aria-hidden strokeWidth={1.75} />

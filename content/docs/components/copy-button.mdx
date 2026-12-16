@@ -1,0 +1,90 @@
+---
+title: Copy Button
+description: A button that copies text and confirms it with a smooth swap.
+---
+
+<ComponentPreview name="copy-button-demo" controls="copy-button" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/copy-button.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install the dependencies:
+
+<InstallCommand command="npm install lucide-react" />
+
+Add [Button](/docs/components/button), then copy the component into your components folder:
+
+<ComponentSource name="copy-button" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { CopyButton } from "@/components/ui/copy-button";
+```
+
+```tsx
+<CopyButton value="npm i perceptionui">Copy command</CopyButton>
+```
+
+## Composition
+
+```text
+CopyButton
+```
+
+One part. With no label it's an icon button named "Copy"; with a label, the icon sits beside it; with `icon={false}`, the label itself swaps to "Copied".
+
+## Examples
+
+### Icon only
+
+With no label, the button is square and named "Copy". Give it an `aria-label` that says what it copies.
+
+<ComponentPreview name="copy-button-icon" />
+
+### Text only
+
+`icon={false}` drops the icons. The label slides out and `copiedLabel` slides in, and the button keeps the width of the longer one, so nothing beside it moves.
+
+<ComponentPreview name="copy-button-text" />
+
+### Sizes
+
+Every Button size works: `xs`, `sm`, `default` and `lg` with a label, and `icon-xs` to `icon-lg` without one.
+
+<ComponentPreview name="copy-button-sizes" />
+
+### In an input
+
+Inside an [Input Group](/docs/components/input-group), the `icon-xs` size fits the field.
+
+<ComponentPreview name="copy-button-input" />
+
+### Custom icons
+
+`icon` and `copiedIcon` take any icon.
+
+<ComponentPreview name="copy-button-custom" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/copy-button.tsx" name="CopyButtonOwnProps" />
+
+It also takes every [Button](/docs/components/button) prop. `variant` defaults to `ghost`, and `size` to `icon` without a label and `default` with one.
+
+## Accessibility
+
+- The icon-only button is named "Copy" unless you pass an `aria-label`. Say what it copies: "Copy API key".
+- Once the clipboard has the text, a polite live region says "Copied" (or your `copiedLabel`), so screen reader users hear the result.
+- If the clipboard refuses, or there is none, the button claims nothing and `onCopyError` is called.
+- The swap is 200ms. With reduced motion it's instant.

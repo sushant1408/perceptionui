@@ -3926,6 +3926,119 @@
       ]
     },
     {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "A button that copies text and confirms it with a smooth swap.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-demo",
+      "type": "registry:example",
+      "title": "Copy Button demo",
+      "description": "A labeled copy button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/copy-button-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-icon",
+      "type": "registry:example",
+      "title": "Copy Button icon",
+      "description": "Icon-only copy buttons in three variants.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/copy-button-icon.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-text",
+      "type": "registry:example",
+      "title": "Copy Button text",
+      "description": "A text button whose label swaps to a confirmation.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/copy-button-text.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-sizes",
+      "type": "registry:example",
+      "title": "Copy Button sizes",
+      "description": "Every size, with a label and icon-only.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/copy-button-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-input",
+      "type": "registry:example",
+      "title": "Copy Button in an input",
+      "description": "A copy button inside an input group.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/copy-button.json",
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/copy-button-input.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-custom",
+      "type": "registry:example",
+      "title": "Copy Button custom icons",
+      "description": "Clipboard icons in place of the defaults.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/copy-button-custom.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
       "name": "input-group-dropdown",
       "type": "registry:example",
       "title": "Input group with a dropdown",
@@ -7447,12 +7560,11 @@
       "title": "Code Block",
       "description": "Highlighted code with copy, file names, line numbers and tabs.",
       "dependencies": [
-        "shiki@4.6.1",
-        "lucide-react"
+        "shiki@4.6.1"
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json",
-        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/copy-button.json",
         "https://perceptionui.dev/r/tabs.json"
       ],
       "files": [

@@ -73,7 +73,8 @@ test("a refused clipboard shows nothing copied", async () => {
   const button = host.querySelector<HTMLButtonElement>('[aria-label="Copy code"]')!;
   await act(async () => button.click());
   expect(host.querySelector("[aria-live=polite]")!.textContent).toBe("");
-  expect(button.querySelector(".lucide-check")).toBeNull();
+  // Both icons stay mounted for the cross-fade; the button is only marked copied on success.
+  expect(button.hasAttribute("data-copied")).toBe(false);
 });
 
 test("tabs switch files", async () => {

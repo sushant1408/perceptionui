@@ -9,7 +9,7 @@ export const families: Family[] = [
     line: "Every way to take an answer, from one keystroke to a whole color.",
     slugs: ["autocomplete", "calendar", "checkbox", "color-picker", "combobox", "date-picker", "editable", "field", "input", "input-group", "input-otp", "label", "number-field", "password-input", "radio-group", "rating", "select", "slider", "switch", "textarea", "toggle", "toggle-group"],
   },
-  { name: "Actions", line: "Buttons that feel pressed, groups that hold together.", slugs: ["button", "button-group", "kbd"] },
+  { name: "Actions", line: "Buttons that feel pressed, groups that hold together.", slugs: ["button", "button-group", "copy-button", "kbd"] },
   {
     name: "Overlays",
     line: "Layers that grow out of what opened them, and get out of the way.",
