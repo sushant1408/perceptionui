@@ -201,6 +201,8 @@ const SIDES: Record<string, number> = {
 
 /** An angle in deg, turn, rad or grad, in degrees. */
 function readAngle(text: string): number | undefined {
+  // CSS lets a zero angle drop its unit.
+  if (text.trim() === "0") return 0;
   const match = /^(-?[\d.]+)(deg|turn|rad|grad)$/.exec(text.trim());
   if (!match) return undefined;
   const n = Number(match[1]);
@@ -228,8 +230,8 @@ function readPrelude(type: GradientType, prelude: string): number | undefined {
 
 /**
  * A CSS gradient the picker can hold, or undefined: linear, radial (circle or ellipse, no position or size) or
- * conic (no position), 2 to 5 stops, each a color with at most one percentage. Missing positions are spread
- * evenly, as CSS does.
+ * conic (no position), 2 to 5 stops, each a color with at most one percentage from 0 to 100%. Missing positions
+ * are spread evenly and out-of-order ones move up to the one before, as CSS does.
  */
 export function parseGradient(text: string): Gradient | undefined {
   const match = GRADIENT.exec(text.trim());
@@ -251,6 +253,15 @@ export function parseGradient(text: string): Gradient | undefined {
   const read = args.map(readStop);
   if (read.some((stop) => !stop)) return undefined;
   const positions = read.map((stop) => stop!.position);
+  // The picker holds positions from 0 to 100%. Clamping one would change the gradient, so it's refused.
+  if (positions.some((position) => position !== undefined && (position < 0 || position > 100))) return undefined;
+  // As CSS draws it: a position before an earlier one moves up to it.
+  let furthest = 0;
+  for (let i = 0; i < positions.length; i++) {
+    if (positions[i] === undefined) continue;
+    furthest = Math.max(furthest, positions[i]!);
+    positions[i] = furthest;
+  }
   if (positions[0] === undefined) positions[0] = 0;
   if (positions[positions.length - 1] === undefined) positions[positions.length - 1] = 100;
   for (let i = 1; i < positions.length - 1; i++) {
@@ -279,7 +290,7 @@ function readStop(text: string): { color: Hsva; position?: number } | undefined 
   if (!colorWords.length || colorWords.some((word) => /^-?[\d.]+[a-z%]*$/.test(word))) return undefined;
   const color = parseColor(colorWords.join(" "));
   if (!color) return undefined;
-  return { color, position: percent ? Math.min(100, Math.max(0, Number(percent[1]))) : undefined };
+  return { color, position: percent ? Number(percent[1]) : undefined };
 }
 
 /** The color the gradient has at `position`, blended in OKLCH along the shorter hue, as browsers draw it. */
@@ -296,12 +307,16 @@ export function colorAt(g: Gradient, position: number): Hsva {
   // A gray has no hue of its own: it takes its neighbor's, so black to blue stays blue.
   const ha = oa.c > EPSILON ? oa.h : ob.h;
   const hb = ob.c > EPSILON ? ob.h : ha;
-  const dh = ((((hb - ha) % 360) + 540) % 360) - 180;
   const mix = (x: number, y: number) => x + (y - x) * t;
-  return fromCulori(
-    { mode: "oklch", l: mix(oa.l, ob.l), c: mix(oa.c, ob.c), h: ha + dh * t, alpha: mix(a.color.alpha, b.color.alpha) },
-    a.color,
-  );
+  // Browsers blend premultiplied: a see-through stop lends its opacity, not its color, so red to transparent
+  // stays red as it fades instead of darkening.
+  const alpha = mix(a.color.alpha, b.color.alpha);
+  const weighted = (x: number, y: number) => (alpha > 0 ? mix(x * a.color.alpha, y * b.color.alpha) / alpha : mix(x, y));
+  // A fully clear stop has no hue to give either.
+  const hueA = a.color.alpha > 0 ? ha : hb;
+  const hueB = b.color.alpha > 0 ? hb : hueA;
+  const dhue = ((((hueB - hueA) % 360) + 540) % 360) - 180;
+  return fromCulori({ mode: "oklch", l: weighted(oa.l, ob.l), c: weighted(oa.c, ob.c), h: hueA + dhue * t, alpha }, a.color);
 }
 
 /** The first Gradient tab: the color at 0% to a lighter shade at 100%, or a darker one when it's light. */

@@ -11,6 +11,7 @@ import {
   type PointerEvent,
   type RefObject,
   useContext,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -107,7 +108,8 @@ type ColorPickerContextValue = {
   setMode: (mode: ColorPickerMode) => void;
   gradient: Gradient | null;
   selected: number;
-  setGradient: (gradient: Gradient, options?: { commit?: boolean; selected?: number }) => void;
+  /** Sets the gradient, or updates the latest one: two changes in one click both land. */
+  setGradient: (gradient: Gradient | ((current: Gradient) => Gradient), options?: { commit?: boolean; selected?: number }) => void;
   setSelected: (id: number) => void;
   commit: () => void;
 };
@@ -124,15 +126,22 @@ function warn(value: string) {
   if (process.env.NODE_ENV !== "production") console.warn(`ColorPicker: "${value}" isn't a color or gradient it can show, so it was ignored.`);
 }
 
-/** The state a value describes, or undefined when the picker can't show it. Grays keep `previous`'s hue. */
-function stateFrom(value: string, modes: ColorPickerMode[], previous?: State): State | undefined {
+const opaque = (color: Hsva): Hsva => ({ ...color, alpha: 1 });
+
+/**
+ * The state a value describes, or undefined when the picker can't show it. Grays keep `previous`'s hue. With
+ * `alpha` off, every color is made opaque, so nothing is drawn see-through that isn't reported that way.
+ */
+function stateFrom(value: string, modes: ColorPickerMode[], alpha: boolean, previous?: State): State | undefined {
   if (isGradient(value)) {
-    const gradient = modes.includes("gradient") ? parseGradient(value) : undefined;
-    if (!gradient) return undefined;
+    const parsed = modes.includes("gradient") ? parseGradient(value) : undefined;
+    if (!parsed) return undefined;
+    const gradient = alpha ? parsed : { ...parsed, stops: parsed.stops.map((stop) => ({ ...stop, color: opaque(stop.color) })) };
     return { mode: "gradient", solid: previous?.solid ?? gradient.stops[0].color, gradient, selected: gradient.stops[0].id };
   }
-  const color = parseColor(value, previous?.mode === "solid" ? previous.solid : previous?.solid);
-  if (!color) return undefined;
+  const parsed = parseColor(value, previous?.solid);
+  if (!parsed) return undefined;
+  const color = alpha ? parsed : opaque(parsed);
   if (!modes.includes("solid")) {
     const gradient = seedGradient(color);
     return { mode: "gradient", solid: color, gradient, selected: gradient.stops[0].id };
@@ -140,11 +149,11 @@ function stateFrom(value: string, modes: ColorPickerMode[], previous?: State): S
   return { mode: "solid", solid: color, gradient: previous?.gradient ?? null, selected: previous?.selected ?? 0 };
 }
 
-function initialState(value: string, modes: ColorPickerMode[]): State {
-  const state = stateFrom(value, modes);
+function initialState(value: string, modes: ColorPickerMode[], alpha: boolean): State {
+  const state = stateFrom(value, modes, alpha);
   if (state) return state;
   warn(value);
-  return stateFrom("#000000", modes)!;
+  return stateFrom("#000000", modes, alpha)!;
 }
 
 function valueOf(state: State, format: Format, alpha: boolean) {
@@ -217,7 +226,7 @@ function ColorPicker({
   children,
   ...props
 }: ColorPickerOwnProps & Omit<ComponentProps<"div">, "defaultValue" | "onChange">) {
-  const [state, setState] = useState<State>(() => initialState(value ?? defaultValue, modes));
+  const [state, setState] = useState<State>(() => initialState(value ?? defaultValue, modes, alpha));
   const [ownFormat, setOwnFormat] = useState<Format>(defaultFormat);
   const format = formatProp ?? ownFormat;
   // The last value this picker reported. A controlled parent passing it back is an echo, not a change, so a
@@ -228,7 +237,7 @@ function ColorPicker({
   if (value !== undefined && value !== seenValue) {
     setSeenValue(value);
     if (value !== reported) {
-      const next = stateFrom(value, modes, state);
+      const next = stateFrom(value, modes, alpha, state);
       if (next) setState(next);
       else warn(value);
       setReported(value);
@@ -239,7 +248,15 @@ function ColorPicker({
   const root = useRef<HTMLDivElement>(null);
   const fieldDisabled = useFieldDisabled(root);
 
+  // The latest state, for changes made after this render: a click can apply a typed color and then pick a
+  // stop, and the second change has to build on the first, not on the state this render saw.
+  const live = useRef(state);
+  useLayoutEffect(() => {
+    live.current = state;
+  });
+
   const update = (next: State, options?: { commit?: boolean; format?: Format }) => {
+    live.current = next;
     setState(next);
     const written = valueOf(next, options?.format ?? format, alpha);
     setReported(written);
@@ -247,9 +264,8 @@ function ColorPicker({
     if (options?.commit) onValueCommit?.(written);
   };
 
-  const active = state.mode === "gradient" && state.gradient
-    ? (state.gradient.stops.find((stop) => stop.id === state.selected) ?? state.gradient.stops[0]).color
-    : state.solid;
+  const activeOf = (s: State) =>
+    s.mode === "gradient" && s.gradient ? (s.gradient.stops.find((stop) => stop.id === s.selected) ?? s.gradient.stops[0]).color : s.solid;
 
   const context: ColorPickerContextValue = {
     mode: state.mode,
@@ -258,31 +274,48 @@ function ColorPicker({
     alpha,
     disabled: disabled || fieldDisabled,
     value: current,
-    active,
+    active: activeOf(state),
     setActive: (color, options) => {
-      if (state.mode === "gradient" && state.gradient) {
-        const id = state.gradient.stops.some((stop) => stop.id === state.selected) ? state.selected : state.gradient.stops[0].id;
-        const stops = state.gradient.stops.map((stop) => (stop.id === id ? { ...stop, color } : stop));
-        update({ ...state, gradient: { ...state.gradient, stops } }, options);
-      } else update({ ...state, solid: color }, options);
+      const s = live.current;
+      if (s.mode === "gradient" && s.gradient) {
+        const id = s.gradient.stops.some((stop) => stop.id === s.selected) ? s.selected : s.gradient.stops[0].id;
+        const stops = s.gradient.stops.map((stop) => (stop.id === id ? { ...stop, color } : stop));
+        update({ ...s, gradient: { ...s.gradient, stops } }, options);
+      } else update({ ...s, solid: color }, options);
     },
     setFormat: (next) => {
       if (formatProp === undefined) setOwnFormat(next);
       onFormatChange?.(next);
-      update(state, { commit: true, format: next });
+      update(live.current, { commit: true, format: next });
     },
     setMode: (mode) => {
-      if (mode === state.mode) return;
-      if (mode === "gradient" && !state.gradient) {
-        const gradient = seedGradient(state.solid);
-        update({ ...state, mode, gradient, selected: gradient.stops[0].id }, { commit: true });
-      } else update({ ...state, mode }, { commit: true });
+      const s = live.current;
+      if (mode === s.mode) return;
+      if (mode === "gradient" && !s.gradient) {
+        const gradient = seedGradient(s.solid);
+        update({ ...s, mode, gradient, selected: gradient.stops[0].id }, { commit: true });
+      } else update({ ...s, mode }, { commit: true });
     },
     gradient: state.gradient,
     selected: state.selected,
-    setGradient: (gradient, options) => update({ ...state, gradient, selected: options?.selected ?? state.selected }, options),
-    setSelected: (selected) => setState({ ...state, selected }),
-    commit: () => onValueCommit?.(current),
+    setGradient: (gradient, options) => {
+      const s = live.current;
+      const next = typeof gradient === "function" ? (s.gradient ? gradient(s.gradient) : null) : gradient;
+      if (next) update({ ...s, gradient: next, selected: options?.selected ?? s.selected }, options);
+    },
+    setSelected: (selected) => {
+      live.current = { ...live.current, selected };
+      setState(live.current);
+    },
+    commit: () => onValueCommit?.(valueOf(live.current, format, alpha)),
+  };
+
+  // A press anywhere else in the picker first applies a color typed into the text field: otherwise picking
+  // another stop would redraw the field with that stop's color, and the typed text would be lost.
+  const applyTypedColor = (event: PointerEvent<HTMLDivElement>) => {
+    const field = root.current?.querySelector<HTMLElement>('[data-slot="color-picker-input"]');
+    const input = field?.querySelector("input");
+    if (input && document.activeElement === input && !field!.contains(event.target as Node)) input.blur();
   };
 
   return (
@@ -293,6 +326,10 @@ function ColorPicker({
         data-disabled={disabled || fieldDisabled || undefined}
         className={cn("flex w-66 flex-col gap-3", className)}
         {...props}
+        onPointerDownCapture={(event) => {
+          applyTypedColor(event);
+          props.onPointerDownCapture?.(event);
+        }}
       >
         {children}
         {name ? <input type="hidden" name={name} value={current} disabled={disabled || fieldDisabled} /> : null}
@@ -863,12 +900,12 @@ function ColorPickerGradientStops({ className, ...props }: ComponentProps<"div">
     return Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100));
   };
   const move = (id: number, position: number, commit = false) =>
-    picker.setGradient({ ...g, stops: g.stops.map((stop) => (stop.id === id ? { ...stop, position } : stop)) }, { commit });
+    picker.setGradient((current) => ({ ...current, stops: current.stops.map((stop) => (stop.id === id ? { ...stop, position } : stop)) }), { commit });
   const remove = (id: number) => {
     if (g.stops.length <= MIN_STOPS) return;
     const index = sorted.findIndex((stop) => stop.id === id);
     const neighbor = (sorted[index + 1] ?? sorted[index - 1]).id;
-    picker.setGradient(withoutStop(g, id), { commit: true, selected: neighbor });
+    picker.setGradient((current) => withoutStop(current, id), { commit: true, selected: neighbor });
     requestAnimationFrame(() =>
       [...(bar.current?.querySelectorAll<HTMLElement>("[data-stop-id]") ?? [])].find((el) => el.dataset.stopId === String(neighbor))?.focus(),
     );
@@ -876,7 +913,7 @@ function ColorPickerGradientStops({ className, ...props }: ComponentProps<"div">
   const add = () => {
     if (full || picker.disabled) return;
     const stop = stopInWidestGap(g);
-    picker.setGradient(withStop(g, stop), { commit: true, selected: stop.id });
+    picker.setGradient((current) => withStop(current, stop), { commit: true, selected: stop.id });
   };
 
   return (
@@ -896,9 +933,10 @@ function ColorPickerGradientStops({ className, ...props }: ComponentProps<"div">
           onPointerDown={(event) => {
             if (picker.disabled || full || event.button !== 0 || (event.target as HTMLElement).closest("[data-stop-id]")) return;
             const position = positionAt(event.clientX);
-            const stop = { id: Math.max(...g.stops.map((s) => s.id)) + 1, color: colorAt(g, position), position };
-            picker.setGradient(withStop(g, stop), { selected: stop.id });
-            drag.current = { id: stop.id, leaving: false };
+            const id = Math.max(...g.stops.map((s) => s.id)) + 1;
+            // The color comes from the latest gradient, which may have just taken a typed color.
+            picker.setGradient((current) => withStop(current, { id, color: colorAt(current, position), position }), { selected: id });
+            drag.current = { id, leaving: false };
             event.currentTarget.setPointerCapture?.(event.pointerId);
           }}
           onPointerMove={(event) => {
@@ -947,7 +985,9 @@ function ColorPickerGradientStops({ className, ...props }: ComponentProps<"div">
                 aria-valuenow={at}
                 aria-valuetext={`${formatColor(stop.color, picker.format, { alpha: picker.alpha })} at ${at}%`}
                 aria-disabled={picker.disabled || undefined}
-                onFocus={() => picker.setSelected(stop.id)}
+                onFocus={() => {
+                  if (!picker.disabled) picker.setSelected(stop.id);
+                }}
                 onPointerDown={(event) => {
                   if (picker.disabled || event.button !== 0) return;
                   event.stopPropagation();
@@ -1059,7 +1099,10 @@ function NumberText({
             setDraft(null);
           }}
           onKeyDown={(event) => {
-            if (event.key === "Enter") setDraft(null);
+            if (event.key === "Enter") {
+              if (draft !== null) onValue(value, true);
+              setDraft(null);
+            }
             if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
             event.preventDefault();
             setDraft(null);

@@ -124,3 +124,16 @@ test("a new stop goes in the middle of the widest gap with the color found there
   expect(stop.id).toBe(8);
   expect(formatColor(stop.color, "hex")).toBe(formatColor(colorAt(g, 60), "hex"));
 });
+
+test("a blend toward transparent keeps the color, as browsers premultiply", () => {
+  const g = parseGradient("linear-gradient(to right, transparent, red)")!;
+  expect(formatColor(colorAt(g, 50), "rgb")).toMatch(/^rgba\(25[45], [01], [01], 0\.5\)$/);
+});
+
+test("hand-written positions follow CSS: a bare 0 angle, out-of-order stops, nothing outside 0 to 100%", () => {
+  expect(parseGradient("linear-gradient(0, red, blue)")?.angle).toBe(0);
+  expect(parseGradient("linear-gradient(90deg, red 50%, blue 20%)")!.stops.map((s) => s.position)).toEqual([50, 50]);
+  expect(parseGradient("linear-gradient(90deg, red 40%, lime, blue 10%)")!.stops.map((s) => s.position)).toEqual([40, 40, 40]);
+  expect(parseGradient("linear-gradient(90deg, red -20%, blue)")).toBeUndefined();
+  expect(parseGradient("linear-gradient(90deg, red, blue 120%)")).toBeUndefined();
+});

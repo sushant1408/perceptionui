@@ -565,3 +565,52 @@ test("stops follow their position in the tab order", async () => {
   await act(async () => addButton(host).click());
   expect(stops(host).map((s) => s.getAttribute("aria-label"))).toEqual(["Stop 1 of 3", "Stop 2 of 3", "Stop 3 of 3"]);
 });
+
+test("a typed color applies before a click picks another stop or adds one", async () => {
+  layOutBar();
+  const onValueChange = vi.fn();
+  const host = await render(<Both defaultValue="linear-gradient(90deg, #ff0000 0%, #0000ff 100%)" onValueChange={onValueChange} />);
+  await act(async () => stops(host)[0].focus());
+  await act(async () => text(host).focus());
+  await type(text(host), "#00ff00");
+  await pointer(stops(host)[1], "pointerdown", 200, 6);
+  await pointer(bar(host), "pointerup", 200, 6);
+  expect(onValueChange.mock.calls.at(-1)![0]).toContain("#00ff00 0%");
+  expect(text(host).value).toBe("#0000ff");
+
+  await act(async () => text(host).focus());
+  await type(text(host), "#ffff00");
+  await pointer(bar(host), "pointerdown", 100, 6);
+  await pointer(bar(host), "pointerup", 100, 6);
+  expect(stops(host)).toHaveLength(3);
+  expect(onValueChange.mock.calls.at(-1)![0]).toContain("#ffff00 100%");
+});
+
+test("with alpha off, nothing is drawn see-through", async () => {
+  const solid = await render(
+    <ColorPicker alpha={false} defaultValue="#ff000080">
+      <ColorPickerPreview />
+    </ColorPicker>,
+  );
+  const swatch = solid.querySelector<HTMLElement>("[data-slot=color-picker-preview] span")!;
+  expect(swatch.style.background).not.toMatch(/#[0-9a-f]{8}|rgba|\/ 0\./);
+  const gradient = await render(<Both alpha={false} defaultValue="linear-gradient(90deg, transparent, red)" />);
+  const fill = bar(gradient).querySelector<HTMLElement>("span")!;
+  expect(fill.style.background).not.toMatch(/#[0-9a-f]{8}\b/);
+});
+
+test("a disabled picker keeps its selected stop when a stop is focused", async () => {
+  const host = await render(<Both disabled defaultValue="linear-gradient(90deg, #ff0000 0%, #0000ff 100%)" />);
+  await act(async () => stops(host)[1].focus());
+  expect(text(host).value).toBe("#ff0000");
+});
+
+test("Enter in the angle field commits", async () => {
+  const onValueCommit = vi.fn();
+  const host = await render(<Both defaultValue="linear-gradient(90deg, #ff0000 0%, #0000ff 100%)" onValueCommit={onValueCommit} />);
+  const angle = input(host, "Angle in degrees");
+  await act(async () => angle.focus());
+  await type(angle, "45");
+  await key(angle, "Enter");
+  expect(onValueCommit).toHaveBeenLastCalledWith("linear-gradient(45deg in oklch, #ff0000 0%, #0000ff 100%)");
+});

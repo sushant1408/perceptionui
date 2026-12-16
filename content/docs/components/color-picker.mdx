@@ -132,6 +132,8 @@ Click the bar to add a stop with the color at that point. Drag a stop to move it
 
 `modes={["gradient"]}` edits a gradient and nothing else. The value is a CSS gradient, such as `linear-gradient(135deg in oklch, #f97316 0%, #6366f1 100%)`.
 
+Hand-written gradients are read the way CSS draws them: missing positions are spread evenly, and a position before an earlier one moves up to it. A few things are written back in the picker's own terms: a radial gradient becomes a `circle`, and a corner like `to top right` becomes an angle (45deg), which matches CSS in a square box. Repeating gradients, several layers, color hints, positions outside 0% to 100%, and more than five stops can't be edited, so such a value is ignored with a warning in development.
+
 <ComponentPreview name="color-picker-gradient-only" />
 
 ### Compact
