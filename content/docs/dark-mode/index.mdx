@@ -1,0 +1,28 @@
+---
+title: Dark mode
+description: Light, dark and system themes, with no flash of the wrong one, in any React framework.
+---
+
+PerceptionUI's components follow your theme through a `.dark` class on `<html>`, like shadcn. Every component reads the same color variables, so switching the class switches everything.
+
+Three pieces make dark mode work:
+
+- **Something that keeps the theme.** It remembers the visitor's choice, follows the computer while they're on System, and puts `.dark` on `<html>`. Next.js and React Router have a usual library for this; elsewhere, PerceptionUI's small [Theme Provider](#theme-provider) does it.
+- **A script that runs before the page paints.** It reads the saved choice and sets `.dark` straight away, so a dark-mode visitor never sees a white flash.
+- **A control to change it.** The [Theme Switcher](/docs/components/theme-switcher) shows the choice as a switch, a menu or one cycling button. It only displays a value and reports changes, so it works with any of the above.
+
+## Pick your framework
+
+<FrameworkCards />
+
+## Theme Provider
+
+For frameworks without a usual theme library, PerceptionUI ships a small provider with no dependencies:
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/theme-provider.json" />
+
+It gives you `ThemeProvider`, a `useTheme()` hook that returns `{ theme, resolvedTheme, setTheme, themes }`, and `themeScript()`, the no-flash script as a string. It saves the choice in `localStorage` under `"theme"`, follows the computer on System, keeps open tabs in step, and still applies a choice when storage is blocked.
+
+## Before the theme is known
+
+On the server, nobody knows the visitor's choice yet. Pass `value={undefined}` to the Theme Switcher until your app has mounted: it then shows Light or Dark from the `.dark` class with CSS, so the server HTML already matches what the visitor sees, and nothing jumps when the page hydrates.

@@ -1,0 +1,838 @@
+// A small grayscale drawing of every component and utility, built from plain shapes, for the gallery
+// cards. Colors come from the card's --sk-* variables (globals.css): --sk-0 light lines, --sk-1
+// panels, --sk-2 bars, --sk-3 the darkest marks. `hl` parts turn the accent while the card is
+// pointed at or focused. A test checks every component and utility has one.
+
+import {
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
+  Bold,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  ChevronsUpDown,
+  CircleCheck,
+  Command,
+  Eye,
+  Folder,
+  FolderOpen,
+  GripVertical,
+  ImageIcon,
+  Minus,
+  Monitor,
+  Moon,
+  MousePointer2,
+  Pencil,
+  Plus,
+  Search,
+  Star,
+  Sun,
+  Underline,
+  X,
+} from "lucide-react";
+import type { ReactNode } from "react";
+
+const hl = "transition-colors duration-200 ease-out group-hover/card:!bg-primary group-has-[:focus-visible]/card:!bg-primary";
+const hlText = "transition-colors duration-200 ease-out group-hover/card:!text-primary group-has-[:focus-visible]/card:!text-primary";
+const bar = (w: string, tone = "bg-(--sk-2)", h = "h-1.5") => <div className={`${h} ${w} rounded-full ${tone}`} />;
+const panel = "rounded-md bg-(--sk-1)";
+const icon = "size-3 text-(--sk-3)";
+
+function Rows({ n, children }: { n: number; children: (i: number) => ReactNode }) {
+  return <>{Array.from({ length: n }, (_, i) => children(i))}</>;
+}
+
+export const SKETCHES: Record<string, () => ReactNode> = {
+  accordion: () => (
+    <div className={`${panel} w-44 overflow-hidden`}>
+      <div className="flex items-center gap-2 px-3 py-2">
+        {bar("flex-1")}
+        <ChevronUp className={icon} />
+      </div>
+      <div className="flex flex-col gap-1.5 px-3 pb-2.5">
+        {bar("w-full", `bg-(--sk-0) ${hl}`, "h-1")}
+        {bar("w-4/5", "bg-(--sk-0)", "h-1")}
+      </div>
+      <div className="flex items-center gap-2 border-t border-(--sk-2)/40 px-3 py-2">
+        {bar("flex-1")}
+        <ChevronDown className={icon} />
+      </div>
+    </div>
+  ),
+  alert: () => (
+    <div className={`${panel} flex w-48 items-start gap-2.5 p-3`}>
+      <div className={`mt-0.5 size-3.5 shrink-0 rounded-full bg-(--sk-3) ${hl}`} />
+      <div className="flex flex-1 flex-col gap-1.5">
+        {bar("w-1/2", "bg-(--sk-3)")}
+        {bar("w-full", "bg-(--sk-0)", "h-1")}
+        {bar("w-3/4", "bg-(--sk-0)", "h-1")}
+      </div>
+    </div>
+  ),
+  "alert-dialog": () => (
+    <div className="relative flex h-24 w-40 items-center justify-center rounded-md bg-(--sk-1)/60">
+      <div className={`${panel} flex w-28 flex-col gap-1.5 p-2.5 shadow-sm`}>
+        {bar("w-2/3", "bg-(--sk-3)")}
+        {bar("w-full", "bg-(--sk-0)", "h-1")}
+        <div className="mt-1 flex justify-end gap-1">
+          <div className="h-3 w-7 rounded-sm bg-(--sk-0)" />
+          <div className={`h-3 w-7 rounded-sm bg-(--sk-3) ${hl}`} />
+        </div>
+      </div>
+    </div>
+  ),
+  "aspect-ratio": () => (
+    <div className={`${panel} relative flex h-20 w-36 items-center justify-center`}>
+      <ImageIcon className="size-5 text-(--sk-0)" strokeWidth={1.5} />
+      <span className={`absolute right-1.5 bottom-1 font-mono text-[9px] text-(--sk-3) ${hlText}`}>16:9</span>
+    </div>
+  ),
+  autocomplete: () => (
+    <div className="flex w-40 flex-col gap-1">
+      <div className={`${panel} flex items-center gap-2 px-2.5 py-2`}>
+        <Search className={icon} />
+        {bar("w-12", "bg-(--sk-3)", "h-1")}
+      </div>
+      <div className={`${panel} flex flex-col gap-1 p-1`}>
+        <Rows n={3}>
+          {(i) => (
+            <div key={i} className={`flex items-center rounded-sm px-2 py-1.5 ${i === 0 ? `bg-(--sk-2) ${hl}` : ""}`}>
+              {bar(["w-16", "w-20", "w-12"][i], "bg-(--sk-0)", "h-1")}
+            </div>
+          )}
+        </Rows>
+      </div>
+    </div>
+  ),
+  avatar: () => (
+    <div className="flex -space-x-3">
+      <Rows n={3}>
+        {(i) => (
+          <div
+            key={i}
+            className={`size-11 rounded-full border-2 border-(--sk-stage) ${["bg-(--sk-1)", "bg-(--sk-2)", `bg-(--sk-3) ${hl}`][i]}`}
+          />
+        )}
+      </Rows>
+    </div>
+  ),
+  badge: () => (
+    <div className="flex gap-1.5">
+      <div className={`flex h-5 items-center rounded-full bg-(--sk-3) px-2.5 ${hl}`}>{bar("w-7", "bg-(--sk-0)", "h-1")}</div>
+      <div className="flex h-5 items-center rounded-full bg-(--sk-1) px-2.5">{bar("w-9", "bg-(--sk-0)", "h-1")}</div>
+      <div className="flex h-5 items-center rounded-full border border-(--sk-2) px-2.5">{bar("w-6", "bg-(--sk-2)", "h-1")}</div>
+    </div>
+  ),
+  breadcrumb: () => (
+    <div className="flex items-center gap-1.5">
+      {bar("w-10")}
+      <ChevronRight className={icon} />
+      {bar("w-12")}
+      <ChevronRight className={icon} />
+      {bar("w-14", `bg-(--sk-3) ${hl}`)}
+    </div>
+  ),
+  button: () => (
+    <div className={`flex h-9 w-28 items-center justify-center rounded-md bg-(--sk-3) ${hl}`}>{bar("w-12", "bg-(--sk-0)")}</div>
+  ),
+  "button-group": () => (
+    <div className="flex">
+      <Rows n={3}>
+        {(i) => (
+          <div
+            key={i}
+            className={`flex h-8 w-12 items-center justify-center border border-(--sk-2) ${i === 0 ? "rounded-l-md" : "-ml-px"} ${
+              i === 2 ? "rounded-r-md" : ""
+            } ${i === 1 ? `bg-(--sk-1) ${hl}` : ""}`}
+          >
+            {bar("w-6", "bg-(--sk-2)", "h-1")}
+          </div>
+        )}
+      </Rows>
+    </div>
+  ),
+  calendar: () => (
+    <div className={`${panel} flex w-36 flex-col gap-1.5 p-2.5`}>
+      <div className="flex items-center justify-between">
+        <ChevronLeft className={icon} />
+        {bar("w-12", "bg-(--sk-3)", "h-1")}
+        <ChevronRight className={icon} />
+      </div>
+      <div className="grid grid-cols-7 gap-1">
+        <Rows n={28}>
+          {(i) => <div key={i} className={`aspect-square rounded-[2px] ${i === 16 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-0)/70"}`} />}
+        </Rows>
+      </div>
+    </div>
+  ),
+  card: () => (
+    <div className={`${panel} flex w-36 flex-col gap-1.5 p-3`}>
+      {bar("w-1/2", "bg-(--sk-3)")}
+      {bar("w-full", "bg-(--sk-0)", "h-1")}
+      {bar("w-4/5", "bg-(--sk-0)", "h-1")}
+      <div className={`mt-1.5 h-4 w-12 self-end rounded-sm bg-(--sk-3) ${hl}`} />
+    </div>
+  ),
+  carousel: () => (
+    <div className="flex flex-col items-center gap-2">
+      <div className="flex items-center gap-2">
+        <div className="h-14 w-6 rounded-r-md bg-(--sk-1)/60" />
+        <div className={`h-16 w-24 rounded-md bg-(--sk-1) ${hl}`} />
+        <div className="h-14 w-6 rounded-l-md bg-(--sk-1)/60" />
+      </div>
+      <div className="flex gap-1">
+        <Rows n={4}>{(i) => <div key={i} className={`size-1.5 rounded-full ${i === 1 ? "bg-(--sk-3)" : "bg-(--sk-1)"}`} />}</Rows>
+      </div>
+    </div>
+  ),
+  checkbox: () => (
+    <div className="flex flex-col gap-2.5">
+      <div className="flex items-center gap-2">
+        <div className={`flex size-4 items-center justify-center rounded-[4px] bg-(--sk-3) ${hl}`}>
+          <Check className="size-3 text-(--sk-stage)" strokeWidth={3} />
+        </div>
+        {bar("w-20")}
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="size-4 rounded-[4px] border-[1.5px] border-(--sk-2)" />
+        {bar("w-16")}
+      </div>
+    </div>
+  ),
+  "code-block": () => (
+    <div className="flex w-44 flex-col gap-1.5 rounded-md bg-(--sk-3) p-3">
+      {bar("w-2/3", `bg-(--sk-1) ${hl}`, "h-1")}
+      {bar("ml-3 w-1/2", "bg-(--sk-2)", "h-1")}
+      {bar("ml-3 w-3/4", "bg-(--sk-2)", "h-1")}
+      {bar("w-1/4", "bg-(--sk-1)", "h-1")}
+    </div>
+  ),
+  collapsible: () => (
+    <div className="flex w-40 flex-col gap-1.5">
+      <div className="flex items-center justify-between px-1">
+        {bar("w-24", "bg-(--sk-3)")}
+        <ChevronsUpDown className={icon} />
+      </div>
+      <Rows n={2}>
+        {(i) => (
+          <div key={i} className={`${panel} flex items-center px-2.5 py-2 ${i === 1 ? hl : ""}`}>
+            {bar(i ? "w-16" : "w-20", "bg-(--sk-0)", "h-1")}
+          </div>
+        )}
+      </Rows>
+    </div>
+  ),
+  "color-picker": () => (
+    <div className={`${panel} flex w-32 flex-col gap-2 p-2`}>
+      <div className="relative h-16 rounded-sm bg-[linear-gradient(to_bottom,transparent,var(--sk-3)),linear-gradient(to_right,var(--sk-0),var(--sk-2))]">
+        <div className={`absolute top-3 right-6 size-2.5 rounded-full border-2 border-(--sk-0) bg-(--sk-2) ${hl}`} />
+      </div>
+      <div className="relative h-2 rounded-full bg-[linear-gradient(to_right,var(--sk-0),var(--sk-3))]">
+        <div className="absolute -top-0.5 left-1/3 size-3 rounded-full border-2 border-(--sk-0) bg-(--sk-2)" />
+      </div>
+    </div>
+  ),
+  combobox: () => (
+    <div className="flex w-40 flex-col gap-1">
+      <div className={`${panel} flex items-center justify-between px-2.5 py-2`}>
+        {bar("w-16", "bg-(--sk-3)", "h-1")}
+        <ChevronsUpDown className={icon} />
+      </div>
+      <div className={`${panel} flex flex-col p-1`}>
+        <Rows n={3}>
+          {(i) => (
+            <div key={i} className="flex items-center justify-between rounded-sm px-2 py-1.5">
+              {bar(["w-14", "w-20", "w-10"][i], "bg-(--sk-0)", "h-1")}
+              {i === 1 ? <Check className={`size-3 text-(--sk-3) ${hlText}`} strokeWidth={2.5} /> : null}
+            </div>
+          )}
+        </Rows>
+      </div>
+    </div>
+  ),
+  menubar: () => (
+    <div className="flex flex-col items-start gap-1">
+      <div className={`${panel} flex gap-1 p-1`}>
+        {["w-6", "w-5", "w-6"].map((w, i) => (
+          <div key={i} className={`rounded-sm px-2 py-1 ${i === 1 ? `bg-(--sk-2) ${hl}` : ""}`}>
+            {bar(w, "bg-(--sk-0)", "h-1")}
+          </div>
+        ))}
+      </div>
+      <div className={`${panel} ml-9 flex w-24 flex-col p-1 shadow-sm`}>
+        <Rows n={3}>
+          {(i) => (
+            <div key={i} className="flex items-center justify-between rounded-sm px-2 py-1.5">
+              {bar(["w-10", "w-12", "w-8"][i], "bg-(--sk-0)", "h-1")}
+              {bar("w-3", "bg-(--sk-1)", "h-1")}
+            </div>
+          )}
+        </Rows>
+      </div>
+    </div>
+  ),
+  command: () => (
+    <div className={`${panel} flex w-40 flex-col overflow-hidden`}>
+      <div className="flex items-center gap-1.5 border-b border-(--sk-1) px-2 py-1.5">
+        <Search className="size-3 text-(--sk-3)" />
+        {bar("w-14", "bg-(--sk-1)", "h-1")}
+      </div>
+      <div className="flex flex-col p-1">
+        <Rows n={3}>
+          {(i) => (
+            <div key={i} className={`flex items-center justify-between rounded-sm px-2 py-1.5 ${i === 1 ? `bg-(--sk-2) ${hl}` : ""}`}>
+              {bar(["w-12", "w-16", "w-10"][i], "bg-(--sk-0)", "h-1")}
+              {bar("w-4", "bg-(--sk-1)", "h-1")}
+            </div>
+          )}
+        </Rows>
+      </div>
+    </div>
+  ),
+  "context-menu": () => (
+    <div className="relative h-24 w-40">
+      <MousePointer2 className="absolute top-1 left-2 size-4 fill-(--sk-3) text-(--sk-3)" />
+      <div className={`${panel} absolute top-5 left-5 flex w-28 flex-col p-1 shadow-sm`}>
+        <Rows n={4}>
+          {(i) => (
+            <div key={i} className={`rounded-sm px-2 py-1.5 ${i === 1 ? `bg-(--sk-2) ${hl}` : ""}`}>
+              {bar(["w-14", "w-16", "w-12", "w-10"][i], "bg-(--sk-0)", "h-1")}
+            </div>
+          )}
+        </Rows>
+      </div>
+    </div>
+  ),
+  "copy-button": () => (
+    <div className="flex items-center gap-2">
+      <div className="flex h-9 items-center gap-2 rounded-md border border-(--sk-2) px-3">
+        <div className="relative size-3.5">
+          <div className="absolute top-0 right-0 size-2.5 rounded-[2px] border-[1.5px] border-(--sk-2)" />
+          <div className="absolute bottom-0 left-0 size-2.5 rounded-[2px] border-[1.5px] border-(--sk-3) bg-(--sk-stage)" />
+        </div>
+        {bar("w-10", "bg-(--sk-3)", "h-1.5")}
+      </div>
+      <div className={`flex size-9 items-center justify-center rounded-md bg-(--sk-3) ${hl}`}>
+        <Check className="size-4 text-(--sk-stage)" strokeWidth={2.5} />
+      </div>
+    </div>
+  ),
+  "date-picker": () => (
+    <div className="flex w-36 flex-col gap-1">
+      <div className={`${panel} flex items-center justify-between px-2.5 py-2`}>
+        {bar("w-16", "bg-(--sk-3)", "h-1")}
+        <div className="size-2.5 rounded-[2px] border border-(--sk-3)" />
+      </div>
+      <div className={`${panel} grid grid-cols-7 gap-1 p-2`}>
+        <Rows n={21}>
+          {(i) => <div key={i} className={`aspect-square rounded-[2px] ${i === 9 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-0)/70"}`} />}
+        </Rows>
+      </div>
+    </div>
+  ),
+  dialog: () => (
+    <div className={`${panel} flex w-40 flex-col gap-1.5 p-3`}>
+      <div className="flex items-center justify-between">
+        {bar("w-1/2", "bg-(--sk-3)")}
+        <X className={icon} />
+      </div>
+      {bar("w-full", "bg-(--sk-0)", "h-1")}
+      {bar("w-2/3", "bg-(--sk-0)", "h-1")}
+      <div className="mt-1.5 flex justify-end gap-1">
+        <div className="h-3.5 w-9 rounded-sm bg-(--sk-0)" />
+        <div className={`h-3.5 w-9 rounded-sm bg-(--sk-3) ${hl}`} />
+      </div>
+    </div>
+  ),
+  drawer: () => (
+    <div className="relative h-24 w-40 overflow-hidden rounded-md bg-(--sk-1)/50">
+      <div className={`absolute inset-x-0 bottom-0 flex h-14 flex-col items-center gap-1.5 rounded-t-lg bg-(--sk-1) pt-1.5`}>
+        <div className={`h-1 w-6 rounded-full bg-(--sk-3) ${hl}`} />
+        {bar("w-2/3", "bg-(--sk-0)", "h-1")}
+        {bar("w-1/2", "bg-(--sk-0)", "h-1")}
+      </div>
+    </div>
+  ),
+  "dropdown-menu": () => (
+    <div className="flex w-36 flex-col items-start gap-1">
+      <div className="flex items-center gap-1.5 rounded-md border border-(--sk-2) px-2.5 py-1.5">
+        {bar("w-10", "bg-(--sk-3)", "h-1")}
+        <ChevronDown className={icon} />
+      </div>
+      <div className={`${panel} flex w-full flex-col p-1`}>
+        <Rows n={3}>
+          {(i) => (
+            <div key={i} className={`rounded-sm px-2 py-1.5 ${i === 0 ? `bg-(--sk-2) ${hl}` : ""}`}>
+              {bar(["w-16", "w-12", "w-20"][i], "bg-(--sk-0)", "h-1")}
+            </div>
+          )}
+        </Rows>
+      </div>
+    </div>
+  ),
+  editable: () => (
+    <div className="flex items-center gap-2">
+      <div className="flex items-center border-b-2 border-dashed border-(--sk-2) pb-1">
+        {bar("w-24", "bg-(--sk-3)")}
+        <div className={`ml-0.5 h-3.5 w-0.5 bg-(--sk-3) ${hl}`} />
+      </div>
+      <Pencil className={icon} />
+    </div>
+  ),
+  empty: () => (
+    <div className="flex w-36 flex-col items-center gap-2 rounded-md border-2 border-dashed border-(--sk-1) py-3">
+      <div className={`size-6 rounded-full bg-(--sk-1) ${hl}`} />
+      {bar("w-16", "bg-(--sk-2)")}
+      {bar("w-20", "bg-(--sk-1)", "h-1")}
+    </div>
+  ),
+  field: () => (
+    <div className="flex w-40 flex-col gap-1.5">
+      {bar("w-12", "bg-(--sk-3)")}
+      <div className={`h-7 rounded-md border border-(--sk-2) ${hl.replace("bg-primary", "border-primary")}`} />
+      {bar("w-24", "bg-(--sk-1)", "h-1")}
+    </div>
+  ),
+  highlight: () => (
+    <div className="flex w-44 flex-col gap-2">
+      <div className="flex items-center gap-1">
+        {bar("w-10", "bg-(--sk-1)")}
+        <div className={`h-2.5 w-14 rounded-sm bg-(--sk-2) ${hl}`} />
+        {bar("w-12", "bg-(--sk-1)")}
+      </div>
+      {bar("w-full", "bg-(--sk-1)")}
+      {bar("w-2/3", "bg-(--sk-1)")}
+    </div>
+  ),
+  "hover-card": () => (
+    <div className="flex flex-col items-start gap-1.5">
+      <div className={`${panel} flex w-36 items-start gap-2 p-2.5 shadow-sm`}>
+        <div className={`size-6 shrink-0 rounded-full bg-(--sk-3) ${hl}`} />
+        <div className="flex flex-1 flex-col gap-1.5">
+          {bar("w-2/3", "bg-(--sk-3)", "h-1")}
+          {bar("w-full", "bg-(--sk-0)", "h-1")}
+        </div>
+      </div>
+      <div className="ml-3 border-b border-dashed border-(--sk-3) pb-0.5">{bar("w-14", "bg-(--sk-3)", "h-1")}</div>
+    </div>
+  ),
+  image: () => (
+    <div className={`${panel} relative h-20 w-32 overflow-hidden`}>
+      <div className={`absolute top-3 right-5 size-4 rounded-full bg-(--sk-0) ${hl}`} />
+      <div className="absolute -bottom-2 left-2 h-12 w-16 bg-(--sk-2) [clip-path:polygon(50%_0,100%_100%,0_100%)]" />
+      <div className="absolute -bottom-2 left-12 h-9 w-16 bg-(--sk-3) [clip-path:polygon(50%_0,100%_100%,0_100%)]" />
+    </div>
+  ),
+  input: () => (
+    <div className="flex h-8 w-40 items-center gap-0.5 rounded-md border border-(--sk-2) px-2.5">
+      {bar("w-16", "bg-(--sk-3)", "h-1")}
+      <div className={`h-3.5 w-px bg-(--sk-3) ${hl}`} />
+    </div>
+  ),
+  "input-group": () => (
+    <div className="flex h-8 w-44 items-stretch overflow-hidden rounded-md border border-(--sk-2)">
+      <div className="flex items-center bg-(--sk-1)/60 px-2">
+        <Search className={icon} />
+      </div>
+      <div className="flex flex-1 items-center px-2">{bar("w-14", "bg-(--sk-3)", "h-1")}</div>
+      <div className={`m-1 flex w-10 items-center justify-center rounded-sm bg-(--sk-3) ${hl}`}>{bar("w-5", "bg-(--sk-0)", "h-1")}</div>
+    </div>
+  ),
+  "input-otp": () => (
+    <div className="flex gap-1">
+      <Rows n={6}>
+        {(i) => (
+          <div
+            key={i}
+            className={`flex size-7 items-center justify-center rounded-md border ${i === 3 ? `border-(--sk-3) ${hl.replace("bg-primary", "border-primary")}` : "border-(--sk-2)"}`}
+          >
+            {i < 3 ? <div className="size-1.5 rounded-full bg-(--sk-3)" /> : null}
+          </div>
+        )}
+      </Rows>
+    </div>
+  ),
+  item: () => (
+    <div className="flex w-44 flex-col gap-1.5">
+      <Rows n={2}>
+        {(i) => (
+          <div key={i} className={`${panel} flex items-center gap-2 p-2`}>
+            <div className={`size-5 shrink-0 rounded-full ${i === 0 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`} />
+            <div className="flex flex-1 flex-col gap-1">
+              {bar("w-2/3", "bg-(--sk-3)", "h-1")}
+              {bar("w-full", "bg-(--sk-0)", "h-1")}
+            </div>
+            <ChevronRight className={icon} />
+          </div>
+        )}
+      </Rows>
+    </div>
+  ),
+  kbd: () => (
+    <div className="flex gap-1.5">
+      <div className={`flex size-9 items-center justify-center rounded-md border border-(--sk-2) border-b-[3px] bg-(--sk-1)/40 ${hl}`}>
+        <Command className="size-4 text-(--sk-3)" />
+      </div>
+      <div className="flex size-9 items-center justify-center rounded-md border border-(--sk-2) border-b-[3px] bg-(--sk-1)/40 text-sm font-medium text-(--sk-3)">
+        K
+      </div>
+    </div>
+  ),
+  label: () => (
+    <div className="flex w-40 flex-col gap-1.5">
+      <div className="flex items-center gap-1">
+        {bar("w-14", `bg-(--sk-3) ${hl}`, "h-2")}
+        <div className="size-1 rounded-full bg-(--sk-3)" />
+      </div>
+      <div className="h-7 rounded-md border border-(--sk-1)" />
+    </div>
+  ),
+  marquee: () => (
+    <div className="flex w-48 gap-2 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)]">
+      <Rows n={5}>
+        {(i) => <div key={i} className={`h-8 w-12 shrink-0 rounded-md ${i === 2 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-1)"}`} />}
+      </Rows>
+    </div>
+  ),
+  "navigation-menu": () => (
+    <div className="flex w-44 flex-col gap-1">
+      <div className="flex items-center gap-3 px-1">
+        {bar("w-8", `bg-(--sk-3) ${hl}`)}
+        {bar("w-8")}
+        {bar("w-8")}
+      </div>
+      <div className={`${panel} grid w-36 grid-cols-2 gap-2 p-2`}>
+        <Rows n={4}>
+          {(i) => (
+            <div key={i} className="flex flex-col gap-1">
+              {bar("w-3/4", "bg-(--sk-3)", "h-1")}
+              {bar("w-full", "bg-(--sk-0)", "h-1")}
+            </div>
+          )}
+        </Rows>
+      </div>
+    </div>
+  ),
+  "number-field": () => (
+    <div className="flex h-8 items-stretch overflow-hidden rounded-md border border-(--sk-2)">
+      <div className="flex w-8 items-center justify-center border-r border-(--sk-2)">
+        <Minus className={icon} />
+      </div>
+      <div className="flex w-14 items-center justify-center font-mono text-xs text-(--sk-3) tabular-nums">24</div>
+      <div className={`flex w-8 items-center justify-center border-l border-(--sk-2) bg-(--sk-1)/60 ${hl}`}>
+        <Plus className={icon} />
+      </div>
+    </div>
+  ),
+  pagination: () => (
+    <div className="flex items-center gap-1">
+      <ChevronLeft className={icon} />
+      <Rows n={4}>
+        {(i) => (
+          <div
+            key={i}
+            className={`flex size-6 items-center justify-center rounded-md text-[10px] tabular-nums ${
+              i === 1 ? `bg-(--sk-3) text-(--sk-stage) ${hl}` : "text-(--sk-3)"
+            }`}
+          >
+            {i + 1}
+          </div>
+        )}
+      </Rows>
+      <ChevronRight className={icon} />
+    </div>
+  ),
+  "password-input": () => (
+    <div className="flex h-8 w-40 items-center justify-between rounded-md border border-(--sk-2) px-2.5">
+      <div className="flex gap-1">
+        <Rows n={7}>{(i) => <div key={i} className="size-1.5 rounded-full bg-(--sk-3)" />}</Rows>
+      </div>
+      <Eye className={`size-3.5 text-(--sk-3) ${hlText}`} />
+    </div>
+  ),
+  popover: () => (
+    <div className="flex flex-col items-center gap-1.5">
+      <div className={`${panel} relative flex w-32 flex-col gap-1.5 p-2.5 shadow-sm`}>
+        {bar("w-1/2", "bg-(--sk-3)", "h-1")}
+        {bar("w-full", "bg-(--sk-0)", "h-1")}
+        <div className="absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rotate-45 bg-(--sk-1)" />
+      </div>
+      <div className={`flex h-6 w-16 items-center justify-center rounded-md bg-(--sk-3) ${hl}`}>{bar("w-8", "bg-(--sk-0)", "h-1")}</div>
+    </div>
+  ),
+  progress: () => (
+    <div className="flex w-44 flex-col gap-2">
+      <div className="flex justify-between">
+        {bar("w-14", "bg-(--sk-3)")}
+        {bar("w-6")}
+      </div>
+      <div className="h-2 overflow-hidden rounded-full bg-(--sk-1)">
+        <div className={`h-full w-3/5 rounded-full bg-(--sk-3) ${hl}`} />
+      </div>
+    </div>
+  ),
+  "radio-group": () => (
+    <div className="flex flex-col gap-2.5">
+      <Rows n={3}>
+        {(i) => (
+          <div key={i} className="flex items-center gap-2">
+            <div className={`flex size-4 items-center justify-center rounded-full border-[1.5px] ${i === 1 ? "border-(--sk-3)" : "border-(--sk-2)"}`}>
+              {i === 1 ? <div className={`size-2 rounded-full bg-(--sk-3) ${hl}`} /> : null}
+            </div>
+            {bar(["w-16", "w-20", "w-12"][i])}
+          </div>
+        )}
+      </Rows>
+    </div>
+  ),
+  rating: () => (
+    <div className="flex gap-1">
+      <Rows n={5}>
+        {(i) => (
+          <Star
+            key={i}
+            className={`size-5 ${i < 3 ? `fill-(--sk-3) text-(--sk-3) ${i < 3 ? "transition-colors duration-200 group-hover/card:fill-primary group-hover/card:text-primary" : ""}` : "text-(--sk-2)"}`}
+            strokeWidth={1.5}
+          />
+        )}
+      </Rows>
+    </div>
+  ),
+  resizable: () => (
+    <div className="flex h-20 w-44 overflow-hidden rounded-md border border-(--sk-2)">
+      <div className="flex flex-1 items-center justify-center bg-(--sk-1)/50">{bar("w-8", "bg-(--sk-2)", "h-1")}</div>
+      <div className="relative w-px bg-(--sk-2)">
+        <div className={`absolute top-1/2 left-1/2 flex h-5 w-2.5 -translate-1/2 items-center justify-center rounded-sm bg-(--sk-2) ${hl}`}>
+          <GripVertical className="size-2.5 text-(--sk-stage)" />
+        </div>
+      </div>
+      <div className="flex w-16 items-center justify-center">{bar("w-6", "bg-(--sk-2)", "h-1")}</div>
+    </div>
+  ),
+  "scroll-area": () => (
+    <div className={`${panel} relative flex h-20 w-36 flex-col gap-2 overflow-hidden p-2.5 pr-4`}>
+      <Rows n={5}>{(i) => <div key={i}>{bar(["w-full", "w-4/5", "w-full", "w-2/3", "w-full"][i], "bg-(--sk-0)", "h-1")}</div>}</Rows>
+      <div className={`absolute top-2 right-1.5 h-8 w-1 rounded-full bg-(--sk-3) ${hl}`} />
+    </div>
+  ),
+  select: () => (
+    <div className="flex w-36 flex-col gap-1">
+      <div className={`flex h-8 items-center justify-between rounded-md border border-(--sk-2) px-2.5 ${hl.replace("bg-primary", "border-primary")}`}>
+        {bar("w-14", "bg-(--sk-3)", "h-1")}
+        <ChevronsUpDown className={icon} />
+      </div>
+    </div>
+  ),
+  separator: () => (
+    <div className="flex w-40 flex-col gap-2.5">
+      {bar("w-1/2", "bg-(--sk-3)")}
+      <div className={`h-px w-full bg-(--sk-2) ${hl}`} />
+      <div className="flex h-3 items-center gap-2.5">
+        {bar("w-8")}
+        <div className="h-full w-px bg-(--sk-2)" />
+        {bar("w-8")}
+        <div className="h-full w-px bg-(--sk-2)" />
+        {bar("w-8")}
+      </div>
+    </div>
+  ),
+  sheet: () => (
+    <div className="relative h-24 w-40 overflow-hidden rounded-md bg-(--sk-1)/50">
+      <div className="absolute inset-y-0 right-0 flex w-16 flex-col gap-1.5 bg-(--sk-1) p-2">
+        <div className="flex items-center justify-between">
+          {bar("w-7", `bg-(--sk-3) ${hl}`, "h-1")}
+          <X className="size-2.5 text-(--sk-3)" />
+        </div>
+        {bar("w-full", "bg-(--sk-0)", "h-1")}
+        {bar("w-2/3", "bg-(--sk-0)", "h-1")}
+      </div>
+    </div>
+  ),
+  sidebar: () => (
+    <div className="flex h-24 w-44 overflow-hidden rounded-md border border-(--sk-1)">
+      <div className="flex w-14 flex-col gap-1.5 bg-(--sk-1) p-2">
+        <Rows n={4}>
+          {(i) => <div key={i}>{bar(["w-full", "w-3/4", "w-full", "w-2/3"][i], i === 1 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-0)", "h-1")}</div>}
+        </Rows>
+      </div>
+      <div className="flex flex-1 flex-col gap-1.5 p-2.5">
+        {bar("w-1/2", "bg-(--sk-2)")}
+        {bar("w-full", "bg-(--sk-1)", "h-1")}
+        {bar("w-4/5", "bg-(--sk-1)", "h-1")}
+      </div>
+    </div>
+  ),
+  skeleton: () => (
+    <div className="flex w-40 items-center gap-2.5 motion-safe:group-hover/card:animate-pulse">
+      <div className="size-9 shrink-0 rounded-full bg-(--sk-1)" />
+      <div className="flex flex-1 flex-col gap-2">
+        {bar("w-full", "bg-(--sk-1)", "h-2")}
+        {bar("w-2/3", "bg-(--sk-1)", "h-2")}
+      </div>
+    </div>
+  ),
+  slider: () => (
+    <div className="relative h-4 w-40">
+      <div className="absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-(--sk-1)" />
+      {/* The fill and the thumb move together: same 300ms, same ease. The fill is clipped, not resized, so its round ends stay round. */}
+      <div className="absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-(--sk-3) [clip-path:inset(0_40%_0_0_round_9999px)] transition-[clip-path,background-color] duration-300 ease-out group-hover/card:!bg-primary group-has-[:focus-visible]/card:!bg-primary motion-safe:group-hover/card:[clip-path:inset(0_20%_0_0_round_9999px)] motion-safe:group-has-[:focus-visible]/card:[clip-path:inset(0_20%_0_0_round_9999px)]" />
+      <div className="absolute top-1/2 left-3/5 size-4 -translate-1/2 rounded-full border-2 border-(--sk-3) bg-(--sk-stage) transition-[left] duration-300 ease-out motion-safe:group-hover/card:left-4/5 motion-safe:group-has-[:focus-visible]/card:left-4/5" />
+    </div>
+  ),
+  spinner: () => (
+    <div
+      className={`size-10 rounded-full border-[3px] border-(--sk-1) border-t-(--sk-3) motion-safe:group-hover/card:animate-spin transition-colors duration-200 group-hover/card:border-t-primary`}
+    />
+  ),
+  switch: () => (
+    <div className="flex flex-col gap-2.5">
+      <div className="flex items-center gap-2">
+        <div className={`flex h-5 w-9 items-center rounded-full bg-(--sk-3) p-0.5 ${hl}`}>
+          <div className="size-4 translate-x-4 rounded-full bg-(--sk-stage)" />
+        </div>
+        {bar("w-16")}
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="flex h-5 w-9 items-center rounded-full bg-(--sk-1) p-0.5">
+          <div className="size-4 rounded-full bg-(--sk-stage) transition-transform duration-200 ease-out motion-safe:group-hover/card:translate-x-4" />
+        </div>
+        {bar("w-12")}
+      </div>
+    </div>
+  ),
+  table: () => (
+    <div className="w-44 overflow-hidden rounded-md border border-(--sk-1)">
+      <div className="grid grid-cols-3 gap-2 bg-(--sk-1) px-2.5 py-1.5">
+        <Rows n={3}>{(i) => <div key={i}>{bar("w-3/4", "bg-(--sk-3)", "h-1")}</div>}</Rows>
+      </div>
+      <Rows n={3}>
+        {(r) => (
+          <div key={r} className={`grid grid-cols-3 gap-2 border-t border-(--sk-1) px-2.5 py-1.5 ${r === 1 ? `${hl.replace("!bg-primary", "!bg-primary/20")}` : ""}`}>
+            <Rows n={3}>{(i) => <div key={i}>{bar(["w-full", "w-2/3", "w-1/2"][(i + r) % 3], "bg-(--sk-2)", "h-1")}</div>}</Rows>
+          </div>
+        )}
+      </Rows>
+    </div>
+  ),
+  tabs: () => (
+    <div className="flex w-44 flex-col gap-1.5">
+      <div className="flex gap-0.5 rounded-md bg-(--sk-1) p-0.5">
+        <Rows n={3}>
+          {(i) => (
+            <div key={i} className={`flex h-5 flex-1 items-center justify-center rounded-[4px] ${i === 0 ? "bg-(--sk-stage)" : ""}`}>
+              {bar("w-7", i === 0 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)", "h-1")}
+            </div>
+          )}
+        </Rows>
+      </div>
+      <div className="flex flex-col gap-1.5 rounded-md border border-(--sk-1) p-2">
+        {bar("w-full", "bg-(--sk-1)", "h-1")}
+        {bar("w-2/3", "bg-(--sk-1)", "h-1")}
+      </div>
+    </div>
+  ),
+  textarea: () => (
+    <div className="relative flex h-20 w-40 flex-col gap-1.5 rounded-md border border-(--sk-2) p-2.5">
+      {bar("w-full", "bg-(--sk-3)", "h-1")}
+      {bar("w-4/5", "bg-(--sk-3)", "h-1")}
+      <div className="flex items-center gap-0.5">
+        {bar("w-1/3", "bg-(--sk-3)", "h-1")}
+        <div className={`h-3 w-px bg-(--sk-3) ${hl}`} />
+      </div>
+      <div className="absolute right-1 bottom-1 size-2 border-r-2 border-b-2 border-(--sk-2)" />
+    </div>
+  ),
+  "theme-switcher": () => (
+    <div className="flex items-center gap-0.5 rounded-full bg-(--sk-1) p-1">
+      <div className="flex size-8 items-center justify-center">
+        <Monitor className="size-4 text-(--sk-2)" />
+      </div>
+      <div className={`flex size-8 items-center justify-center rounded-full bg-(--sk-3) ${hl}`}>
+        <Sun className="size-4 text-(--sk-stage)" />
+      </div>
+      <div className="flex size-8 items-center justify-center">
+        <Moon className="size-4 text-(--sk-2)" />
+      </div>
+    </div>
+  ),
+  toggle: () => (
+    <div className="flex gap-1.5">
+      <div className={`flex size-9 items-center justify-center rounded-md bg-(--sk-1) ${hl}`}>
+        <Bold className="size-4 text-(--sk-3)" />
+      </div>
+      <div className="flex size-9 items-center justify-center rounded-md border border-(--sk-1)">
+        <Underline className="size-4 text-(--sk-2)" />
+      </div>
+    </div>
+  ),
+  "toggle-group": () => (
+    <div className="flex gap-0.5 rounded-md border border-(--sk-1) p-0.5">
+      {[AlignLeft, AlignCenter, AlignRight].map((Icon, i) => (
+        <div key={i} className={`flex size-8 items-center justify-center rounded-[4px] ${i === 1 ? `bg-(--sk-1) ${hl}` : ""}`}>
+          <Icon className="size-4 text-(--sk-3)" />
+        </div>
+      ))}
+    </div>
+  ),
+  toast: () => (
+    <div className="relative h-16 w-40">
+      <div className={`${panel} absolute inset-x-3 top-0 h-10 opacity-60`} />
+      <div className={`${panel} absolute inset-x-0 top-3 flex items-center gap-2 px-2.5 py-2`}>
+        <CircleCheck className="size-3.5 shrink-0 text-(--sk-3) transition-colors duration-200 ease-out group-hover/card:!text-primary group-has-[:focus-visible]/card:!text-primary" />
+        <div className="flex flex-col gap-1">
+          {bar("w-16", "bg-(--sk-0)", "h-1")}
+          {bar("w-24", "bg-(--sk-1)", "h-1")}
+        </div>
+      </div>
+    </div>
+  ),
+  tooltip: () => (
+    <div className="flex flex-col items-center gap-1.5">
+      <div className={`relative flex h-6 items-center rounded-md bg-(--sk-3) px-2.5 ${hl}`}>
+        {bar("w-12", "bg-(--sk-0)", "h-1")}
+        <div className="absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rotate-45 bg-inherit" />
+      </div>
+      <div className="flex h-8 w-20 items-center justify-center rounded-md border border-(--sk-2)">{bar("w-10", "bg-(--sk-2)", "h-1")}</div>
+    </div>
+  ),
+  "tree-view": () => (
+    <div className="flex w-40 flex-col gap-1.5">
+      <div className="flex items-center gap-1.5">
+        <FolderOpen className={icon} />
+        {bar("w-14", "bg-(--sk-3)")}
+      </div>
+      <div className="ml-1.5 flex flex-col gap-1.5 border-l border-(--sk-2) pl-3">
+        {bar("w-16")}
+        <div className={`-ml-1.5 rounded-sm px-1.5 py-1 ${hl.replace("!bg-primary", "!bg-primary/25")}`}>{bar("w-12", "bg-(--sk-3)")}</div>
+        {bar("w-14")}
+      </div>
+      <div className="flex items-center gap-1.5">
+        <Folder className={icon} />
+        {bar("w-12")}
+      </div>
+    </div>
+  ),
+  morph: () => (
+    <div className="flex items-center gap-3">
+      <div className="flex h-6 w-12 items-center justify-center rounded-md bg-(--sk-3)">{bar("w-6", "bg-(--sk-0)", "h-1")}</div>
+      <div className="flex gap-0.5">
+        <Rows n={3}>{(i) => <div key={i} className="size-1 rounded-full bg-(--sk-2)" style={{ opacity: 0.4 + i * 0.3 }} />}</Rows>
+      </div>
+      <div className={`${panel} flex w-20 flex-col gap-1.5 p-2.5`}>
+        {bar("w-2/3", `bg-(--sk-3) ${hl}`, "h-1")}
+        {bar("w-full", "bg-(--sk-0)", "h-1")}
+        {bar("w-1/2", "bg-(--sk-0)", "h-1")}
+      </div>
+    </div>
+  ),
+  "scroll-fade": () => (
+    <div className={`${panel} flex h-24 w-36 flex-col gap-2 overflow-hidden p-3 [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)]`}>
+      <Rows n={7}>
+        {(i) => <div key={i}>{bar(["w-full", "w-4/5", "w-full", "w-2/3", "w-full", "w-3/4", "w-full"][i], i === 3 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-0)", "h-1")}</div>}
+      </Rows>
+    </div>
+  ),
+};

@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { buttonVariants } from "@/registry/perception/ui/button";
-import { AccentSwatches } from "./accent";
 import { DepthGrid } from "./depth-grid";
 
 export const CHAPTERS = [
@@ -62,7 +61,7 @@ export function Hero({ count }: { count: number }) {
           </span>
           <span className={`${line} translate-x-[calc(var(--h,0)*-6vw)]`}>to be boring.</span>
         </h1>
-        <div className="mt-14 grid grid-cols-1 items-end gap-10 lg:grid-cols-2">
+        <div className="mt-14">
           <div className="flex flex-col gap-6">
             <p className="max-w-[48ch] text-lg leading-relaxed text-pretty text-muted-foreground">
               Copy-paste React components built on Base UI and Tailwind CSS. Seven chapters on what that means, each one
@@ -77,10 +76,6 @@ export function Hero({ count }: { count: number }) {
                 Get started
               </Link>
             </div>
-          </div>
-          <div className="flex flex-col gap-2 lg:items-end">
-            <span className="text-sm text-muted-foreground">Pick a color. The whole page follows.</span>
-            <AccentSwatches />
           </div>
         </div>
         </div>

@@ -1,0 +1,70 @@
+---
+title: Next.js
+description: Dark mode in the Next.js App Router with next-themes and the Theme Switcher.
+---
+
+## Install
+
+<InstallCommand command="npm install next-themes@0.4.6" />
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/theme-switcher.json" />
+
+## Add a theme provider
+
+```tsx title="components/theme-provider.tsx"
+"use client";
+
+import { ThemeProvider as NextThemesProvider } from "next-themes";
+import type { ComponentProps } from "react";
+
+export function ThemeProvider(props: ComponentProps<typeof NextThemesProvider>) {
+  return <NextThemesProvider {...props} />;
+}
+```
+
+## Wrap your root layout
+
+next-themes adds its own no-flash script, which sets the `.dark` class before the page paints. That class differs from the server HTML, so add `suppressHydrationWarning` to `<html>`.
+
+```tsx title="app/layout.tsx"
+import { ThemeProvider } from "@/components/theme-provider";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+## Connect the switcher
+
+```tsx title="components/mode-switcher.tsx"
+"use client";
+
+import { useTheme } from "next-themes";
+import { useSyncExternalStore } from "react";
+import { ThemeSwitcher } from "@/components/ui/theme-switcher";
+
+const subscribe = () => () => {};
+
+export function ModeSwitcher() {
+  const { theme, resolvedTheme, setTheme } = useTheme();
+  // next-themes only knows the theme in the browser, so the server and first render pass undefined.
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
+  return (
+    <ThemeSwitcher
+      value={mounted ? theme : undefined}
+      resolvedTheme={mounted ? (resolvedTheme as "light" | "dark") : undefined}
+      onValueChange={setTheme}
+    />
+  );
+}
+```
+
+Put `<ModeSwitcher />` in your header. Change `variant` to `"menu"` or `"cycle"` for the other looks.

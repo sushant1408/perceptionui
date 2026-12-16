@@ -1,0 +1,49 @@
+---
+title: Vite
+description: Dark mode in a Vite React app with the Theme Provider and the Theme Switcher.
+---
+
+## Install
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/theme-provider.json https://perceptionui.dev/r/theme-switcher.json" />
+
+The imports below use the `@/` alias that `shadcn init` sets up. If your project has none, point them at your own paths.
+
+## Set the theme before the page paints
+
+Add this script to the `<head>` of `index.html`, before any stylesheet. It's the output of `themeScript()`, so it applies the saved choice exactly the way the provider does.
+
+```html title="index.html"
+<script>(function(k,d,o){var t;try{t=localStorage.getItem(k)}catch(e){}if(!t||o.indexOf(t)<0)t=d;var r=t==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t==="dark"?"dark":"light";var h=document.documentElement;h.classList.toggle("dark",r==="dark");h.style.colorScheme=r;h.dataset.theme=t==="system"?r:t})("theme","system",["light","dark","system"])</script>
+```
+
+## Wrap your app
+
+```tsx title="src/main.tsx"
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { ThemeProvider } from "@/lib/theme-provider";
+import App from "./App";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
+  </StrictMode>,
+);
+```
+
+## Connect the switcher
+
+```tsx title="src/components/mode-switcher.tsx"
+import { useTheme } from "@/lib/theme-provider";
+import { ThemeSwitcher } from "@/components/ui/theme-switcher";
+
+export function ModeSwitcher() {
+  const { theme, resolvedTheme, setTheme } = useTheme();
+  return <ThemeSwitcher value={theme} resolvedTheme={resolvedTheme} onValueChange={setTheme} />;
+}
+```
+
+If you change `storageKey`, `defaultTheme`, `themes` or `enableSystem` on the provider, regenerate the script with `themeScript(storageKey, defaultTheme, themes)` so the two agree. `themes` is every theme the visitor can pick, with `"system"` included only when System is on.

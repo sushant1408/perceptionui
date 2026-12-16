@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { framedExamples } from "@/components/docs/framed-examples";
 import { RegistryExample } from "@/components/docs/registry-index";
-import { FrameTheme } from "./frame-theme";
 
 export const metadata: Metadata = { robots: { index: false } };
 
@@ -22,7 +21,6 @@ export default async function FramedExample({ params }: PageProps<"/preview/[nam
   if (!(name in framedExamples)) notFound();
   return (
     <div className="flex min-h-dvh flex-col items-center bg-background px-6 pt-16 has-[>[data-slot=sidebar-wrapper]]:p-0">
-      <FrameTheme />
       <RegistryExample name={name} />
     </div>
   );

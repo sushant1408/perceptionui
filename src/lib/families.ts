@@ -7,16 +7,16 @@ export const families: Family[] = [
   {
     name: "Inputs",
     line: "Every way to take an answer, from one keystroke to a whole color.",
-    slugs: ["autocomplete", "calendar", "checkbox", "color-picker", "combobox", "date-picker", "editable", "field", "input", "input-group", "input-otp", "label", "number-field", "password-input", "radio-group", "rating", "select", "slider", "switch", "textarea", "toggle", "toggle-group"],
+    slugs: ["autocomplete", "calendar", "checkbox", "color-picker", "combobox", "date-picker", "editable", "field", "input", "input-group", "input-otp", "label", "number-field", "password-input", "radio-group", "rating", "select", "slider", "switch", "textarea", "theme-switcher", "toggle", "toggle-group"],
   },
-  { name: "Actions", line: "Buttons that feel pressed, groups that hold together.", slugs: ["button", "button-group", "kbd"] },
+  { name: "Actions", line: "Buttons that feel pressed, groups that hold together.", slugs: ["button", "button-group", "copy-button", "kbd"] },
   {
     name: "Overlays",
     line: "Layers that grow out of what opened them, and get out of the way.",
     slugs: ["alert-dialog", "context-menu", "dialog", "drawer", "dropdown-menu", "hover-card", "popover", "sheet", "tooltip"],
   },
-  { name: "Navigation", line: "Ways through, at every scale.", slugs: ["breadcrumb", "navigation-menu", "pagination", "sidebar", "tabs", "tree-view"] },
-  { name: "Feedback", line: "Status that is clear at a glance and calm while it waits.", slugs: ["alert", "badge", "empty", "progress", "skeleton", "spinner"] },
+  { name: "Navigation", line: "Ways through, at every scale.", slugs: ["breadcrumb", "command", "menubar", "navigation-menu", "pagination", "sidebar", "tabs", "tree-view"] },
+  { name: "Feedback", line: "Status that is clear at a glance and calm while it waits.", slugs: ["alert", "badge", "empty", "progress", "skeleton", "spinner", "toast"] },
   {
     name: "Display",
     line: "Structure and media, with nothing jumping as it loads.",

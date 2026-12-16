@@ -1,0 +1,122 @@
+---
+title: Toast
+description: Brief messages that stack in a corner and leave on their own.
+---
+
+<ComponentPreview name="toast-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/toast.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react lucide-react" />
+
+Add [Button](/docs/components/button) and [Spinner](/docs/components/spinner). Then copy the component into your components folder:
+
+<ComponentSource name="toast" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+Mount one `Toaster` near the root of your app, for example in your root layout:
+
+```tsx
+import { Toaster } from "@/components/ui/toast";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  );
+}
+```
+
+Then call `toast` from anywhere, inside React or not:
+
+```tsx
+import { toast } from "@/components/ui/toast";
+
+toast.add({ title: "Changes saved", type: "success" });
+```
+
+`toast.add` returns the toast's id. Pass it to `toast.close(id)` to dismiss it, or to `toast.update(id, { title })` to change it. `toast.close()` with no id dismisses every toast.
+
+Toasts stack as a deck: the newest in front, older ones peeking behind it. Pointing at or focusing the stack opens it to show every toast. A toast stays 4 seconds, or 6 when it has an action, and the timer pauses while the stack is open or the tab is hidden. Swipe a toast sideways or toward the edge to dismiss it.
+
+## Examples
+
+### Types
+
+`type` picks the icon: `"success"`, `"info"`, `"warning"`, `"error"` or `"loading"`. Errors are announced to screen readers right away.
+
+<ComponentPreview name="toast-types" />
+
+### Promise
+
+`toast.promise` shows a loading toast while a promise runs, then swaps it for the success or error toast.
+
+<ComponentPreview name="toast-promise" />
+
+### Action
+
+`actionProps` adds a button. Close the toast in its `onClick` when the action is done.
+
+<ComponentPreview name="toast-action" />
+
+### Position
+
+Each `Toaster` shows the toasts of one manager. To show toasts somewhere else, make a manager with `createToastManager()` and give it its own `Toaster`.
+
+<ComponentPreview name="toast-position" />
+
+### Heights
+
+Toasts of different heights share one stack. The ones behind take the front toast's height until the stack opens.
+
+<ComponentPreview name="toast-heights" />
+
+### Deduplicated
+
+Adding a toast with an `id` that is already showing updates that toast instead of stacking another.
+
+<ComponentPreview name="toast-deduplicated" />
+
+### Rich colors
+
+With `richColors`, each toast takes its type's color: green for success, blue for info, amber for warnings and red for errors. Loading and plain toasts stay uncolored.
+
+<ComponentPreview name="toast-rich-colors" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/toast.tsx" name="ToasterOwnProps" />
+
+`toast` and the managers from `createToastManager()` have:
+
+| Method | What it does |
+| --- | --- |
+| `add(options)` | Shows a toast and returns its id. `options` takes `title`, `description`, `type`, `timeout`, `priority`, `actionProps` and `id`. |
+| `update(id, options)` | Changes a toast that is showing. |
+| `close(id?)` | Dismisses one toast, or all of them. |
+| `promise(promise, { loading, success, error })` | Shows `loading`, then `success` or `error` once the promise settles. Each can be a string, options, or a function of the result. |
+
+## Accessibility
+
+- Toasts are announced politely by screen readers; errors are announced first.
+- The stack can be reached with F6, and opens while focused. Each toast has a Dismiss button.
+- The timer pauses while the stack is open, so there is time to read or reach an action.
+- With reduced motion, toasts fade instead of sliding.

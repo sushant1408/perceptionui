@@ -1,11 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { AccentProvider, AccentSwatches } from "@/components/home/accent";
+import { AccentProvider } from "@/components/home/accent";
 import { Chapter } from "@/components/home/chapter";
 import { CollectionIndex } from "@/components/home/collection-index";
 import { ColorLab } from "@/components/home/color-lab";
 import { DetailPlates } from "@/components/home/detail-plates";
 import { Faq } from "@/components/home/faq";
+import { RefuseLine } from "@/components/home/refuse-line";
 import { Hero } from "@/components/home/hero";
 import { InstallSteps } from "@/components/home/install-steps";
 import { KeyboardLab } from "@/components/home/keyboard-lab";
@@ -91,9 +92,7 @@ export default function Home() {
           </Chapter>
           <section aria-labelledby="closing-title" className="border-t border-border">
             <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-6 py-28 sm:py-36">
-              <h2 id="closing-title" className="text-[clamp(3rem,8vw,6.5rem)] leading-[0.95] font-semibold tracking-[-0.05em] text-balance">
-                Refuse <span className="text-brand">boring</span>.
-              </h2>
+              <RefuseLine />
               <div className="flex flex-wrap items-center gap-3">
                 <Link href="/docs/installation" className={buttonVariants({ size: "lg" })}>
                   Get started
@@ -107,12 +106,7 @@ export default function Home() {
           </section>
         </main>
 
-        <SiteFooter>
-          <div className="flex flex-col gap-1">
-            <span className="text-xs text-muted-foreground">This page, in your color</span>
-            <AccentSwatches size="sm" label="Page color, from the footer" />
-          </div>
-        </SiteFooter>
+        <SiteFooter />
       </div>
     </AccentProvider>
   );

@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
-import { applyTheme, type Theme } from "@/brand/theme";
+import { applyChoice, prefersDark, readChoice, resolveTheme, THEME_CHANGE_EVENT, THEME_STORAGE_KEY, type Theme, type ThemeChoice } from "@/brand/theme";
 
 const DURATION = 800;
 const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
@@ -52,8 +52,24 @@ export function useTheme(): Theme {
   return useSyncExternalStore(subscribe, readTheme, () => "dark");
 }
 
-/** Switches theme behind the reveal circle and remembers it. */
-export function revealTheme(next: Theme, origin: HTMLElement, event: PointerLike | null) {
-  if (next === readTheme()) return;
-  revealChange(origin, event, () => applyTheme(next));
+function subscribeChoice(onChange: () => void) {
+  const onStorage = (event: StorageEvent) => event.key === THEME_STORAGE_KEY && onChange();
+  addEventListener("storage", onStorage);
+  addEventListener(THEME_CHANGE_EVENT, onChange);
+  return () => {
+    removeEventListener("storage", onStorage);
+    removeEventListener(THEME_CHANGE_EVENT, onChange);
+  };
+}
+
+/** The visitor's choice, System included. `undefined` on the server and during hydration. */
+export function useThemeChoice(): ThemeChoice | undefined {
+  return useSyncExternalStore(subscribeChoice, readChoice, () => undefined);
+}
+
+/** Saves a choice; when the page's look changes, the new one grows behind the reveal circle. */
+export function revealChoice(next: ThemeChoice, origin: HTMLElement, event: PointerLike | null) {
+  if (next === readChoice()) return;
+  if (resolveTheme(next, prefersDark()) === readTheme()) return applyChoice(next);
+  revealChange(origin, event, () => applyChoice(next));
 }

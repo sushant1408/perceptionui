@@ -22,7 +22,6 @@ export default function InputGroupIcon() {
         onChange={(event) => setQuery(event.target.value)}
         autoComplete="off"
         spellCheck={false}
-        className="[&::-webkit-search-cancel-button]:appearance-none"
       />
       {query && (
         <InputGroupAddon align="inline-end">

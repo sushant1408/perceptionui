@@ -1,6 +1,6 @@
 "use client";
 
-import { ThemeSwitch } from "@/components/site/theme-switch";
+import { SiteThemeSwitcher } from "@/components/site/site-theme-switcher";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/registry/perception/ui/avatar";
 import { Badge } from "@/registry/perception/ui/badge";
 import { Button } from "@/registry/perception/ui/button";
@@ -31,7 +31,7 @@ export function ColorLab() {
         </div>
         <div className="flex flex-col gap-2">
           <span className="text-sm font-medium">Theme</span>
-          <ThemeSwitch />
+          <SiteThemeSwitcher variant="switch" />
         </div>
         <div className="sm:col-span-2">
           <CornerSlider />

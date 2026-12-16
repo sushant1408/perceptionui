@@ -5,6 +5,7 @@ import { DocsLink } from "@/components/docs/docs-link";
 import { DrawerIndent, DrawerIndentBackground, DrawerProvider } from "@/registry/perception/ui/drawer";
 import { TooltipProvider } from "@/registry/perception/ui/tooltip";
 import { themeScript } from "@/brand/theme";
+import { ThemeFollow } from "@/components/site/theme-follow";
 import { installScript } from "@/components/docs/install-tabs";
 import "./globals.css";
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme="dark"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`dark ${geistSans.variable} ${geistMono.variable} h-full`}
     >
@@ -42,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         {/* Fumadocs' own theme switching is off: data-theme and the pre-paint script stay in charge. */}
         <RootProvider theme={{ enabled: false }} components={{ Link: DocsLink }}>
+          <ThemeFollow />
           {/* The page recedes behind any open drawer or sheet, as the components' docs describe. */}
           <DrawerProvider>
             <DrawerIndentBackground />

@@ -1,9 +1,8 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
-import { useEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
+import { useEffect, useState, type ComponentProps, type CSSProperties } from "react";
 import type { HighlighterCore, ThemedToken } from "shiki/core";
-import { Button } from "@/registry/perception/ui/button";
+import { CopyButton } from "@/registry/perception/ui/copy-button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/perception/ui/tabs";
 import { cn } from "@/registry/perception/lib/utils";
 
@@ -83,43 +82,16 @@ function useTokens(code: string, lang: string) {
   return result && result.code === code && result.lang === lang ? result.tokens : null;
 }
 
-function CopyButton({ code, className }: { code: string; className?: string }) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  const copy = () => {
-    // Starting from a resolved promise turns a missing clipboard (plain http, some webviews) into
-    // a rejection rather than a throw.
-    Promise.resolve()
-      .then(() => navigator.clipboard.writeText(code))
-      .then(
-      () => {
-        setCopied(true);
-        clearTimeout(timer.current);
-        timer.current = setTimeout(() => setCopied(false), 1500);
-      },
-      // Refused, or no clipboard at all: claim nothing.
-      () => {},
-    );
-  };
-
+/** The block's copy button: the shared Copy Button, quiet until pointed at. */
+function CodeBlockCopy({ code, className }: { code: string; className?: string }) {
   return (
-    <>
-      <Button
-        data-slot="code-block-copy"
-        variant="ghost"
-        size="icon-sm"
-        aria-label="Copy code"
-        onClick={copy}
-        className={cn("text-muted-foreground hover:text-foreground", className)}
-      >
-        {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
-      </Button>
-      <span aria-live="polite" className="sr-only">
-        {copied ? "Copied" : ""}
-      </span>
-    </>
+    <CopyButton
+      data-slot="code-block-copy"
+      value={code}
+      size="icon-sm"
+      aria-label="Copy code"
+      className={cn("text-muted-foreground hover:text-foreground", className)}
+    />
   );
 }
 
@@ -162,10 +134,10 @@ function CodeBlock({
           className="flex h-10 items-center justify-between gap-2 border-b ps-4 pe-1.5 text-[13px] text-muted-foreground"
         >
           <span className="truncate font-mono">{filename}</span>
-          {copy && <CopyButton code={code} />}
+          {copy && <CodeBlockCopy code={code} />}
         </figcaption>
       ) : (
-        copy && <CopyButton code={code} className="absolute end-1.5 top-1.5 z-10 bg-card" />
+        copy && <CodeBlockCopy code={code} className="absolute end-1.5 top-1.5 z-10 bg-card" />
       )}
       <pre
         data-slot="code-block-pre"

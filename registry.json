@@ -176,6 +176,18 @@
       ]
     },
     {
+      "name": "theme-provider",
+      "type": "registry:lib",
+      "title": "Theme Provider",
+      "description": "Keeps light, dark or system on the page and in storage, with a script that sets it before the first paint.",
+      "files": [
+        {
+          "path": "src/registry/perception/lib/theme-provider.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -649,6 +661,27 @@
       "css": {
         "@import \"perceptionui/tailwind.css\"": {}
       }
+    },
+    {
+      "name": "theme-switcher",
+      "type": "registry:ui",
+      "title": "Theme Switcher",
+      "description": "Shows and changes the theme: a switch of icons, a menu, or one button that cycles.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/theme-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "textarea-demo",
@@ -2717,6 +2750,96 @@
       ]
     },
     {
+      "name": "theme-switcher-demo",
+      "type": "registry:example",
+      "title": "Theme Switcher demo",
+      "description": "The switch: System, Light and Dark.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/theme-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/theme-switcher-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "theme-switcher-menu",
+      "type": "registry:example",
+      "title": "Theme Switcher menu",
+      "description": "An icon button that opens the themes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/theme-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/theme-switcher-menu.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "theme-switcher-cycle",
+      "type": "registry:example",
+      "title": "Theme Switcher cycle",
+      "description": "One button that steps to the next theme.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/theme-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/theme-switcher-cycle.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "theme-switcher-two-themes",
+      "type": "registry:example",
+      "title": "Theme Switcher two themes",
+      "description": "Light and Dark only.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/theme-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/theme-switcher-two-themes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "theme-switcher-sizes",
+      "type": "registry:example",
+      "title": "Theme Switcher sizes",
+      "description": "Small and default, as a switch and a cycle button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/theme-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/theme-switcher-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "theme-switcher-custom",
+      "type": "registry:example",
+      "title": "Theme Switcher custom themes",
+      "description": "A theme of your own beside Light and Dark.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/theme-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/theme-switcher-custom.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "label-field",
       "type": "registry:example",
       "title": "Label in a field",
@@ -3918,6 +4041,119 @@
       "files": [
         {
           "path": "src/registry/perception/examples/button-group-popover.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "A button that copies text and confirms it with a smooth swap.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-demo",
+      "type": "registry:example",
+      "title": "Copy Button demo",
+      "description": "A labeled copy button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/copy-button-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-icon",
+      "type": "registry:example",
+      "title": "Copy Button icon",
+      "description": "Icon-only copy buttons in three variants.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/copy-button-icon.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-text",
+      "type": "registry:example",
+      "title": "Copy Button text",
+      "description": "A text button whose label swaps to a confirmation.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/copy-button-text.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-sizes",
+      "type": "registry:example",
+      "title": "Copy Button sizes",
+      "description": "Every size, with a label and icon-only.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/copy-button-sizes.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-input",
+      "type": "registry:example",
+      "title": "Copy Button in an input",
+      "description": "A copy button inside an input group.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/copy-button.json",
+        "https://perceptionui.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/copy-button-input.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-custom",
+      "type": "registry:example",
+      "title": "Copy Button custom icons",
+      "description": "Clipboard icons in place of the defaults.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/copy-button-custom.tsx",
           "type": "registry:example"
         }
       ],
@@ -7447,12 +7683,11 @@
       "title": "Code Block",
       "description": "Highlighted code with copy, file names, line numbers and tabs.",
       "dependencies": [
-        "shiki@4.6.1",
-        "lucide-react"
+        "shiki@4.6.1"
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json",
-        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/copy-button.json",
         "https://perceptionui.dev/r/tabs.json"
       ],
       "files": [
@@ -8249,6 +8484,375 @@
       "files": [
         {
           "path": "src/registry/perception/examples/color-picker-compact.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A row of menus, like a desktop app's File, Edit and View.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar-demo",
+      "type": "registry:example",
+      "title": "Menubar demo",
+      "description": "File, Edit, View and Profiles, with shortcuts, submenus, checkboxes and radios.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/menubar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/menubar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "menubar-checkbox",
+      "type": "registry:example",
+      "title": "Menubar checkbox",
+      "description": "Settings that turn on and off.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/menubar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/menubar-checkbox.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "menubar-radio",
+      "type": "registry:example",
+      "title": "Menubar radio",
+      "description": "Choices where one is on at a time.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/menubar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/menubar-radio.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "menubar-submenu",
+      "type": "registry:example",
+      "title": "Menubar submenu",
+      "description": "Menus inside menus, two levels deep.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/menubar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/menubar-submenu.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "menubar-icons",
+      "type": "registry:example",
+      "title": "Menubar with icons",
+      "description": "Items with Lucide icons, shortcuts and a destructive action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/menubar.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/menubar-icons.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A search field over a list of commands, inline or as a Cmd+K palette.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/dialog.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-demo",
+      "type": "registry:example",
+      "title": "Command demo",
+      "description": "Suggestions and settings, with icons, shortcuts and a disabled item.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/command.json"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/command-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "command-basic",
+      "type": "registry:example",
+      "title": "Command basic",
+      "description": "A plain list that reports what was picked.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/command.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/command-basic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "command-shortcuts",
+      "type": "registry:example",
+      "title": "Command shortcuts",
+      "description": "Commands with their keyboard shortcuts.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/command.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/command-shortcuts.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "command-groups",
+      "type": "registry:example",
+      "title": "Command groups",
+      "description": "Groups that hide when a search matches none of their items.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/command.json"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/command-groups.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "command-scrollable",
+      "type": "registry:example",
+      "title": "Command scrollable",
+      "description": "A long list of time zones that scrolls.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/command.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/command-scrollable.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "command-dialog",
+      "type": "registry:example",
+      "title": "Command dialog",
+      "description": "A palette that opens with Cmd+K, or Ctrl+K off Apple devices.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/command.json",
+        "https://perceptionui.dev/r/kbd.json"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/command-dialog.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Brief messages that stack in a corner and leave on their own.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast-demo",
+      "type": "registry:example",
+      "title": "Toast demo",
+      "description": "A toast with an Undo action.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-types",
+      "type": "registry:example",
+      "title": "Toast types",
+      "description": "Default, success, info, warning and error toasts.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-types.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-promise",
+      "type": "registry:example",
+      "title": "Toast promise",
+      "description": "A loading toast that turns into success or error.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-promise.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-action",
+      "type": "registry:example",
+      "title": "Toast action",
+      "description": "A toast with an action button.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-action.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-position",
+      "type": "registry:example",
+      "title": "Toast position",
+      "description": "Toasts in any of six positions, on their own Toaster.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json",
+        "https://perceptionui.dev/r/field.json",
+        "https://perceptionui.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-position.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-heights",
+      "type": "registry:example",
+      "title": "Toast heights",
+      "description": "Toasts of different heights in one stack.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-heights.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-deduplicated",
+      "type": "registry:example",
+      "title": "Toast deduplicated",
+      "description": "Repeating an id updates the toast instead of adding one.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-deduplicated.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-rich-colors",
+      "type": "registry:example",
+      "title": "Toast rich colors",
+      "description": "Each toast colored by its type, on its own Toaster.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/toast.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/toast-rich-colors.tsx",
           "type": "registry:example"
         }
       ]

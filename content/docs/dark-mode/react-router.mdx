@@ -1,0 +1,121 @@
+---
+title: React Router
+description: Dark mode in React Router framework mode with remix-themes, a cookie and the Theme Switcher.
+---
+
+remix-themes keeps the choice in a cookie, so the server renders the right theme from the first byte.
+
+## Install
+
+<InstallCommand command="npm install remix-themes@2.0.4" />
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/theme-switcher.json" />
+
+## Create a cookie session
+
+```ts title="app/sessions.server.ts"
+import { createCookieSessionStorage } from "react-router";
+import { createThemeSessionResolver } from "remix-themes";
+
+const sessionStorage = createCookieSessionStorage({
+  cookie: {
+    name: "theme",
+    path: "/",
+    httpOnly: true,
+    sameSite: "lax",
+    secrets: [process.env.SESSION_SECRET ?? "change-me"],
+    secure: process.env.NODE_ENV === "production",
+  },
+});
+
+export const themeSessionResolver = createThemeSessionResolver(sessionStorage);
+```
+
+## Add the action that saves the choice
+
+```ts title="app/routes/action.set-theme.ts"
+import { createThemeAction } from "remix-themes";
+import { themeSessionResolver } from "../sessions.server";
+
+export const action = createThemeAction(themeSessionResolver);
+```
+
+```ts title="app/routes.ts"
+import { index, route, type RouteConfig } from "@react-router/dev/routes";
+
+export default [
+  index("routes/home.tsx"),
+  route("action/set-theme", "routes/action.set-theme.ts"),
+] satisfies RouteConfig;
+```
+
+## Wrap your root
+
+The loader reads the cookie. `PreventFlashOnWrongTheme` sets the class before paint when there's no cookie yet and the page follows the computer. On that first visit the browser's class differs from the server's, so `<html>` has `suppressHydrationWarning`.
+
+```tsx title="app/root.tsx"
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLoaderData } from "react-router";
+import { PreventFlashOnWrongTheme, ThemeProvider, useTheme } from "remix-themes";
+import type { Route } from "./+types/root";
+import { themeSessionResolver } from "./sessions.server";
+
+export async function loader({ request }: Route.LoaderArgs) {
+  const { getTheme } = await themeSessionResolver(request);
+  return { theme: getTheme() };
+}
+
+export default function AppWithProviders() {
+  const data = useLoaderData<typeof loader>();
+  return (
+    <ThemeProvider specifiedTheme={data.theme} themeAction="/action/set-theme">
+      <App />
+    </ThemeProvider>
+  );
+}
+
+function App() {
+  const data = useLoaderData<typeof loader>();
+  const [theme] = useTheme();
+  return (
+    <html lang="en" className={theme ?? ""} suppressHydrationWarning>
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <Meta />
+        <PreventFlashOnWrongTheme ssrTheme={Boolean(data.theme)} />
+        <Links />
+      </head>
+      <body>
+        <Outlet />
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+```
+
+## Connect the switcher
+
+```tsx title="app/components/mode-switcher.tsx"
+import { useSyncExternalStore } from "react";
+import { Theme, useTheme } from "remix-themes";
+import { ThemeSwitcher } from "~/components/ui/theme-switcher";
+
+const subscribe = () => () => {};
+
+export function ModeSwitcher() {
+  const [theme, setTheme, { definedBy }] = useTheme();
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
+  return (
+    <ThemeSwitcher
+      value={mounted ? (definedBy === "SYSTEM" ? "system" : (theme ?? undefined)) : undefined}
+      resolvedTheme={mounted ? (theme ?? undefined) : undefined}
+      // remix-themes clears the cookie for null, and the page follows the computer again.
+      onValueChange={(next) => setTheme(next === "system" ? null : (next as Theme))}
+    />
+  );
+}
+```
+
+System is supported: choosing it clears the cookie, and remix-themes follows the computer again.

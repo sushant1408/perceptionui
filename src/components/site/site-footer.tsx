@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { REPOSITORY_URL } from "./github-stars";
 import { SITE_LINKS } from "./site-header";
-import { ThemeSwitch } from "./theme-switch";
+import { SiteThemeSwitcher } from "./site-theme-switcher";
 import { Wordmark } from "./wordmark";
 
 const footerLink =
@@ -61,7 +61,7 @@ export function SiteFooter({ children }: { children?: ReactNode }) {
       <Wordmark />
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-6 text-sm text-muted-foreground">
         <span>2026 PerceptionUI. MIT licensed.</span>
-        <ThemeSwitch />
+        <SiteThemeSwitcher variant="switch" />
       </div>
     </footer>
   );

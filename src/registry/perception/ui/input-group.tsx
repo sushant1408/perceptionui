@@ -98,7 +98,7 @@ function InputGroupText({ className, ...props }: ComponentProps<"span">) {
 }
 
 const controlBase =
-  "min-w-0 flex-1 border-0 bg-transparent text-[length:var(--field-text,1rem)] pointer-fine:[--field-text:0.875rem] outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed";
+  "min-w-0 flex-1 border-0 bg-transparent text-[length:var(--field-text,1rem)] pointer-fine:[--field-text:0.875rem] outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:appearance-none";
 
 function InputGroupInput({ className, ...props }: BaseInput.Props) {
   return (

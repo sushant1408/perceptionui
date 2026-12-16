@@ -1,0 +1,121 @@
+---
+title: Menubar
+description: A row of menus, like a desktop app's File, Edit and View.
+---
+
+<BaseUiLink href="https://base-ui.com/react/components/menubar" />
+
+<ComponentPreview name="menubar-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/menubar.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Base UI and Lucide:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Add [Kbd](/docs/components/kbd), which shows the shortcuts. Then copy the component into your components folder:
+
+<ComponentSource name="menubar" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarShortcut,
+  MenubarTrigger,
+} from "@/components/ui/menubar";
+```
+
+```tsx
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>
+        New tab <MenubarShortcut>Cmd T</MenubarShortcut>
+      </MenubarItem>
+      <MenubarItem>Print...</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+A menubar suits an app with many commands that people learn over time, like an editor or a design tool. For one menu on a button, use a [Dropdown Menu](/docs/components/dropdown-menu); every Menubar menu shares its look and parts.
+
+## Composition
+
+```text
+Menubar
+└── MenubarMenu
+    ├── MenubarTrigger
+    └── MenubarContent
+        ├── MenubarGroup
+        │   ├── MenubarLabel
+        │   └── MenubarItem
+        │       └── MenubarShortcut
+        ├── MenubarCheckboxItem
+        ├── MenubarRadioGroup
+        │   └── MenubarRadioItem
+        ├── MenubarSeparator
+        └── MenubarSub
+            ├── MenubarSubTrigger
+            └── MenubarSubContent
+```
+
+## Examples
+
+### Checkbox
+
+<ComponentPreview name="menubar-checkbox" />
+
+### Radio
+
+<ComponentPreview name="menubar-radio" />
+
+### Submenu
+
+<ComponentPreview name="menubar-submenu" />
+
+### With icons
+
+<ComponentPreview name="menubar-icons" />
+
+## API reference
+
+<PropsTable
+  path="src/registry/perception/ui/menubar.tsx"
+  name="MenubarContentOwnProps"
+  baseUi={{ part: "Menu.Popup", href: "https://base-ui.com/react/components/menu#popup" }}
+/>
+
+<PropsTable
+  path="src/registry/perception/ui/menubar.tsx"
+  name="MenubarItemOwnProps"
+  baseUi={{ part: "Menu.Item", href: "https://base-ui.com/react/components/menu#item" }}
+/>
+
+`Menubar` takes every prop of Base UI's `Menubar`. The other parts take every prop of their Base UI `Menu` part: `Root`, `Trigger`, `Group`, `GroupLabel` (which also takes `inset`), `CheckboxItem`, `RadioGroup`, `RadioItem`, `Separator`, `SubmenuRoot` and `SubmenuTrigger` (which also takes `inset`). `MenubarShortcut` is a `span` holding a Kbd.
+
+## Accessibility
+
+- The bar is one tab stop. Left and Right move between its menus; Down or Enter opens one.
+- With a menu open, Left and Right open the neighboring menu instead.
+- Inside a menu, the arrows move between items, typing a letter jumps to one, and Enter chooses it. ArrowRight opens a submenu and ArrowLeft closes it.
+- Escape closes the menu and returns focus to its name in the bar.
+- Checkbox and radio items are announced with their state, and stay open when changed.
+- Triggers and items grow to 44px on touch screens, with 16px text.

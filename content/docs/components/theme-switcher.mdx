@@ -1,0 +1,91 @@
+---
+title: Theme Switcher
+description: Shows and changes the theme as a switch of icons, a menu, or one button that cycles.
+---
+
+<ComponentPreview name="theme-switcher-demo" controls="theme-switcher" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/theme-switcher.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install the dependencies:
+
+<InstallCommand command="npm install @base-ui/react@1.9.0 lucide-react" />
+
+Add [Button](/docs/components/button) and [Dropdown Menu](/docs/components/dropdown-menu), then copy the component into your components folder:
+
+<ComponentSource name="theme-switcher" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { ThemeSwitcher } from "@/components/ui/theme-switcher";
+```
+
+```tsx
+<ThemeSwitcher value={theme} resolvedTheme={resolvedTheme} onValueChange={setTheme} />
+```
+
+The switcher stores nothing and never touches the page. Give it the theme your app or theme library holds, and save what it reports. [Dark mode](/docs/dark-mode) shows how to connect it in Next.js, React Router, Vite, TanStack Start and Astro.
+
+## Composition
+
+```text
+ThemeSwitcher
+```
+
+One part, in three looks set by `variant`.
+
+## Examples
+
+### Menu
+
+An icon button that opens Light, Dark and System. Its icon shows the theme on screen, so pass `resolvedTheme`: on System it shows a sun or a moon.
+
+<ComponentPreview name="theme-switcher-menu" />
+
+### Cycle
+
+One button that steps through the themes. Its icon shows the theme that was chosen, a monitor for System, so every press changes what you see, even when System and Dark look the same.
+
+<ComponentPreview name="theme-switcher-cycle" />
+
+### Two themes
+
+`themes` sets the choices and their order. Leave out `"system"` for a plain light and dark switch.
+
+<ComponentPreview name="theme-switcher-two-themes" />
+
+### Sizes
+
+`sm` is 28px and `default` 32px. On touch screens each choice grows to 44px.
+
+<ComponentPreview name="theme-switcher-sizes" />
+
+### Custom themes
+
+Any name works. Themes other than system, light and dark get a palette icon and their own name, capitalized.
+
+<ComponentPreview name="theme-switcher-custom" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/theme-switcher.tsx" name="ThemeSwitcherOwnProps" />
+
+## Accessibility
+
+- **switch** is a group named "Theme". Each choice is a toggle button named "System", "Light" or "Dark"; Tab reaches the group and arrow keys move between choices.
+- **menu**'s button is named after the chosen theme, like "Theme: Dark", and opens a menu of radio items with arrow-key navigation.
+- **cycle**'s name says the theme and what a press does: "Theme: System. Switch to Light."
+- Before your app knows the theme, leave `value` undefined: the switcher reads the page's `.dark` class with CSS, so the first paint already shows the right sun or moon.
+- The thumb slides in 260ms and icons swap in 200ms. With reduced motion, both are instant.

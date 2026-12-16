@@ -1,0 +1,122 @@
+---
+title: Command
+description: A search field over a list of commands, inline or as a Cmd+K palette.
+---
+
+<ComponentPreview name="command-demo" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/command.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install Lucide:
+
+<InstallCommand command="npm install lucide-react" />
+
+Add [Dialog](/docs/components/dialog) and [Kbd](/docs/components/kbd). Then copy the component into your components folder:
+
+<ComponentSource name="command" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+```
+
+```tsx
+<Command>
+  <CommandInput placeholder="Type a command or search..." />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Suggestions">
+      <CommandItem onSelect={() => openCalendar()}>Calendar</CommandItem>
+      <CommandItem keywords={["sum", "math"]}>Calculator</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+Typing filters the items by their text and `keywords`, ignoring case and accents, and a group hides while none of its items match. The arrows move the highlight while focus stays in the field, and Enter runs the highlighted item's `onSelect`. To filter on a server instead, pass `filter={false}` to `Command`, read the text from `CommandInput`'s `value` and `onValueChange`, and render only the items you want.
+
+For a palette that opens over the page, put the Command in a `CommandDialog` and open it from a shortcut, as the Dialog example does.
+
+## Composition
+
+```text
+Command
+├── CommandInput
+└── CommandList
+    ├── CommandEmpty
+    ├── CommandGroup
+    │   └── CommandItem
+    │       └── CommandShortcut
+    └── CommandSeparator
+
+CommandDialog
+└── Command
+```
+
+## Examples
+
+### Basic
+
+<ComponentPreview name="command-basic" />
+
+### Shortcuts
+
+<ComponentPreview name="command-shortcuts" />
+
+### Groups
+
+A group hides while a search matches none of its items, and separators hide while searching. Try "theme" or "invite".
+
+<ComponentPreview name="command-groups" />
+
+### Scrollable
+
+The list stops at 300px and scrolls, keeping the highlighted item in view.
+
+<ComponentPreview name="command-scrollable" />
+
+### Dialog
+
+<ComponentPreview name="command-dialog" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/command.tsx" name="CommandOwnProps" />
+
+<PropsTable path="src/registry/perception/ui/command.tsx" name="CommandInputOwnProps" />
+
+<PropsTable path="src/registry/perception/ui/command.tsx" name="CommandItemOwnProps" />
+
+<PropsTable path="src/registry/perception/ui/command.tsx" name="CommandGroupOwnProps" />
+
+<PropsTable path="src/registry/perception/ui/command.tsx" name="CommandDialogOwnProps" />
+
+`CommandDialog` also takes every prop of [Dialog](/docs/components/dialog)'s root, like `open` and `onOpenChange`. `CommandInput` is an `input`, `CommandShortcut` a `span` holding a Kbd, and the other parts are `div`s.
+
+## Accessibility
+
+- The field is a combobox and the list a listbox. The highlighted item is announced as you move, while focus stays in the field (`aria-activedescendant`).
+- Down and Up move the highlight and wrap around; Home and End jump to the first and last item. Disabled items are skipped.
+- Enter runs the highlighted item. Clicking an item runs it without taking focus out of the field.
+- Each group is named by its heading.
+- `CommandDialog` has a title and description for screen readers, traps focus while open, closes on Escape and returns focus to what opened it.
+- Items grow to 44px on touch screens, with 16px text.
