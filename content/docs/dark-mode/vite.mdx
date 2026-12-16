@@ -44,4 +44,4 @@ export function ModeSwitcher() {
 }
 ```
 
-If you change `storageKey` or `defaultTheme` on the provider, regenerate the script with `themeScript(storageKey, defaultTheme)` so the two agree.
+If you change `storageKey`, `defaultTheme`, `themes` or `enableSystem` on the provider, regenerate the script with `themeScript(storageKey, defaultTheme, themes)` so the two agree. `themes` is every theme the visitor can pick, with `"system"` included only when System is on.

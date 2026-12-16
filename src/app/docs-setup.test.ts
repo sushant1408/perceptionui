@@ -696,6 +696,14 @@ describe("the Dark mode guides", () => {
     for (const name of ["vite", "astro"]) expect(read(name)).toContain(themeScript());
   });
 
+  test("React Router's <html> class differs from the server on a first visit, so it suppresses the warning", () => {
+    expect(read("react-router")).toContain('<html lang="en" className={theme ?? ""} suppressHydrationWarning>');
+  });
+
+  test("the Vite guide says which three arguments the script takes", () => {
+    expect(read("vite")).toContain("themeScript(storageKey, defaultTheme, themes)");
+  });
+
   test("the overview shows a card per framework", () => {
     expect(read("index")).toContain("<FrameworkCards />");
   });

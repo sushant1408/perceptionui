@@ -92,12 +92,25 @@ function ThemeSwitch({ value, onValueChange, themes, size, disabled, label, clas
   const [thumb, setThumb] = useState<{ x: number; w: number } | null>(null);
   const [settled, setSettled] = useState(false);
   const known = value !== undefined && themes.includes(value);
+  // A string, so a fresh `themes` array with the same names doesn't re-measure.
+  const themeList = themes.join(",");
 
   useLayoutEffect(() => {
-    const options = track.current ? [...track.current.querySelectorAll<HTMLElement>("[data-theme-option]")] : [];
-    const item = known ? options.find((option) => option.dataset.themeOption === value) : undefined;
-    setThumb(item ? { x: item.offsetLeft, w: item.offsetWidth } : null);
-  }, [known, value, themes, size]);
+    const el = track.current;
+    if (!el) return;
+    const measure = () => {
+      const options = [...el.querySelectorAll<HTMLElement>("[data-theme-option]")];
+      const item = known ? options.find((option) => option.dataset.themeOption === value) : undefined;
+      // Hidden tracks (display: none) measure 0 wide: no thumb until there's something to place.
+      const next = item && item.offsetWidth > 0 ? { x: item.offsetLeft, w: item.offsetWidth } : null;
+      setThumb((was) => (was && next && was.x === next.x && was.w === next.w ? was : next));
+    };
+    measure();
+    // Re-measure when the track is shown, resized, or its items grow on touch screens.
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [known, value, size, themeList]);
 
   // The thumb only slides once it has been placed, so it never glides in on page load.
   useLayoutEffect(() => {
@@ -140,8 +153,9 @@ function ThemeSwitch({ value, onValueChange, themes, size, disabled, label, clas
       {themes.map((theme) => {
         const Icon = iconFor(theme);
         // Before the theme is known, Light and Dark take the pressed look from the page's .dark class.
+        // A known value outside `themes` presses nothing.
         const guess =
-          known ? "" : theme === "light"
+          value !== undefined ? "" : theme === "light"
             ? "not-dark:text-foreground not-dark:bg-background not-dark:shadow-[0_1px_2px_oklch(0_0_0/0.08),0_0_0_1px_oklch(0_0_0/0.04)]"
             : theme === "dark"
               ? "dark:text-foreground dark:bg-foreground/10 dark:ring-1 dark:ring-foreground/10"

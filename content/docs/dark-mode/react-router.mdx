@@ -51,7 +51,7 @@ export default [
 
 ## Wrap your root
 
-The loader reads the cookie. `PreventFlashOnWrongTheme` sets the class before paint when there's no cookie yet and the page follows the computer.
+The loader reads the cookie. `PreventFlashOnWrongTheme` sets the class before paint when there's no cookie yet and the page follows the computer. On that first visit the browser's class differs from the server's, so `<html>` has `suppressHydrationWarning`.
 
 ```tsx title="app/root.tsx"
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLoaderData } from "react-router";
@@ -77,7 +77,7 @@ function App() {
   const data = useLoaderData<typeof loader>();
   const [theme] = useTheme();
   return (
-    <html lang="en" className={theme ?? ""}>
+    <html lang="en" className={theme ?? ""} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { readFileSync } from "node:fs";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
@@ -109,4 +110,39 @@ test("every stacked icon has a reduced-motion path", async () => {
   const icons = [...host.querySelectorAll("[data-theme-icon]")];
   expect(icons.length).toBe(3);
   for (const icon of icons) expect(icon.className).toContain("motion-reduce:transition-none");
+});
+
+test("the thumb moves to the pressed item again when the track resizes", async () => {
+  let resized: (() => void) | undefined;
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      constructor(callback: () => void) {
+        resized = callback;
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
+  const { host } = await mount({});
+  const dark = items(host)[2];
+  // Hidden at first (offsets 0), then shown: the item now sits 64px in, 32px wide.
+  Object.defineProperty(dark, "offsetLeft", { configurable: true, get: () => 67 });
+  Object.defineProperty(dark, "offsetWidth", { configurable: true, get: () => 32 });
+  await act(async () => resized?.());
+  const thumb = host.querySelector<HTMLElement>("[data-slot=theme-switcher-thumb]")!;
+  expect(thumb.style.getPropertyValue("--thumb-x")).toBe("64px");
+  expect(thumb.style.getPropertyValue("--thumb-w")).toBe("32px");
+  vi.unstubAllGlobals();
+});
+
+test("a value outside the themes presses nothing, by state or by look", async () => {
+  const { host } = await mount({ value: "system", themes: ["light", "dark"] });
+  expect(pressed(host)).toEqual([false, false]);
+  for (const item of items(host)) expect(item.className).not.toMatch(/(^| )(not-)?dark:text-foreground/);
+});
+
+test("the menu example lets the page pick Sun or Moon on System", () => {
+  const source = readFileSync("src/registry/perception/examples/theme-switcher-menu.tsx", "utf8");
+  expect(source).toMatch(/resolvedTheme=\{theme === "system" \? undefined : \(?theme/);
 });
