@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE } from "@/lib/share";
 import { Geist, Geist_Mono } from "next/font/google";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import { DocsLink } from "@/components/docs/docs-link";
@@ -24,6 +25,8 @@ export const metadata: Metadata = {
   title: { default: "PerceptionUI", template: "%s · PerceptionUI" },
   description:
     "Components that refuse to be boring. Copy-paste React components built on Base UI and Tailwind.",
+  openGraph: { siteName: SITE.name, type: "website", locale: SITE.locale },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

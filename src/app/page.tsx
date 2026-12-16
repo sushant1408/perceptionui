@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AccentProvider } from "@/components/home/accent";
 import { Chapter } from "@/components/home/chapter";
@@ -16,7 +17,14 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { catalogEntries } from "@/lib/catalog";
 import { source } from "@/lib/source";
+import { shareMetadata } from "@/lib/share";
 import { buttonVariants } from "@/registry/perception/ui/button";
+
+export const metadata: Metadata = shareMetadata({
+  path: "/",
+  title: "PerceptionUI",
+  description: "Components that refuse to be boring. Copy-paste React components built on Base UI and Tailwind.",
+});
 
 export default function Home() {
   const components = catalogEntries(source.getPages(), "components");
