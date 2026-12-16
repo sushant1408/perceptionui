@@ -13,6 +13,8 @@ Add the React integration if you haven't, then the components:
 
 <InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/theme-provider.json https://perceptionui.dev/r/theme-switcher.json" />
 
+The imports below use the `@/` alias that `shadcn init` sets up. If your project has none, point them at your own paths.
+
 ## Set the theme before the page paints
 
 `is:inline` keeps Astro from bundling the script, so it runs straight away. It's the output of `themeScript()`.

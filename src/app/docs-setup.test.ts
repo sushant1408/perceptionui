@@ -704,6 +704,21 @@ describe("the Dark mode guides", () => {
     expect(read("vite")).toContain("themeScript(storageKey, defaultTheme, themes)");
   });
 
+  test("React Router imports through its starter's ~ alias", () => {
+    expect(read("react-router")).toContain('from "~/components/ui/theme-switcher"');
+    expect(read("react-router")).not.toContain('from "@/components/');
+  });
+
+  test("TanStack Start edits the starter's shellComponent, keeping its head", () => {
+    expect(read("tanstack-start")).toContain("shellComponent: RootDocument");
+    expect(read("tanstack-start")).toContain("function RootDocument({ children }");
+    expect(read("tanstack-start")).not.toContain("component: RootComponent");
+  });
+
+  test.each(["vite", "astro"])("%s says the @ alias comes from shadcn init", (name) => {
+    expect(read(name)).toContain("`@/` alias");
+  });
+
   test("the overview shows a card per framework", () => {
     expect(read("index")).toContain("<FrameworkCards />");
   });
