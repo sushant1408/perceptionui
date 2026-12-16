@@ -153,9 +153,9 @@ For Vite and TanStack Start. Modeled on next-themes' API so the guides read alik
 
 - **switch:** icons only, no labels (the user, after the round: "there is no need for icon and text
   variant"). It takes the Tabs look, because the prototype's thumb ring sat too close to the track's
-  ring: track `rounded-lg bg-muted p-[3px]` with no ring of its own; thumb `rounded-md bg-background
+  ring: track `rounded-full bg-muted p-[3px]` with no ring of its own; thumb `rounded-full bg-background
   shadow-[0_1px_2px_oklch(0_0_0/0.08),0_0_0_1px_oklch(0_0_0/0.04)]`, in dark `bg-foreground/10`
-  with a `ring-1 ring-foreground/10` and no shadow, exactly the Tabs indicator. It slides between items in **260ms** on
+  with a `ring-1 ring-foreground/10` and no shadow, the Tabs indicator colors, fully rounded (the user asked for the pill shape of their original screenshot). It slides between items in **260ms** on
   `cubic-bezier(0.32, 0.72, 0, 1)`, moving with `transform` (the prototype animated left and right;
   the component uses translate and width so it composites). Pressed item text is `foreground`,
   others `muted-foreground`.

@@ -35,13 +35,13 @@ test("switch is a group named Theme of three icon-only items, with the value pre
   expect(pressed(host)).toEqual([false, false, true]);
 });
 
-test("switch has the Tabs track and thumb", async () => {
+test("switch is a fully rounded pill with the Tabs colors", async () => {
   const { host } = await mount({});
   const track = host.querySelector("[data-slot=theme-switcher]")!.className.split(" ");
-  expect(track).toEqual(expect.arrayContaining(["rounded-lg", "bg-muted", "p-[3px]"]));
+  expect(track).toEqual(expect.arrayContaining(["rounded-full", "bg-muted", "p-[3px]"]));
   expect(track.some((c) => /(^|:)ring/.test(c))).toBe(false);
   const thumb = host.querySelector("[data-slot=theme-switcher-thumb]")!;
-  expect(thumb.className.split(" ")).toEqual(expect.arrayContaining(["rounded-md", "bg-background", "dark:bg-foreground/10", "motion-reduce:transition-none"]));
+  expect(thumb.className.split(" ")).toEqual(expect.arrayContaining(["rounded-full", "bg-background", "dark:bg-foreground/10", "motion-reduce:transition-none"]));
 });
 
 test("the thumb moves with translate and width, never left", async () => {

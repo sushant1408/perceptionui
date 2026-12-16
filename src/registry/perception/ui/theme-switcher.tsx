@@ -119,7 +119,7 @@ function ThemeSwitch({ value, onValueChange, themes, size, disabled, label, clas
       }}
       disabled={disabled}
       className={cn(
-        "relative inline-flex w-fit items-center rounded-lg bg-muted p-[3px] text-muted-foreground pointer-coarse:h-auto",
+        "relative inline-flex w-fit items-center rounded-full bg-muted p-[3px] text-muted-foreground pointer-coarse:h-auto",
         sizes[size].track,
         disabled && "opacity-50",
         className,
@@ -132,7 +132,7 @@ function ThemeSwitch({ value, onValueChange, themes, size, disabled, label, clas
         data-settled={settled ? "" : undefined}
         style={thumb ? ({ "--thumb-x": `${thumb.x - 3}px`, "--thumb-w": `${thumb.w}px` } as CSSProperties) : undefined}
         className={cn(
-          "absolute top-[3px] bottom-[3px] left-[3px] w-(--thumb-w) translate-x-(--thumb-x) rounded-md bg-background shadow-[0_1px_2px_oklch(0_0_0/0.08),0_0_0_1px_oklch(0_0_0/0.04)] dark:bg-foreground/10 dark:shadow-none dark:ring-1 dark:ring-foreground/10",
+          "absolute top-[3px] bottom-[3px] left-[3px] w-(--thumb-w) translate-x-(--thumb-x) rounded-full bg-background shadow-[0_1px_2px_oklch(0_0_0/0.08),0_0_0_1px_oklch(0_0_0/0.04)] dark:bg-foreground/10 dark:shadow-none dark:ring-1 dark:ring-foreground/10",
           "data-settled:transition-[translate,width] data-settled:duration-[260ms] data-settled:ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
           (!thumb || !known) && "opacity-0",
         )}
@@ -153,7 +153,7 @@ function ThemeSwitch({ value, onValueChange, themes, size, disabled, label, clas
             data-theme-option={theme}
             aria-label={nameFor(theme)}
             className={cn(
-              "relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md transition-[color,outline-color,box-shadow] duration-150 ease-out hover:text-foreground data-pressed:text-foreground data-disabled:cursor-not-allowed pointer-coarse:h-11 pointer-coarse:w-11",
+              "relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full transition-[color,outline-color,box-shadow] duration-150 ease-out hover:text-foreground data-pressed:text-foreground data-disabled:cursor-not-allowed pointer-coarse:h-11 pointer-coarse:w-11",
               "outline-1 -outline-offset-1 outline-transparent focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20",
               sizes[size].item,
               guess,

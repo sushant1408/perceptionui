@@ -15,7 +15,7 @@
 - No em dash, en dash, ellipsis character or curly quotes anywhere (the punctuation test enforces it); `&apos;` and `&quot;` in JSX and MDX text.
 - Icons are Lucide only: `Monitor` (System), `Sun` (Light), `Moon` (Dark), `Palette` (any other theme name), `ChevronDown` where a menu trigger needs one. No ASCII glyphs as icons.
 - Motion (Glide): highlight slide **260ms**, icon swap **200ms**, both `cubic-bezier(0.32, 0.72, 0, 1)`; leaving icon `opacity-0 scale-50 -rotate-90 blur-[2px]`; reduced motion: `motion-reduce:transition-none` and no slide.
-- Switch look: icons only, no labels. The Tabs look exactly: track `rounded-lg bg-muted p-[3px]` with no ring; thumb `rounded-md bg-background shadow-[0_1px_2px_oklch(0_0_0/0.08),0_0_0_1px_oklch(0_0_0/0.04)] dark:bg-foreground/10 dark:shadow-none dark:ring-1 dark:ring-foreground/10`; the thumb moves with `translate` and `width`, never `left`/`right`.
+- Switch look: icons only, no labels. The Tabs look exactly: track `rounded-full bg-muted p-[3px]` with no ring; thumb `rounded-full bg-background shadow-[0_1px_2px_oklch(0_0_0/0.08),0_0_0_1px_oklch(0_0_0/0.04)] dark:bg-foreground/10 dark:shadow-none dark:ring-1 dark:ring-foreground/10`; the thumb moves with `translate` and `width`, never `left`/`right`.
 - The switcher never reads or writes storage, cookies or `<html>` itself.
 - Touch targets: 44px on `pointer-coarse`, like the rest of the library.
 - Registry: Base UI pinned `@1.9.0` where imported; every item depends on `https://perceptionui.dev/r/utils.json`; examples are one default-exported file importing their component (registry.test enforces).
@@ -60,7 +60,7 @@
 
   DOM tests (happy-dom, `IS_REACT_ACT_ENVIRONMENT`):
   - `switch` renders a group named "Theme" with three icon-only items named "System", "Light", "Dark" (no visible text); `value="dark"` presses Dark only.
-  - the `switch` track has `rounded-lg bg-muted p-[3px]` and no ring class; the thumb has `rounded-md bg-background` and `dark:bg-foreground/10`.
+  - the `switch` track has `rounded-full bg-muted p-[3px]` and no ring class; the thumb has `rounded-full bg-background` and `dark:bg-foreground/10`.
   - clicking Light calls `onValueChange("light", event)` once; clicking the pressed Dark calls nothing and Dark stays pressed.
   - `cycle` with `value="system"` is named "Theme: System. Switch to Light."; a click calls `onValueChange("light", ...)`; it shows the Monitor icon as the visible one (the stacked icon for "system" has no `opacity-0` class) even with `resolvedTheme="dark"`.
   - `cycle` with `value="system"` and `themes={["light","dark"]}` calls `onValueChange("light", ...)` (first theme).
