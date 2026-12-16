@@ -176,6 +176,18 @@
       ]
     },
     {
+      "name": "theme-provider",
+      "type": "registry:lib",
+      "title": "Theme Provider",
+      "description": "Keeps light, dark or system on the page and in storage, with a script that sets it before the first paint.",
+      "files": [
+        {
+          "path": "src/registry/perception/lib/theme-provider.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
