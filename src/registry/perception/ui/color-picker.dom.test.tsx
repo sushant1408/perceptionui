@@ -2,7 +2,19 @@
 import { act, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, onTestFinished, test, vi } from "vitest";
-import { ColorPicker, ColorPickerAlpha, ColorPickerArea, ColorPickerHue, ColorPickerPreview } from "./color-picker";
+import {
+  ColorPicker,
+  ColorPickerAlpha,
+  ColorPickerArea,
+  ColorPickerChannels,
+  ColorPickerEyeDropper,
+  ColorPickerFormat,
+  ColorPickerHue,
+  ColorPickerInput,
+  ColorPickerPreview,
+  ColorPickerSwatches,
+} from "./color-picker";
+import { Field, FieldDescription, FieldLabel } from "./field";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -162,4 +174,150 @@ test("name submits the value in the current format", async () => {
   );
   const data = new FormData(host.querySelector("form")!);
   expect(String(data.get("brand"))).toMatch(/^oklch\(0\.62/);
+});
+
+const Full = (props: React.ComponentProps<typeof ColorPicker>) => (
+  <ColorPicker {...props}>
+    <ColorPickerArea />
+    <ColorPickerHue />
+    <ColorPickerAlpha />
+    <ColorPickerFormat />
+    <ColorPickerInput>
+      <ColorPickerEyeDropper />
+    </ColorPickerInput>
+    <ColorPickerChannels />
+    <ColorPickerSwatches colors={["#ef4444", "#ffffff", "#000000"]} />
+  </ColorPicker>
+);
+const text = (host: HTMLElement) => host.querySelector<HTMLInputElement>("[data-slot=color-picker-input] input")!;
+const type = (target: HTMLInputElement, value: string) =>
+  act(async () => {
+    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+    set.call(target, value);
+    target.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+const blur = (target: HTMLElement) =>
+  act(async () => {
+    target.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+    target.dispatchEvent(new FocusEvent("blur"));
+  });
+
+test("the input applies on Enter and blur, marks junk invalid, and Escape puts back", async () => {
+  const onValueCommit = vi.fn();
+  const host = await render(<Full defaultValue="#3b82f6" onValueCommit={onValueCommit} />);
+  await type(text(host), "#ff0000");
+  await key(text(host), "Enter");
+  expect(onValueCommit).toHaveBeenLastCalledWith("#ff0000");
+  await type(text(host), "lime");
+  await blur(text(host));
+  expect(onValueCommit).toHaveBeenLastCalledWith("#00ff00");
+  await type(text(host), "not a color");
+  await key(text(host), "Enter");
+  expect(text(host).getAttribute("aria-invalid")).toBe("true");
+  await key(text(host), "Escape");
+  expect(text(host).value).toBe("#00ff00");
+  expect(text(host).hasAttribute("aria-invalid")).toBe(false);
+});
+
+test("a typed color in another syntax keeps the current format", async () => {
+  const host = await render(<Full defaultValue="#3b82f6" />);
+  await type(text(host), "rgb(255 0 0)");
+  await key(text(host), "Enter");
+  expect(text(host).value).toBe("#ff0000");
+});
+
+test("the format select rewrites the value", async () => {
+  const onValueChange = vi.fn();
+  const onFormatChange = vi.fn();
+  function Controlled() {
+    const [format, setFormat] = useState<"hex" | "rgb" | "hsl" | "oklch">("hex");
+    return (
+      <>
+        <button type="button" onClick={() => setFormat("hsl")}>
+          HSL
+        </button>
+        <Full defaultValue="#3b82f6" format={format} onFormatChange={onFormatChange} onValueChange={onValueChange} />
+      </>
+    );
+  }
+  const host = await render(<Controlled />);
+  await act(async () => host.querySelector<HTMLButtonElement>("button")!.click());
+  expect(text(host).value).toMatch(/^hsl\(/);
+  expect(host.querySelector("[data-slot=color-picker-format]")!.textContent).toContain("hsl");
+});
+
+test("channels follow the format, clamp, and hue wraps", async () => {
+  const host = await render(<Full defaultValue="#3b82f6" defaultFormat="hsl" />);
+  const hue = input(host, "Hue channel");
+  expect(input(host, "Saturation channel")).toBeTruthy();
+  expect(input(host, "Opacity channel")).toBeTruthy();
+  await type(hue, "365");
+  await blur(hue);
+  expect(input(host, "Hue channel").value).toBe("5");
+  const rgb = await render(<Full defaultValue="#3b82f6" defaultFormat="rgb" alpha={false} />);
+  const red = rgb.querySelector<HTMLInputElement>('input[aria-label="Red channel"]')!;
+  expect(red.value).toBe("59");
+  await type(red, "999");
+  await blur(red);
+  expect(rgb.querySelector<HTMLInputElement>('input[aria-label="Red channel"]')!.value).toBe("255");
+  expect(rgb.querySelector('input[aria-label="Opacity channel"]')).toBeNull();
+});
+
+test("the eyedropper renders only where the browser has one, after mount", async () => {
+  const without = await render(<Full defaultValue="#3b82f6" />);
+  expect(without.querySelector('[aria-label="Pick a color from the screen"]')).toBeNull();
+  const open = vi.fn().mockResolvedValue({ sRGBHex: "#ff00ff" });
+  (window as unknown as { EyeDropper: unknown }).EyeDropper = class {
+    open = open;
+  };
+  onTestFinished(() => {
+    delete (window as unknown as { EyeDropper?: unknown }).EyeDropper;
+  });
+  const host = await render(<Full defaultValue="#3b82f6" />);
+  const button = host.querySelector<HTMLButtonElement>('[aria-label="Pick a color from the screen"]')!;
+  expect(button).toBeTruthy();
+  await act(async () => button.click());
+  expect(text(host).value).toBe("#ff00ff");
+});
+
+test("a swatch sets the color and is marked pressed", async () => {
+  const host = await render(<Full defaultValue="#3b82f6" />);
+  const red = host.querySelector<HTMLButtonElement>('[data-slot=color-picker-swatch][aria-label="#ef4444"]')!;
+  expect(red.getAttribute("aria-pressed")).toBe("false");
+  await act(async () => red.click());
+  expect(red.getAttribute("aria-pressed")).toBe("true");
+  expect(text(host).value).toBe("#ef4444");
+});
+
+test("white and black swatches keep the hue", async () => {
+  const host = await render(<Full defaultValue="#3b82f6" />);
+  const hue = input(host, "Hue").value;
+  await act(async () => host.querySelector<HTMLButtonElement>('[aria-label="#ffffff"]')!.click());
+  expect(input(host, "Hue").value).toBe(hue);
+  await act(async () => host.querySelector<HTMLButtonElement>('[aria-label="#000000"]')!.click());
+  expect(input(host, "Hue").value).toBe(hue);
+});
+
+test("inside a Field the label names only the text input, and disabled reaches every part", async () => {
+  const host = await render(
+    <Field>
+      <FieldLabel>Brand color</FieldLabel>
+      <Full defaultValue="#3b82f6" />
+      <FieldDescription>Used for buttons.</FieldDescription>
+    </Field>,
+  );
+  const label = host.querySelector("label")!;
+  expect(label.htmlFor).toBe(text(host).id);
+  const ids = [...host.querySelectorAll("input")].map((el) => el.id).filter(Boolean);
+  expect(new Set(ids).size).toBe(ids.length);
+  expect(text(host).getAttribute("aria-describedby")).toBeTruthy();
+
+  const off = await render(
+    <Field disabled>
+      <FieldLabel>Brand color</FieldLabel>
+      <Full defaultValue="#3b82f6" />
+    </Field>,
+  );
+  const enabled = [...off.querySelectorAll<HTMLInputElement | HTMLButtonElement>("input:not([type=hidden]), button")].filter((el) => !el.disabled);
+  expect(enabled.map((el) => el.getAttribute("aria-label") ?? el.textContent)).toEqual([]);
 });

@@ -2,19 +2,25 @@
 
 import { Field as BaseField } from "@base-ui/react/field";
 import { Slider as BaseSlider } from "@base-ui/react/slider";
+import { Pipette } from "lucide-react";
 import {
   type ChangeEvent,
   type ComponentProps,
   createContext,
   type KeyboardEvent,
   type PointerEvent,
+  type RefObject,
   useContext,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import {
+  channelsOf,
+  FORMATS,
   type Format,
   formatColor,
+  fromChannels,
   formatGradient,
   type Gradient,
   type GradientType,
@@ -23,10 +29,15 @@ import {
   type Oklch,
   parseColor,
   parseGradient,
+  sameColor,
   seedGradient,
   toOklch,
 } from "@/registry/perception/lib/color";
 import { cn } from "@/registry/perception/lib/utils";
+import { Button, type ButtonProps } from "@/registry/perception/ui/button";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/registry/perception/ui/input-group";
+import { NumberField, NumberFieldGroup, NumberFieldInput } from "@/registry/perception/ui/number-field";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/perception/ui/select";
 
 export type ColorPickerMode = "solid" | "gradient";
 
@@ -150,6 +161,37 @@ function detailsOf(state: State, alpha: boolean): ColorPickerDetails {
   return { mode: "solid", color: opaque(state.solid) };
 }
 
+/**
+ * True when the Field around the picker is disabled. Base UI has no public way to read a Field's state, and
+ * the picker's parts sit in their own inner Fields (see `Isolated`), so it reads the Field's attribute.
+ */
+function useFieldDisabled(ref: RefObject<HTMLElement | null>) {
+  return useSyncExternalStore(
+    (notify) => {
+      const field = ref.current?.closest('[data-slot="field"]');
+      if (!field) return () => {};
+      const observer = new MutationObserver(notify);
+      observer.observe(field, { attributes: true, attributeFilter: ["data-disabled"] });
+      return () => observer.disconnect();
+    },
+    () => ref.current?.closest('[data-slot="field"]')?.hasAttribute("data-disabled") ?? false,
+    () => false,
+  );
+}
+
+/**
+ * Base UI controls take the label, id and disabled state of the Field around them, so in a Field the sliders,
+ * channels and format select would share the text input's id and steal its label. Each sits in its own inner
+ * Field; the outer Field's label stays on `ColorPickerInput`, where the whole value lives.
+ */
+function Isolated({ disabled, children }: { disabled: boolean; children: React.ReactNode }) {
+  return (
+    <BaseField.Root disabled={disabled} className="contents">
+      {children}
+    </BaseField.Root>
+  );
+}
+
 /** Holds the color or gradient and the format, and lays out its parts in a column. */
 function ColorPicker({
   value,
@@ -186,6 +228,8 @@ function ColorPicker({
   }
 
   const current = valueOf(state, format, alpha);
+  const root = useRef<HTMLDivElement>(null);
+  const fieldDisabled = useFieldDisabled(root);
 
   const update = (next: State, options?: { commit?: boolean; format?: Format }) => {
     setState(next);
@@ -204,7 +248,7 @@ function ColorPicker({
     modes,
     format,
     alpha,
-    disabled,
+    disabled: disabled || fieldDisabled,
     value: current,
     active,
     setActive: (color, options) => {
@@ -236,8 +280,9 @@ function ColorPicker({
   return (
     <ColorPickerContext.Provider value={context}>
       <div
+        ref={root}
         data-slot="color-picker"
-        data-disabled={disabled || undefined}
+        data-disabled={disabled || fieldDisabled || undefined}
         className={cn("flex w-66 flex-col gap-3", className)}
         {...props}
       >
@@ -397,9 +442,7 @@ function ColorSlider({
   const picker = useColorPicker();
   const vertical = orientation === "vertical";
   return (
-    // Base UI Sliders take the label of the Field around them. This inner Field keeps an outer Field's label
-    // on the Color Picker's text input, where the whole value lives.
-    <BaseField.Root className="contents">
+    <Isolated disabled={picker.disabled}>
       <BaseSlider.Root
         data-slot={`color-picker-${part}`}
         value={value}
@@ -441,7 +484,7 @@ function ColorSlider({
           </BaseSlider.Track>
         </BaseSlider.Control>
       </BaseSlider.Root>
-    </BaseField.Root>
+    </Isolated>
   );
 }
 
@@ -504,4 +547,271 @@ function ColorPickerPreview({ className, ...props }: ComponentProps<"span">) {
   );
 }
 
-export { ColorPicker, ColorPickerAlpha, ColorPickerArea, ColorPickerHue, ColorPickerPreview, useColorPicker };
+const InInput = createContext(false);
+
+/**
+ * The color as text in the current format. Takes any CSS color; Enter or leaving applies it, a color it can't
+ * read is marked invalid, and Escape puts back the last good one. Children sit at its end, like the
+ * eyedropper. In a Field, the Field's label and description name this input.
+ */
+function ColorPickerInput({
+  className,
+  children,
+  ...props
+}: Omit<ComponentProps<typeof InputGroupInput>, "value" | "defaultValue" | "onChange" | "className"> & { className?: string }) {
+  const picker = useColorPicker();
+  const written = formatColor(picker.active, picker.format, { alpha: picker.alpha });
+  const [draft, setDraft] = useState(written);
+  const [shown, setShown] = useState(written);
+  const [invalid, setInvalid] = useState(false);
+  if (written !== shown) {
+    setShown(written);
+    setDraft(written);
+    setInvalid(false);
+  }
+
+  const apply = () => {
+    if (draft === written) return;
+    const next = parseColor(draft, picker.active);
+    if (!next) {
+      setInvalid(true);
+      return;
+    }
+    const color = picker.alpha ? next : { ...next, alpha: 1 };
+    picker.setActive(color, { commit: true });
+    // A typed color in another syntax is shown back in the current format.
+    setDraft(formatColor(color, picker.format, { alpha: picker.alpha }));
+  };
+
+  return (
+    <div data-slot="color-picker-input" className={cn("flex min-w-0 flex-1", className)}>
+      <InInput.Provider value>
+        <InputGroup className="w-full">
+          <InputGroupInput
+            aria-label="Color"
+            aria-invalid={invalid || undefined}
+            spellCheck={false}
+            autoComplete="off"
+            value={draft}
+            disabled={picker.disabled}
+            onChange={(event) => {
+              setDraft(event.target.value);
+              setInvalid(false);
+            }}
+            onBlur={apply}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") apply();
+              if (event.key === "Escape") {
+                setDraft(written);
+                setInvalid(false);
+              }
+            }}
+            // 12px for a mouse; touch keeps 16px so iOS doesn't zoom.
+            className="font-mono pointer-fine:[--field-text:0.75rem]"
+            {...props}
+          />
+          {children ? (
+            <InputGroupAddon align="inline-end" className="empty:hidden">
+              {children}
+            </InputGroupAddon>
+          ) : null}
+        </InputGroup>
+      </InInput.Provider>
+    </div>
+  );
+}
+
+/** Picks the format the value is written in. */
+function ColorPickerFormat({ className }: { className?: string }) {
+  const picker = useColorPicker();
+  return (
+    <div data-slot="color-picker-format" className="contents">
+      <Isolated disabled={picker.disabled}>
+        <Select value={picker.format} onValueChange={(next) => picker.setFormat(next as Format)} disabled={picker.disabled}>
+          <SelectTrigger aria-label="Color format" className={cn("w-[5.75rem] shrink-0 font-mono uppercase pointer-fine:text-xs", className)}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {FORMATS.map((format) => (
+              <SelectItem key={format} value={format} className="font-mono uppercase pointer-fine:text-xs">
+                {format}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Isolated>
+    </div>
+  );
+}
+
+type Channel = { key: string; label: string; min?: number; max?: number; step: number; digits: number; wraps?: boolean };
+
+const CHANNELS: Record<Format, Channel[]> = {
+  hex: [
+    { key: "R", label: "Red", min: 0, max: 255, step: 1, digits: 0 },
+    { key: "G", label: "Green", min: 0, max: 255, step: 1, digits: 0 },
+    { key: "B", label: "Blue", min: 0, max: 255, step: 1, digits: 0 },
+  ],
+  rgb: [],
+  hsl: [
+    { key: "H", label: "Hue", step: 1, digits: 1, wraps: true },
+    { key: "S", label: "Saturation", min: 0, max: 100, step: 1, digits: 1 },
+    { key: "L", label: "Lightness", min: 0, max: 100, step: 1, digits: 1 },
+  ],
+  oklch: [
+    { key: "L", label: "Lightness", min: 0, max: 1, step: 0.01, digits: 3 },
+    { key: "C", label: "Chroma", min: 0, max: 0.4, step: 0.001, digits: 3 },
+    { key: "H", label: "Hue", step: 1, digits: 1, wraps: true },
+  ],
+};
+CHANNELS.rgb = CHANNELS.hex;
+const OPACITY: Channel = { key: "A", label: "Opacity", min: 0, max: 100, step: 1, digits: 0 };
+
+/** One number field per channel of the current format, plus opacity: R G B, H S L, or L C H. */
+function ColorPickerChannels({ className, ...props }: ComponentProps<"div">) {
+  const picker = useColorPicker();
+  const channels = picker.alpha ? [...CHANNELS[picker.format], OPACITY] : CHANNELS[picker.format];
+  const values = [...channelsOf(picker.active, picker.format), Math.round(picker.active.alpha * 100)];
+
+  const change = (index: number, next: number | null) => {
+    if (next === null || !Number.isFinite(next)) return;
+    const channel = channels[index];
+    const value = channel.wraps ? ((next % 360) + 360) % 360 : next;
+    const updated = values.map((n, i) => (i === index ? value : n));
+    const color = fromChannels(updated.slice(0, 3), picker.alpha ? updated[3] / 100 : 1, picker.format, picker.active);
+    if (color) picker.setActive(color);
+  };
+
+  return (
+    <div
+      data-slot="color-picker-channels"
+      className={cn("grid gap-1.5", channels.length === 4 ? "grid-cols-4" : "grid-cols-3", className)}
+      {...props}
+    >
+      {channels.map((channel, index) => (
+        <Isolated key={`${picker.format}-${channel.label}`} disabled={picker.disabled}>
+          <NumberField
+            value={values[index]}
+            min={channel.min}
+            max={channel.max}
+            step={channel.step}
+            largeStep={channel.step * 10}
+            locale="en-US"
+            format={{ maximumFractionDigits: channel.digits }}
+            disabled={picker.disabled}
+            onValueChange={(next) => change(index, next)}
+            onValueCommitted={() => picker.commit()}
+          >
+            <NumberFieldGroup>
+              <span aria-hidden className="ps-2 font-mono text-[11px] text-muted-foreground">
+                {channel.key}
+              </span>
+              <NumberFieldInput aria-label={`${channel.label} channel`} className="min-w-0 px-1.5 font-mono tabular-nums pointer-fine:[--field-text:0.75rem]" />
+            </NumberFieldGroup>
+          </NumberField>
+        </Isolated>
+      ))}
+    </div>
+  );
+}
+
+const subscribeToNothing = () => () => {};
+const browserHasEyeDropper = () => "EyeDropper" in window;
+type EyeDropperApi = new () => { open: () => Promise<{ sRGBHex: string }> };
+
+/**
+ * Picks a color from anywhere on the screen. Renders nothing in browsers without an eyedropper (Safari and
+ * Firefox today), and only after the page loads, so server and browser render the same HTML.
+ */
+function ColorPickerEyeDropper({ className, ...props }: Omit<ButtonProps, "onClick" | "children">) {
+  const picker = useColorPicker();
+  const inInput = useContext(InInput);
+  const supported = useSyncExternalStore(subscribeToNothing, browserHasEyeDropper, () => false);
+  if (!supported) return null;
+
+  const pick = async () => {
+    try {
+      const { sRGBHex } = await new (window as unknown as { EyeDropper: EyeDropperApi }).EyeDropper().open();
+      const next = parseColor(sRGBHex, picker.active);
+      if (next) picker.setActive({ ...next, alpha: picker.active.alpha }, { commit: true });
+    } catch {
+      // Escape cancels the eyedropper by rejecting; nothing changes.
+    }
+  };
+  const label = "Pick a color from the screen";
+  return inInput ? (
+    <InputGroupButton data-slot="color-picker-eyedropper" size="icon-xs" aria-label={label} disabled={picker.disabled} onClick={pick} className={className}>
+      <Pipette />
+    </InputGroupButton>
+  ) : (
+    <Button
+      data-slot="color-picker-eyedropper"
+      variant="outline"
+      size="icon"
+      aria-label={label}
+      disabled={picker.disabled}
+      onClick={pick}
+      className={className}
+      {...props}
+    >
+      <Pipette />
+    </Button>
+  );
+}
+
+export interface ColorPickerSwatchesOwnProps {
+  /** The preset colors, as CSS strings. Each button is named by its string. */
+  colors: readonly string[];
+}
+
+/** Preset colors to click. The one matching the current color is marked pressed. */
+function ColorPickerSwatches({ colors, className, ...props }: ColorPickerSwatchesOwnProps & ComponentProps<"div">) {
+  const picker = useColorPicker();
+  const current = picker.alpha ? picker.active : { ...picker.active, alpha: 1 };
+  return (
+    <div data-slot="color-picker-swatches" role="group" aria-label="Swatches" className={cn("grid grid-cols-6 gap-1.5", className)} {...props}>
+      {colors.map((color) => {
+        const parsed = parseColor(color);
+        if (!parsed) return null;
+        return (
+          <button
+            key={color}
+            type="button"
+            data-slot="color-picker-swatch"
+            aria-label={color}
+            aria-pressed={sameColor(parsed, current)}
+            disabled={picker.disabled}
+            onClick={() => {
+              const next = parseColor(color, picker.active)!;
+              picker.setActive(picker.alpha ? next : { ...next, alpha: 1 }, { commit: true });
+            }}
+            className={cn(
+              "relative aspect-square cursor-pointer rounded-md disabled:cursor-not-allowed disabled:opacity-50",
+              checker,
+              "outline-transparent transition-[outline-color,box-shadow] duration-150 ease-out aria-pressed:outline-2 aria-pressed:outline-offset-2 aria-pressed:outline-foreground",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:ring-4 focus-visible:ring-ring/20",
+              // 6px gaps: each swatch reaches 3px into them, 44px on touch without overlapping its neighbors.
+              "pointer-coarse:before:absolute pointer-coarse:before:-inset-[3px]",
+            )}
+          >
+            <span aria-hidden className={cn("absolute inset-0 rounded-[inherit]", hairline)} style={{ background: color }} />
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export {
+  ColorPicker,
+  ColorPickerAlpha,
+  ColorPickerArea,
+  ColorPickerChannels,
+  ColorPickerEyeDropper,
+  ColorPickerFormat,
+  ColorPickerHue,
+  ColorPickerInput,
+  ColorPickerPreview,
+  ColorPickerSwatches,
+  useColorPicker,
+};

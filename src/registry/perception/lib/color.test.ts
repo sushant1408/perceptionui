@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { FORMATS, formatColor, type Hsva, parseColor, sameColor, toOklch } from "./color";
+import { channelsOf, FORMATS, formatColor, fromChannels, type Hsva, parseColor, sameColor, toOklch } from "./color";
 
 const hex = (text: string) => formatColor(parseColor(text)!, "hex");
 
@@ -82,4 +82,26 @@ test("alpha false drops transparency", () => {
 test("sameColor compares as 8-digit hex", () => {
   expect(sameColor(parseColor("#3b82f6")!, parseColor("rgb(59 130 246)")!)).toBe(true);
   expect(sameColor(parseColor("#3b82f6")!, parseColor("#3b82f680")!)).toBe(false);
+});
+
+test("channels read the color in each format", () => {
+  const blue = parseColor("#3b82f6")!;
+  expect(channelsOf(blue, "hex")).toEqual([59, 130, 246]);
+  expect(channelsOf(blue, "rgb")).toEqual([59, 130, 246]);
+  const [h, s, l] = channelsOf(blue, "hsl");
+  expect(Math.round(h)).toBe(217);
+  expect(s).toBeCloseTo(91.2, 0);
+  expect(l).toBeCloseTo(59.8, 0);
+  const [L, C, H] = channelsOf(blue, "oklch");
+  expect(L).toBeCloseTo(0.623, 2);
+  expect(C).toBeCloseTo(0.188, 2);
+  expect(H).toBeCloseTo(259.8, 0);
+});
+
+test("channels write back a color, keeping the hue on grays", () => {
+  const previous = parseColor("#3b82f6")!;
+  expect(formatColor(fromChannels([255, 0, 0], 1, "rgb", previous)!, "hex")).toBe("#ff0000");
+  expect(formatColor(fromChannels([120, 100, 50], 0.5, "hsl", previous)!, "hex")).toBe("#00ff0080");
+  expect(fromChannels([128, 128, 128], 1, "rgb", previous)!.h).toBe(previous.h);
+  expect(formatColor(fromChannels([0.623, 0.188, 259.8], 1, "oklch", previous)!, "hex")).toMatch(/^#3[ab]8[12]f[56]$/);
 });

@@ -105,6 +105,36 @@ export function toOklch(color: Hsva): Oklch {
   return { l: o.l, c: o.c, h, alpha: color.alpha };
 }
 
+const toHsl = converter("hsl");
+
+/**
+ * The color's channels in `format`, alpha aside: R G B from 0 to 255 for hex and rgb, H S L with S and L from
+ * 0 to 100 for hsl, and L C H for oklch. A gray reports the hue its thumb sits at.
+ */
+export function channelsOf(color: Hsva, format: Format): number[] {
+  const rgb = rgbOf(color);
+  if (format === "hex" || format === "rgb") return [rgb.r, rgb.g, rgb.b].map((n) => Math.round(clamp(n) * 255));
+  if (format === "hsl") {
+    const hsl = toHsl(rgb);
+    const s = hsl.s ?? 0;
+    return [s > EPSILON && Number.isFinite(hsl.h) ? (hsl.h as number) : color.h, s * 100, hsl.l * 100].map((n) => round(n, 1));
+  }
+  const o = toOklch(color);
+  return [round(o.l, 3), round(o.c, 3), round(o.h, 1)];
+}
+
+/** The color those channels describe, with `alpha` from 0 to 1, or undefined when they don't make one. */
+export function fromChannels(values: number[], alpha: number, format: Format, previous?: Hsva): Hsva | undefined {
+  const [a, b, c] = values;
+  const text =
+    format === "hsl"
+      ? `hsl(${a} ${b}% ${c}% / ${alpha})`
+      : format === "oklch"
+        ? `oklch(${a} ${b} ${c} / ${alpha})`
+        : `rgb(${a} ${b} ${c} / ${alpha})`;
+  return parseColor(text, previous);
+}
+
 /** True when both colors write the same 8-digit hex. */
 export const sameColor = (a: Hsva, b: Hsva) => formatHex8(rgbOf(a)) === formatHex8(rgbOf(b));
 
