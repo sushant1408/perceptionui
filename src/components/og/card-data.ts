@@ -23,3 +23,12 @@ export function cardData(slugs: string[], { title, description }: { title: strin
   if (slugs[0] === "components" && slugs[1]) card.shot = slugs[1];
   return card;
 }
+
+/** Geist SemiBold at -0.04em tracking runs 0.47 to 0.50em a letter in the cards; 0.53 leaves a margin. */
+const LETTER = 0.53;
+
+/** The title's font size: `max`, or smaller when its longest word wouldn't fit `width` on one line. */
+export function titleSize(title: string, { max, width }: { max: number; width: number }): number {
+  const longest = Math.max(...title.split(/\s+/).map((word) => word.length));
+  return Math.min(max, Math.floor(width / (longest * LETTER)));
+}

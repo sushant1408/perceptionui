@@ -88,7 +88,7 @@ for (const name of names) {
     // Crop to the demo plus anything it opened (popups render outside it), with room around them.
     // The demo's own page-sized wrappers and its focus guards (1px boxes) don't count; a popup
     // counts at any size. With nothing left, a page-sized demo keeps the whole stage.
-    const clip = await page.evaluate((popupOnly) => {
+    const { clip, opened } = await page.evaluate((popupOnly) => {
       const visible = (r) => r.width * r.height > 16;
       const demo = popupOnly
         ? []
@@ -100,14 +100,17 @@ for (const name of names) {
         .map((el) => el.getBoundingClientRect())
         .filter(visible);
       const boxes = [...demo, ...popups];
-      if (!boxes.length) return { x: 0, y: 0, width: innerWidth, height: innerHeight };
+      const opened = popups.length > 0;
+      if (!boxes.length) return { clip: { x: 0, y: 0, width: innerWidth, height: innerHeight }, opened };
       const pad = 40;
       const x = Math.max(0, Math.min(...boxes.map((r) => r.left)) - pad);
       const y = Math.max(0, Math.min(...boxes.map((r) => r.top)) - pad);
       const right = Math.min(innerWidth, Math.max(...boxes.map((r) => r.right)) + pad);
       const bottom = Math.min(innerHeight, Math.max(...boxes.map((r) => r.bottom)) + pad);
-      return { x, y, width: right - x, height: bottom - y };
+      return { clip: { x, y, width: right - x, height: bottom - y }, opened };
     }, popupOnly);
+    // A changed demo can leave the click on the wrong button: never save a trigger or a blank.
+    if (action && !opened) throw new Error(`the ${action} opened nothing; check the trigger in SETUP`);
 
     await page.screenshot({ path: `${OUT}/${name}.png`, clip, omitBackground: true });
     console.log(`shot ${name}`);

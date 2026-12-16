@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { IMAGE } from "@/lib/share";
 import { ACID, INK, loadFonts, loadShot, markSrc, MUTED, PAPER, type Shot } from "./assets";
-import type { CardData } from "./card-data";
+import { titleSize, type CardData } from "./card-data";
 
 const HOME_LINE = "Components that refuse to be boring.";
 
@@ -119,6 +119,9 @@ function fit(shot: Shot, box: { width: number; height: number }) {
   return { width: Math.round(shot.width * scale), height: Math.round(shot.height * scale) };
 }
 
+/** The Bleed text column's width inside its padding: 640 wide, 72 a side. */
+const COLUMN = 496;
+
 /** Component pages: the component large on the right, running off the edge, fading in behind the text. */
 function Bleed({ card, shot }: { card: CardData; shot: Shot }) {
   const size = fit(shot, { width: 760, height: 560 });
@@ -152,8 +155,8 @@ function Bleed({ card, shot }: { card: CardData; shot: Shot }) {
         <Wordmark size={30} />
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           {card.section && <span style={{ fontSize: 24, color: ACID }}>{card.section}</span>}
-          <Title card={card} size={96} maxWidth={560} />
-          {card.description && <Words text={card.description} size={28} color={MUTED} maxWidth={520} />}
+          <Title card={card} size={titleSize(card.title, { max: 96, width: COLUMN })} maxWidth={COLUMN} />
+          {card.description && <Words text={card.description} size={28} color={MUTED} maxWidth={COLUMN} />}
         </div>
       </div>
     </div>
