@@ -612,8 +612,9 @@ export const SKETCHES: Record<string, () => ReactNode> = {
   slider: () => (
     <div className="relative h-4 w-40">
       <div className="absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-(--sk-1)" />
-      <div className={`absolute top-1/2 h-1.5 w-3/5 -translate-y-1/2 rounded-full bg-(--sk-3) ${hl}`} />
-      <div className="absolute top-1/2 left-3/5 size-4 -translate-1/2 rounded-full border-2 border-(--sk-3) bg-(--sk-stage) transition-[left] duration-300 ease-out motion-safe:group-hover/card:left-4/5" />
+      {/* The fill and the thumb move together: same 300ms, same ease. The fill is clipped, not resized, so its round ends stay round. */}
+      <div className="absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-(--sk-3) [clip-path:inset(0_40%_0_0_round_9999px)] transition-[clip-path,background-color] duration-300 ease-out group-hover/card:!bg-primary group-has-[:focus-visible]/card:!bg-primary motion-safe:group-hover/card:[clip-path:inset(0_20%_0_0_round_9999px)] motion-safe:group-has-[:focus-visible]/card:[clip-path:inset(0_20%_0_0_round_9999px)]" />
+      <div className="absolute top-1/2 left-3/5 size-4 -translate-1/2 rounded-full border-2 border-(--sk-3) bg-(--sk-stage) transition-[left] duration-300 ease-out motion-safe:group-hover/card:left-4/5 motion-safe:group-has-[:focus-visible]/card:left-4/5" />
     </div>
   ),
   spinner: () => (
