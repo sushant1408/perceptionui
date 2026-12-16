@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PerceptionUI
 
-## Getting Started
+Components for people who notice. A library of 63 React components built on [Base UI](https://base-ui.com) and [Tailwind CSS v4](https://tailwindcss.com), with motion that has manners, light and dark themes in OKLCH, and accessibility built in.
 
-First, run the development server:
+**[perceptionui.dev](https://perceptionui.dev)** · [Docs](https://perceptionui.dev/docs) · [Components](https://perceptionui.dev/components)
+
+## Install a component
+
+Components install with the shadcn CLI, straight from the PerceptionUI registry. The source is copied into your project, so it's yours to change.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx shadcn@latest add https://perceptionui.dev/r/dialog.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Every component's page shows its exact command, plus the full source if you'd rather copy it by hand.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### What your project needs
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- React 19 and Tailwind CSS v4.
+- A shadcn-style theme: the standard color variables, with dark mode on a `.dark` class. A project set up with `shadcn init` already has this.
 
-## Learn More
+### Shared utilities
 
-To learn more about Next.js, take a look at the following resources:
+Some components use shared Tailwind utilities (the Morph, the spinner, skeleton and marquee animations, and scroll fades). They ship in the [`perceptionui`](https://www.npmjs.com/package/perceptionui) package, which the CLI installs for you. Installing by hand, add it once and import it right after Tailwind:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install perceptionui
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```
 
-## Deploy on Vercel
+## What's inside
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Inputs:** Button, Input, Textarea, Select, Combobox, Checkbox, Radio Group, Switch, Slider, Date Picker, Color Picker, Theme Switcher and more.
+- **Overlays:** Dialog, Alert Dialog, Drawer, Sheet, Popover, Tooltip, Hover Card, Dropdown and Context Menus.
+- **Display and feedback:** Card, Table, Avatar, Badge, Alert, Progress, Skeleton, Spinner, Empty.
+- **Navigation and layout:** Sidebar, Tabs, Accordion, Navigation Menu, Breadcrumb, Pagination, Carousel, Marquee, Tree View, Resizable.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Browse them all, live, at [perceptionui.dev/components](https://perceptionui.dev/components). For dark mode in Next.js, React Router, Vite, TanStack Start or Astro, see the [Dark mode guides](https://perceptionui.dev/docs/dark-mode).
+
+## Running the site locally
+
+This repo is the documentation site and the component registry. It needs Node.js and [pnpm](https://pnpm.io).
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Then open http://localhost:3000. Component sources live in `src/registry/perception`, and the docs pages in `content/docs`.
+
+## Issues
+
+Found a bug or have an idea? [Open an issue](https://github.com/sushant1408/perceptionui/issues).
+
+## License
+
+[MIT](LICENSE)
