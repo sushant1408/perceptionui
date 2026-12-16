@@ -41,8 +41,10 @@ test("switch is a fully rounded pill with the Tabs colors", async () => {
   const track = host.querySelector("[data-slot=theme-switcher]")!.className.split(" ");
   expect(track).toEqual(expect.arrayContaining(["rounded-full", "bg-muted", "p-[3px]"]));
   expect(track.some((c) => /(^|:)ring/.test(c))).toBe(false);
+  // In dark, --muted equals --card, so a solid muted track vanishes on a card: it's a translucent tint instead.
+  expect(track).toContain("dark:bg-foreground/[0.07]");
   const thumb = host.querySelector("[data-slot=theme-switcher-thumb]")!;
-  expect(thumb.className.split(" ")).toEqual(expect.arrayContaining(["rounded-full", "bg-background", "dark:bg-foreground/10", "motion-reduce:transition-none"]));
+  expect(thumb.className.split(" ")).toEqual(expect.arrayContaining(["rounded-full", "bg-background", "dark:bg-foreground/15", "motion-reduce:transition-none"]));
 });
 
 test("the thumb moves with translate and width, never left", async () => {

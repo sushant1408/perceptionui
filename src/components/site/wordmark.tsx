@@ -17,6 +17,12 @@ export function weightAt(distance: number, letterWidth: number): number {
   return Math.round(REST_WEIGHT - (REST_WEIGHT - THINNEST_WEIGHT) * Math.exp(-d * d));
 }
 
+/** The letter's color at a weight: the brand green bleeds in as it thins, all of it at the thinnest. */
+export function colorAt(weight: number): string {
+  const share = Math.round(((REST_WEIGHT - weight) / (REST_WEIGHT - THINNEST_WEIGHT)) * 100);
+  return `color-mix(in oklch, var(--color-brand) ${Math.min(100, Math.max(0, share))}%, var(--color-foreground))`;
+}
+
 // Soft enough to read as the letters breathing, firm enough to follow a quick sweep.
 const SPRING = { stiffness: 220, damping: 28, mass: 0.6 };
 
@@ -31,19 +37,21 @@ function Letter({ letter, pointer }: { letter: string; pointer: MotionValue<numb
   });
   const sprung = useSpring(target, SPRING);
   const weight = reduce ? target : sprung;
+  // Driven by the same spring, so color and weight always move together.
+  const color = useTransform(weight, colorAt);
 
   return (
     // The invisible copy at the rest weight holds the box, so a thinner letter never pulls its neighbors in.
     <span ref={box} data-slot="wordmark-letter" className="grid justify-items-center">
       <span className="invisible [grid-area:1/1]">{letter}</span>
-      <motion.span className="[grid-area:1/1]" style={{ fontWeight: weight }}>
+      <motion.span className="[grid-area:1/1]" style={{ fontWeight: weight, color }}>
         {letter}
       </motion.span>
     </span>
   );
 }
 
-/** The name, set as wide as the page. Letters near the pointer thin out to the lightest weight and spring back. */
+/** The name, set as wide as the page. Letters near the pointer thin out to the lightest weight and take the brand color, then spring back. */
 export function Wordmark() {
   const pointer = useMotionValue(Number.NaN);
 

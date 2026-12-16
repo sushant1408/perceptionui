@@ -132,7 +132,7 @@ function ThemeSwitch({ value, onValueChange, themes, size, disabled, label, clas
       }}
       disabled={disabled}
       className={cn(
-        "relative inline-flex w-fit items-center rounded-full bg-muted p-[3px] text-muted-foreground pointer-coarse:h-auto",
+        "relative inline-flex w-fit items-center rounded-full bg-muted p-[3px] dark:bg-foreground/[0.07] text-muted-foreground pointer-coarse:h-auto",
         sizes[size].track,
         disabled && "opacity-50",
         className,
@@ -145,7 +145,7 @@ function ThemeSwitch({ value, onValueChange, themes, size, disabled, label, clas
         data-settled={settled ? "" : undefined}
         style={thumb ? ({ "--thumb-x": `${thumb.x - 3}px`, "--thumb-w": `${thumb.w}px` } as CSSProperties) : undefined}
         className={cn(
-          "absolute top-[3px] bottom-[3px] left-[3px] w-(--thumb-w) translate-x-(--thumb-x) rounded-full bg-background shadow-[0_1px_2px_oklch(0_0_0/0.08),0_0_0_1px_oklch(0_0_0/0.04)] dark:bg-foreground/10 dark:shadow-none dark:ring-1 dark:ring-foreground/10",
+          "absolute top-[3px] bottom-[3px] left-[3px] w-(--thumb-w) translate-x-(--thumb-x) rounded-full bg-background shadow-[0_1px_2px_oklch(0_0_0/0.08),0_0_0_1px_oklch(0_0_0/0.04)] dark:bg-foreground/15 dark:shadow-none dark:ring-1 dark:ring-foreground/10",
           "data-settled:transition-[translate,width] data-settled:duration-[260ms] data-settled:ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
           (!thumb || !known) && "opacity-0",
         )}
@@ -158,7 +158,7 @@ function ThemeSwitch({ value, onValueChange, themes, size, disabled, label, clas
           value !== undefined ? "" : theme === "light"
             ? "not-dark:text-foreground not-dark:bg-background not-dark:shadow-[0_1px_2px_oklch(0_0_0/0.08),0_0_0_1px_oklch(0_0_0/0.04)]"
             : theme === "dark"
-              ? "dark:text-foreground dark:bg-foreground/10 dark:ring-1 dark:ring-foreground/10"
+              ? "dark:text-foreground dark:bg-foreground/15 dark:ring-1 dark:ring-foreground/10"
               : "";
         return (
           <Toggle

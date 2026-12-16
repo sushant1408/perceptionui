@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
-import { REST_WEIGHT, THINNEST_WEIGHT, weightAt, Wordmark } from "./wordmark";
+import { colorAt, REST_WEIGHT, THINNEST_WEIGHT, weightAt, Wordmark } from "./wordmark";
 
 test("a letter under the pointer goes to the thinnest weight and the rest stay at rest", () => {
   expect(REST_WEIGHT).toBe(600);
@@ -27,4 +27,10 @@ test("each letter keeps its rest width, so thinning never moves its neighbors", 
 test("the weight springs with motion, pinned", () => {
   expect(JSON.parse(readFileSync("package.json", "utf8")).dependencies.motion).toBe("15.0.3");
   expect(readFileSync("src/components/site/wordmark.tsx", "utf8")).toContain('from "motion/react"');
+});
+
+test("a thinning letter bleeds into the brand color in step with its weight", () => {
+  expect(colorAt(REST_WEIGHT)).toBe("color-mix(in oklch, var(--color-brand) 0%, var(--color-foreground))");
+  expect(colorAt(THINNEST_WEIGHT)).toBe("color-mix(in oklch, var(--color-brand) 100%, var(--color-foreground))");
+  expect(colorAt(350)).toBe("color-mix(in oklch, var(--color-brand) 50%, var(--color-foreground))");
 });
