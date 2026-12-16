@@ -49,7 +49,7 @@ const normalize = (text: string) => text.normalize("NFD").replace(/[̀-ͯ]/g, ""
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(textOf).join(" ");
-  if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
+  if (isValidElement<{ children?: ReactNode }>(node)) return node.type === CommandShortcut ? "" : textOf(node.props.children);
   return "";
 }
 
@@ -57,6 +57,15 @@ function textOf(node: ReactNode): string {
 function matches(search: string, haystack: string[]) {
   const text = normalize(haystack.join(" "));
   return normalize(search).split(/\s+/).filter(Boolean).every((word) => text.includes(word));
+}
+
+/** Scrolls the list, and only the list, so a keyboard-highlighted item is fully shown. */
+function keepInView(list: HTMLElement | null, item: HTMLElement) {
+  if (!list) return;
+  const box = list.getBoundingClientRect();
+  const rect = item.getBoundingClientRect();
+  if (rect.top < box.top) list.scrollTop -= box.top - rect.top + 4;
+  else if (rect.bottom > box.bottom) list.scrollTop += rect.bottom - box.bottom + 4;
 }
 
 const enabledItems = (list: HTMLElement | null) =>
@@ -97,8 +106,10 @@ function Command({ filter = true, label = "Command menu", className, children, .
   const listRef = useRef<HTMLDivElement>(null);
 
   // Keep a highlight on a shown, enabled item: the first one after each search, or when the
-  // highlighted one is filtered out or removed (which changes the count).
+  // highlighted one is filtered out, disabled or swapped for another. It checks after every
+  // render because items can change without their number changing.
   const lastSearch = useRef(search);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- on purpose; setActive only runs when the highlight is invalid
   useLayoutEffect(() => {
     const items = enabledItems(listRef.current);
     const searched = lastSearch.current !== search;
@@ -107,11 +118,7 @@ function Command({ filter = true, label = "Command menu", className, children, .
       const first = items[0]?.id ?? null;
       if (first !== active) setActive(first);
     }
-  }, [search, active, count]);
-
-  useLayoutEffect(() => {
-    if (active) document.getElementById(active)?.scrollIntoView?.({ block: "nearest" });
-  }, [active]);
+  });
 
   const state = useMemo(
     () => ({ search, setSearch, filter, label, listId, listRef, active, setActive, count, register }),
@@ -131,9 +138,29 @@ function Command({ filter = true, label = "Command menu", className, children, .
   );
 }
 
+export interface CommandInputOwnProps {
+  /** The search text, when you control it, for example to filter on a server with `filter={false}`. */
+  value?: string;
+  /** Called with the new search text as it's typed. */
+  onValueChange?: (value: string) => void;
+}
+
 /** The search field. Focus stays here while the arrows move through the list. */
-function CommandInput({ className, onKeyDown, "aria-label": ariaLabel, ...props }: ComponentProps<"input">) {
+function CommandInput({
+  value,
+  onValueChange,
+  onChange,
+  className,
+  onKeyDown,
+  "aria-label": ariaLabel,
+  ...props
+}: CommandInputOwnProps & Omit<ComponentProps<"input">, "value">) {
   const { search, setSearch, label, listId, listRef, active, setActive } = useCommand("CommandInput");
+
+  // A controlled value drives the search, so Empty, groups and the highlight follow it.
+  useLayoutEffect(() => {
+    if (value !== undefined) setSearch(value);
+  }, [value, setSearch]);
 
   const move = (event: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(event);
@@ -143,7 +170,11 @@ function CommandInput({ className, onKeyDown, "aria-label": ariaLabel, ...props 
     const index = items.findIndex((item) => item.id === active);
     const go = (next: number) => {
       event.preventDefault();
-      setActive(items[(next + items.length) % items.length].id);
+      const item = items[(next + items.length) % items.length];
+      setActive(item.id);
+      // The first item scrolls the list to its top, so its group heading shows too.
+      if (item === items[0] && listRef.current) listRef.current.scrollTop = 0;
+      else keepInView(listRef.current, item);
     };
     if (event.key === "ArrowDown") go(index + 1);
     else if (event.key === "ArrowUp") go(index < 0 ? -1 : index - 1);
@@ -169,8 +200,12 @@ function CommandInput({ className, onKeyDown, "aria-label": ariaLabel, ...props 
         autoComplete="off"
         autoCorrect="off"
         spellCheck={false}
-        value={search}
-        onChange={(event) => setSearch(event.target.value)}
+        value={value ?? search}
+        onChange={(event) => {
+          onChange?.(event);
+          onValueChange?.(event.target.value);
+          setSearch(event.target.value);
+        }}
         onKeyDown={move}
         className={cn(
           "h-full w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:text-base",

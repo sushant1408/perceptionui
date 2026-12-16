@@ -52,7 +52,7 @@ import {
 </Command>
 ```
 
-Typing filters the items by their text and `keywords`, ignoring case and accents, and a group hides while none of its items match. The arrows move the highlight while focus stays in the field, and Enter runs the highlighted item's `onSelect`. To filter on a server instead, pass `filter={false}` and render only the items you want.
+Typing filters the items by their text and `keywords`, ignoring case and accents, and a group hides while none of its items match. The arrows move the highlight while focus stays in the field, and Enter runs the highlighted item's `onSelect`. To filter on a server instead, pass `filter={false}` to `Command`, read the text from `CommandInput`'s `value` and `onValueChange`, and render only the items you want.
 
 For a palette that opens over the page, put the Command in a `CommandDialog` and open it from a shortcut, as the Dialog example does.
 
@@ -101,6 +101,8 @@ The list stops at 300px and scrolls, keeping the highlighted item in view.
 ## API reference
 
 <PropsTable path="src/registry/perception/ui/command.tsx" name="CommandOwnProps" />
+
+<PropsTable path="src/registry/perception/ui/command.tsx" name="CommandInputOwnProps" />
 
 <PropsTable path="src/registry/perception/ui/command.tsx" name="CommandItemOwnProps" />
 
