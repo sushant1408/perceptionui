@@ -44,8 +44,8 @@ export function LinesText({ duration = LINES_TEXT_DEFAULTS.duration, stagger = L
       copyClassName="block"
       settings={{ duration, stagger, easing }}
       play={(copy) => {
-        // Lines shrink-wrap the widest one while split; the box keeps its width, so nothing beside it moves.
-        gsap.set(copy, { width: copy.getBoundingClientRect().width, autoRound: false });
+        // Lines shrink-wrap the widest one while split; the box keeps its layout width, so nothing beside it moves.
+        gsap.set(copy, { width: parseFloat(getComputedStyle(copy).width), autoRound: false });
         const split = SplitText.create(copy, { type: "lines", mask: "lines", aria: "none" });
         return gsap
           .from(split.lines, { yPercent: 110, duration: duration / 1000, stagger: stagger / 1000, ease: toEase(easing) })

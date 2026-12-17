@@ -44,8 +44,8 @@ export function StackText({ duration = STACK_TEXT_DEFAULTS.duration, stagger = S
       copyClassName="block"
       settings={{ duration, stagger, easing }}
       play={(copy) => {
-        // Lines shrink-wrap the widest one while split; the box keeps its width, so nothing beside it moves.
-        gsap.set(copy, { width: copy.getBoundingClientRect().width, autoRound: false });
+        // Lines shrink-wrap the widest one while split; the box keeps its layout width, so nothing beside it moves.
+        gsap.set(copy, { width: parseFloat(getComputedStyle(copy).width), autoRound: false });
         const split = SplitText.create(copy, { type: "lines", aria: "none" });
         const top = (split.lines[0] as HTMLElement | undefined)?.offsetTop ?? 0;
         return gsap

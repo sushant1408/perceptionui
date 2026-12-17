@@ -47,8 +47,8 @@ export function BlockText({ duration = BLOCK_TEXT_DEFAULTS.duration, stagger = B
       copyClassName="block"
       settings={{ duration, stagger, color }}
       play={(copy) => {
-        // Lines shrink-wrap the widest one while split; the box keeps its width, so nothing beside it moves.
-        gsap.set(copy, { width: copy.getBoundingClientRect().width, autoRound: false });
+        // Lines shrink-wrap the widest one while split; the box keeps its layout width, so nothing beside it moves.
+        gsap.set(copy, { width: parseFloat(getComputedStyle(copy).width), autoRound: false });
         const split = SplitText.create(copy, { type: "lines,words", aria: "none" });
         const half = duration / 2000;
         // A line shrinks to fit its bar, so it keeps its place in centered or end-aligned text.
