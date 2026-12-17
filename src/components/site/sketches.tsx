@@ -569,6 +569,14 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       <Eye className={`size-3.5 text-(--sk-3) ${hlText}`} />
     </div>
   ),
+  "pointer-text": () => (
+    <div className="relative flex items-end gap-1">
+      {[3, 2.5, 1.5, 1, 1.5, 2.5, 3].map((w, i) => (
+        <div key={i} className={`h-8 rounded-sm bg-(--sk-3) ${i === 3 ? hl : ""}`} style={{ width: `${w * 4}px` }} />
+      ))}
+      <MousePointer2 className="absolute -right-1 -bottom-4 size-4 fill-(--sk-0) text-(--sk-3)" />
+    </div>
+  ),
   popover: () => (
     <div className="flex flex-col items-center gap-1.5">
       <div className={`${panel} relative flex w-32 flex-col gap-1.5 p-2.5 shadow-sm`}>

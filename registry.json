@@ -892,6 +892,52 @@
       ]
     },
     {
+      "name": "pointer-text",
+      "type": "registry:ui",
+      "title": "Pointer Text",
+      "description": "Letters that answer the mouse, thinning out or stepping aside as it passes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/pointer-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pointer-text-demo",
+      "type": "registry:example",
+      "title": "Pointer Text demo",
+      "description": "A headline whose letters thin out under the mouse.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pointer-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pointer-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pointer-text-repel",
+      "type": "registry:example",
+      "title": "Repel",
+      "description": "Letters that step aside as the mouse passes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pointer-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pointer-text-repel.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "number-ticker",
       "type": "registry:ui",
       "title": "Number Ticker",
