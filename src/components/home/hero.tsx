@@ -68,6 +68,9 @@ export function Hero() {
                 Browse components
                 <ArrowRight data-icon="inline-end" aria-hidden />
               </Link>
+              <Link href="/text-animations" className={buttonVariants({ size: "lg", variant: "outline" })}>
+                Browse text animations
+              </Link>
               <Link href="/docs/installation" className={buttonVariants({ size: "lg", variant: "outline" })}>
                 Get started
               </Link>

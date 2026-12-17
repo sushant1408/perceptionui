@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { CatalogEntry } from "@/lib/catalog";
+import type { textGroups } from "@/lib/families";
 import { CatalogGrid } from "./catalog-grid";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -12,13 +13,15 @@ export function CatalogPage({
   entries,
   searchLabel,
   favorites,
+  groups,
 }: {
-  current: "/components" | "/utilities";
+  current: "/components" | "/text-animations" | "/utilities";
   title: string;
   intro: ReactNode;
   entries: CatalogEntry[];
   searchLabel?: string;
   favorites?: boolean;
+  groups?: typeof textGroups;
 }) {
   return (
     <div className="flex flex-1 flex-col">
@@ -28,7 +31,7 @@ export function CatalogPage({
           <h1 className="text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-5xl">{title}</h1>
           <p className="max-w-[65ch] text-lg text-pretty text-muted-foreground">{intro}</p>
         </div>
-        <CatalogGrid entries={entries} searchLabel={searchLabel} favorites={favorites} />
+        <CatalogGrid entries={entries} groups={groups} searchLabel={searchLabel} favorites={favorites} />
       </main>
       <SiteFooter />
     </div>
