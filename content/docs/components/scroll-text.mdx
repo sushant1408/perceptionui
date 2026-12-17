@@ -15,16 +15,9 @@ description: Text that lights up word by word as you scroll, tied to the scrollb
 </Tab>
 <Tab value="Manual">
 
-Install PerceptionUI's shared utilities:
+Add its animations to your global CSS file, after the Tailwind import:
 
-<InstallCommand command="npm install perceptionui" />
-
-Import the utilities in your global CSS file, right after Tailwind. They carry the text animations.
-
-```css
-@import "tailwindcss";
-@import "perceptionui/tailwind.css";
-```
+<ComponentCss name="scroll-text" />
 
 Copy the shared text motion file into your `lib` folder. Every text component uses it.
 

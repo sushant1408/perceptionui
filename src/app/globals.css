@@ -3,6 +3,9 @@
 @import "./reset-colors.css";
 @import "fumadocs-ui/css/shadcn.css";
 @import "fumadocs-ui/css/preset.css";
+@import "../registry/perception/css/text-reveal.css";
+@import "../registry/perception/css/text-loop.css";
+@import "../registry/perception/css/scroll-text.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
