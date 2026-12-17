@@ -154,7 +154,9 @@ function Wave({ text, s }: { text: string; s: Settings }) {
 
 function Glitch({ text }: { text: string }) {
   const still = useReducedMotion();
-  const copy = "[grid-area:1/1] opacity-0 animate-text-glitch motion-reduce:hidden";
+  // A paused animation still shows its current frame, a shifted slice, so the copies hide while stopped.
+  const copy =
+    "[grid-area:1/1] opacity-0 animate-text-glitch motion-reduce:hidden in-[[data-slot=text-loop][data-running=false]]:invisible";
   return (
     <span className="inline-grid">
       <span className="[grid-area:1/1]">{text}</span>
@@ -172,7 +174,7 @@ function Glitch({ text }: { text: string }) {
   );
 }
 
-function Circle({ text, center }: { text: string; center: ReactNode }) {
+function Circle({ text }: { text: string }) {
   const ring = graphemes(`${text} · `);
   return (
     <span className="relative inline-grid place-items-center align-middle">
@@ -188,7 +190,6 @@ function Circle({ text, center }: { text: string; center: ReactNode }) {
           </span>
         ))}
       </span>
-      {center ? <span className="absolute inset-0 grid place-items-center">{center}</span> : null}
     </span>
   );
 }
@@ -237,7 +238,8 @@ export function TextLoop({
   if (effect === "shine") copy = <Shine text={children} s={s} running={running} />;
   else if (effect === "wave") copy = <Wave text={children} s={s} />;
   else if (effect === "glitch") copy = <Glitch text={children} />;
-  else copy = <Circle text={children} center={center} />;
+  else copy = <Circle text={children} />;
+  const spoken = <Spoken text={children}>{copy}</Spoken>;
 
   return (
     <Comp
@@ -250,7 +252,15 @@ export function TextLoop({
       {...props}
       {...hover}
     >
-      <Spoken text={children}>{copy}</Spoken>
+      {effect === "circle" && center ? (
+        // The center sits beside the hidden copy, so a link or button in it stays readable.
+        <span className="relative inline-grid place-items-center align-middle">
+          {spoken}
+          <span className="absolute inset-0 grid place-items-center">{center}</span>
+        </span>
+      ) : (
+        spoken
+      )}
     </Comp>
   );
 }

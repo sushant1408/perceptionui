@@ -54,23 +54,27 @@ export function Spoken({ text, children, className }: { text: ReactNode; childre
 
 export type Trigger = "view" | "mount";
 
-/** `"mount"` plays from the first paint; `"view"` waits until half the element is visible, then plays once. */
+/**
+ * `"mount"` plays from the first paint; `"view"` plays once, when half the element is visible or,
+ * for text too tall for that, once it reaches the top half of the screen.
+ */
 export function useTrigger(ref: RefObject<Element | null>, trigger: Trigger): "waiting" | "playing" {
   const [seen, setSeen] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (trigger !== "view" || seen || !el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting && entry.intersectionRatio >= 0.5) {
-          setSeen(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.5 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    const play = (entries: IntersectionObserverEntry[], minimum: number) => {
+      const entry = entries[0];
+      if (entry?.isIntersecting && entry.intersectionRatio >= minimum) setSeen(true);
+    };
+    const halfScreen = new IntersectionObserver((entries) => play(entries, 0), { rootMargin: "0px 0px -50% 0px" });
+    const halfShown = new IntersectionObserver((entries) => play(entries, 0.5), { threshold: 0.5 });
+    halfScreen.observe(el);
+    halfShown.observe(el);
+    return () => {
+      halfScreen.disconnect();
+      halfShown.disconnect();
+    };
   }, [ref, trigger, seen]);
   return trigger === "mount" || seen ? "playing" : "waiting";
 }
@@ -147,18 +151,21 @@ export function useRunning(
 
 /**
  * A spring as a CSS `linear()` easing: no bounce settles without overshoot, more bounce overshoots
- * and rings. Sampled at 40 points over a spring that settles in `durationMs`.
+ * and rings. Sampled at 40 points over a spring stiff enough to settle within 1% by `durationMs`.
  */
 export function springEasing(bounce: number, durationMs: number): string {
   const seconds = Math.max(durationMs, 1) / 1000;
   const damping = Math.min(Math.max(1 - bounce, 0.05), 1);
-  const natural = (2 * Math.PI) / seconds;
-  const at = (t: number) => {
+  // Starts where the decay envelope reaches 1% at the end, then stiffens until the last 8% holds within it.
+  let natural = Math.log(100) / (damping * seconds);
+  const settled = () => [0.92, 0.95, 0.975, 1].every((f) => Math.abs(1 - at(f * seconds)) <= 0.009);
+  for (let i = 0; i < 40 && !settled(); i++) natural *= 1.1;
+  function at(t: number) {
     if (damping >= 1) return 1 - (1 + natural * t) * Math.exp(-natural * t);
     const ringing = natural * Math.sqrt(1 - damping * damping);
     const decay = Math.exp(-damping * natural * t);
     return 1 - decay * (Math.cos(ringing * t) + ((damping * natural) / ringing) * Math.sin(ringing * t));
-  };
+  }
   const points = Array.from({ length: 40 }, (_, i) => (i === 39 ? 1 : Math.round(at((i / 39) * seconds) * 1000) / 1000));
   return `linear(${points.join(", ")})`;
 }

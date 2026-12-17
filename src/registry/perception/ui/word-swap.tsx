@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
-import { Spoken, textEasing, useRunning } from "@/registry/perception/lib/text-motion";
+import { Spoken, textEasing, useReducedMotion, useRunning } from "@/registry/perception/lib/text-motion";
 import { cn } from "@/registry/perception/lib/utils";
 
 export type WordSwapEffect = "slot" | "cube" | "blur";
@@ -79,30 +79,46 @@ export function WordSwap({
 }: WordSwapProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const { running, hover } = useRunning(ref, paused, { onPointerEnter, onPointerLeave });
-  const [index, setIndex] = useState(0);
-  const [previous, setPrevious] = useState<number | null>(null);
+  const still = useReducedMotion();
+  // `arriving` holds the next word in its waiting pose for one frame, so it always enters from
+  // the same side, even with two words, where it would otherwise turn back from where it left.
+  const [swap, setSwap] = useState({ index: 0, previous: null as number | null, arriving: false });
+  const [wordsKey, setWordsKey] = useState(words.join("\n"));
+  if (wordsKey !== words.join("\n")) {
+    setWordsKey(words.join("\n"));
+    setSwap({ index: 0, previous: null, arriving: false });
+  }
+  const index = still ? 0 : swap.index % words.length;
+  const previous = still || swap.previous === null ? null : swap.previous % words.length;
 
   const swaps = running && words.length > 1;
   useEffect(() => {
     if (!swaps) return;
     const timer = setInterval(() => {
-      setIndex((i) => {
-        setPrevious(i);
-        return (i + 1) % words.length;
-      });
+      setSwap((s) => ({ index: (s.index + 1) % words.length, previous: s.index, arriving: true }));
     }, interval);
     return () => clearInterval(timer);
   }, [swaps, interval, words.length]);
 
-  // Measured again once the webfont arrives: widths taken in the fallback font clip longer words.
+  useEffect(() => {
+    if (!swap.arriving) return;
+    // A frame in the waiting pose, so the transition starts from it.
+    const frame = requestAnimationFrame(() => setSwap((s) => ({ ...s, arriving: false })));
+    return () => cancelAnimationFrame(frame);
+  }, [swap.arriving]);
+
+  // offsetWidth ignores transforms, which scale or turn the waiting words. Measured again when the
+  // words resize, which covers the webfont arriving and breakpoint font sizes.
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [widths, setWidths] = useState<number[]>([]);
   useLayoutEffect(() => {
     if (width !== "fit") return;
-    const measure = () => setWidths(wordRefs.current.map((el) => el?.getBoundingClientRect().width ?? 0));
+    const measure = () => setWidths(wordRefs.current.map((el) => el?.offsetWidth ?? 0));
     measure();
-    void document.fonts?.ready.then(measure);
-  }, [width, words]);
+    const observer = new ResizeObserver(measure);
+    for (const el of wordRefs.current) if (el) observer.observe(el);
+    return () => observer.disconnect();
+  }, [width, wordsKey]);
 
   const fitted = width === "fit" && widths[index] ? Math.ceil(widths[index]) + 1 : undefined;
   const vars = {
@@ -132,7 +148,7 @@ export function WordSwap({
     >
       <Spoken text={words[0]} className={cn("grid", effect === "cube" && "[perspective:var(--text-perspective)]")}>
         {words.map((word, i) => {
-          const state = i === index ? "in" : i === previous ? "out" : "idle";
+          const state = i === index ? (swap.arriving ? "idle" : "in") : i === previous ? "out" : "idle";
           return (
             <span
               key={`${word}-${i}`}
@@ -143,7 +159,7 @@ export function WordSwap({
               className={cn(
                 "[grid-area:1/1] justify-self-start whitespace-nowrap transition-[translate,opacity,filter,scale,transform] duration-(--text-duration) ease-(--text-easing)",
                 "data-[word=idle]:opacity-0 data-[word=idle]:transition-none data-[word=out]:opacity-0",
-                width === "fit" && state !== "in" && "absolute top-0 left-0",
+                width === "fit" && i !== index && "absolute top-0 left-0",
                 looks[effect],
                 "motion-reduce:transition-opacity motion-reduce:duration-200",
               )}
