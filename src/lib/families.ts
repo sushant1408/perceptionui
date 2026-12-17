@@ -32,7 +32,7 @@ export const textGroups: TextGroup[] = [
   { name: "Loops", line: "Text that keeps moving while it's on screen.", slugs: ["shine-text", "wave-text", "glitch-text", "circle-text"] },
   { name: "Word swaps", line: "One word that cycles through a list.", slugs: ["slot-swap", "cube-swap", "blur-swap"] },
   { name: "Numbers", line: "Numbers that roll and count.", slugs: ["odometer", "count-up"] },
-  { name: "Pointer", line: "Text that answers the pointer.", slugs: ["pointer-text"] },
+  { name: "Pointer", line: "Text that answers the pointer.", slugs: ["weight-text", "repel-text"] },
   { name: "Scroll", line: "Text tied to the scrollbar.", slugs: ["scroll-text"] },
 ];
 

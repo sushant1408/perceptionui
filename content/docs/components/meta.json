@@ -56,13 +56,13 @@
     "odometer",
     "pagination",
     "password-input",
-    "pointer-text",
     "pop-text",
     "popover",
     "progress",
     "radio-group",
     "random-text",
     "rating",
+    "repel-text",
     "resizable",
     "rise-text",
     "scramble-text",
@@ -89,6 +89,7 @@
     "tree-view",
     "typewriter-text",
     "wave-text",
+    "weight-text",
     "wipe-text"
   ]
 }

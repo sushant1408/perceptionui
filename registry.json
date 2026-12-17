@@ -232,6 +232,25 @@
       ]
     },
     {
+      "name": "text-pointer",
+      "type": "registry:lib",
+      "title": "Text pointer",
+      "description": "The shell every pointer text runs in: letters that answer a mouse or a pen.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/lib/text-pointer.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
       "name": "color",
       "type": "registry:lib",
       "title": "Color",
@@ -1489,6 +1508,76 @@
       ]
     },
     {
+      "name": "weight-text",
+      "type": "registry:ui",
+      "title": "Weight Text",
+      "description": "Text whose letters thin out near the mouse.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-pointer.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/weight-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "weight-text-demo",
+      "type": "registry:example",
+      "title": "Weight Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/weight-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/weight-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "repel-text",
+      "type": "registry:ui",
+      "title": "Repel Text",
+      "description": "Text whose letters get pushed aside by the mouse and spring back.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-pointer.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/repel-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "repel-text-demo",
+      "type": "registry:example",
+      "title": "Repel Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/repel-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/repel-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "rise-text",
       "type": "registry:ui",
       "title": "Rise Text",
@@ -1569,56 +1658,6 @@
       "files": [
         {
           "path": "src/registry/perception/examples/scroll-text-article.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "pointer-text",
-      "type": "registry:ui",
-      "title": "Pointer Text",
-      "description": "Letters that answer the mouse, thinning out or stepping aside as it passes.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/utils.json",
-        "https://perceptionui.dev/r/text-motion.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/ui/pointer-text.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "dependencies": [
-        "gsap",
-        "@gsap/react"
-      ]
-    },
-    {
-      "name": "pointer-text-demo",
-      "type": "registry:example",
-      "title": "Pointer Text demo",
-      "description": "A headline whose letters thin out under the mouse.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/pointer-text.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/pointer-text-demo.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "pointer-text-repel",
-      "type": "registry:example",
-      "title": "Repel",
-      "description": "Letters that step aside as the mouse passes.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/pointer-text.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/pointer-text-repel.tsx",
           "type": "registry:example"
         }
       ]

@@ -320,8 +320,6 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "password-input-new": () => import("@/registry/perception/examples/password-input-new"),
   "password-input-no-toggle": () => import("@/registry/perception/examples/password-input-no-toggle"),
   "password-input-sign-in": () => import("@/registry/perception/examples/password-input-sign-in"),
-  "pointer-text-demo": () => import("@/registry/perception/examples/pointer-text-demo"),
-  "pointer-text-repel": () => import("@/registry/perception/examples/pointer-text-repel"),
   "pop-text-demo": () => import("@/registry/perception/examples/pop-text-demo"),
   "popover-align": () => import("@/registry/perception/examples/popover-align"),
   "popover-demo": () => import("@/registry/perception/examples/popover-demo"),
@@ -345,6 +343,7 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "rating-readonly": () => import("@/registry/perception/examples/rating-readonly"),
   "rating-sizes": () => import("@/registry/perception/examples/rating-sizes"),
   "rating-summary": () => import("@/registry/perception/examples/rating-summary"),
+  "repel-text-demo": () => import("@/registry/perception/examples/repel-text-demo"),
   "resizable-demo": () => import("@/registry/perception/examples/resizable-demo"),
   "resizable-handle": () => import("@/registry/perception/examples/resizable-handle"),
   "resizable-vertical": () => import("@/registry/perception/examples/resizable-vertical"),
@@ -484,6 +483,7 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "tree-view-single": () => import("@/registry/perception/examples/tree-view-single"),
   "typewriter-text-demo": () => import("@/registry/perception/examples/typewriter-text-demo"),
   "wave-text-demo": () => import("@/registry/perception/examples/wave-text-demo"),
+  "weight-text-demo": () => import("@/registry/perception/examples/weight-text-demo"),
   "wipe-text-demo": () => import("@/registry/perception/examples/wipe-text-demo"),
 };
 

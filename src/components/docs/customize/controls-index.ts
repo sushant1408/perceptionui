@@ -43,12 +43,12 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "number-field": () => import("./number-field.controls").then((m) => m.numberFieldControls),
   "odometer": () => import("./odometer.controls").then((m) => m.odometerControls),
   "password-input": () => import("./password-input.controls").then((m) => m.passwordInputControls),
-  "pointer-text": () => import("./pointer-text.controls").then((m) => m.pointerTextControls),
   "pop-text": () => import("./pop-text.controls").then((m) => m.popTextControls),
   "popover": () => import("./popover.controls").then((m) => m.popoverControls),
   "radio-group": () => import("./radio-group.controls").then((m) => m.radioGroupControls),
   "random-text": () => import("./random-text.controls").then((m) => m.randomTextControls),
   "rating": () => import("./rating.controls").then((m) => m.ratingControls),
+  "repel-text": () => import("./repel-text.controls").then((m) => m.repelTextControls),
   "resizable": () => import("./resizable.controls").then((m) => m.resizableControls),
   "rise-text": () => import("./rise-text.controls").then((m) => m.riseTextControls),
   "scramble-text": () => import("./scramble-text.controls").then((m) => m.scrambleTextControls),
@@ -68,6 +68,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "tree-view": () => import("./tree-view.controls").then((m) => m.treeViewControls),
   "typewriter-text": () => import("./typewriter-text.controls").then((m) => m.typewriterTextControls),
   "wave-text": () => import("./wave-text.controls").then((m) => m.waveTextControls),
+  "weight-text": () => import("./weight-text.controls").then((m) => m.weightTextControls),
   "wipe-text": () => import("./wipe-text.controls").then((m) => m.wipeTextControls),
 };
 
