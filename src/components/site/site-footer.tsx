@@ -13,7 +13,7 @@ const footerLink =
 const columns = [
   { title: "Product", links: [...SITE_LINKS, { href: "/docs/installation", label: "Installation" }] },
   {
-    title: "Popular",
+    title: "Start with",
     links: [
       { href: "/docs/components/dialog", label: "Dialog" },
       { href: "/docs/components/color-picker", label: "Color Picker" },
@@ -31,7 +31,7 @@ const columns = [
   },
 ];
 
-/** The site's footer: every section, popular components and the project, then the name set huge. `children` adds controls under the blurb. */
+/** The site's footer: every section, a few components to start with, and the project, then the name set huge. `children` adds controls under the blurb. */
 export function SiteFooter({ children }: { children?: ReactNode }) {
   return (
     <footer className="overflow-hidden border-t border-border">

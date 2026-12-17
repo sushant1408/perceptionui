@@ -74,7 +74,7 @@ const QUESTIONS: { value: string; question: string; answer: ReactNode }[] = [
   },
 ];
 
-/** The questions people ask before installing, answered from what the docs say. */
+/** What to know before installing, answered from what the docs say. */
 export function Faq() {
   return (
     <Accordion className="border-t border-border">
