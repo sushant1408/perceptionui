@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
-import { Spoken, textEasing, useReducedMotion, useRunning } from "@/registry/perception/lib/text-motion";
+import { animate, AnimatePresence, motion, useIsPresent, type TargetAndTransition, type Transition } from "motion/react";
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
+import { Spoken, useReducedMotion, useRunning } from "@/registry/perception/lib/text-motion";
 import { cn } from "@/registry/perception/lib/utils";
 
 export type WordSwapEffect = "slot" | "cube" | "blur";
@@ -18,10 +19,10 @@ export interface WordSwapOwnProps {
   effect?: WordSwapEffect;
   /** Milliseconds each word stays. @defaultValue 2200 */
   interval?: number;
-  /** Milliseconds the change takes. @defaultValue 500 */
+  /** Milliseconds the spring takes to settle. @defaultValue 500 */
   duration?: number;
-  /** Any CSS easing. `textEasing` from `text-motion` has the named curves. @defaultValue textEasing.outExpo */
-  easing?: string;
+  /** How far the spring overshoots, from 0 (none) to 1. @defaultValue 0 */
+  bounce?: number;
   /**
    * `"fit"` eases the line's width to each word; `"widest"` holds the widest word's width, so
    * nothing after it moves.
@@ -42,18 +43,35 @@ export const WORD_SWAP_DEFAULTS = {
   effect: "slot",
   interval: 2200,
   duration: 500,
-  easing: textEasing.outExpo,
+  bounce: 0,
   width: "fit",
   perspective: 600,
   blur: 8,
 } as const;
 
-// Written out in full: Tailwind only generates classes it can read in the source.
-const looks: Record<WordSwapEffect, string> = {
-  slot: "data-[word=idle]:translate-y-full data-[word=out]:-translate-y-full",
-  cube: "[transform-origin:50%_50%_-0.5em] backface-hidden data-[word=idle]:[transform:rotateX(-90deg)] data-[word=out]:[transform:rotateX(90deg)]",
-  blur: "data-[word=idle]:scale-106 data-[word=idle]:blur-(--text-blur) data-[word=out]:scale-94 data-[word=out]:blur-(--text-blur)",
+type Look = { initial: TargetAndTransition; animate: TargetAndTransition; exit: TargetAndTransition };
+
+// Where a word comes in from and leaves to. Each swap mounts a fresh word, so it always enters
+// from `initial`, whichever word left last.
+const looks: Record<WordSwapEffect, (blur: number) => Look> = {
+  slot: () => ({ initial: { y: "100%", opacity: 0 }, animate: { y: "0%", opacity: 1 }, exit: { y: "-100%", opacity: 0 } }),
+  cube: () => ({ initial: { rotateX: -90, opacity: 0 }, animate: { rotateX: 0, opacity: 1 }, exit: { rotateX: 90, opacity: 0 } }),
+  blur: (px) => ({
+    initial: { filter: `blur(${px}px)`, scale: 1.06, opacity: 0 },
+    animate: { filter: "blur(0px)", scale: 1, opacity: 1 },
+    exit: { filter: `blur(${px}px)`, scale: 0.94, opacity: 0 },
+  }),
 };
+const fade: Look = { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } };
+
+function Word({ look, transition, className, children }: { look: Look; transition: Transition; className: string; children: ReactNode }) {
+  const present = useIsPresent();
+  return (
+    <motion.span data-word={present ? "in" : "out"} className={className} initial={look.initial} animate={look.animate} exit={look.exit} transition={transition}>
+      {children}
+    </motion.span>
+  );
+}
 
 type WordSwapProps = WordSwapOwnProps & Omit<ComponentProps<"span">, "children">;
 
@@ -66,7 +84,7 @@ export function WordSwap({
   effect = WORD_SWAP_DEFAULTS.effect,
   interval = WORD_SWAP_DEFAULTS.interval,
   duration = WORD_SWAP_DEFAULTS.duration,
-  easing = WORD_SWAP_DEFAULTS.easing,
+  bounce = WORD_SWAP_DEFAULTS.bounce,
   width = WORD_SWAP_DEFAULTS.width,
   perspective = WORD_SWAP_DEFAULTS.perspective,
   blur = WORD_SWAP_DEFAULTS.blur,
@@ -80,54 +98,54 @@ export function WordSwap({
   const ref = useRef<HTMLSpanElement>(null);
   const { running, hover } = useRunning(ref, paused, { onPointerEnter, onPointerLeave });
   const still = useReducedMotion();
-  // `arriving` holds the next word in its waiting pose for one frame, so it always enters from
-  // the same side, even with two words, where it would otherwise turn back from where it left.
-  const [swap, setSwap] = useState({ index: 0, previous: null as number | null, arriving: false });
+  const [swap, setSwap] = useState({ index: 0, previous: null as number | null });
   const [wordsKey, setWordsKey] = useState(words.join("\n"));
   if (wordsKey !== words.join("\n")) {
     setWordsKey(words.join("\n"));
-    setSwap({ index: 0, previous: null, arriving: false });
+    setSwap({ index: 0, previous: null });
   }
   const index = still ? 0 : swap.index % words.length;
-  const previous = still || swap.previous === null ? null : swap.previous % words.length;
 
   const swaps = running && words.length > 1;
   useEffect(() => {
     if (!swaps) return;
-    const timer = setInterval(() => {
-      setSwap((s) => ({ index: (s.index + 1) % words.length, previous: s.index, arriving: true }));
-    }, interval);
+    const timer = setInterval(() => setSwap((s) => ({ index: (s.index + 1) % words.length, previous: s.index })), interval);
     return () => clearInterval(timer);
   }, [swaps, interval, words.length]);
 
-  useEffect(() => {
-    if (!swap.arriving) return;
-    // A frame in the waiting pose, so the transition starts from it.
-    const frame = requestAnimationFrame(() => setSwap((s) => ({ ...s, arriving: false })));
-    return () => cancelAnimationFrame(frame);
-  }, [swap.arriving]);
-
-  // offsetWidth ignores transforms, which scale or turn the waiting words. Measured again when the
-  // words resize, which covers the webfont arriving and breakpoint font sizes.
-  const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  // Invisible copies are measured, so transforms on the moving words never skew the width.
+  // offsetWidth ignores transforms; measured again when the copies resize (webfont, breakpoints).
+  const measureRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [widths, setWidths] = useState<number[]>([]);
   useLayoutEffect(() => {
     if (width !== "fit") return;
-    const measure = () => setWidths(wordRefs.current.map((el) => el?.offsetWidth ?? 0));
+    const measure = () => setWidths(measureRefs.current.map((el) => el?.offsetWidth ?? 0));
     measure();
     const observer = new ResizeObserver(measure);
-    for (const el of wordRefs.current) if (el) observer.observe(el);
+    for (const el of measureRefs.current) if (el) observer.observe(el);
     return () => observer.disconnect();
   }, [width, wordsKey]);
 
   const fitted = width === "fit" && widths[index] ? Math.ceil(widths[index]) + 1 : undefined;
-  const vars = {
-    "--text-duration": `${duration}ms`,
-    "--text-easing": easing,
-    "--text-blur": `${blur}px`,
-    "--text-perspective": `${perspective}px`,
-    width: fitted,
-  } as CSSProperties;
+  const transition: Transition = still ? { duration: 0.2 } : { type: "spring", visualDuration: duration / 1000, bounce };
+  const look = still ? fade : looks[effect](blur);
+  const copy = "[grid-area:1/1] justify-self-start whitespace-nowrap";
+
+  // The first width is set outright; later ones spring there.
+  const placed = useRef(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || fitted === undefined) return;
+    if (!placed.current) {
+      placed.current = true;
+      el.style.width = `${fitted}px`;
+      return;
+    }
+    const controls = animate(el, { width: fitted }, transition);
+    return () => controls.stop();
+    // transition is rebuilt each render; its inputs are the dependencies.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fitted, still, duration, bounce]);
 
   return (
     <span
@@ -138,36 +156,42 @@ export function WordSwap({
       className={cn(
         // Clips only top and bottom, so a longer word isn't cut while the line widens to fit it.
         "relative -mb-[0.14em] inline-block overflow-x-visible overflow-y-clip pb-[0.14em] align-bottom",
-        fitted !== undefined && "transition-[width] duration-(--text-duration) ease-(--text-easing)",
         effect === "cube" && "overflow-visible",
         className,
       )}
-      style={{ ...vars, ...style }}
+      style={{ ...style, ...(effect === "cube" ? { "--text-perspective": `${perspective}px` } : {}) } as CSSProperties}
       {...props}
       {...hover}
     >
-      <Spoken text={words[0]} className={cn("grid", effect === "cube" && "[perspective:var(--text-perspective)]")}>
-        {words.map((word, i) => {
-          const state = i === index ? (swap.arriving ? "idle" : "in") : i === previous ? "out" : "idle";
-          return (
-            <span
-              key={`${word}-${i}`}
-              ref={(el) => {
-                wordRefs.current[i] = el;
-              }}
-              data-word={state}
-              className={cn(
-                "[grid-area:1/1] justify-self-start whitespace-nowrap transition-[translate,opacity,filter,scale,transform] duration-(--text-duration) ease-(--text-easing)",
-                "data-[word=idle]:opacity-0 data-[word=idle]:transition-none data-[word=out]:opacity-0",
-                width === "fit" && i !== index && "absolute top-0 left-0",
-                looks[effect],
-                "motion-reduce:transition-opacity motion-reduce:duration-200",
-              )}
-            >
-              {word}
-            </span>
-          );
-        })}
+      <Spoken text={words[0]} className={cn("relative grid", effect === "cube" && "[perspective:var(--text-perspective)]")}>
+        {width === "fit"
+          ? words.map((word, i) => (
+              <span
+                key={`${word}-${i}`}
+                ref={(el) => {
+                  measureRefs.current[i] = el;
+                }}
+                data-word-measure=""
+                className="invisible absolute top-0 left-0 whitespace-nowrap"
+              >
+                {word}
+              </span>
+            ))
+          : words.map((word, i) => (
+              <span key={`${word}-${i}`} data-word-ghost="" className={cn("invisible", copy)}>
+                {word}
+              </span>
+            ))}
+        <AnimatePresence mode="popLayout" initial={false}>
+          <Word
+            key={`${index}-${words[index]}`}
+            look={look}
+            transition={transition}
+            className={cn(copy, effect === "cube" && "[transform-origin:50%_50%_-0.5em] backface-hidden")}
+          >
+            {words[index]}
+          </Word>
+        </AnimatePresence>
       </Spoken>
     </span>
   );

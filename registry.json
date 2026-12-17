@@ -1183,6 +1183,9 @@
           "path": "src/registry/perception/ui/word-swap.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "motion"
       ]
     },
     {

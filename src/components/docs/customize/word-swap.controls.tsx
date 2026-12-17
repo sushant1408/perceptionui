@@ -14,6 +14,7 @@ const { controls: perEffect, chosen } = effectControls({
 const shared: Control[] = [
   { kind: "slider", prop: "interval", label: "Change every", min: 800, max: 6000, step: 100, default: WORD_SWAP_DEFAULTS.interval, code: [{ tag: "WordSwap" }] },
   { kind: "slider", prop: "duration", label: "Duration", min: 100, max: 1500, step: 10, default: WORD_SWAP_DEFAULTS.duration, code: [{ tag: "WordSwap" }] },
+  { kind: "slider", prop: "bounce", label: "Bounce", min: 0, max: 0.7, step: 0.05, default: WORD_SWAP_DEFAULTS.bounce, code: [{ tag: "WordSwap" }] },
   { kind: "select", prop: "width", label: "Width", options: ["fit", "widest"], default: WORD_SWAP_DEFAULTS.width, code: [{ tag: "WordSwap" }] },
 ];
 
