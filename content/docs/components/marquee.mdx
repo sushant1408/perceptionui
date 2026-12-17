@@ -68,7 +68,7 @@ Marquee
 
 ### Logos
 
-`MarqueeFade` fades both ends, so logos arrive and leave softly. It's a mask, so it works over any background.
+`MarqueeFade` fades the last 48px at both ends, so logos fade in and out instead of being cut off. It's a mask, so it works over any background.
 
 <ComponentPreview name="marquee-logos" />
 
@@ -102,7 +102,7 @@ Give each image its width and height, so the copies line up before the photos lo
 
 <PropsTable path="src/registry/perception/ui/marquee.tsx" name="MarqueeOwnProps" />
 
-It also accepts every prop of a `div`. Give it an `aria-label`: it names the region.
+It also accepts every prop of a `div`. Give it an `aria-label` to name the region.
 
 ### MarqueeFade
 
@@ -113,6 +113,6 @@ It also accepts every prop of a `div`. Give it an `aria-label`: it names the reg
 ## Accessibility
 
 - Anything that moves for more than five seconds needs a way to stop it ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)). Marquee stops on hover and keyboard focus, and stands still with reduced motion. For a marquee that carries information people must read, such as news, add your own pause control.
-- The marquee is a `region` with your label. Screen readers read the content once: the copies are hidden from them and from the keyboard.
+- The marquee is a `region` with your label. Screen readers read the content once, because the copies are hidden from them and from the keyboard.
 - Keyboard focus inside the marquee stops it, so a link in it holds still while someone tabs to it. Focus from a mouse click doesn't, so clicking a link in it never leaves it frozen.
 - With reduced motion on, nothing moves. The copies go away, and the row becomes one you scroll by hand.

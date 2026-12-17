@@ -19,7 +19,7 @@ export const CHAPTERS = [
 // Each line slides by its own amount as the hero leaves; with reduced motion they stay put.
 const line = "block will-change-transform motion-reduce:translate-x-0";
 
-export function Hero({ count }: { count: number }) {
+export function Hero() {
   const ref = useRef<HTMLElement>(null);
 
   // As the hero leaves, its lines slide apart, one to one with the scroll.
@@ -50,11 +50,7 @@ export function Hero({ count }: { count: number }) {
       <div className="relative isolate">
         <DepthGrid />
         <div className="mx-auto flex w-full max-w-6xl flex-col px-6 pt-10 pb-20 sm:pt-16">
-        <span className="inline-flex items-center gap-2 self-start rounded-full bg-brand-tint px-3 py-1 text-sm font-medium text-brand">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
-          {count} components, ready to copy
-        </span>
-        <h1 className="mt-8 text-[clamp(3.25rem,11vw,9.5rem)] leading-[0.9] font-semibold tracking-[-0.055em]">
+        <h1 className="text-[clamp(3.25rem,11vw,9.5rem)] leading-[0.9] font-semibold tracking-[-0.055em]">
           <span className={`${line} translate-x-[calc(var(--h,0)*-14vw)]`}>Components</span>
           <span className={`${line} translate-x-[calc(var(--h,0)*10vw)]`}>
             that <span className="text-brand">refuse</span>

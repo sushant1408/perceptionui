@@ -1,5 +1,5 @@
 /**
- * Glide: how Accordion and Collapsible panels open and close (decided in the Batch 2 prototype round).
+ * Glide: how Accordion and Collapsible panels open and close.
  * Both files write these classes out so each still works when copied alone; both files' tests check
  * every entry, so a class that drifts in one file fails there.
  */

@@ -8,7 +8,6 @@ import { DocsTab, DocsTabs } from "@/components/docs/install-tabs";
 import { FrameworkCards } from "@/components/docs/framework-cards";
 import { PropsTable } from "@/components/docs/props-table";
 
-/** Components available inside docs MDX. */
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,

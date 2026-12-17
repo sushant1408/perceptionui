@@ -40,7 +40,7 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/componen
 </ResizablePanelGroup>
 ```
 
-Give sizes as strings with a unit: `defaultSize="50%"` or `minSize="200px"`. A plain number is pixels, so `defaultSize={50}` makes a 50px panel. Write the `%`: a bare `"50"` also means 50 percent once the page is running, but the server can't render it, so the panels jump when the page loads.
+Give sizes as strings with a unit: `defaultSize="50%"` or `minSize="200px"`. A plain number is pixels, so `defaultSize={50}` makes a 50px panel. Write the `%`. A bare `"50"` also means 50 percent once the page is running, but the server can't render it, so the panels jump when the page loads.
 
 To keep a layout between visits, save it from `onLayoutChange` into a cookie, read the cookie on the server, and pass it back as the group's `defaultLayout`. Reading it on the server means the page renders at the saved sizes, with no jump after it loads. Saving to `localStorage` instead makes the panels jump on every reload.
 

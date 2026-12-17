@@ -64,7 +64,6 @@ function InputGroupAddon({
   function focusControl(event: MouseEvent<HTMLDivElement>) {
     onMouseDown?.(event);
     if (event.defaultPrevented || (event.target as Element).closest("button, a, input, textarea, select")) return;
-    // Keep focus from landing on the addon, then hand it to the input.
     event.preventDefault();
     event.currentTarget.closest("[data-slot=input-group]")?.querySelector<HTMLElement>(CONTROL)?.focus();
   }
@@ -153,6 +152,7 @@ function InputGroupTextarea({
     <Field.Control
       render={<textarea />}
       data-slot="input-group-control"
+      // Field.Control types its events for an <input>; it renders the <textarea> above.
       onKeyDown={submitOnModEnter as unknown as Field.Control.Props["onKeyDown"]}
       style={{ "--max-rows": maxRows, ...style } as CSSProperties}
       className={cn(

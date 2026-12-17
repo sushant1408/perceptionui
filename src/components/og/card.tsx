@@ -175,7 +175,6 @@ async function renderPng(card: CardData): Promise<Uint8Array> {
   return new Uint8Array(await image.arrayBuffer());
 }
 
-/** One share image, as a PNG response. */
 export async function renderCard(card: CardData): Promise<Response> {
   const png = await renderPng(card);
   return new Response(png as BodyInit, { headers: { "Content-Type": "image/png" } });

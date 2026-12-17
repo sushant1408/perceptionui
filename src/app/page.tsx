@@ -47,7 +47,7 @@ export default function Home() {
         <SiteHeader />
 
         <main className="flex flex-1 flex-col">
-          <Hero count={components.length} />
+          <Hero />
           <Chapter
             id="detail"
             n="01"
@@ -107,7 +107,7 @@ export default function Home() {
           <Chapter
             id="faq"
             title="Before you install."
-            lead="The questions people ask before adding the first component, answered."
+            lead="What to know before you add your first component."
           >
             <Faq />
           </Chapter>

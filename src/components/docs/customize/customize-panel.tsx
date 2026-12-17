@@ -24,7 +24,7 @@ export function CustomizableStage({ controls, replay = false }: { controls: stri
   return <CustomizeStage def={use(loadPanel(controls))} replay={replay} />;
 }
 
-/** The stage and its panel for one set of controls. */
+/** The same, for a panel already loaded. */
 export function CustomizeStage({ def, replay = false }: { def: ControlsDef; replay?: boolean }) {
   const initial = defaults(def);
   const [ownValues, setOwnValues] = useState<ControlValues>(initial);

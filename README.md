@@ -1,12 +1,12 @@
 # PerceptionUI
 
-Components for people who notice. A library of 66 React components built on [Base UI](https://base-ui.com) and [Tailwind CSS v4](https://tailwindcss.com), with motion that has manners, light and dark themes in OKLCH, and accessibility built in.
+Components for people who notice. 66 React components built on [Base UI](https://base-ui.com) and [Tailwind CSS v4](https://tailwindcss.com). Every animation can be interrupted midway and has a reduced-motion version. Every color is an OKLCH token, checked for contrast in light and dark.
 
 **[perceptionui.dev](https://perceptionui.dev)** · [Docs](https://perceptionui.dev/docs) · [Components](https://perceptionui.dev/components)
 
 ## Install a component
 
-Components install with the shadcn CLI, straight from the PerceptionUI registry. The source is copied into your project, so it's yours to change.
+The shadcn CLI installs components from the PerceptionUI registry. It copies the source into your project, so it's yours to change.
 
 ```bash
 npx shadcn@latest add https://perceptionui.dev/r/dialog.json
@@ -21,7 +21,7 @@ Every component's page shows its exact command, plus the full source if you'd ra
 
 ### Shared utilities
 
-Some components use shared Tailwind utilities (the Morph, the spinner, skeleton and marquee animations, and scroll fades). They ship in the [`perceptionui`](https://www.npmjs.com/package/perceptionui) package, which the CLI installs for you. Installing by hand, add it once and import it right after Tailwind:
+Some components use shared Tailwind utilities: the Morph, the spinner, skeleton and marquee animations, and scroll fades. They ship in the [`perceptionui`](https://www.npmjs.com/package/perceptionui) package, which the CLI installs for you. Installing by hand, add it once and import it right after Tailwind:
 
 ```bash
 npm install perceptionui
@@ -62,7 +62,7 @@ Leave out the name to retake every component. The script uses your installed Goo
 
 ## Issues
 
-Found a bug or have an idea? [Open an issue](https://github.com/sushant1408/perceptionui/issues).
+Found a bug, or want a component that isn't here? [Open an issue](https://github.com/sushant1408/perceptionui/issues).
 
 ## License
 

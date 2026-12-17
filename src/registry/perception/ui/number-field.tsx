@@ -52,7 +52,7 @@ function NumberFieldInput({ className, ...props }: BaseNumberField.Input.Props) 
   );
 }
 
-/** Inside the field's border, so its outer corners follow the field's (8px less the 1px border). */
+/** Steppers sit inside the field's 1px border, so their outer corners are 7px: the field's 8px less the border. */
 const stepper = cn(
   "flex h-full w-8 shrink-0 touch-manipulation items-center justify-center text-muted-foreground transition-[background-color,color] duration-150 ease-out select-none pointer-coarse:w-11 [&_svg]:size-4",
   "hover:bg-accent hover:text-foreground active:bg-accent/70 data-disabled:pointer-events-none data-disabled:opacity-50",

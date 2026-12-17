@@ -85,6 +85,6 @@ It also accepts every prop of an `img`, and `render` for another image component
 ## Accessibility
 
 - `alt` is required. Say what the image shows; pass `alt=""` only for decoration.
-- A failed image stays announced: its fallback is an image named by `alt`.
+- Screen readers still announce a failed image, because its fallback is an image named by `alt`.
 - The box is sized before the image loads, so nothing shifts under someone reading or tapping.
 - The fade-in is skipped with reduced motion, and an image already in the cache shows at once.

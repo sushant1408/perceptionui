@@ -9,7 +9,7 @@ description: Dark mode in TanStack Start with the Theme Provider, ScriptOnce and
 
 ## Wrap your root route
 
-Edit `RootDocument` in the starter's root route. `ScriptOnce` runs the no-flash script before the page paints, on the first load only, and removes itself. The script sets `.dark` on `<html>` before React hydrates, so add `suppressHydrationWarning`. Keep the starter's `head()` as it is: it holds the meta tags and your stylesheet.
+Edit `RootDocument` in the starter's root route. `ScriptOnce` runs the no-flash script before the page paints, on the first load only, and removes itself. The script sets `.dark` on `<html>` before React hydrates, so add `suppressHydrationWarning`. Keep the starter's `head()` as it is, because it holds the meta tags and your stylesheet.
 
 ```tsx title="src/routes/__root.tsx"
 import { createRootRoute, HeadContent, ScriptOnce, Scripts } from "@tanstack/react-router";

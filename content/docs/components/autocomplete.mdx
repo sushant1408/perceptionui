@@ -59,7 +59,7 @@ const tags = ["bug", "feature", "docs", "design"];
 </Autocomplete>
 ```
 
-The text is the value: a suggestion fills it in, and whatever is typed is kept. To limit the value to a list, use [Combobox](/docs/components/combobox).
+The text is the value. A suggestion fills it in, and whatever is typed is kept. To limit the value to a list, use [Combobox](/docs/components/combobox).
 
 ## Composition
 
@@ -126,5 +126,5 @@ Filter on the server: pass the results as `items`, set `filter={null}`, and say 
 
 - In a `Field`, the `FieldLabel` names the input, and the description and error are read with it.
 - Suggestions appear as you type; the arrows move through them, Enter takes one, and Escape closes the list and keeps the text.
-- `AutocompleteStatus` and `AutocompleteEmpty` are announced, so screen reader users hear when results load or none match.
+- Screen readers announce `AutocompleteStatus` and `AutocompleteEmpty`, so their users hear when results load or none match.
 - Suggestions grow to 44px on touch screens, with 16px text.

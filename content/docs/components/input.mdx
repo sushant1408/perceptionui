@@ -44,7 +44,7 @@ Give every field the right `type` and `autoComplete`. They pick the phone keyboa
 
 ### Basic
 
-An input without a visible label still needs a name: give it an `aria-label`.
+An input without a visible label still needs a name, so give it an `aria-label`.
 
 <ComponentPreview name="input-basic" />
 
@@ -115,4 +115,4 @@ Input has no props of its own. It accepts every prop of [Base UI's Input](https:
 - Label every field, with a [`Label`](/docs/components/label) outside a form or a `FieldLabel` inside one.
 - Text is 14px with a mouse and 16px on touch screens, so iOS doesn't zoom the page when the field is focused. On touch the field also grows from 32px to 44px tall. A `className` text size replaces both. To change the touch height too, pass a `pointer-coarse:h-*` class alongside your own height.
 - The focus ring shows on keyboard focus only.
-- An invalid field turns its border red. Always pair that with a message: color alone is invisible to some people.
+- An invalid field turns its border red. Always pair that with a message, because color alone is invisible to some people.

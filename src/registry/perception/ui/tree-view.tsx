@@ -44,7 +44,10 @@ export interface TreeOwnProps {
   defaultExpanded?: string[];
   /** Called with the open branches whenever one opens or closes. Load a lazy branch's children here. */
   onExpandedChange?: (expanded: string[]) => void;
-  /** Draws a faint line down each open branch. */
+  /**
+   * Draws a faint line down each open branch.
+   * @defaultValue true
+   */
   lines?: boolean;
   /**
    * The icon before each branch, in place of the chevron. On its own it turns a quarter as the branch
@@ -372,7 +375,10 @@ export interface TreeItemOwnProps {
   disabled?: boolean;
   /** Makes it a branch before its children exist, for children you load when it opens. */
   branch?: boolean;
-  /** What an open branch with no children shows. */
+  /**
+   * What an open branch with no children shows.
+   * @defaultValue "Empty"
+   */
   empty?: ReactNode;
   /** This branch's own icon in place of the tree's `expandIcon`. `null` hides it but keeps its space. */
   expandIcon?: ReactNode;

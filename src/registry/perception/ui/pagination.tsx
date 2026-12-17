@@ -67,7 +67,7 @@ function PaginationLink({
 
 type PaginationStepProps = Omit<PaginationLinkOwnProps, "size"> &
   useRender.ComponentProps<"a"> & {
-    /** The visible label. */
+    /** The visible label: "Previous" or "Next" by default. */
     text?: string;
   };
 

@@ -45,6 +45,7 @@ function Textarea({ maxRows = 10, fade = true, className, style, onKeyDown, ...p
       <Field.Control
         render={<textarea />}
         data-slot="textarea"
+        // Field.Control types its events for an <input>; it renders the <textarea> above.
         onKeyDown={submitOnModEnter as unknown as Field.Control.Props["onKeyDown"]}
         style={{ "--max-rows": maxRows, ...style } as CSSProperties}
         className={cn(

@@ -78,7 +78,7 @@ Disable the button while the work runs and put a [Spinner](/docs/components/spin
 
 ### As a link
 
-For a link that looks like a button, put `buttonVariants()` on the link itself. It stays a real link: screen readers announce it as one, and Cmd+click opens a new tab. (Rendering a Button as an `<a>` would give it a button role.)
+For a link that looks like a button, put `buttonVariants()` on the link itself. It stays a real link, so screen readers announce it as one and Cmd+click opens a new tab. (Rendering a Button as an `<a>` would give it a button role.)
 
 <ComponentPreview name="button-as-link" />
 
@@ -101,5 +101,5 @@ For a link that looks like a button, put `buttonVariants()` on the link itself. 
 
 - The focus ring shows on keyboard focus only, never on click.
 - A disabled button ignores clicks and leaves the tab order. Pass `focusableWhenDisabled` to keep it focusable while a request runs, as in the loading example.
-- Use a Button for actions and a link with `buttonVariants()` for navigation, so each is announced for what it does.
+- Use a Button for actions and a link with `buttonVariants()` for navigation, so screen readers announce each for what it does.
 - On touch screens, `default` and `lg` grow to 44px tall. `xs`, `sm` and the smaller `icon` sizes keep their look and get an invisible 44px hit area.

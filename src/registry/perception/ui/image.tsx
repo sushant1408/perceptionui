@@ -12,12 +12,14 @@ export interface ImageOwnProps {
   /** Width divided by height. Without it, `width` and `height` set the ratio. */
   ratio?: number;
   /**
-   * How the image fills its box.
+   * How the image fills its box: `cover` crops to fill it, `contain` shows the whole image.
+   * @remarks `"cover" | "contain"`
    * @defaultValue "cover"
    */
   fit?: "cover" | "contain";
   /**
-   * The corners.
+   * Corner rounding: square, the default radius, or fully round.
+   * @remarks `"none" | "default" | "full"`
    * @defaultValue "default"
    */
   rounded?: "none" | "default" | "full";

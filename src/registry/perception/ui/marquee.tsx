@@ -25,11 +25,7 @@ const MAX_COPIES = 20;
 /** Whether focus came from the keyboard. Mouse clicks focus buttons and links too, and shouldn't hold it. */
 function keyboardFocus(target: EventTarget | null) {
   if (!(target instanceof Element)) return false;
-  try {
-    return target.matches(":focus-visible");
-  } catch {
-    return true;
-  }
+  return target.matches(":focus-visible");
 }
 
 type MarqueeContextValue = {

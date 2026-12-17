@@ -18,7 +18,6 @@ export default function RadioGroupDisabled() {
             United States
           </FieldLabel>
         </FieldItem>
-        {/* One option disabled; the rest stay usable. */}
         <FieldItem disabled>
           <FieldLabel className="font-normal">
             <RadioGroupItem value="apac" disabled />

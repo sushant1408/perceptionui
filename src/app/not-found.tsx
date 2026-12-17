@@ -15,7 +15,7 @@ export default function NotFound() {
         <p className="font-mono text-sm text-muted-foreground">404</p>
         <h1 className="text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-5xl">This page doesn&apos;t exist.</h1>
         <p className="max-w-[60ch] text-lg text-pretty text-muted-foreground">
-          It may have moved, or the link has a typo. Everything in the library is a click away from here.
+          It may have moved, or the link has a typo.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/components" className={buttonVariants()}>

@@ -55,7 +55,7 @@ The value is a CSS color string in the current format: `#3b82f6`, `rgb(59, 130, 
 
 `onValueChange` fires as you drag. `onValueCommit` fires once you let go, press a key, pick a swatch or apply a typed color, which is the moment to save.
 
-Colors are kept as OKLCH inside the picker, so switching formats never drifts: a hex color comes back out exactly as it went in. A color outside sRGB, such as a vivid `oklch()`, is brought into range by lowering its chroma, keeping its lightness and hue.
+Colors are kept as OKLCH inside the picker, so switching formats never drifts. A hex color comes back out exactly as it went in. A color outside sRGB, such as a vivid `oklch()`, is brought into range by lowering its chroma, keeping its lightness and hue.
 
 ## Composition
 
@@ -92,7 +92,7 @@ Only the square and the hue slider.
 
 ### Without transparency
 
-`alpha={false}` hides the opacity slider and its channel field, and reports opaque colors only: hex is always 6 digits.
+`alpha={false}` hides the opacity slider and its channel field, and reports opaque colors only, so hex is always 6 digits.
 
 <ComponentPreview name="color-picker-no-alpha" />
 
@@ -132,7 +132,7 @@ Click the bar to add a stop with the color at that point. Drag a stop to move it
 
 `modes={["gradient"]}` edits a gradient and nothing else. The value is a CSS gradient, such as `linear-gradient(135deg in oklch, #f97316 0%, #6366f1 100%)`.
 
-Hand-written gradients are read the way CSS draws them: missing positions are spread evenly, and a position before an earlier one moves up to it. A few things are written back in the picker's own terms: a radial gradient becomes a `circle`, and a corner like `to top right` becomes an angle (45deg), which matches CSS in a square box. Repeating gradients, several layers, color hints, positions outside 0% to 100%, and more than five stops can't be edited, so such a value is ignored with a warning in development.
+Hand-written gradients are read the way CSS draws them: missing positions are spread evenly, and a position before an earlier one moves up to it. A few things are written back in the picker's own terms: a radial gradient becomes a `circle`, and a corner like `to top right` becomes an angle (45deg), which matches CSS in a square box. Repeating gradients, several layers, color hints, positions outside 0% to 100%, and more than five stops can't be edited, so the picker ignores such a value, with a warning in development.
 
 <ComponentPreview name="color-picker-gradient-only" />
 

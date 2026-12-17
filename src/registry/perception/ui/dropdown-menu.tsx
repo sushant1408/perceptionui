@@ -46,7 +46,7 @@ export interface DropdownMenuContentOwnProps {
   align?: Menu.Positioner.Props["align"];
 }
 
-/** The menu itself. It fades in below its trigger. */
+/** The menu itself. It fades in beside its trigger, below it by default. */
 function DropdownMenuContent({
   side = "bottom",
   sideOffset = 4,

@@ -12,7 +12,6 @@ import {
 } from "@/registry/perception/ui/dropdown-menu";
 
 export default function ButtonGroupSplit() {
-  // The main action, and a menu of related ones beside it.
   return (
     <ButtonGroup aria-label="Follow">
       <Button>Follow</Button>

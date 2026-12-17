@@ -1,8 +1,9 @@
 import { expect } from "vitest";
 
 /**
- * The one look every popup shares: Popover, Select, Dropdown Menu, Combobox and Autocomplete. Each
- * popup's tests call `expectPopupLook` on its open popup, so a class that drifts in one file fails there.
+ * The one look every popup shares: Popover, Hover Card, Select, Combobox, Autocomplete, the menus and
+ * Navigation Menu. Each popup's tests call `expectPopupLook` on its open popup, so a class that drifts
+ * in one file fails there.
  */
 export const popupSurfaceClasses: string[] = [
   "rounded-xl",

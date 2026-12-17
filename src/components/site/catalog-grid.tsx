@@ -160,7 +160,7 @@ export function CatalogGrid({
                 ) : null}
               </InputGroup>
               <p aria-live="polite" className="shrink-0 text-sm text-muted-foreground tabular-nums">
-                {filtered ? `${shown.length} of ${entries.length}` : `${entries.length} in all`}
+                {filtered ? `${shown.length} of ${entries.length}` : null}
               </p>
             </div>
           ) : null}

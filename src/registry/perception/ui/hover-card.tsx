@@ -47,7 +47,7 @@ export interface HoverCardContentOwnProps {
   align?: PreviewCard.Positioner.Props["align"];
 }
 
-/** A preview of what the link leads to. It fades in like every popup, and only adds to the link. */
+/** A preview of what the link leads to. Touch screens never show it, so it should only add to the link. */
 function HoverCardContent({
   side = "bottom",
   sideOffset = 8,

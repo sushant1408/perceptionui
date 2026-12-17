@@ -49,7 +49,7 @@ export interface InputOTPSlotOwnProps {
   index: number;
 }
 
-/** One character. Square at the control height, 44px on touch, with 16px text so iOS doesn't zoom. */
+/** One character. Square at the control height; on touch 44px with 16px text, so iOS doesn't zoom. */
 function InputOTPSlot({ index, className, ...props }: InputOTPSlotOwnProps & OTPField.Input.Props) {
   const length = useContext(LengthContext);
   return (
