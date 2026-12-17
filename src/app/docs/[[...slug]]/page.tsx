@@ -6,10 +6,12 @@ import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { primaryInstallCommand, toCopyMarkdown } from "@/components/docs/copy-markdown";
 import { CopyPageButton } from "@/components/docs/copy-page";
+import { PageActions } from "@/components/favorites/page-actions";
 import { InstallCopyButton } from "@/components/docs/package-manager";
 import { TOCPopover } from "@/components/docs/toc-popover";
 import { getMDXComponents } from "@/components/mdx";
 import { ogPath, shareMetadata } from "@/lib/share";
+import { docsNeighbours } from "@/lib/page-tree";
 import { source } from "@/lib/source";
 
 /**
@@ -30,10 +32,18 @@ export default async function Page({ params }: PageProps<"/docs/[[...slug]]">) {
 
   return (
     // On narrow screens the heading bar is a breadcrumb trail: Components > Aspect Ratio > Installation.
-    <DocsPage toc={toc} full={page.data.full} slots={{ toc: { provider: TOCProvider, main: TOC, popover: TOCPopover } }}>
-      <div className="flex items-start justify-between gap-4">
+    <DocsPage
+      toc={toc}
+      full={page.data.full}
+      // Favorites is a sidebar link, not a docs page, so Previous and Next step over it.
+      footer={{ items: docsNeighbours(source.getPageTree(), page.url) }}
+      slots={{ toc: { provider: TOCProvider, main: TOC, popover: TOCPopover } }}
+    >
+      {/* On phones the actions move below the title instead of squeezing it. */}
+      <div className="flex items-start justify-between gap-4 max-sm:flex-col max-sm:gap-3">
         <DocsTitle>{page.data.title}</DocsTitle>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          {slug?.[0] === "components" && slug.length === 2 ? <PageActions slug={slug[1]} title={page.data.title} /> : null}
           {install ? <InstallCopyButton command={install} /> : null}
           <CopyPageButton markdown={await copyMarkdown(slug)} />
         </div>

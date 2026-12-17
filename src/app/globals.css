@@ -337,3 +337,13 @@ html:has([data-slot="site-header"]) {
   --sk-2: oklch(0.44 0.004 106);
   --sk-3: oklch(0.68 0.004 106);
 }
+
+/* The favorite heart's pop when it's saved: a quick overshoot back to full size. */
+@keyframes heart-pop {
+  from {
+    scale: 0.85;
+  }
+  to {
+    scale: 1;
+  }
+}

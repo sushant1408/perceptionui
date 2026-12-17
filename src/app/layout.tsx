@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/registry/perception/ui/tooltip";
 import { themeScript } from "@/brand/theme";
 import { ThemeFollow } from "@/components/site/theme-follow";
 import { installScript } from "@/components/docs/install-tabs";
+import { favoritesScript } from "@/lib/favorites-script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -43,6 +44,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Marks <html> when the visitor last picked Manual install, so that tab shows on first paint. */}
         <script dangerouslySetInnerHTML={{ __html: installScript }} />
+        {/* Fills saved hearts before first paint, so they don't pop in. */}
+        <script dangerouslySetInnerHTML={{ __html: favoritesScript }} />
       </head>
       <body className="min-h-full flex flex-col">
         {/* Fumadocs' own theme switching is off: data-theme and the pre-paint script stay in charge. */}

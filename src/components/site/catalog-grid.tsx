@@ -2,17 +2,18 @@
 
 import { ArrowRight, Search, SearchX, X } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
-import type { CatalogEntry } from "@/lib/catalog";
+import { type ReactNode, useRef, useState } from "react";
+import { FavoriteButton } from "@/components/favorites/favorite-button";
+import { type CatalogEntry, slugOf } from "@/lib/catalog";
 import { families } from "@/lib/families";
 import { Button } from "@/registry/perception/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/registry/perception/ui/empty";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/registry/perception/ui/input-group";
 import { ToggleGroup, ToggleGroupItem } from "@/registry/perception/ui/toggle-group";
+import { cn } from "@/registry/perception/lib/utils";
 import { SKETCHES } from "./sketches";
 
 const ALL = "all";
-const slugOf = (entry: CatalogEntry) => entry.url.split("/").pop() ?? "";
 const familyOf = (entry: CatalogEntry) => families.find((family) => family.slugs.includes(slugOf(entry)))?.name;
 
 const matches = (entry: CatalogEntry, query: string) =>
@@ -32,7 +33,8 @@ const sheet = [
   "motion-reduce:[transform:none] motion-reduce:transition-none",
 ].join(" ");
 
-function CatalogCard({ entry, n }: { entry: CatalogEntry; n: number }) {
+/** One gallery card. `action` is a small button in the top-right corner, above the card's link. */
+export function CatalogCard({ entry, n, action }: { entry: CatalogEntry; n: number; action?: ReactNode }) {
   const Sketch = SKETCHES[slugOf(entry)];
   const family = familyOf(entry);
   return (
@@ -49,7 +51,12 @@ function CatalogCard({ entry, n }: { entry: CatalogEntry; n: number }) {
           {family ? (
             <span
               data-slot="family-chip"
-              className="rounded-full bg-foreground/[0.06] px-2 py-0.5 font-mono text-[10px] tracking-[0.06em] text-muted-foreground uppercase shadow-[inset_0_0_0_1px_var(--border)]"
+              className={cn(
+                "rounded-full bg-foreground/[0.06] px-2 py-0.5 font-mono text-[10px] tracking-[0.06em] text-muted-foreground uppercase shadow-[inset_0_0_0_1px_var(--border)]",
+                // Slides aside to make room for the corner button as it appears.
+                action &&
+                  "transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover/card:-translate-x-[22px] group-has-[:focus-visible]/card:-translate-x-[22px] pointer-coarse:-translate-x-[22px] motion-reduce:transition-none",
+              )}
             >
               {family}
             </span>
@@ -75,6 +82,16 @@ function CatalogCard({ entry, n }: { entry: CatalogEntry; n: number }) {
         </Link>
         {entry.description ? <p className="line-clamp-2 text-sm text-pretty text-muted-foreground">{entry.description}</p> : null}
       </div>
+      {action ? (
+        // After the title in the DOM, so the title is the card's first stop. Touch has no hover, so it
+        // stays shown there. Centered on the chip row (23.5px down), icon at the chip's 16px inset.
+        <div
+          data-slot="card-action"
+          className="absolute end-[11px] top-[11.5px] z-10 opacity-0 transition-opacity duration-150 ease-out group-hover/card:opacity-100 group-has-[:focus-visible]/card:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none"
+        >
+          {action}
+        </div>
+      ) : null}
     </li>
   );
 }
@@ -83,7 +100,16 @@ function CatalogCard({ entry, n }: { entry: CatalogEntry; n: number }) {
  * A grid of docs pages, each a card with a sketch, its name and description. With `searchLabel`, a
  * field filters it; when the pages belong to families, chips filter by family too.
  */
-export function CatalogGrid({ entries, searchLabel }: { entries: CatalogEntry[]; searchLabel?: string }) {
+export function CatalogGrid({
+  entries,
+  searchLabel,
+  favorites = false,
+}: {
+  entries: CatalogEntry[];
+  searchLabel?: string;
+  /** Puts a heart on each card that saves it to favorites. */
+  favorites?: boolean;
+}) {
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState(ALL);
   const field = useRef<HTMLInputElement>(null);
@@ -160,7 +186,14 @@ export function CatalogGrid({ entries, searchLabel }: { entries: CatalogEntry[];
       {shown.length ? (
         <ul className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {shown.map((item) => (
-            <CatalogCard key={item.entry.url} entry={item.entry} n={item.n} />
+            <CatalogCard
+              key={item.entry.url}
+              entry={item.entry}
+              n={item.n}
+              action={
+                favorites ? <FavoriteButton slug={slugOf(item.entry)} title={item.entry.title} variant="ghost" size="icon-xs" /> : undefined
+              }
+            />
           ))}
         </ul>
       ) : (
