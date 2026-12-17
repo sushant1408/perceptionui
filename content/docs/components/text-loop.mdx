@@ -1,0 +1,93 @@
+---
+title: Text Loop
+description: Text that keeps moving, in four loops that stop when nobody's looking.
+---
+
+<ComponentPreview name="text-loop-demo" controls="text-loop" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/text-loop.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install PerceptionUI's shared utilities:
+
+<InstallCommand command="npm install perceptionui" />
+
+Import the utilities in your global CSS file, right after Tailwind. They carry the text animations.
+
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="text-loop" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { TextLoop } from "@/components/ui/text-loop";
+```
+
+```tsx
+<TextLoop as="h1" effect="shine">
+  Refuse to be boring.
+</TextLoop>
+```
+
+Pick a loop with `effect`. Each one starts from its own tuned values, and the props it reads are listed in the API reference.
+
+A loop only runs while someone can see it. It stops while the pointer rests on it, while it's off-screen and while the tab is hidden, so a page full of loops costs nothing it doesn't show. Set `paused` to stop it yourself.
+
+## Examples
+
+### Shine
+
+A band of light passes over dimmed text, then rests. It's for display-size text: at the default base opacity of 0.45 the dimmed text measures 4.2:1 against the dark theme and 3.0:1 against the light one, enough for large text only. For body-size text, set `dim` to 0.6 or more (6.6:1 and 4.9:1).
+
+<ComponentPreview name="text-loop-shine" />
+
+### Wave
+
+Letters bob in a wave that travels along the line.
+
+<ComponentPreview name="text-loop-wave" />
+
+### Glitch
+
+Short bursts of sliced, offset copies, in your theme's `primary` and muted colors. Bursts come at most once every 2 seconds, whatever `every` says.
+
+<ComponentPreview name="text-loop-glitch" />
+
+### Circle
+
+Text set around a slowly turning ring, with `center` in the middle. It sets the letters itself and adds one ` · ` where the text meets its start. Keep it under about 40 characters, or the letters crowd.
+
+<ComponentPreview name="text-loop-circle" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/text-loop.tsx" name="TextLoopOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Anything that moves for more than five seconds next to other content needs a way to stop it ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)). Text Loop stops while hovered, but a loop beside text people read also needs a pause button: wire it to `paused`.
+- Screen readers hear the text once. The moving copies, glitch slices and ring letters are hidden from them.
+- With reduced motion on, it shows plain text: no band, no wave, no glitch copies, and a still ring.
+- Glitch bursts are at most once every 2 seconds, far below the three flashes a second that can trigger seizures.

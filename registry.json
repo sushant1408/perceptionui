@@ -892,6 +892,106 @@
       ]
     },
     {
+      "name": "text-loop",
+      "type": "registry:ui",
+      "title": "Text Loop",
+      "description": "Text that keeps moving, in four loops that stop when nobody is looking.",
+      "dependencies": [
+        "perceptionui"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/text-loop.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
+    },
+    {
+      "name": "text-loop-demo",
+      "type": "registry:example",
+      "title": "Text Loop demo",
+      "description": "A headline with a band of light passing over it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-loop.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-loop-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-loop-shine",
+      "type": "registry:example",
+      "title": "Shine",
+      "description": "A band of light passes over dimmed text.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-loop.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-loop-shine.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-loop-wave",
+      "type": "registry:example",
+      "title": "Wave",
+      "description": "Letters bob in a travelling wave.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-loop.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-loop-wave.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-loop-glitch",
+      "type": "registry:example",
+      "title": "Glitch",
+      "description": "Short bursts of sliced, offset copies.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-loop.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-loop-glitch.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-loop-circle",
+      "type": "registry:example",
+      "title": "Circle",
+      "description": "Text around a slowly turning ring, with an icon in the middle.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-loop.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-loop-circle.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "theme-switcher",
       "type": "registry:ui",
       "title": "Theme Switcher",
