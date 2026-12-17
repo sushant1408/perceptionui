@@ -116,5 +116,5 @@ It also accepts every prop of a `div`. Give it an `aria-label`.
 - The tree follows the [WAI-ARIA tree pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/). One row is in the tab order at a time: the one you last used, else the selected one, else the first.
 - Up and Down move between rows, skipping closed branches and disabled rows. Right opens a branch, then moves into it; Left closes it, then moves to its parent. Home and End jump to the ends, typing jumps to a row that starts with what you typed, and `*` opens every branch beside the current one.
 - Enter and Space select a row, or check it in multiple mode.
-- Each row is announced with its level and place, such as "level 2, 1 of 3", and whether it's open, selected or checked.
-- Rows are 44px tall on touch screens. Branches open and close with a short glide, and instantly with reduced motion.
+- Screen readers announce each row with its level and place, such as "level 2, 1 of 3", and whether it's open, selected or checked.
+- Rows are 44px tall on touch screens. Branches open and close over 300ms, and instantly with reduced motion.

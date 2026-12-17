@@ -58,7 +58,7 @@ import {
 </Sheet>
 ```
 
-A sheet is built on Base UI's Drawer. It slides fully in from its edge over 450ms, and on a touch screen you can swipe it back toward that edge to close it. To make the page recede behind it, wrap your app in the [receding parts](/docs/components/drawer#receding-page) from Drawer; the CLI installs Drawer with Sheet for them.
+A sheet is built on Base UI's Drawer. It slides in from its edge over 450ms, and on a touch screen you can swipe it back toward that edge to close it. To make the page recede behind it, wrap your app in the [receding parts](/docs/components/drawer#receding-page) from Drawer; the CLI installs Drawer with Sheet for them.
 
 ## Composition
 
@@ -91,7 +91,7 @@ Sheet
 
 ### Floating
 
-`variant="floating"` makes the sheet a card 8px from the screen's edges, with all its corners rounded. It moves 24px as it fades in, over a softly blurred backdrop.
+`variant="floating"` makes the sheet a card 8px from the screen's edges, with all its corners rounded. It moves 24px as it fades in, over a backdrop blurred by 4px.
 
 <ComponentPreview name="sheet-floating" />
 
@@ -136,5 +136,5 @@ Base UI provides:
 PerceptionUI adds:
 
 - On a touch screen, focus goes to the panel itself on open, so the keyboard doesn't pop up over it.
-- With reduced motion, nothing slides and the page doesn't recede: the sheet only fades.
+- With reduced motion, nothing slides and the page doesn't recede. The sheet only fades.
 - A labelled close button with a 44px touch target.

@@ -5,8 +5,8 @@ Shared Tailwind CSS utilities for [PerceptionUI](https://perceptionui.dev) compo
 - `morph`, `morph-surface`, `morph-content`: a dialog grows out of the button that opened it.
 - `animate-spinner-*`: the animations behind the Spinner variants.
 - `animate-skeleton-*`: the animations behind the Skeleton variants (pulse, wave, shimmer).
-- `animate-marquee-x`, `animate-marquee-y`: the seamless loop behind Marquee.
-- `scroll-fade` and its edge and size utilities: the edges of a scroll container dissolve where there is more to scroll.
+- `animate-marquee-x`, `animate-marquee-y`: the endless loop behind Marquee.
+- `scroll-fade` and its edge and size utilities: the edges of a scroll container fade out where there is more to scroll.
 
 ## Install
 

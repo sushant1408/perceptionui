@@ -110,7 +110,7 @@ A `FieldSet` rendered as a `CheckboxGroup` gives the group its legend. A single 
 
 ### Dropdown menu
 
-A menu trigger isn't a form control, so the label can't name it on its own: point the trigger's `aria-labelledby` at the label and at the value it shows.
+A menu trigger isn't a form control, so the label can't name it on its own. Point the trigger's `aria-labelledby` at the label and at the value it shows.
 
 <ComponentPreview name="field-dropdown" />
 
@@ -132,7 +132,7 @@ Make the whole card the label, so a tap anywhere on it picks the option.
 
 ### Responsive
 
-For settings rows: the label and description sit beside the control, and the rows stack when their container gets narrow.
+For settings rows. The label and description sit beside the control, and the rows stack when their container gets narrow.
 
 <ComponentPreview name="field-responsive" />
 
@@ -176,5 +176,5 @@ Native constraints (`required`, `pattern`, `type="email"`, `minLength`) decide w
 - Clicking a `FieldLabel` focuses its control, and screen readers read the label, then the description, then any error.
 - Errors appear only after the first submit, so nobody is told off while still typing. After that the field revalidates on every change and the error clears the moment the value is fixed.
 - An invalid field shows a red border, an icon and a written message. Color alone would be invisible to some people.
-- A `FieldSet` is announced with its legend, so "City" is read as part of "Billing address".
+- Screen readers announce a `FieldSet` with its legend, so "City" is read as part of "Billing address".
 - A disabled Field disables its control and mutes its label.

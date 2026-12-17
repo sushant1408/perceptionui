@@ -50,7 +50,7 @@ One part, in three looks set by `variant`.
 
 ### Menu
 
-An icon button that opens Light, Dark and System. Its icon shows the theme on screen, so pass `resolvedTheme`: on System it shows a sun or a moon.
+An icon button that opens Light, Dark and System. Its icon shows the theme on screen, so pass `resolvedTheme`. On System it shows a sun or a moon.
 
 <ComponentPreview name="theme-switcher-menu" />
 
@@ -87,5 +87,5 @@ Any name works. Themes other than system, light and dark get a palette icon and 
 - **switch** is a group named "Theme". Each choice is a toggle button named "System", "Light" or "Dark"; Tab reaches the group and arrow keys move between choices.
 - **menu**'s button is named after the chosen theme, like "Theme: Dark", and opens a menu of radio items with arrow-key navigation.
 - **cycle**'s name says the theme and what a press does: "Theme: System. Switch to Light."
-- Before your app knows the theme, leave `value` undefined: the switcher reads the page's `.dark` class with CSS, so the first paint already shows the right sun or moon.
+- Before your app knows the theme, leave `value` undefined. The switcher then reads the page's `.dark` class with CSS, so the first paint already shows the right sun or moon.
 - The thumb slides in 260ms and icons swap in 200ms. With reduced motion, both are instant.

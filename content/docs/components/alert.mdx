@@ -81,5 +81,5 @@ Every part is a `<div>` and accepts every prop one does.
 ## Accessibility
 
 - A `destructive` alert has `role="alert"`, so screen readers announce it when it appears. A `default` alert has `role="status"`, which waits for a pause. Pass your own `role` to change either.
-- An alert that is on the page when it loads isn't announced; it is read in order with the rest of the page. Render it when the event happens if it needs announcing.
-- The icon is decoration: give it `aria-hidden` and say everything in the title and description.
+- Screen readers don't announce an alert that is on the page when it loads; they read it in order with the rest of the page. Render it when the event happens if it needs announcing.
+- The icon is decoration, so give it `aria-hidden` and say everything in the title and description.

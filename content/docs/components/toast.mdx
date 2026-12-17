@@ -61,7 +61,7 @@ Toasts stack as a deck: the newest in front, older ones peeking behind it. Point
 
 ### Types
 
-`type` picks the icon: `"success"`, `"info"`, `"warning"`, `"error"` or `"loading"`. Errors are announced to screen readers right away.
+`type` picks the icon: `"success"`, `"info"`, `"warning"`, `"error"` or `"loading"`. Screen readers announce errors right away.
 
 <ComponentPreview name="toast-types" />
 
@@ -116,7 +116,7 @@ With `richColors`, each toast takes its type's color: green for success, blue fo
 
 ## Accessibility
 
-- Toasts are announced politely by screen readers; errors are announced first.
+- Screen readers announce toasts politely, and errors first.
 - The stack can be reached with F6, and opens while focused. Each toast has a Dismiss button.
 - The timer pauses while the stack is open, so there is time to read or reach an action.
 - With reduced motion, toasts fade instead of sliding.

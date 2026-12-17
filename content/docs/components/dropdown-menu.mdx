@@ -77,7 +77,7 @@ DropdownMenu
     └── DropdownMenuSeparator
 ```
 
-A `DropdownMenuLabel` names a group, so it goes inside a `DropdownMenuGroup`. Use `DropdownMenuLinkItem` for an item that goes to another page: it renders a link with the same look as an item, and closes the menu when chosen, so the menu doesn't stay open after an in-app navigation.
+A `DropdownMenuLabel` names a group, so it goes inside a `DropdownMenuGroup`. Use `DropdownMenuLinkItem` for an item that goes to another page. It renders a link with the same look as an item, and closes the menu when chosen, so the menu doesn't stay open after an in-app navigation.
 
 ## Examples
 
@@ -145,6 +145,6 @@ The other parts take every prop of their Base UI `Menu` part: `Root`, `Trigger`,
 
 - Enter, Space or ArrowDown opens the menu with the first item highlighted; the arrows move, typing a letter jumps to an item, and Enter chooses it.
 - Escape closes the menu and focus returns to the trigger. ArrowRight opens a submenu and ArrowLeft closes it.
-- Checkbox and radio items are announced with their state, and stay open when changed.
+- Screen readers announce checkbox and radio items with their state. The items stay open when changed.
 - Shortcuts are shown for reference; bind the keys in your app.
 - Items grow to 44px on touch screens, with 16px text.

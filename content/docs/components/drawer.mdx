@@ -58,7 +58,7 @@ import {
 </Drawer>
 ```
 
-The drawer slides fully in from its edge over 450ms and sits flush against it. Drag it back toward its edge to close it: it follows your finger, the backdrop fades as you go, and a quick flick closes it faster.
+The drawer slides in from its edge over 450ms and sits flush against it. Drag it back toward its edge to close it: it follows your finger, the backdrop fades as you go, and a quick flick closes it faster.
 
 ### Receding page
 
@@ -81,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-On a scrolled page it recedes around what's on screen, not the top of the document. Without the wrapper, drawers work just the same and the page stays put.
+On a scrolled page it recedes around what's on screen, not the top of the document. Without the wrapper, drawers work the same and the page stays put.
 
 While the page recedes, anything inside `DrawerIndent` with `position: fixed` is positioned against the page instead of the screen, so a fixed header on a scrolled page would jump out of view. Keep fixed elements outside `DrawerIndent`, or make them `sticky`, which recedes with the page.
 
@@ -140,7 +140,7 @@ A Dialog on wide screens and a Drawer on narrow ones, with the same form inside.
 
 ### Floating
 
-`variant="floating"` makes the drawer a card 8px from the screen's edges, with all its corners rounded. It rises 24px as it fades in, over a softly blurred backdrop.
+`variant="floating"` makes the drawer a card 8px from the screen's edges, with all its corners rounded. It rises 24px as it fades in, over a backdrop blurred by 4px.
 
 <ComponentPreview name="drawer-floating" />
 
@@ -193,5 +193,5 @@ Base UI provides:
 PerceptionUI adds:
 
 - On a touch screen, focus goes to the panel itself on open, so the keyboard doesn't pop up over it.
-- With reduced motion, nothing slides and the page doesn't recede: the drawer only fades. It still follows your finger.
+- With reduced motion, nothing slides and the page doesn't recede. The drawer only fades. It still follows your finger.
 - A swipe handle that's hidden from screen readers; it only says the panel can be dragged.

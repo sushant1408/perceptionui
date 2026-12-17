@@ -117,6 +117,6 @@ Put an icon before the text inside `AccordionTrigger`. It sits at the start of t
 ## Accessibility
 
 - Each trigger is a button inside a heading, with `aria-expanded`, and `aria-controls` points at its answer. Enter and Space open and close it; Tab moves between triggers.
-- Closed answers stay in the page as `hidden="until-found"`: the browser's find searches them and opens the item on a match.
+- Closed answers stay in the page as `hidden="until-found"`, so the browser's find searches them and opens the item on a match.
 - The chevron, or your own icon, is decoration and hidden from screen readers; `aria-expanded` says whether the item is open. Mark a leading icon `aria-hidden` too, so the heading reads as its text.
 - With reduced motion on, the height, the chevron and an `openIcon` swap change at once and the answer only fades.

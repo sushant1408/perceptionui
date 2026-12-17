@@ -75,7 +75,7 @@ The edges fade by default wherever there is more to scroll, and the fade lifts a
 ## Accessibility
 
 - Give the area a name with `aria-label`, or point `aria-labelledby` at its heading. The scrolling region then reads as a named region.
-- When the content overflows, the region joins the tab order, so keyboard users can focus it and scroll with the arrow keys. When nothing overflows, it stays out of the way.
-- The scrollbar is for the pointer: it ignores taps and text selection, and touch scrolling works on the content itself.
+- When the content overflows, the region joins the tab order, so keyboard users can focus it and scroll with the arrow keys. When nothing overflows, it stays out of the tab order.
+- The scrollbar is for the pointer. It ignores taps and text selection, and touch scrolling works on the content itself.
 - The fade covers only edges with more content beyond them and lifts at either end, so nothing stays hidden. Firefox doesn't support scroll-driven animations yet, so it shows no fade at all.
 - The focus ring is drawn on the outer box, outside the fade, so it stays crisp at the edges.

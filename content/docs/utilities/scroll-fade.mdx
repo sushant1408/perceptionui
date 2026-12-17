@@ -7,7 +7,7 @@ description: Dissolve the edges of a scroll container where there is more to scr
 
 ## Installation
 
-If you added Scroll Area or Spinner with the CLI, you already have it: the CLI installs the `perceptionui` package and imports it in your global CSS file.
+If you added Scroll Area or Spinner with the CLI, you already have it, because the CLI installs the `perceptionui` package and imports it in your global CSS file.
 
 Otherwise, install the package:
 
@@ -36,7 +36,7 @@ Put a fade utility on the element that scrolls. An edge fades only while there i
 | `scroll-fade-l`, `scroll-fade-r` | Only the left, or only the right |
 | `scroll-fade-s`, `scroll-fade-e` | Only the start, or only the end, mirrored in right-to-left text |
 | `scroll-fade-<number>` | Sets the fade size from the spacing scale, such as `scroll-fade-16` for 4rem. The default is 3rem. |
-| `scroll-fade-[<length>]` | Sets any length, such as `scroll-fade-[40px]`. Percentages don't work: the fade is measured in lengths. |
+| `scroll-fade-[<length>]` | Sets any length, such as `scroll-fade-[40px]`. Percentages don't work, because the fade is measured in lengths. |
 | `scroll-fade-none` | Turns the fade off, for example at a breakpoint: `scroll-fade md:scroll-fade-none` |
 
 Size one edge with `scroll-fade-t-<number>`, `scroll-fade-b-<number>`, `scroll-fade-s-<number>` or `scroll-fade-e-<number>`.
@@ -63,7 +63,7 @@ Three names fit in the box, so there is nothing to scroll and nothing fades.
 
 ## Notes
 
-- The fade is a mask, so it dissolves the content itself and works on any background. It also masks the element's own background, border and focus ring: put those on a wrapper around the element that scrolls, as these examples do.
+- The fade is a mask, so it dissolves the content itself and works on any background. It also masks the element's own background, border and focus ring, so put those on a wrapper around the element that scrolls, as these examples do.
 - It follows scrolling with scroll-driven animations, so it needs no JavaScript. Firefox doesn't support them yet, so it shows the content with no fade rather than a fade that never lifts.
 - Make a scrolling region reachable by keyboard: give it `tabIndex={0}`, a `role="region"` and an `aria-label`, and a visible focus style. [Scroll Area](/docs/components/scroll-area) does this for you.
 - `scroll-fade-x`, `scroll-fade-s` and `scroll-fade-e` mirror in right-to-left text, set with a `dir` attribute. In right-to-left text use them rather than `scroll-fade-l` and `scroll-fade-r`.
