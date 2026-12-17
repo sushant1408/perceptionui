@@ -11,6 +11,9 @@ import { FlipText } from "@/registry/perception/ui/flip-text";
 import { GlitchText } from "@/registry/perception/ui/glitch-text";
 import { HalvesText } from "@/registry/perception/ui/halves-text";
 import { MarkText } from "@/registry/perception/ui/mark-text";
+import { HalftoneText } from "@/registry/perception/ui/halftone-text";
+import { MosaicText } from "@/registry/perception/ui/mosaic-text";
+import { DustText } from "@/registry/perception/ui/dust-text";
 import { ReadAlongText } from "@/registry/perception/ui/read-along-text";
 import { BlockText } from "@/registry/perception/ui/block-text";
 import { BlindsText } from "@/registry/perception/ui/blinds-text";
@@ -89,6 +92,9 @@ export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
   "blinds-text": ({ replay }) => <BlindsText key={replay} className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">{line}</BlindsText>,
   "block-text": ({ replay }) => <BlockText key={replay} color="var(--brand)" className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">{line}</BlockText>,
   "read-along-text": ({ replay }) => <ReadAlongText key={replay} className="max-w-56 text-center text-base">Every scroll and every page has something to say.</ReadAlongText>,
+  "dust-text": ({ replay }) => <DustText key={replay} className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">{line}</DustText>,
+  "mosaic-text": ({ replay }) => <MosaicText key={replay} className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">{line}</MosaicText>,
+  "halftone-text": ({ replay }) => <HalftoneText key={replay} className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">{line}</HalftoneText>,
   "shine-text": ({ replay }) => <ShineText key={replay} className={look}>{line}</ShineText>,
   "wave-text": ({ replay }) => <WaveText key={replay} className={look}>{line}</WaveText>,
   "glitch-text": ({ replay }) => <GlitchText key={replay} className={look}>{line}</GlitchText>,

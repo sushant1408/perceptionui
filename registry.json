@@ -193,6 +193,25 @@
       ]
     },
     {
+      "name": "text-raster",
+      "type": "registry:lib",
+      "title": "Text Raster",
+      "description": "Draws text into a canvas at each letter's real spot, plays an effect on it, and hands over to the real text before the end.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/lib/text-raster.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
       "name": "text-looping",
       "type": "registry:lib",
       "title": "Text looping",
@@ -1781,6 +1800,114 @@
       "files": [
         {
           "path": "src/registry/perception/examples/read-along-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dust-text",
+      "type": "registry:ui",
+      "title": "Dust Text",
+      "description": "Text that gathers out of fine particles drifting into the letters.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json",
+        "https://perceptionui.dev/r/text-raster.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/dust-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "dust-text-demo",
+      "type": "registry:example",
+      "title": "Dust Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dust-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dust-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "mosaic-text",
+      "type": "registry:ui",
+      "title": "Mosaic Text",
+      "description": "Text that resolves out of coarse pixels, step by step.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json",
+        "https://perceptionui.dev/r/text-raster.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/mosaic-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "mosaic-text-demo",
+      "type": "registry:example",
+      "title": "Mosaic Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/mosaic-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/mosaic-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "halftone-text",
+      "type": "registry:ui",
+      "title": "Halftone Text",
+      "description": "Text that prints in as dots swell from left to right into solid letters.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json",
+        "https://perceptionui.dev/r/text-raster.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/halftone-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "halftone-text-demo",
+      "type": "registry:example",
+      "title": "Halftone Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/halftone-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/halftone-text-demo.tsx",
           "type": "registry:example"
         }
       ]
