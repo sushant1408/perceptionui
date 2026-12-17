@@ -642,6 +642,17 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       <div className={`absolute top-2 right-1.5 h-8 w-1 rounded-full bg-(--sk-3) ${hl}`} />
     </div>
   ),
+  "scroll-text": () => (
+    <div className="flex w-44 flex-col gap-2">
+      {bar("w-full", "bg-(--sk-3)")}
+      <div className="flex gap-1">
+        {bar("w-16", "bg-(--sk-3)")}
+        <div className={`h-1.5 w-10 rounded-full bg-(--sk-3) ${hl}`} />
+        {bar("w-12", "bg-(--sk-1)")}
+      </div>
+      {bar("w-3/4", "bg-(--sk-1)")}
+    </div>
+  ),
   select: () => (
     <div className="flex w-36 flex-col gap-1">
       <div className={`flex h-8 items-center justify-between rounded-md border border-(--sk-2) px-2.5 ${hl.replace("bg-primary", "border-primary")}`}>

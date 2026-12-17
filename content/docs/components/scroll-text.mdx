@@ -1,0 +1,76 @@
+---
+title: Scroll Text
+description: Text that lights up word by word as you scroll, tied to the scrollbar.
+---
+
+<ComponentPreview name="scroll-text-demo" controls="scroll-text" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/scroll-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install PerceptionUI's shared utilities:
+
+<InstallCommand command="npm install perceptionui" />
+
+Import the utilities in your global CSS file, right after Tailwind. They carry the text animations.
+
+```css
+@import "tailwindcss";
+@import "perceptionui/tailwind.css";
+```
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="scroll-text" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { ScrollText } from "@/components/ui/scroll-text";
+```
+
+```tsx
+<ScrollText>Every detail matters, so each component here was built, tuned and rebuilt.</ScrollText>
+```
+
+Each word starts at `dim` opacity and lights up on its own as it moves up the screen. It starts once the word is `start` percent of the way through its trip across the viewport, and is fully lit `length` percent later. The scrollbar drives it directly, so it moves exactly as fast as you scroll, stops when you stop, and runs backwards when you scroll back up.
+
+It runs on CSS scroll-driven animations, with no JavaScript. In browsers without them, the text simply shows in full.
+
+Text near the very end of a page can't scroll far enough up to finish lighting. Give it room below, or lower `start` and `length` so it finishes sooner. Text near the very top starts out already lit, as the demo above does, since it's already part of the way up the screen when the page opens.
+
+It follows the nearest scrolling box. Inside a box with `overflow: hidden` or `auto`, it follows that box, which may never scroll, instead of the page. To clip a box without making it scroll, use `overflow: clip`.
+
+## Examples
+
+### In an article
+
+Scroll down to this one to see it light up as it comes into view.
+
+<ComponentPreview name="scroll-text-article" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/scroll-text.tsx" name="ScrollTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once, as a sentence, whatever has lit up.
+- Unread words start at 20% opacity, which is too faint to read on purpose. Keep the text short enough that people scroll through it, and don't put anything they must read in it without a way to see it whole.
+- With reduced motion on, the text shows in full and nothing changes as you scroll.

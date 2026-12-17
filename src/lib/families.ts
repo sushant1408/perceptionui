@@ -22,7 +22,7 @@ export const families: Family[] = [
     line: "Structure and media, with nothing jumping as it loads.",
     slugs: ["accordion", "aspect-ratio", "avatar", "card", "carousel", "code-block", "collapsible", "highlight", "image", "item", "marquee", "resizable", "scroll-area", "separator", "table"],
   },
-  { name: "Text", line: "Words that arrive, loop, swap and count.", slugs: ["number-ticker", "pointer-text", "text-loop", "text-reveal", "word-swap"] },
+  { name: "Text", line: "Words that arrive, loop, swap and count.", slugs: ["number-ticker", "pointer-text", "scroll-text", "text-loop", "text-reveal", "word-swap"] },
 ];
 
 const slugOf = (entry: CatalogEntry) => entry.url.split("/").pop() ?? "";

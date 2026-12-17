@@ -892,6 +892,58 @@
       ]
     },
     {
+      "name": "scroll-text",
+      "type": "registry:ui",
+      "title": "Scroll Text",
+      "description": "Text that lights up word by word as you scroll, tied to the scrollbar.",
+      "dependencies": [
+        "perceptionui"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/scroll-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@import \"perceptionui/tailwind.css\"": {}
+      }
+    },
+    {
+      "name": "scroll-text-demo",
+      "type": "registry:example",
+      "title": "Scroll Text demo",
+      "description": "A paragraph that lights up word by word as you scroll.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/scroll-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scroll-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "scroll-text-article",
+      "type": "registry:example",
+      "title": "In an article",
+      "description": "A paragraph in an article that lights up as it comes into view.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/scroll-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scroll-text-article.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "pointer-text",
       "type": "registry:ui",
       "title": "Pointer Text",
