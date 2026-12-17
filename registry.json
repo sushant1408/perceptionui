@@ -1391,6 +1391,196 @@
       ]
     },
     {
+      "name": "focus-text",
+      "type": "registry:ui",
+      "title": "Focus Text",
+      "description": "Text that comes into focus from the center outward.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/focus-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "focus-text-demo",
+      "type": "registry:example",
+      "title": "Focus Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/focus-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/focus-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "embolden-text",
+      "type": "registry:ui",
+      "title": "Embolden Text",
+      "description": "Text whose letters grow from a hairline to their full weight.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/embolden-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "embolden-text-demo",
+      "type": "registry:example",
+      "title": "Embolden Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/embolden-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/embolden-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "grow-text",
+      "type": "registry:ui",
+      "title": "Grow Text",
+      "description": "Text whose letters grow up out of the baseline.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/grow-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "grow-text-demo",
+      "type": "registry:example",
+      "title": "Grow Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/grow-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/grow-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "diagonal-text",
+      "type": "registry:ui",
+      "title": "Diagonal Text",
+      "description": "Text revealed in one sweep across every line, corner to corner.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/diagonal-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "diagonal-text-demo",
+      "type": "registry:example",
+      "title": "Diagonal Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/diagonal-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/diagonal-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "diagonal-text-edges",
+      "type": "registry:example",
+      "title": "From the edges",
+      "description": "The reveal closes in from both ends.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/diagonal-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/diagonal-text-edges.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "afterglow-text",
+      "type": "registry:ui",
+      "title": "Afterglow Text",
+      "description": "Text whose letters land glowing in a color and cool to the text color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/afterglow-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "afterglow-text-demo",
+      "type": "registry:example",
+      "title": "Afterglow Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/afterglow-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/afterglow-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "shine-text",
       "type": "registry:ui",
       "title": "Shine Text",

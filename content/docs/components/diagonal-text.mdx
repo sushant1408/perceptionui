@@ -1,0 +1,73 @@
+---
+title: Diagonal Text
+description: Text revealed in one sweep across every line, corner to corner.
+---
+
+<ComponentPreview name="diagonal-text-demo" controls="diagonal-text" replay />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/diagonal-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Copy the entrance shell into your `lib` folder too. Every text entrance uses it.
+
+<ComponentSource name="text-entrance" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="diagonal-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { DiagonalText } from "@/components/ui/diagonal-text";
+```
+
+```tsx
+<DiagonalText as="h1">Components that refuse to be boring.</DiagonalText>
+```
+
+The letters sit on a grid of rows and columns, and the reveal sweeps across it from `from`, so every line plays at once and the wave runs corner to corner. Each letter rises a little out of a soft blur.
+
+By default it waits until half of it is on screen, then plays once. Set `trigger="mount"` for a headline at the top of the page, so it plays as soon as the page paints. To play it again, change its React `key`.
+
+Set `as` to the element it should be, such as `h1` or `p`. It's a `span` otherwise.
+
+## Examples
+
+### From the edges
+
+The reveal closes in from both ends.
+
+<ComponentPreview name="diagonal-text-edges" replay />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/diagonal-text.tsx" name="DiagonalTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once, as a sentence. The animated pieces are hidden from them.
+- With reduced motion on, it's a 200ms fade with no movement.
+- Without JavaScript, the text simply shows.
