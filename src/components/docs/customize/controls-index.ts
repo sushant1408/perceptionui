@@ -10,6 +10,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "alert-dialog": () => import("./alert-dialog.controls").then((m) => m.alertDialogControls),
   "aspect-ratio": () => import("./aspect-ratio.controls").then((m) => m.aspectRatioControls),
   "avatar": () => import("./avatar.controls").then((m) => m.avatarControls),
+  "blur-swap": () => import("./blur-swap.controls").then((m) => m.blurSwapControls),
   "blur-text": () => import("./blur-text.controls").then((m) => m.blurTextControls),
   "button": () => import("./button.controls").then((m) => m.buttonControls),
   "calendar": () => import("./calendar.controls").then((m) => m.calendarControls),
@@ -22,6 +23,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "combobox": () => import("./combobox.controls").then((m) => m.comboboxControls),
   "converge-text": () => import("./converge-text.controls").then((m) => m.convergeTextControls),
   "copy-button": () => import("./copy-button.controls").then((m) => m.copyButtonControls),
+  "cube-swap": () => import("./cube-swap.controls").then((m) => m.cubeSwapControls),
   "dialog": () => import("./dialog.controls").then((m) => m.dialogControls),
   "drawer": () => import("./drawer.controls").then((m) => m.drawerControls),
   "editable": () => import("./editable.controls").then((m) => m.editableControls),
@@ -55,6 +57,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "shine-text": () => import("./shine-text.controls").then((m) => m.shineTextControls),
   "skeleton": () => import("./skeleton.controls").then((m) => m.skeletonControls),
   "slider": () => import("./slider.controls").then((m) => m.sliderControls),
+  "slot-swap": () => import("./slot-swap.controls").then((m) => m.slotSwapControls),
   "spinner": () => import("./spinner.controls").then((m) => m.spinnerControls),
   "switch": () => import("./switch.controls").then((m) => m.switchControls),
   "tabs": () => import("./tabs.controls").then((m) => m.tabsControls),
@@ -65,7 +68,6 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "typewriter-text": () => import("./typewriter-text.controls").then((m) => m.typewriterTextControls),
   "wave-text": () => import("./wave-text.controls").then((m) => m.waveTextControls),
   "wipe-text": () => import("./wipe-text.controls").then((m) => m.wipeTextControls),
-  "word-swap": () => import("./word-swap.controls").then((m) => m.wordSwapControls),
 };
 
 const panels = new Map<string, Promise<ControlsDef>>();

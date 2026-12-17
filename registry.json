@@ -212,6 +212,26 @@
       ]
     },
     {
+      "name": "word-swapping",
+      "type": "registry:lib",
+      "title": "Word swapping",
+      "description": "The shell every word swap runs in: one word in a sentence that cycles through others.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/lib/word-swapping.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
       "name": "color",
       "type": "registry:lib",
       "title": "Color",
@@ -1260,6 +1280,126 @@
       ]
     },
     {
+      "name": "slot-swap",
+      "type": "registry:ui",
+      "title": "Slot Swap",
+      "description": "A word in a sentence that rolls up to the next one.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/word-swapping.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/slot-swap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "slot-swap-demo",
+      "type": "registry:example",
+      "title": "Slot Swap demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slot-swap.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slot-swap-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "cube-swap",
+      "type": "registry:ui",
+      "title": "Cube Swap",
+      "description": "A word in a sentence that turns over to the next one, like the face of a cube.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/word-swapping.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/cube-swap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "cube-swap-demo",
+      "type": "registry:example",
+      "title": "Cube Swap demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/cube-swap.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/cube-swap-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "blur-swap",
+      "type": "registry:ui",
+      "title": "Blur Swap",
+      "description": "A word in a sentence that blurs out as the next one sharpens in.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/word-swapping.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/blur-swap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "blur-swap-demo",
+      "type": "registry:example",
+      "title": "Blur Swap demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/blur-swap.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/blur-swap-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slot-swap-widest",
+      "type": "registry:example",
+      "title": "Widest width",
+      "description": "The words after it hold still.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slot-swap.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slot-swap-widest.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "rise-text",
       "type": "registry:ui",
       "title": "Rise Text",
@@ -1459,101 +1599,6 @@
       "files": [
         {
           "path": "src/registry/perception/examples/number-ticker-currency.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "word-swap",
-      "type": "registry:ui",
-      "title": "Word Swap",
-      "description": "One word in a sentence that keeps changing its mind.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/utils.json",
-        "https://perceptionui.dev/r/text-motion.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/ui/word-swap.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "dependencies": [
-        "gsap",
-        "@gsap/react"
-      ]
-    },
-    {
-      "name": "word-swap-demo",
-      "type": "registry:example",
-      "title": "Word Swap demo",
-      "description": "A headline whose last word keeps changing.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/word-swap.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/word-swap-demo.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "word-swap-slot",
-      "type": "registry:example",
-      "title": "Slot",
-      "description": "The word rolls up to the next.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/word-swap.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/word-swap-slot.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "word-swap-cube",
-      "type": "registry:example",
-      "title": "Cube",
-      "description": "The word turns over like a cube.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/word-swap.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/word-swap-cube.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "word-swap-blur",
-      "type": "registry:example",
-      "title": "Blur",
-      "description": "The word blurs out as the next sharpens.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/word-swap.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/word-swap-blur.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "word-swap-widest",
-      "type": "registry:example",
-      "title": "Widest width",
-      "description": "Holds the widest word's width, so the rest of the line stays put.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/word-swap.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/word-swap-widest.tsx",
           "type": "registry:example"
         }
       ]

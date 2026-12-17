@@ -8,6 +8,7 @@
     "autocomplete",
     "avatar",
     "badge",
+    "blur-swap",
     "blur-text",
     "breadcrumb",
     "button",
@@ -25,6 +26,7 @@
     "context-menu",
     "converge-text",
     "copy-button",
+    "cube-swap",
     "date-picker",
     "dialog",
     "drawer",
@@ -72,6 +74,7 @@
     "sidebar",
     "skeleton",
     "slider",
+    "slot-swap",
     "spinner",
     "switch",
     "table",
@@ -85,7 +88,6 @@
     "tree-view",
     "typewriter-text",
     "wave-text",
-    "wipe-text",
-    "word-swap"
+    "wipe-text"
   ]
 }

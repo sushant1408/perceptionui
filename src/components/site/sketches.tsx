@@ -850,18 +850,6 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
-  "word-swap": () => (
-    <div className="flex w-44 flex-col gap-2">
-      <div className="flex items-center gap-1">
-        {bar("w-14", "bg-(--sk-1)")}
-        <div className="relative h-5 w-16 overflow-hidden rounded-sm">
-          <div className="absolute inset-x-0 top-0 h-2 rounded-sm bg-(--sk-2) opacity-50" />
-          <div className={`absolute inset-x-0 bottom-0 h-2.5 rounded-sm bg-(--sk-3) ${hl}`} />
-        </div>
-      </div>
-      {bar("w-2/3", "bg-(--sk-1)")}
-    </div>
-  ),
   morph: () => (
     <div className="flex items-center gap-3">
       <div className="flex h-6 w-12 items-center justify-center rounded-md bg-(--sk-3)">{bar("w-6", "bg-(--sk-0)", "h-1")}</div>

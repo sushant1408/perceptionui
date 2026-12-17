@@ -4,18 +4,14 @@ import { useEffect, useRef, useState, type ComponentProps, type CSSProperties } 
 import { bounceEase, gsap, REDUCED, useGSAP, whileVisible } from "@/registry/perception/lib/text-motion";
 import { cn } from "@/registry/perception/lib/utils";
 
-export type WordSwapEffect = "slot" | "cube" | "blur";
+export type Pose = gsap.TweenVars;
+/** Where a word comes in from, where it rests, and where it leaves to. */
+export type Look = { from: Pose; rest: Pose; to: Pose };
 
-export interface WordSwapOwnProps {
+/** The settings every word swap shares, with their defaults. */
+export interface WordSwapCommonProps {
   /** The words it cycles through, starting with the first. Screen readers hear only the first. */
   words: string[];
-  /**
-   * How one word gives way to the next. `slot` rolls up, `cube` turns over, `blur` blurs out as
-   * the next sharpens.
-   * @remarks `"slot" | "cube" | "blur"`
-   * @defaultValue "slot"
-   */
-  effect?: WordSwapEffect;
   /** Milliseconds each word stays. @defaultValue 2200 */
   interval?: number;
   /** Milliseconds a swap takes. @defaultValue 500 */
@@ -29,61 +25,43 @@ export interface WordSwapOwnProps {
    * @defaultValue "fit"
    */
   width?: "fit" | "widest";
-  /** Pixels of 3D perspective. Cube only. @defaultValue 600 */
-  perspective?: number;
-  /** Pixels of blur at the start and end. Blur only. @defaultValue 8 */
-  blur?: number;
   /** Stops on the current word. @defaultValue false */
   paused?: boolean;
 }
 
-/** Defaults, as tuned in the prototype. */
-export const WORD_SWAP_DEFAULTS = {
-  effect: "slot",
-  interval: 2200,
-  duration: 500,
-  bounce: 0,
-  width: "fit",
-  perspective: 600,
-  blur: 8,
-} as const;
+export const WORD_SWAP_COMMON = { interval: 2200, duration: 500, bounce: 0, width: "fit" } as const;
 
-type Pose = gsap.TweenVars;
-type Look = { from: Pose; rest: Pose; to: Pose };
-
-// Where a word comes in from, where it rests, and where it leaves to.
-const looks: Record<WordSwapEffect, (blur: number) => Look> = {
-  slot: () => ({ from: { yPercent: 100, opacity: 0 }, rest: { yPercent: 0, opacity: 1 }, to: { yPercent: -100, opacity: 0 } }),
-  cube: () => ({ from: { rotationX: -90, opacity: 0 }, rest: { rotationX: 0, opacity: 1 }, to: { rotationX: 90, opacity: 0 } }),
-  blur: (px) => ({
-    from: { filter: `blur(${px}px)`, scale: 1.06, opacity: 0 },
-    rest: { filter: "blur(0px)", scale: 1, opacity: 1 },
-    to: { filter: `blur(${px}px)`, scale: 0.94, opacity: 0 },
-  }),
-};
-
-type WordSwapProps = WordSwapOwnProps & Omit<ComponentProps<"span">, "children">;
+export interface WordSwapperProps extends WordSwapCommonProps, Omit<ComponentProps<"span">, "children"> {
+  /** The `data-slot` of the component built on it. */
+  slot: string;
+  look: Look;
+  copyClassName?: string;
+  copyStyle?: CSSProperties;
+  /** Classes for each word. */
+  wordClassName?: string;
+}
 
 /**
- * A word in a sentence that cycles through others. It stops while hovered, off-screen or
- * `paused`, and holds the first word under reduced motion.
+ * The shell every word swap runs in: a word in a sentence that cycles through others. It stops
+ * while hovered, off-screen or `paused`, and holds the first word under reduced motion.
  */
-export function WordSwap({
+export function WordSwapper({
+  slot,
+  look,
   words,
-  effect = WORD_SWAP_DEFAULTS.effect,
-  interval = WORD_SWAP_DEFAULTS.interval,
-  duration = WORD_SWAP_DEFAULTS.duration,
-  bounce = WORD_SWAP_DEFAULTS.bounce,
-  width = WORD_SWAP_DEFAULTS.width,
-  perspective = WORD_SWAP_DEFAULTS.perspective,
-  blur = WORD_SWAP_DEFAULTS.blur,
+  interval = WORD_SWAP_COMMON.interval,
+  duration = WORD_SWAP_COMMON.duration,
+  bounce = WORD_SWAP_COMMON.bounce,
+  width = WORD_SWAP_COMMON.width,
   paused = false,
+  copyClassName,
+  copyStyle,
+  wordClassName,
   className,
-  style,
   onPointerEnter,
   onPointerLeave,
   ...props
-}: WordSwapProps) {
+}: WordSwapperProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const [swap, setSwap] = useState({ index: 0, previous: null as number | null });
   const [wordsKey, setWordsKey] = useState(words.join("\n"));
@@ -153,7 +131,6 @@ export function WordSwap({
     () => {
       const el = ref.current!;
       const all = el.querySelectorAll<HTMLElement>("[data-word]");
-      const look = looks[effect](blur);
       const incoming = all[swap.index];
       live.current.index = swap.index;
       if (live.current.still) {
@@ -177,7 +154,7 @@ export function WordSwap({
       });
       fit(swap.index);
     },
-    { scope: ref, dependencies: [swap.index, swap.previous, wordsKey, effect] },
+    { scope: ref, dependencies: [swap.index, swap.previous, wordsKey] },
   );
 
   // Measured again when a word resizes (a webfont loading, a breakpoint); dropped when leaving fit.
@@ -199,16 +176,13 @@ export function WordSwap({
   return (
     <span
       ref={ref}
-      data-slot="word-swap"
-      data-effect={effect}
+      data-slot={slot}
       data-width={width}
       className={cn(
         // Clips only top and bottom, so a longer word isn't cut while the line widens to fit it.
         "relative -mb-[0.14em] inline-block overflow-x-visible overflow-y-clip pb-[0.14em] align-bottom",
-        effect === "cube" && "overflow-visible",
         className,
       )}
-      style={{ ...style, ...(effect === "cube" ? { "--text-perspective": `${perspective}px` } : {}) } as CSSProperties}
       {...props}
       onPointerEnter={(event) => {
         live.current.hovered = true;
@@ -222,7 +196,7 @@ export function WordSwap({
       }}
     >
       <span className="sr-only">{words[0]}</span>
-      <span aria-hidden="true" data-slot="text-copy" className={cn("relative grid", effect === "cube" && "[perspective:var(--text-perspective)]")}>
+      <span aria-hidden="true" data-slot="text-copy" className={cn("relative grid", copyClassName)} style={copyStyle}>
         {words.map((word, i) => (
           <span
             key={`${word}-${i}`}
@@ -230,7 +204,7 @@ export function WordSwap({
             className={cn(
               "[grid-area:1/1] justify-self-start whitespace-nowrap data-[word=idle]:invisible",
               width === "fit" && "top-0 left-0 data-[word=idle]:absolute data-[word=out]:absolute",
-              effect === "cube" && "[transform-origin:50%_50%_-0.5em] backface-hidden",
+              wordClassName,
             )}
           >
             {word}
