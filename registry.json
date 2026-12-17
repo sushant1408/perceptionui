@@ -1613,9 +1613,9 @@
       ]
     },
     {
-      "name": "scroll-text",
+      "name": "scroll-reveal-text",
       "type": "registry:ui",
-      "title": "Scroll Text",
+      "title": "Scroll Reveal Text",
       "description": "Text that lights up word by word as you scroll, tied to the scrollbar.",
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json",
@@ -1623,7 +1623,7 @@
       ],
       "files": [
         {
-          "path": "src/registry/perception/ui/scroll-text.tsx",
+          "path": "src/registry/perception/ui/scroll-reveal-text.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1633,31 +1633,31 @@
       ]
     },
     {
-      "name": "scroll-text-demo",
+      "name": "scroll-reveal-text-demo",
       "type": "registry:example",
-      "title": "Scroll Text demo",
+      "title": "Scroll Reveal Text demo",
       "description": "A paragraph that lights up word by word as you scroll.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/scroll-text.json"
+        "https://perceptionui.dev/r/scroll-reveal-text.json"
       ],
       "files": [
         {
-          "path": "src/registry/perception/examples/scroll-text-demo.tsx",
+          "path": "src/registry/perception/examples/scroll-reveal-text-demo.tsx",
           "type": "registry:example"
         }
       ]
     },
     {
-      "name": "scroll-text-article",
+      "name": "scroll-reveal-text-article",
       "type": "registry:example",
       "title": "In an article",
       "description": "A paragraph in an article that lights up as it comes into view.",
       "registryDependencies": [
-        "https://perceptionui.dev/r/scroll-text.json"
+        "https://perceptionui.dev/r/scroll-reveal-text.json"
       ],
       "files": [
         {
-          "path": "src/registry/perception/examples/scroll-text-article.tsx",
+          "path": "src/registry/perception/examples/scroll-reveal-text-article.tsx",
           "type": "registry:example"
         }
       ]

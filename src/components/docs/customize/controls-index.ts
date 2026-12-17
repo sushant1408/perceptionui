@@ -52,7 +52,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "resizable": () => import("./resizable.controls").then((m) => m.resizableControls),
   "rise-text": () => import("./rise-text.controls").then((m) => m.riseTextControls),
   "scramble-text": () => import("./scramble-text.controls").then((m) => m.scrambleTextControls),
-  "scroll-text": () => import("./scroll-text.controls").then((m) => m.scrollTextControls),
+  "scroll-reveal-text": () => import("./scroll-reveal-text.controls").then((m) => m.scrollRevealTextControls),
   "select": () => import("./select.controls").then((m) => m.selectControls),
   "sheet": () => import("./sheet.controls").then((m) => m.sheetControls),
   "shine-text": () => import("./shine-text.controls").then((m) => m.shineTextControls),

@@ -33,7 +33,7 @@ export const textGroups: TextGroup[] = [
   { name: "Word swaps", line: "One word that cycles through a list.", slugs: ["slot-swap", "cube-swap", "blur-swap"] },
   { name: "Numbers", line: "Numbers that roll and count.", slugs: ["odometer", "count-up"] },
   { name: "Pointer", line: "Text that answers the pointer.", slugs: ["weight-text", "repel-text"] },
-  { name: "Scroll", line: "Text tied to the scrollbar.", slugs: ["scroll-text"] },
+  { name: "Scroll", line: "Text tied to the scrollbar.", slugs: ["scroll-reveal-text"] },
 ];
 
 export const textSlugs = textGroups.flatMap((group) => group.slugs);

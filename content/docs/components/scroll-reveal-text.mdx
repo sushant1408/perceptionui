@@ -1,16 +1,16 @@
 ---
-title: Scroll Text
+title: Scroll Reveal Text
 description: Text that lights up word by word as you scroll, tied to the scrollbar.
 ---
 
-<ComponentPreview name="scroll-text-demo" controls="scroll-text" />
+<ComponentPreview name="scroll-reveal-text-demo" controls="scroll-reveal-text" />
 
 ## Installation
 
 <Tabs items={["CLI", "Manual"]}>
 <Tab value="CLI">
 
-<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/scroll-text.json" />
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/scroll-reveal-text.json" />
 
 </Tab>
 <Tab value="Manual">
@@ -25,27 +25,26 @@ Copy the shared text motion file into your `lib` folder. Every text component us
 
 Then copy the component into your components folder:
 
-<ComponentSource name="scroll-text" />
+<ComponentSource name="scroll-reveal-text" />
 
 </Tab>
 </Tabs>
 
 GSAP is free under its own [Standard License](https://gsap.com/standard-license).
 
-
 ## Usage
 
 ```tsx
-import { ScrollText } from "@/components/ui/scroll-text";
+import { ScrollRevealText } from "@/components/ui/scroll-reveal-text";
 ```
 
 ```tsx
-<ScrollText>Every detail matters, so each component here was built, tuned and rebuilt.</ScrollText>
+<ScrollRevealText>Every detail matters, so each component here was built, tuned and rebuilt.</ScrollRevealText>
 ```
 
 Each word starts at `dim` opacity and lights up on its own as it moves up the screen. It starts once the word is `start` percent of the way through its trip across the viewport, and is fully lit `length` percent later. The scrollbar drives it directly, so it moves exactly as fast as you scroll, stops when you stop, and runs backwards when you scroll back up.
 
-It runs on CSS scroll-driven animations, with no JavaScript. In browsers without them, the text simply shows in full.
+It runs on GSAP's ScrollTrigger. Without JavaScript, the text simply shows in full.
 
 Text near the very end of a page can't scroll far enough up to finish lighting. Give it room below, or lower `start` and `length` so it finishes sooner. Text near the very top starts out already lit, as the demo above does, since it's already part of the way up the screen when the page opens.
 
@@ -57,11 +56,11 @@ It follows the nearest scrolling box. Inside a box with `overflow: hidden` or `a
 
 Scroll down to this one to see it light up as it comes into view.
 
-<ComponentPreview name="scroll-text-article" />
+<ComponentPreview name="scroll-reveal-text-article" />
 
 ## API reference
 
-<PropsTable path="src/registry/perception/ui/scroll-text.tsx" name="ScrollTextOwnProps" />
+<PropsTable path="src/registry/perception/ui/scroll-reveal-text.tsx" name="ScrollRevealTextOwnProps" />
 
 It also accepts every prop of the element it renders.
 
