@@ -158,6 +158,18 @@
       ]
     },
     {
+      "name": "text-motion",
+      "type": "registry:lib",
+      "title": "Text Motion",
+      "description": "Shared pieces of the text animations: splitting, the screen-reader copy, triggers and pausing.",
+      "files": [
+        {
+          "path": "src/registry/perception/lib/text-motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "color",
       "type": "registry:lib",
       "title": "Color",

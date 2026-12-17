@@ -1,0 +1,156 @@
+"use client";
+
+import { useEffect, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
+
+export type Grapheme = { text: string; index: number };
+
+/** A word with its graphemes, or the whitespace between words. Indexes count words and graphemes across the whole text. */
+export type Token = { kind: "word"; text: string; index: number; graphemes: Grapheme[] } | { kind: "space"; text: string };
+
+const graphemes = (word: string) => [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(word)].map((s) => s.segment);
+
+/** Splits text into words and whitespace, and words into graphemes, so accents and emoji stay whole. */
+export function splitText(text: string): Token[] {
+  const tokens: Token[] = [];
+  let word = 0;
+  let grapheme = 0;
+  for (const part of text.split(/(\s+)/)) {
+    if (!part) continue;
+    if (/^\s+$/.test(part)) {
+      tokens.push({ kind: "space", text: part });
+      continue;
+    }
+    tokens.push({
+      kind: "word",
+      text: part,
+      index: word++,
+      graphemes: graphemes(part).map((g) => ({ text: g, index: grapheme++ })),
+    });
+  }
+  return tokens;
+}
+
+export function graphemeCount(text: string): number {
+  return splitText(text).reduce((n, token) => (token.kind === "word" ? n + token.graphemes.length : n), 0);
+}
+
+/** The same scattered value for an index on every render, so server and browser agree. */
+export function scatter(i: number): number {
+  const x = Math.sin(i * 12.9898 + 1) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+/** The text once for screen readers, and the animated copy hidden from them. */
+export function Spoken({ text, children }: { text: string; children: ReactNode }) {
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true" data-slot="text-copy">
+        {children}
+      </span>
+    </>
+  );
+}
+
+export type Trigger = "view" | "mount";
+
+/** `"mount"` plays from the first paint; `"view"` waits until half the element is visible, then plays once. */
+export function useTrigger(ref: RefObject<Element | null>, trigger: Trigger): "waiting" | "playing" {
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (trigger !== "view" || seen || !el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting && entry.intersectionRatio >= 0.5) {
+          setSeen(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref, trigger, seen]);
+  return trigger === "mount" || seen ? "playing" : "waiting";
+}
+
+/** Whether any part of the element is on screen. False until measured. */
+export function useOnScreen(ref: RefObject<Element | null>): boolean {
+  const [onScreen, setOnScreen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(Boolean(entry?.isIntersecting)));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+  return onScreen;
+}
+
+const onVisibility = (notify: () => void) => {
+  document.addEventListener("visibilitychange", notify);
+  return () => document.removeEventListener("visibilitychange", notify);
+};
+
+/** Whether the tab is showing. */
+export function usePageVisible(): boolean {
+  return useSyncExternalStore(
+    onVisibility,
+    () => document.visibilityState === "visible",
+    () => true,
+  );
+}
+
+const reducedQuery = "(prefers-reduced-motion: reduce)";
+const onReducedMotion = (notify: () => void) => {
+  const query = matchMedia(reducedQuery);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+};
+
+/** The reduced-motion preference, live. False on the server. */
+export function useReducedMotion(): boolean {
+  return useSyncExternalStore(
+    onReducedMotion,
+    () => matchMedia(reducedQuery).matches,
+    () => false,
+  );
+}
+
+/**
+ * A spring as a CSS `linear()` easing: no bounce settles without overshoot, more bounce overshoots
+ * and rings. Sampled at 40 points over a spring that settles in `durationMs`.
+ */
+export function springEasing(bounce: number, durationMs: number): string {
+  const seconds = Math.max(durationMs, 1) / 1000;
+  const damping = Math.min(Math.max(1 - bounce, 0.05), 1);
+  const natural = (2 * Math.PI) / seconds;
+  const at = (t: number) => {
+    if (damping >= 1) return 1 - (1 + natural * t) * Math.exp(-natural * t);
+    const ringing = natural * Math.sqrt(1 - damping * damping);
+    const decay = Math.exp(-damping * natural * t);
+    return 1 - decay * (Math.cos(ringing * t) + ((damping * natural) / ringing) * Math.sin(ringing * t));
+  };
+  const points = Array.from({ length: 40 }, (_, i) => (i === 39 ? 1 : Math.round(at((i / 39) * seconds) * 1000) / 1000));
+  return `linear(${points.join(", ")})`;
+}
+
+/** The named curves from the docs, as CSS easing values. */
+export const textEasing = {
+  out: "cubic-bezier(0.32, 0.72, 0, 1)",
+  outQuart: "cubic-bezier(0.25, 1, 0.5, 1)",
+  outExpo: "cubic-bezier(0.16, 1, 0.3, 1)",
+  inOut: "cubic-bezier(0.65, 0, 0.35, 1)",
+} as const;
+
+const noScriptCss = '[data-text-state="waiting"],[data-text-state="waiting"] *{animation:none!important;opacity:1!important}';
+
+/** Without JavaScript nothing ever starts a `"view"` animation, so this shows the text as it ends. */
+export function TextNoScript() {
+  return (
+    <noscript>
+      <style>{noScriptCss}</style>
+    </noscript>
+  );
+}
