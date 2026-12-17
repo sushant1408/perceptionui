@@ -1,3 +1,4 @@
+import { isShown } from "./defaults";
 import type { AttrValue, ControlsDef, ControlValue, ControlValues } from "./types";
 
 /**
@@ -9,7 +10,7 @@ export function applyControls(source: string, def: ControlsDef, values: ControlV
   // Last control first: each new prop goes in right after the tag name, so they read in panel order.
   for (const control of [...def.controls].reverse()) {
     const choice = values[control.prop];
-    if (choice === undefined || choice === control.default || !control.code) continue;
+    if (choice === undefined || choice === control.default || !control.code || !isShown(control, values)) continue;
     if (typeof control.code === "function") {
       code = control.code(code, choice);
       continue;
