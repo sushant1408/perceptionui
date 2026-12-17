@@ -29,7 +29,7 @@ export type TextGroup = { name: "Entrances" | "Loops" | "Word swaps" | "Numbers"
 /** Every text animation, by what it does. Each one is its own component and page. */
 export const textGroups: TextGroup[] = [
   { name: "Entrances", line: "Text that arrives, once.", slugs: ["rise-text", "mask-text", "blur-text", "wipe-text", "pop-text", "converge-text", "flip-text", "random-text", "halves-text", "typewriter-text", "scramble-text", "mark-text"] },
-  { name: "Loops", line: "Text that keeps moving while it's on screen.", slugs: ["text-loop"] },
+  { name: "Loops", line: "Text that keeps moving while it's on screen.", slugs: ["shine-text", "wave-text", "glitch-text", "circle-text"] },
   { name: "Word swaps", line: "One word that cycles through a list.", slugs: ["word-swap"] },
   { name: "Numbers", line: "Numbers that roll and count.", slugs: ["number-ticker"] },
   { name: "Pointer", line: "Text that answers the pointer.", slugs: ["pointer-text"] },

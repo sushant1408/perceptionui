@@ -1,10 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
-import { TextLoop } from "@/registry/perception/ui/text-loop";
+import { CircleText } from "@/registry/perception/ui/circle-text";
 
-export default function TextLoopCircle() {
+export default function CircleTextCenter() {
   return (
-    <TextLoop
-      effect="circle"
+    <CircleText
       className="uppercase"
       center={
         <span className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground">
@@ -13,6 +12,6 @@ export default function TextLoopCircle() {
       }
     >
       PerceptionUI · Components
-    </TextLoop>
+    </CircleText>
   );
 }

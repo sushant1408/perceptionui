@@ -193,6 +193,25 @@
       ]
     },
     {
+      "name": "text-looping",
+      "type": "registry:lib",
+      "title": "Text looping",
+      "description": "The shell every text loop runs in: it runs only while seen, not hovered and not paused.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/lib/text-looping.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
       "name": "color",
       "type": "registry:lib",
       "title": "Color",
@@ -1083,6 +1102,164 @@
       ]
     },
     {
+      "name": "shine-text",
+      "type": "registry:ui",
+      "title": "Shine Text",
+      "description": "Text that a band of light passes over, then rests.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-looping.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/shine-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "shine-text-demo",
+      "type": "registry:example",
+      "title": "Shine Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/shine-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/shine-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "wave-text",
+      "type": "registry:ui",
+      "title": "Wave Text",
+      "description": "Text whose letters bob in a wave that travels along the line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-looping.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/wave-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "wave-text-demo",
+      "type": "registry:example",
+      "title": "Wave Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/wave-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/wave-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "glitch-text",
+      "type": "registry:ui",
+      "title": "Glitch Text",
+      "description": "Text that flashes short bursts of sliced, offset copies.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-looping.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/glitch-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "glitch-text-demo",
+      "type": "registry:example",
+      "title": "Glitch Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/glitch-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/glitch-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "circle-text",
+      "type": "registry:ui",
+      "title": "Circle Text",
+      "description": "Text set around a slowly turning ring.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-looping.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/circle-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "circle-text-demo",
+      "type": "registry:example",
+      "title": "Circle Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/circle-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/circle-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "circle-text-center",
+      "type": "registry:example",
+      "title": "With a center",
+      "description": "An icon in the middle of the ring.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/circle-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/circle-text-center.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
       "name": "rise-text",
       "type": "registry:ui",
       "title": "Rise Text",
@@ -1377,104 +1554,6 @@
       "files": [
         {
           "path": "src/registry/perception/examples/word-swap-widest.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-loop",
-      "type": "registry:ui",
-      "title": "Text Loop",
-      "description": "Text that keeps moving, in four loops that stop when nobody is looking.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/utils.json",
-        "https://perceptionui.dev/r/text-motion.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/ui/text-loop.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "dependencies": [
-        "gsap",
-        "@gsap/react"
-      ]
-    },
-    {
-      "name": "text-loop-demo",
-      "type": "registry:example",
-      "title": "Text Loop demo",
-      "description": "A headline with a band of light passing over it.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-loop.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-loop-demo.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-loop-shine",
-      "type": "registry:example",
-      "title": "Shine",
-      "description": "A band of light passes over dimmed text.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-loop.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-loop-shine.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-loop-wave",
-      "type": "registry:example",
-      "title": "Wave",
-      "description": "Letters bob in a travelling wave.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-loop.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-loop-wave.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-loop-glitch",
-      "type": "registry:example",
-      "title": "Glitch",
-      "description": "Short bursts of sliced, offset copies.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-loop.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-loop-glitch.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-loop-circle",
-      "type": "registry:example",
-      "title": "Circle",
-      "description": "Text around a slowly turning ring, with an icon in the middle.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-loop.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-loop-circle.tsx",
           "type": "registry:example"
         }
       ]

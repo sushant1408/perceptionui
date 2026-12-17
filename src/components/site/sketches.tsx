@@ -780,12 +780,6 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       <div className="absolute right-1 bottom-1 size-2 border-r-2 border-b-2 border-(--sk-2)" />
     </div>
   ),
-  "text-loop": () => (
-    <div className="relative grid size-24 place-items-center">
-      <div className="absolute inset-0 rounded-full border-[3px] border-dashed border-(--sk-2)" />
-      <div className={`size-9 rounded-full bg-(--sk-3) ${hl}`} />
-    </div>
-  ),
   "theme-switcher": () => (
     <div className="flex items-center gap-0.5 rounded-full bg-(--sk-1) p-1">
       <div className="flex size-8 items-center justify-center">
