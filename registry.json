@@ -1014,7 +1014,8 @@
         }
       ],
       "dependencies": [
-        "motion"
+        "gsap",
+        "@gsap/react"
       ]
     },
     {

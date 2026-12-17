@@ -1,8 +1,7 @@
 "use client";
 
-import { animate, motion, useMotionValue, type Transition } from "motion/react";
-import { useEffect, useMemo, useRef, type ComponentProps, type CSSProperties } from "react";
-import { Spoken, useReducedMotion, useTrigger, type Trigger } from "@/registry/perception/lib/text-motion";
+import { useMemo, useRef, useState, type ComponentProps, type CSSProperties } from "react";
+import { bounceEase, gsap, onView, REDUCED, toEase, useGSAP, type Trigger } from "@/registry/perception/lib/text-motion";
 import { cn } from "@/registry/perception/lib/utils";
 
 export interface NumberTickerOwnProps {
@@ -17,11 +16,11 @@ export interface NumberTickerOwnProps {
   effect?: "odometer" | "count";
   /** Where a count starts. Count only. @defaultValue 0 */
   from?: number;
-  /** Milliseconds the roll or count takes: the odometer's spring settles in it, the count lands at its end. 900 for odometer, 1600 for count. */
+  /** Milliseconds the roll or count takes. 900 for odometer, 1600 for count. */
   duration?: number;
   /** Milliseconds between one digit and the next. Odometer only. @defaultValue 40 */
   stagger?: number;
-  /** How far each digit's spring overshoots, from 0 (none) to 1. Odometer only. @defaultValue 0 */
+  /** How far each digit overshoots, from 0 (none) to 1. Odometer only. @defaultValue 0 */
   bounce?: number;
   /**
    * How the number is written, such as `{ style: "currency", currency: "EUR" }`, used as is.
@@ -40,77 +39,30 @@ export interface NumberTickerOwnProps {
   trigger?: Trigger;
 }
 
-const spring = (duration: number, bounce: number): Transition => ({ type: "spring", visualDuration: duration / 1000, bounce });
-// A count is timed, not sprung: a spring creeps through the last digits for several times its
-// duration on large numbers. This curve is a strong ease-out, like the odometer at bounce 0.
-const countEasing = [0.16, 1, 0.3, 1] as const;
-const tween = (duration: number): Transition => ({ duration: duration / 1000, ease: countEasing });
+// A strong ease-out, like the odometer at bounce 0. A count is timed, so large numbers don't creep.
+const countEase = "cubic-bezier(0.16, 1, 0.3, 1)";
 
-function Odometer({ text, transition, stagger, still }: { text: string; transition: Transition; stagger: number; still: boolean }) {
+function Odometer({ text }: { text: string }) {
   const chars = [...text];
-  let digit = 0;
   return (
     <span className="inline-flex h-[1em] overflow-y-clip leading-none">
       {chars.map((char, i) => {
         // Keyed from the right, so a new leading digit adds a column without rolling the others.
-        // Remounted when reduced motion changes, so a roll in progress lands on its digit at once.
-        const key = `${chars.length - i}-${still}`;
+        const key = chars.length - i;
         if (!/\d/.test(char)) return <span key={key}>{char}</span>;
-        const delay = still ? 0 : ((digit++ * stagger) / 1000);
         return (
-          <motion.span
+          <span
             key={key}
             data-number-column=""
-            className="flex flex-col"
+            className="flex flex-col [transform:translateY(calc(var(--text-d)*-1em))]"
             style={{ "--text-d": char } as CSSProperties}
-            initial={false}
-            animate={{ y: `${-Number(char)}em` }}
-            transition={still ? { duration: 0 } : { ...transition, delay }}
           >
             {"0123456789".split("").map((n) => (
               <span key={n}>{n}</span>
             ))}
-          </motion.span>
+          </span>
         );
       })}
-    </span>
-  );
-}
-
-function Count({ value, from, formatter, transition, playing, still }: { value: number; from: number; formatter: Intl.NumberFormat; transition: Transition; playing: boolean; still: boolean }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const shown = useMotionValue(from);
-  useEffect(
-    () =>
-      shown.on("change", (latest) => {
-        if (ref.current) ref.current.textContent = formatter.format(latest);
-      }),
-    [shown, formatter],
-  );
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !playing) return;
-    const land = () => {
-      el.textContent = formatter.format(value);
-    };
-    if (still) {
-      shown.jump(value);
-      land();
-      return;
-    }
-    // A new value starts a new count from where the number is now.
-    const controls = animate(shown, value, { ...transition, onComplete: land });
-    return () => controls.stop();
-  }, [value, playing, still, transition, formatter, shown]);
-
-  return (
-    <span className="inline-grid">
-      <span data-number-ghost="" className="invisible [grid-area:1/1]">
-        {formatter.format(value)}
-      </span>
-      <span ref={ref} data-number-value="" className="[grid-area:1/1] text-right">
-        {formatter.format(from)}
-      </span>
     </span>
   );
 }
@@ -136,31 +88,94 @@ export function NumberTicker({
   ...props
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const state = useTrigger(ref, effect === "count" ? trigger : "mount");
   // Keyed by content, so an inline `format` object doesn't restart a count on every render.
   const formatKey = JSON.stringify(format ?? { maximumFractionDigits: 0 });
   const formatter = useMemo(() => new Intl.NumberFormat(locale, JSON.parse(formatKey)), [locale, formatKey]);
   const text = formatter.format(value);
-  const still = useReducedMotion();
-  const transition = useMemo(() => (effect === "count" ? tween(duration) : spring(duration, bounce)), [effect, duration, bounce]);
+  // React writes the count's first number only; GSAP owns the text after that.
+  const [start] = useState(from);
+  const live = useRef({ still: false, started: false, shown: start });
+
+  const write = () => {
+    const out = ref.current?.querySelector("[data-number-value]");
+    if (out) out.textContent = formatter.format(live.current.shown);
+  };
+
+  /** Rolls each column to its digit; columns GSAP hasn't placed yet, and any under reduced motion, go there at once. */
+  const roll = () => {
+    ref.current?.querySelectorAll<HTMLElement>("[data-number-column]").forEach((column, i) => {
+      const yPercent = -10 * Number(column.style.getPropertyValue("--text-d"));
+      if (live.current.still || !column.style.transform) gsap.set(column, { y: 0, yPercent, overwrite: true });
+      else
+        gsap.to(column, {
+          yPercent,
+          duration: duration / 1000,
+          ease: bounceEase(bounce),
+          delay: (i * stagger) / 1000,
+          overwrite: "auto",
+        });
+    });
+  };
+
+  /** Counts from the number showing now to the value, landing on it exactly. */
+  const count = () => {
+    if (!live.current.started) return;
+    write();
+    if (live.current.still) {
+      gsap.killTweensOf(live.current);
+      live.current.shown = value;
+      write();
+      return;
+    }
+    gsap.to(live.current, {
+      shown: value,
+      duration: duration / 1000,
+      ease: toEase(countEase),
+      overwrite: "auto",
+      onUpdate: write,
+      onComplete: () => {
+        live.current.shown = value;
+        write();
+      },
+    });
+  };
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add({ still: REDUCED, moving: "(prefers-reduced-motion: no-preference)" }, (context) => {
+        live.current.still = Boolean(context.conditions?.still);
+        if (!live.current.still) return;
+        if (effect === "count") count();
+        else roll();
+      });
+      if (effect === "count")
+        onView(ref.current!, trigger, () => {
+          live.current.started = true;
+          count();
+        });
+    },
+    { scope: ref },
+  );
+
+  useGSAP(() => (effect === "count" ? count() : roll()), { scope: ref, dependencies: [text] });
 
   return (
-    <span
-      ref={ref}
-      data-slot="number-ticker"
-      data-effect={effect}
-      data-text-state={state}
-      className={cn("inline-block tabular-nums", className)}
-      style={style}
-      {...props}
-    >
-      <Spoken text={text}>
+    <span ref={ref} data-slot="number-ticker" data-effect={effect} className={cn("inline-block tabular-nums", className)} style={style} {...props}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true" data-slot="text-copy">
         {effect === "count" ? (
-          <Count value={value} from={from} formatter={formatter} transition={transition} playing={state === "playing"} still={still} />
+          <span className="inline-grid">
+            <span data-number-ghost="" className="invisible [grid-area:1/1]">
+              {text}
+            </span>
+            <span data-number-value="" className="[grid-area:1/1] text-right">
+              {formatter.format(start)}
+            </span>
+          </span>
         ) : (
-          <Odometer text={text} transition={transition} stagger={stagger} still={still} />
+          <Odometer text={text} />
         )}
-      </Spoken>
+      </span>
       {effect === "count" ? (
         // Without JavaScript the count never runs, so show the final value.
         <noscript>
