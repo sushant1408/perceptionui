@@ -335,6 +335,7 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "resizable-demo": () => import("@/registry/perception/examples/resizable-demo"),
   "resizable-handle": () => import("@/registry/perception/examples/resizable-handle"),
   "resizable-vertical": () => import("@/registry/perception/examples/resizable-vertical"),
+  "rise-text-demo": () => import("@/registry/perception/examples/rise-text-demo"),
   "scroll-area-demo": () => import("@/registry/perception/examples/scroll-area-demo"),
   "scroll-area-horizontal": () => import("@/registry/perception/examples/scroll-area-horizontal"),
   "scroll-area-no-fade": () => import("@/registry/perception/examples/scroll-area-no-fade"),

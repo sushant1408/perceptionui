@@ -7,6 +7,7 @@ import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { TextPlugin } from "gsap/TextPlugin";
+import type { ReactNode } from "react";
 
 if (typeof window !== "undefined") gsap.registerPlugin(useGSAP, SplitText, ScrollTrigger, TextPlugin, ScrambleTextPlugin, CustomEase);
 
@@ -77,5 +78,17 @@ export function TextNoScript() {
     <noscript>
       <style>{noScriptCss}</style>
     </noscript>
+  );
+}
+
+/** The text once for screen readers, and the copy that animates, hidden from them. */
+export function TextCopy({ spoken, className, children }: { spoken: ReactNode; className?: string; children: ReactNode }) {
+  return (
+    <>
+      <span className="sr-only">{spoken}</span>
+      <span aria-hidden="true" data-slot="text-copy" className={className}>
+        {children}
+      </span>
+    </>
   );
 }

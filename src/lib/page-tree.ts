@@ -1,7 +1,7 @@
 import { findNeighbour } from "fumadocs-core/page-tree";
 import type * as PageTree from "fumadocs-core/page-tree";
 import { createElement } from "react";
-import { families } from "@/lib/families";
+import { textGroups, textSlugs } from "@/lib/families";
 
 /**
  * Clears the docs tree's own name. Fumadocs names the root "Docs" and search shows that
@@ -27,8 +27,15 @@ export function docsNeighbours(tree: PageTree.Root, url: string) {
   return findNeighbour({ ...tree, children: docsOnly(tree.children) }, url);
 }
 
-const textSlugs = new Set(families.find((family) => family.name === "Text")?.slugs);
-const isTextPage = (node: PageTree.Node) => node.type === "page" && textSlugs.has(node.url.replace("/docs/components/", ""));
+const slugOfPage = (node: PageTree.Node) => (node.type === "page" ? node.url.replace("/docs/components/", "") : "");
+const isTextPage = (node: PageTree.Node) => textSlugs.includes(slugOfPage(node));
+
+/** The text pages under a heading per group, in group order. A group with no pages gets no heading. */
+const grouped = (pages: PageTree.Node[]): PageTree.Node[] =>
+  textGroups.flatMap((group) => {
+    const own = pages.filter((page) => group.slugs.includes(slugOfPage(page)));
+    return own.length ? [{ type: "separator" as const, name: group.name }, ...own] : [];
+  });
 
 /** The sidebar section a top-level node belongs to, for the sidebar tabs. */
 export type SidebarSection = "general" | "components" | "text";
@@ -45,7 +52,7 @@ export const sidebarSections = {
   root: (node: PageTree.Root): PageTree.Root => {
     const children = node.children.flatMap((child): PageTree.Node[] => {
       if (child.type !== "folder" || !child.children.some(isTextPage)) return [mark(child, "general")];
-      const text: PageTree.Folder = { type: "folder", $id: "text-animations", name: "Text animations", children: child.children.filter(isTextPage) };
+      const text: PageTree.Folder = { type: "folder", $id: "text-animations", name: "Text animations", children: grouped(child.children.filter(isTextPage)) };
       return [mark({ ...child, children: child.children.filter((page) => !isTextPage(page)) }, "components"), mark(text, "text")];
     });
     return { ...node, children };

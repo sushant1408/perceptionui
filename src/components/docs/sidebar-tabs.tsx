@@ -3,7 +3,7 @@
 import { CaseSensitive, ImageIcon, LayoutGrid, Puzzle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
-import { families } from "@/lib/families";
+import { textSlugs as textSlugList } from "@/lib/families";
 import { ToggleGroup, ToggleGroupItem } from "@/registry/perception/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/perception/ui/tooltip";
 
@@ -32,7 +32,7 @@ const subscribe = (listener: () => void) => {
   return () => listeners.delete(listener);
 };
 
-const textSlugs = new Set(families.find((family) => family.name === "Text")?.slugs);
+const textSlugs = new Set(textSlugList);
 
 /** The tab whose section holds this page. */
 function tabFor(pathname: string): SidebarTab | null {

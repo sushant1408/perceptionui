@@ -22,8 +22,21 @@ export const families: Family[] = [
     line: "Structure and media, with nothing jumping as it loads.",
     slugs: ["accordion", "aspect-ratio", "avatar", "card", "carousel", "code-block", "collapsible", "highlight", "image", "item", "marquee", "resizable", "scroll-area", "separator", "table"],
   },
-  { name: "Text", line: "Words that arrive, loop, swap and count.", slugs: ["number-ticker", "pointer-text", "scroll-text", "text-loop", "text-reveal", "word-swap"] },
 ];
+
+export type TextGroup = { name: "Entrances" | "Loops" | "Word swaps" | "Numbers" | "Pointer" | "Scroll"; line: string; slugs: string[] };
+
+/** Every text animation, by what it does. Each one is its own component and page. */
+export const textGroups: TextGroup[] = [
+  { name: "Entrances", line: "Text that arrives, once.", slugs: ["rise-text", "text-reveal"] },
+  { name: "Loops", line: "Text that keeps moving while it's on screen.", slugs: ["text-loop"] },
+  { name: "Word swaps", line: "One word that cycles through a list.", slugs: ["word-swap"] },
+  { name: "Numbers", line: "Numbers that roll and count.", slugs: ["number-ticker"] },
+  { name: "Pointer", line: "Text that answers the pointer.", slugs: ["pointer-text"] },
+  { name: "Scroll", line: "Text tied to the scrollbar.", slugs: ["scroll-text"] },
+];
+
+export const textSlugs = textGroups.flatMap((group) => group.slugs);
 
 const slugOf = (entry: CatalogEntry) => entry.url.split("/").pop() ?? "";
 
