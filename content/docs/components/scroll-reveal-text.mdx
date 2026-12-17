@@ -48,7 +48,7 @@ It runs on GSAP's ScrollTrigger. Without JavaScript, the text simply shows in fu
 
 Text near the very end of a page can't scroll far enough up to finish lighting. Give it room below, or lower `start` and `length` so it finishes sooner. Text near the very top starts out already lit, as the demo above does, since it's already part of the way up the screen when the page opens.
 
-It follows the nearest scrolling box. Inside a box with `overflow: hidden` or `auto`, it follows that box, which may never scroll, instead of the page. To clip a box without making it scroll, use `overflow: clip`.
+It follows the page's scroll. Inside a box that scrolls on its own, such as a panel with `overflow: auto`, scrolling that box doesn't light the words; only scrolling the page does.
 
 ## Examples
 

@@ -41,21 +41,21 @@ const swap = (Swap: typeof SlotSwap): Preview =>
     );
   };
 
-/** A small live sample of each text component for its gallery card. A new `replay` plays it again. */
+/** A small live sample of each text component for its gallery card. Entrances play as their card comes into view; a new `replay` plays one again. */
 export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
-  "rise-text": ({ replay }) => <RiseText key={replay} trigger="mount" className={look}>{line}</RiseText>,
-  "mask-text": ({ replay }) => <MaskText key={replay} trigger="mount" className={look}>{line}</MaskText>,
-  "blur-text": ({ replay }) => <BlurText key={replay} trigger="mount" className={look}>{line}</BlurText>,
-  "wipe-text": ({ replay }) => <WipeText key={replay} trigger="mount" className={look}>{line}</WipeText>,
-  "pop-text": ({ replay }) => <PopText key={replay} trigger="mount" className={look}>{line}</PopText>,
-  "converge-text": ({ replay }) => <ConvergeText key={replay} trigger="mount" className={look}>{line}</ConvergeText>,
-  "flip-text": ({ replay }) => <FlipText key={replay} trigger="mount" className={look}>{line}</FlipText>,
-  "random-text": ({ replay }) => <RandomText key={replay} trigger="mount" className={look}>{line}</RandomText>,
-  "halves-text": ({ replay }) => <HalvesText key={replay} trigger="mount" className={look}>{line}</HalvesText>,
-  "typewriter-text": ({ replay }) => <TypewriterText key={replay} trigger="mount" className={look}>{line}</TypewriterText>,
-  "scramble-text": ({ replay }) => <ScrambleText key={replay} trigger="mount" className={`${look} font-mono text-lg`}>{line}</ScrambleText>,
+  "rise-text": ({ replay }) => <RiseText key={replay} className={look}>{line}</RiseText>,
+  "mask-text": ({ replay }) => <MaskText key={replay} className={look}>{line}</MaskText>,
+  "blur-text": ({ replay }) => <BlurText key={replay} className={look}>{line}</BlurText>,
+  "wipe-text": ({ replay }) => <WipeText key={replay} className={look}>{line}</WipeText>,
+  "pop-text": ({ replay }) => <PopText key={replay} className={look}>{line}</PopText>,
+  "converge-text": ({ replay }) => <ConvergeText key={replay} className={look}>{line}</ConvergeText>,
+  "flip-text": ({ replay }) => <FlipText key={replay} className={look}>{line}</FlipText>,
+  "random-text": ({ replay }) => <RandomText key={replay} className={look}>{line}</RandomText>,
+  "halves-text": ({ replay }) => <HalvesText key={replay} className={look}>{line}</HalvesText>,
+  "typewriter-text": ({ replay }) => <TypewriterText key={replay} className={look}>{line}</TypewriterText>,
+  "scramble-text": ({ replay }) => <ScrambleText key={replay} className={`${look} font-mono text-lg`}>{line}</ScrambleText>,
   "mark-text": ({ replay }) => (
-    <MarkText key={replay} trigger="mount" delay={200} className={look}>
+    <MarkText key={replay} delay={200} className={look}>
       Refuse to <mark>be boring.</mark>
     </MarkText>
   ),
@@ -67,7 +67,7 @@ export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
   "cube-swap": swap(CubeSwap),
   "blur-swap": swap(BlurSwap),
   odometer: ({ replay }) => <Odometer key={replay} value={12480} className="text-3xl font-semibold tracking-[-0.03em]" />,
-  "count-up": ({ replay }) => <CountUp key={replay} trigger="mount" value={12480} className="text-3xl font-semibold tracking-[-0.03em]" />,
+  "count-up": ({ replay }) => <CountUp key={replay} value={12480} className="text-3xl font-semibold tracking-[-0.03em]" />,
   "weight-text": ({ replay }) => <WeightText key={replay} className="text-2xl tracking-[-0.02em] whitespace-nowrap">{line}</WeightText>,
   "repel-text": ({ replay }) => <RepelText key={replay} className={look}>{line}</RepelText>,
   "scroll-reveal-text": ({ replay }) => <ScrollRevealText key={replay} as="span" className={look}>{line}</ScrollRevealText>,

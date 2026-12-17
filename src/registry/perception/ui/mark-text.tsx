@@ -21,7 +21,7 @@ export interface MarkTextOwnProps {
    * @defaultValue "view"
    */
   trigger?: Trigger;
-  /** Milliseconds before it starts. @defaultValue 300 */
+  /** Milliseconds the mark waits after the text shows. @defaultValue 300 */
   delay?: number;
   /** Milliseconds each mark takes to draw. @defaultValue 600 */
   duration?: number;
@@ -137,13 +137,13 @@ export function MarkText({
   return (
     <TextEntrance
       slot="mark-text"
-      delay={delay}
       text={text}
       spoken={children}
       // A new mark plays again, even when the text around it stays the same.
-      settings={{ duration, markStyle, easing, ranges }}
+      settings={{ delay, duration, markStyle, easing, ranges }}
       play={(copy) => {
-        const tl = gsap.timeline();
+        // The sentence shows at once; only the mark waits out the delay.
+        const tl = gsap.timeline({ delay: delay / 1000 });
         copy.querySelectorAll<HTMLElement>("[data-text-marked]").forEach((run, i) => {
           const start = (i * duration) / 2000;
           const at = { duration: duration / 1000, ease: toEase(easing) };

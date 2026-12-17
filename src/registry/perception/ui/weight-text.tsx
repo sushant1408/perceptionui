@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentProps, ElementType } from "react";
-import { bounceEase, gsap } from "@/registry/perception/lib/text-motion";
+import { bounceEase } from "@/registry/perception/lib/text-motion";
 import { letterMovers, PointerLetters } from "@/registry/perception/lib/text-pointer";
 import { cn } from "@/registry/perception/lib/utils";
 
@@ -57,15 +57,16 @@ export function WeightText({
         // Read once, where the text's classes already apply, so letters still settling keep going
         // when the pointer comes straight back.
         const rest = restWeight ?? (Number.parseFloat(getComputedStyle(letters[0] ?? document.body).fontWeight) || 400);
-        const to = letterMovers(letters, ["fontWeight"], [rest], { duration: duration / 1000, ease: bounceEase(bounce) }, "fontWeight");
-        let held = false;
+        // Back at rest, a letter lets go of its width too, so a resize or a late font lays it out fresh.
+        const to = letterMovers(letters, ["fontWeight"], [rest], { duration: duration / 1000, ease: bounceEase(bounce) }, "fontWeight,width,textAlign");
         return {
           move: (pointer, centers) => {
-            // Each letter keeps its rest width, measured before the first change of weight (and
-            // after the font has loaded), so a thinner letter doesn't pull the line in.
-            if (!held) {
-              for (const letter of letters) gsap.set(letter, { width: letter.getBoundingClientRect().width, textAlign: "center" });
-              held = true;
+            // A letter at rest holds its width, to the fraction, before its weight changes, so a
+            // thinner letter doesn't pull the line in. One still settling keeps the width it has.
+            for (const letter of letters) {
+              if (letter.style.width) continue;
+              letter.style.width = `${letter.getBoundingClientRect().width}px`;
+              letter.style.textAlign = "center";
             }
             to.forEach((letter, i) => {
               const t = Math.max(0, 1 - Math.hypot(centers[i].x - pointer.x, centers[i].y - pointer.y) / reach);

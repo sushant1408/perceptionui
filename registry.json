@@ -1071,6 +1071,21 @@
       ]
     },
     {
+      "name": "typewriter-text-block-caret",
+      "type": "registry:example",
+      "title": "Block caret",
+      "description": "A terminal-style block caret, here on a mono command line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/typewriter-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/typewriter-text-block-caret.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "scramble-text",
       "type": "registry:ui",
       "title": "Scramble Text",
@@ -1106,6 +1121,21 @@
       ]
     },
     {
+      "name": "scramble-text-binary",
+      "type": "registry:example",
+      "title": "Binary",
+      "description": "Letters resolve out of ones and zeros. Set it in a mono font so the width holds.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/scramble-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scramble-text-binary.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "mark-text",
       "type": "registry:ui",
       "title": "Mark Text",
@@ -1136,6 +1166,36 @@
       "files": [
         {
           "path": "src/registry/perception/examples/mark-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "mark-text-underline",
+      "type": "registry:example",
+      "title": "Underline",
+      "description": "A line draws under the marked words.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/mark-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/mark-text-underline.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "mark-text-strike",
+      "type": "registry:example",
+      "title": "Strike",
+      "description": "A line strikes through the marked word.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/mark-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/mark-text-strike.tsx",
           "type": "registry:example"
         }
       ]
