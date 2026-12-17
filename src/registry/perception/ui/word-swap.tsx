@@ -91,7 +91,7 @@ export function WordSwap({
     setWordsKey(words.join("\n"));
     setSwap({ index: 0, previous: null });
   }
-  const live = useRef({ visible: false, hovered: false, still: true, paused, count: words.length, interval, timer: undefined as gsap.core.Tween | undefined, placed: false });
+  const live = useRef({ visible: false, hovered: false, still: true, paused, count: words.length, interval, timer: undefined as gsap.core.Tween | undefined, placed: false, index: 0 });
   const ease = bounceEase(bounce);
 
   /** Keeps one swap timer pending while the words may swap, and none otherwise. */
@@ -155,7 +155,15 @@ export function WordSwap({
       const all = el.querySelectorAll<HTMLElement>("[data-word]");
       const look = looks[effect](blur);
       const incoming = all[swap.index];
-      if (swap.previous === null || live.current.still) {
+      live.current.index = swap.index;
+      if (live.current.still) {
+        // A swap cut short by reduced motion would otherwise finish hiding its words.
+        gsap.killTweensOf(all);
+        gsap.set(all, { ...look.rest, clearProps: "transform,filter" });
+        fit(swap.index);
+        return;
+      }
+      if (swap.previous === null) {
         gsap.set(incoming, { ...look.rest, clearProps: "transform,filter" });
         fit(swap.index);
         return;
@@ -181,10 +189,10 @@ export function WordSwap({
       live.current.placed = false;
       return;
     }
-    const observer = new ResizeObserver(() => fit(swap.index));
+    const observer = new ResizeObserver(() => fit(live.current.index));
     for (const word of el.querySelectorAll("[data-word]")) observer.observe(word);
     return () => observer.disconnect();
-    // fit reads the live index; observing again only matters when the words or width change.
+    // Observing again only matters when the words or width change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [width, wordsKey]);
 
