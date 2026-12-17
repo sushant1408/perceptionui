@@ -4,7 +4,7 @@ import { ArrowRight, Search, SearchX, X } from "lucide-react";
 import Link from "next/link";
 import { type ReactNode, useRef, useState } from "react";
 import { FavoriteButton } from "@/components/favorites/favorite-button";
-import type { CatalogEntry } from "@/lib/catalog";
+import { type CatalogEntry, slugOf } from "@/lib/catalog";
 import { families } from "@/lib/families";
 import { Button } from "@/registry/perception/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/registry/perception/ui/empty";
@@ -14,7 +14,6 @@ import { cn } from "@/registry/perception/lib/utils";
 import { SKETCHES } from "./sketches";
 
 const ALL = "all";
-const slugOf = (entry: CatalogEntry) => entry.url.split("/").pop() ?? "";
 const familyOf = (entry: CatalogEntry) => families.find((family) => family.slugs.includes(slugOf(entry)))?.name;
 
 const matches = (entry: CatalogEntry, query: string) =>
@@ -84,9 +83,8 @@ export function CatalogCard({ entry, n, action }: { entry: CatalogEntry; n: numb
         {entry.description ? <p className="line-clamp-2 text-sm text-pretty text-muted-foreground">{entry.description}</p> : null}
       </div>
       {action ? (
-        // After the title in the DOM, so the title is the card's first stop. Shown while the card is
-        // pointed at or has keyboard focus, and always on touch, where there's no hover.
-        // Centered on the chip row (its middle is 23.5px down) with the icon at the chip's 16px inset.
+        // After the title in the DOM, so the title is the card's first stop. Touch has no hover, so it
+        // stays shown there. Centered on the chip row (23.5px down), icon at the chip's 16px inset.
         <div
           data-slot="card-action"
           className="absolute end-[11px] top-[11.5px] z-10 opacity-0 transition-opacity duration-150 ease-out group-hover/card:opacity-100 group-has-[:focus-visible]/card:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none"
@@ -100,8 +98,7 @@ export function CatalogCard({ entry, n, action }: { entry: CatalogEntry; n: numb
 
 /**
  * A grid of docs pages, each a card with a sketch, its name and description. With `searchLabel`, a
- * field filters it; when the pages belong to families, chips filter by family too. With `favorites`,
- * each card gets a heart.
+ * field filters it; when the pages belong to families, chips filter by family too.
  */
 export function CatalogGrid({
   entries,

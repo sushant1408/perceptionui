@@ -4,7 +4,7 @@ import { primaryInstallCommand } from "@/components/docs/copy-markdown";
 import { FavoritesList } from "@/components/favorites/favorites-list";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { catalogEntries } from "@/lib/catalog";
+import { catalogEntries, slugOf } from "@/lib/catalog";
 import { type FavoriteEntry, installUrlsOf } from "@/lib/favorites-install";
 import { source } from "@/lib/source";
 import { Toaster } from "@/registry/perception/ui/toast";
@@ -23,9 +23,10 @@ async function favoriteEntries(): Promise<FavoriteEntry[]> {
   const pages = source.getPages();
   return Promise.all(
     catalogEntries(pages, "components").map(async (entry, i) => {
-      const page = pages.find((p) => p.url === entry.url);
-      const command = page ? primaryInstallCommand(await page.data.getText("raw")) : null;
-      return { ...entry, slug: entry.url.split("/").pop() ?? "", n: i + 1, installUrls: installUrlsOf(command) };
+      // Every entry was made from one of these pages.
+      const page = pages.find((p) => p.url === entry.url)!;
+      const command = primaryInstallCommand(await page.data.getText("raw"));
+      return { ...entry, slug: slugOf(entry), n: i + 1, installUrls: installUrlsOf(command) };
     }),
   );
 }

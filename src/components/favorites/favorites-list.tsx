@@ -78,7 +78,7 @@ export function FavoritesList({ entries }: { entries: FavoriteEntry[] }) {
   const saved = entries.filter((entry) => favorites.includes(entry.slug));
   const command = favoritesInstallCommand(saved);
 
-  if (!saved.length || !command) {
+  if (!saved.length) {
     return (
       <Empty className="rounded-2xl border border-dashed border-border">
         <EmptyHeader>
@@ -99,12 +99,14 @@ export function FavoritesList({ entries }: { entries: FavoriteEntry[] }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center gap-3 rounded-xl bg-muted/60 py-2 ps-4 pe-2 shadow-[inset_0_0_0_1px_var(--border)]">
-        <code className="min-w-0 flex-1 truncate font-mono text-sm text-muted-foreground" title={toManager(command, manager)}>
-          {toManager(command, manager)}
-        </code>
-        <InstallCopyButton command={command} />
-      </div>
+      {command ? (
+        <div className="flex items-center gap-3 rounded-xl bg-muted/60 py-2 ps-4 pe-2 shadow-[inset_0_0_0_1px_var(--border)]">
+          <code className="min-w-0 flex-1 truncate font-mono text-sm text-muted-foreground" title={toManager(command, manager)}>
+            {toManager(command, manager)}
+          </code>
+          <InstallCopyButton command={command} />
+        </div>
+      ) : null}
       <ul className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {saved.map((entry) => (
           <CatalogCard key={entry.slug} entry={entry} n={entry.n} action={<RemoveButton entry={entry} onRemove={moveFocus} />} />

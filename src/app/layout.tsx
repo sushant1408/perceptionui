@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Marks <html> when the visitor last picked Manual install, so that tab shows on first paint. */}
         <script dangerouslySetInnerHTML={{ __html: installScript }} />
-        {/* Fills saved hearts and the favorites count before first paint, so they don't pop in. */}
+        {/* Fills saved hearts before first paint, so they don't pop in. */}
         <script dangerouslySetInnerHTML={{ __html: favoritesScript }} />
       </head>
       <body className="min-h-full flex flex-col">

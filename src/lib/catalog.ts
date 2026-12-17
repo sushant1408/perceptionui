@@ -1,6 +1,8 @@
 export type CatalogSection = "components" | "utilities";
 export type CatalogEntry = { title: string; description: string; url: string };
 
+export const slugOf = (entry: CatalogEntry) => entry.url.split("/").pop() ?? "";
+
 /** The pages in one docs section, alphabetically, without the section's own index page. */
 export function catalogEntries(
   pages: readonly { url: string; data: { title?: string; description?: string } }[],

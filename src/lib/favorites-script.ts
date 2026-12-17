@@ -20,9 +20,8 @@ export function parseFavorites(raw: string | null): string[] {
 /**
  * Inlined in <head>. React only knows the favorites once the page's JavaScript runs, so this writes
  * a style before first paint that gives saved hearts --saved:1. After hydration React sets --saved
- * inline, which wins. Parses with the same rules as parseFavorites, so a
- * crafted value can't reach the CSS.
+ * inline, which wins. It keeps only SLUG matches, so a crafted value can't reach the CSS.
  */
 export const favoritesScript = `(function(){try{var v=JSON.parse(localStorage.getItem(${JSON.stringify(
   FAVORITES_STORAGE_KEY,
-)})||"[]");if(!Array.isArray(v))return;var s={},c="",n=0;for(var i=0;i<v.length;i++){var x=v[i];if(typeof x==="string"&&/^[a-z0-9-]+$/.test(x)&&!s[x]){s[x]=1;n++;c+='[data-favorite-slug="'+x+'"]{--saved:1}'}}if(!n)return;var e=document.createElement("style");e.id="favorites-prepaint";e.textContent=c;document.head.appendChild(e)}catch(e){}})()`;
+)})||"[]");if(!Array.isArray(v))return;var s={},c="",n=0;for(var i=0;i<v.length;i++){var x=v[i];if(typeof x==="string"&&${SLUG}.test(x)&&!s[x]){s[x]=1;n++;c+='[data-favorite-slug="'+x+'"]{--saved:1}'}}if(!n)return;var e=document.createElement("style");e.id="favorites-prepaint";e.textContent=c;document.head.appendChild(e)}catch(e){}})()`;

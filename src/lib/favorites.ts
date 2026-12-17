@@ -1,8 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { FAVORITES_STORAGE_KEY, parseFavorites } from "./favorites-script";
 
-export { FAVORITES_STORAGE_KEY, favoritesScript, parseFavorites } from "./favorites-script";
-
 // When storage refuses a write, the list lives here for the rest of the page's life.
 let unsaved: string | null = null;
 let lastRaw: string | null | undefined;
