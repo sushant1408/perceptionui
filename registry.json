@@ -1400,6 +1400,95 @@
       ]
     },
     {
+      "name": "odometer",
+      "type": "registry:ui",
+      "title": "Odometer",
+      "description": "A number whose digits roll to their new values, without shifting the line around it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/odometer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "odometer-demo",
+      "type": "registry:example",
+      "title": "Odometer demo",
+      "description": "An odometer that rolls to a new number on each press.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/odometer.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/odometer-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "count-up",
+      "type": "registry:ui",
+      "title": "Count Up",
+      "description": "A number that counts up to its value, without shifting the line around it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/count-up.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "count-up-demo",
+      "type": "registry:example",
+      "title": "Count Up demo",
+      "description": "A number that climbs from zero when it scrolls into view.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/count-up.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/count-up-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "count-up-currency",
+      "type": "registry:example",
+      "title": "Currency",
+      "description": "A count formatted as euros in German.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/count-up.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/count-up-currency.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "rise-text",
       "type": "registry:ui",
       "title": "Rise Text",
@@ -1530,75 +1619,6 @@
       "files": [
         {
           "path": "src/registry/perception/examples/pointer-text-repel.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "number-ticker",
-      "type": "registry:ui",
-      "title": "Number Ticker",
-      "description": "A number that rolls or counts to its value, without shifting the line around it.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/utils.json",
-        "https://perceptionui.dev/r/text-motion.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/ui/number-ticker.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "dependencies": [
-        "gsap",
-        "@gsap/react"
-      ]
-    },
-    {
-      "name": "number-ticker-demo",
-      "type": "registry:example",
-      "title": "Number Ticker demo",
-      "description": "An odometer that rolls to a new number on each press.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "https://perceptionui.dev/r/number-ticker.json",
-        "https://perceptionui.dev/r/button.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/number-ticker-demo.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "number-ticker-count",
-      "type": "registry:example",
-      "title": "Count",
-      "description": "A number that climbs from zero when it scrolls into view.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/number-ticker.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/number-ticker-count.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "number-ticker-currency",
-      "type": "registry:example",
-      "title": "Currency",
-      "description": "A count formatted as euros in German.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/number-ticker.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/number-ticker-currency.tsx",
           "type": "registry:example"
         }
       ]

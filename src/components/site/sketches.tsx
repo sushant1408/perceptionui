@@ -527,22 +527,6 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
-  "number-ticker": () => (
-    <div className="flex items-end gap-1">
-      {[0, 1].map((i) => (
-        <div key={i} className="flex h-9 w-6 flex-col items-center gap-1 overflow-hidden rounded-sm bg-(--sk-1) pt-1">
-          <div className="h-2 w-3 rounded-full bg-(--sk-2)" />
-          <div className="h-3.5 w-3.5 rounded-sm bg-(--sk-3)" />
-        </div>
-      ))}
-      <div className="mb-1 size-1.5 rounded-full bg-(--sk-3)" />
-      {[0, 1, 2].map((i) => (
-        <div key={i} className={`flex h-9 w-6 flex-col items-center justify-center rounded-sm bg-(--sk-1) ${i === 2 ? hl : ""}`}>
-          <div className="h-3.5 w-3.5 rounded-sm bg-(--sk-3)" />
-        </div>
-      ))}
-    </div>
-  ),
   pagination: () => (
     <div className="flex items-center gap-1">
       <ChevronLeft className={icon} />
