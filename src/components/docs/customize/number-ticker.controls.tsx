@@ -10,9 +10,9 @@ import type { ControlsDef, ControlValues } from "./types";
 const { controls, chosen } = effectControls({
   tag: "NumberTicker",
   effects: ["odometer", "count"],
-  defaults: { odometer: { duration: 900, stagger: 40 }, count: { duration: 1600 } },
+  defaults: { odometer: { duration: 900, stagger: 40, bounce: 0 }, count: { duration: 1600 } },
   sliders: {
-    odometer: [["duration", "Duration", 100, 3000, 10], ["stagger", "Stagger", 0, 200, 5]],
+    odometer: [["duration", "Duration", 100, 3000, 10], ["stagger", "Stagger", 0, 200, 5], ["bounce", "Bounce", 0, 0.7, 0.05]],
     count: [["duration", "Duration", 200, 5000, 50]],
   },
 });

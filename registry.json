@@ -1118,6 +1118,9 @@
           "path": "src/registry/perception/ui/number-ticker.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "motion"
       ]
     },
     {
