@@ -205,21 +205,37 @@ const markBar = {
 const letterEffects = new Set<TextRevealEffect>(["rise", "pop", "converge", "flip", "random", "type"]);
 const wordEffects = new Set<TextRevealEffect>(["mask", "blur"]);
 
+/** Words, with each run of neighboring marked words wrapped in one span that holds one bar. */
 function Marked({ text, marked, s }: { text: string; marked: Set<number>; s: Settings }) {
-  let index = 0;
-  return text.split(/(\s+)/).map((part, k) => {
-    if (!part) return null;
-    if (/^\s+$/.test(part)) return " ";
-    const i = index++;
-    if (!marked.has(i)) return <span key={k}>{part}</span>;
+  const pieces: { words: string[]; marked: boolean }[] = [];
+  text
+    .split(/\s+/)
+    .filter(Boolean)
+    .forEach((word, i) => {
+      const last = pieces.at(-1);
+      if (last && last.marked === marked.has(i)) last.words.push(word);
+      else pieces.push({ words: [word], marked: marked.has(i) });
+    });
+  return pieces.map((piece, k) => {
+    const words = piece.words.join(" ");
+    const gap = k > 0 ? " " : null;
+    if (!piece.marked)
+      return (
+        <span key={k}>
+          {gap}
+          {words}
+        </span>
+      );
     return (
-      <span
-        key={k}
-        data-text-marked=""
-        className={cn("relative isolate inline-block", s.markStyle === "highlight" && "text-[color-mix(in_oklch,var(--primary-foreground)_calc(var(--text-ink,1)*100%),currentColor)]")}
-      >
-        <span data-text-bar="" className={cn("absolute -z-10 origin-left", markBar[s.markStyle], marked.has(i + 1) && "right-[-0.32em]")} />
-        {part}
+      <span key={k}>
+        {gap}
+        <span
+          data-text-marked=""
+          className={cn("relative isolate inline-block", s.markStyle === "highlight" && "text-[color-mix(in_oklch,var(--primary-foreground)_calc(var(--text-ink,1)*100%),currentColor)]")}
+        >
+          <span data-text-bar="" className={cn("absolute -z-10 origin-left", markBar[s.markStyle])} />
+          {words}
+        </span>
       </span>
     );
   });
