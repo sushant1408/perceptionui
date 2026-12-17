@@ -135,7 +135,12 @@ export function WordSwap({
   const placed = useRef(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el || fitted === undefined) return;
+    if (!el) return;
+    if (fitted === undefined) {
+      el.style.width = "";
+      placed.current = false;
+      return;
+    }
     if (!placed.current) {
       placed.current = true;
       el.style.width = `${fitted}px`;

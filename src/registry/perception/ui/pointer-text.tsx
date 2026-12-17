@@ -24,8 +24,8 @@ export interface PointerTextOwnProps {
   /** The weight of the letter right under the pointer. Weight only. @defaultValue 100 */
   nearWeight?: number;
   /**
-   * The weight of letters out of reach. Weight only. Without it, the text's own weight is used, and
-   * a weight class like `font-black` sets it. @defaultValue 600
+   * The weight of letters out of reach. Weight only. Without it, the text is `font-semibold` (600),
+   * and a weight class on PointerText, like `font-black`, replaces that.
    */
   restWeight?: number;
   /** Pixels the nearest letter is pushed. Repel only. @defaultValue 18 */
@@ -76,8 +76,12 @@ export function PointerText({
     const letters = [...el.querySelectorAll<HTMLElement>("[data-text-part]")];
     const options = { visualDuration: duration / 1000, bounce };
     let centers: { x: number; y: number }[] = [];
-    let rest = 400;
+    // The rest weight is read once here, where the text's classes already apply, so springs that
+    // are still settling keep going when the pointer comes straight back.
+    const restOf = () => restWeight ?? (Number.parseFloat(getComputedStyle(el).fontWeight) || 400);
+    let rest = restOf();
     let pointer: { x: number; y: number } | null = null;
+    let over = false;
     let frame = 0;
 
     const spring = (start: number, write: (value: number, target: number) => void): Spring => {
@@ -163,31 +167,35 @@ export function PointerText({
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(draw);
     };
+    // A pointer can already be over the text when it loads, with no enter event to start it, so
+    // the first move starts it too.
+    const start = () => {
+      over = true;
+      const next = restOf();
+      if (next !== rest && effect === "weight") for (const [weight] of springs) weight.jump(next);
+      rest = next;
+      measure();
+      window.addEventListener("scroll", remeasure, { passive: true });
+    };
     const move = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
+      if (!over) start();
       pointer = { x: event.clientX, y: event.clientY };
       schedule();
     };
-    const enter = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      rest = restWeight ?? (Number.parseFloat(getComputedStyle(el).fontWeight) || 400);
-      if (!pointer && effect === "weight") for (const [weight] of springs) weight.jump(rest);
-      measure();
-      window.addEventListener("scroll", remeasure, { passive: true });
-      move(event);
-    };
     const leave = () => {
+      over = false;
       pointer = null;
       window.removeEventListener("scroll", remeasure);
       schedule();
     };
 
-    el.addEventListener("pointerenter", enter);
+    el.addEventListener("pointerenter", move);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
     return () => {
       cancelAnimationFrame(frame);
-      el.removeEventListener("pointerenter", enter);
+      el.removeEventListener("pointerenter", move);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerleave", leave);
       window.removeEventListener("scroll", remeasure);

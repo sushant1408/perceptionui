@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { readItemSource, type SourceFile } from "./registry-source";
 
 const fileName = (path: string) => path.split("/").pop() ?? path;
@@ -29,6 +30,11 @@ export async function toCopyMarkdown(mdx: string, page: { title: string; descrip
   for (const [tag, kind, name] of body.matchAll(/<Component(Preview|Source)\s+name="([^"]+)"[^>]*\/>/g)) {
     const files = await readItemSource(name);
     body = body.replace(tag, (kind === "Preview" ? files.slice(0, 1) : files).map(fence).join("\n\n"));
+  }
+
+  for (const [tag, name] of body.matchAll(/<ComponentCss\s+name="([^"]+)"\s*\/>/g)) {
+    const code = await readFile(`src/registry/perception/css/${name}.css`, "utf8");
+    body = body.replace(tag, `\`\`\`css title="globals.css"\n${code.replace(/\n$/, "")}\n\`\`\``);
   }
 
   const header = [`# ${page.title}`, page.description].filter(Boolean).join("\n\n");
