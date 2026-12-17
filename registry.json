@@ -908,16 +908,10 @@
           "type": "registry:ui"
         }
       ],
-      "css": {
-        "@utility animate-text-read": {
-          "animation": "text-read linear both"
-        },
-        "@keyframes text-read": {
-          "from": {
-            "opacity": "var(--text-dim)"
-          }
-        }
-      }
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
     },
     {
       "name": "scroll-text-demo",

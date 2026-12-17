@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import postcss from "postcss";
 
 /** The components whose animations ship as their own CSS, from src/registry/perception/css. */
-export const cssComponents = ["scroll-text"];
+export const cssComponents = [];
 
 const clean = (text) => text.replace(/\s+/g, " ").trim();
 
