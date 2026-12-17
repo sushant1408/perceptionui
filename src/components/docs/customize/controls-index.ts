@@ -42,6 +42,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "spinner": () => import("./spinner.controls").then((m) => m.spinnerControls),
   "switch": () => import("./switch.controls").then((m) => m.switchControls),
   "tabs": () => import("./tabs.controls").then((m) => m.tabsControls),
+  "text-reveal": () => import("./text-reveal.controls").then((m) => m.textRevealControls),
   "theme-switcher": () => import("./theme-switcher.controls").then((m) => m.themeSwitcherControls),
   "toggle": () => import("./toggle.controls").then((m) => m.toggleControls),
   "toggle-group": () => import("./toggle-group.controls").then((m) => m.toggleGroupControls),

@@ -51,12 +51,14 @@ export interface TextRevealOwnProps {
   effect?: TextRevealEffect;
   /**
    * The element to render, such as `"h1"` or `"p"`.
+   * @remarks `ElementType`
    * @defaultValue "span"
    */
   as?: ElementType;
   /**
    * When it plays. `"view"` waits until half of it is on screen, then plays once; `"mount"` plays
    * as soon as the page paints. Change the React `key` to play it again.
+   * @remarks `"view" | "mount"`
    * @defaultValue "view"
    */
   trigger?: Trigger;

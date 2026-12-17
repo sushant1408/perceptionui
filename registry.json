@@ -697,6 +697,201 @@
       }
     },
     {
+      "name": "text-reveal-demo",
+      "type": "registry:example",
+      "title": "Text Reveal demo",
+      "description": "A headline that rises in, letter by letter.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-reveal-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal-rise",
+      "type": "registry:example",
+      "title": "Rise",
+      "description": "Letters fade up one after another.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-reveal-rise.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal-mask",
+      "type": "registry:example",
+      "title": "Mask",
+      "description": "Words slide up from behind a line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-reveal-mask.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal-blur",
+      "type": "registry:example",
+      "title": "Blur",
+      "description": "Words come into focus.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-reveal-blur.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal-wipe",
+      "type": "registry:example",
+      "title": "Wipe",
+      "description": "A soft edge sweeps the text in.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-reveal-wipe.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal-pop",
+      "type": "registry:example",
+      "title": "Pop",
+      "description": "Letters spring up from small, with overshoot.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-reveal-pop.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal-converge",
+      "type": "registry:example",
+      "title": "Converge",
+      "description": "Spread-out letters close in on the center.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-reveal-converge.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal-flip",
+      "type": "registry:example",
+      "title": "Flip",
+      "description": "Letters tip up into place in 3D.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-reveal-flip.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal-random",
+      "type": "registry:example",
+      "title": "Random",
+      "description": "Letters arrive in scattered order.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-reveal-random.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal-split",
+      "type": "registry:example",
+      "title": "Split",
+      "description": "Top and bottom halves slide in from opposite sides.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-reveal-split.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal-type",
+      "type": "registry:example",
+      "title": "Type",
+      "description": "Typed out with a caret, pausing at punctuation.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-reveal-type.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal-scramble",
+      "type": "registry:example",
+      "title": "Scramble",
+      "description": "Random glyphs settle into the letters.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-reveal-scramble.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal-mark",
+      "type": "registry:example",
+      "title": "Mark",
+      "description": "The last words get highlighted.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/text-reveal-mark.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "theme-switcher",
       "type": "registry:ui",
       "title": "Theme Switcher",
