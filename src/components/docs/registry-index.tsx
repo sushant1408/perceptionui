@@ -475,6 +475,11 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "tree-view-lazy": () => import("@/registry/perception/examples/tree-view-lazy"),
   "tree-view-multiple": () => import("@/registry/perception/examples/tree-view-multiple"),
   "tree-view-single": () => import("@/registry/perception/examples/tree-view-single"),
+  "word-swap-blur": () => import("@/registry/perception/examples/word-swap-blur"),
+  "word-swap-cube": () => import("@/registry/perception/examples/word-swap-cube"),
+  "word-swap-demo": () => import("@/registry/perception/examples/word-swap-demo"),
+  "word-swap-slot": () => import("@/registry/perception/examples/word-swap-slot"),
+  "word-swap-widest": () => import("@/registry/perception/examples/word-swap-widest"),
 };
 
 type ExampleModule = { default: ComponentType };

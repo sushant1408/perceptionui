@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
+import { useEffect, useState, useSyncExternalStore, type PointerEventHandler, type ReactNode, type RefObject } from "react";
 
 export type Grapheme = { text: string; index: number };
 
@@ -41,11 +41,11 @@ export function scatter(i: number): number {
 }
 
 /** The text once for screen readers, and the animated copy hidden from them. */
-export function Spoken({ text, children }: { text: ReactNode; children: ReactNode }) {
+export function Spoken({ text, children, className }: { text: ReactNode; children: ReactNode; className?: string }) {
   return (
     <>
       <span className="sr-only">{text}</span>
-      <span aria-hidden="true" data-slot="text-copy">
+      <span aria-hidden="true" data-slot="text-copy" className={className}>
         {children}
       </span>
     </>
@@ -116,6 +116,33 @@ export function useReducedMotion(): boolean {
     () => matchMedia(reducedQuery).matches,
     () => false,
   );
+}
+
+/**
+ * Whether a loop should run: not paused, not hovered, on screen, in a visible tab, and without
+ * reduced motion. Spread `hover` onto the element the pointer rests on; it calls the element's own
+ * pointer handlers too.
+ */
+export function useRunning(
+  ref: RefObject<Element | null>,
+  paused: boolean,
+  own: { onPointerEnter?: PointerEventHandler<HTMLSpanElement>; onPointerLeave?: PointerEventHandler<HTMLSpanElement> } = {},
+) {
+  const onScreen = useOnScreen(ref);
+  const visible = usePageVisible();
+  const still = useReducedMotion();
+  const [hovered, setHovered] = useState(false);
+  const hover: { onPointerEnter: PointerEventHandler<HTMLSpanElement>; onPointerLeave: PointerEventHandler<HTMLSpanElement> } = {
+    onPointerEnter: (event) => {
+      setHovered(true);
+      own.onPointerEnter?.(event);
+    },
+    onPointerLeave: (event) => {
+      setHovered(false);
+      own.onPointerLeave?.(event);
+    },
+  };
+  return { running: !paused && !hovered && onScreen && visible && !still, hover };
 }
 
 /**

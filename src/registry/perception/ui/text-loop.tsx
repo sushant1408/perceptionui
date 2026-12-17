@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type ElementType, type ReactNode } from "react";
-import { splitText, Spoken, textEasing, useOnScreen, usePageVisible, useReducedMotion } from "@/registry/perception/lib/text-motion";
+import { useEffect, useRef, type ComponentProps, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { splitText, Spoken, textEasing, useReducedMotion, useRunning } from "@/registry/perception/lib/text-motion";
 import { cn } from "@/registry/perception/lib/utils";
 
 export type TextLoopEffect = "shine" | "wave" | "glitch" | "circle";
@@ -212,11 +212,7 @@ export function TextLoop({
   ...rest
 }: TextLoopProps) {
   const ref = useRef<HTMLElement>(null);
-  const onScreen = useOnScreen(ref);
-  const visible = usePageVisible();
-  const still = useReducedMotion();
-  const [hovered, setHovered] = useState(false);
-  const running = !paused && !hovered && onScreen && visible && !still;
+  const { running, hover } = useRunning(ref, paused, { onPointerEnter, onPointerLeave });
 
   const own: Partial<Settings> = {};
   for (const key of Object.keys(base) as (keyof Settings)[]) {
@@ -251,15 +247,8 @@ export function TextLoop({
       data-running={running}
       className={cn("data-[running=false]:**:[animation-play-state:paused]", className)}
       style={{ ...vars, ...style }}
-      onPointerEnter={(event: React.PointerEvent<HTMLElement>) => {
-        setHovered(true);
-        onPointerEnter?.(event as React.PointerEvent<HTMLSpanElement>);
-      }}
-      onPointerLeave={(event: React.PointerEvent<HTMLElement>) => {
-        setHovered(false);
-        onPointerLeave?.(event as React.PointerEvent<HTMLSpanElement>);
-      }}
       {...props}
+      {...hover}
     >
       <Spoken text={children}>{copy}</Spoken>
     </Comp>
