@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type ComponentProps, type CSSProperties } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type CSSProperties } from "react";
 import { bounceEase, gsap, onView, REDUCED, toEase, useGSAP, type Trigger } from "@/registry/perception/lib/text-motion";
 import { cn } from "@/registry/perception/lib/utils";
 
@@ -47,9 +47,11 @@ function Odometer({ text }: { text: string }) {
   return (
     <span className="inline-flex h-[1em] overflow-y-clip leading-none">
       {chars.map((char, i) => {
-        // Keyed from the right, so a new leading digit adds a column without rolling the others.
-        const key = chars.length - i;
-        if (!/\d/.test(char)) return <span key={key}>{char}</span>;
+        // Keyed from the right, so a new leading digit adds a column without rolling the others. A
+        // separator never reuses a digit's column, which GSAP has already moved.
+        const digit = /\d/.test(char);
+        const key = `${chars.length - i}${digit ? "d" : ""}`;
+        if (!digit) return <span key={key}>{char}</span>;
         return (
           <span
             key={key}
@@ -140,24 +142,30 @@ export function NumberTicker({
     });
   };
 
+  // Triggers and media queries fire long after the render that set them up, so they call this
+  // render's version, with the current value and settings.
+  const play = useRef(() => {});
+  useLayoutEffect(() => {
+    play.current = effect === "count" ? count : roll;
+  });
+
   useGSAP(
     () => {
+      live.current.started = false;
       gsap.matchMedia().add({ still: REDUCED, moving: "(prefers-reduced-motion: no-preference)" }, (context) => {
         live.current.still = Boolean(context.conditions?.still);
-        if (!live.current.still) return;
-        if (effect === "count") count();
-        else roll();
+        if (live.current.still) play.current();
       });
       if (effect === "count")
         onView(ref.current!, trigger, () => {
           live.current.started = true;
-          count();
+          play.current();
         });
     },
-    { scope: ref },
+    { scope: ref, dependencies: [effect, trigger], revertOnUpdate: true },
   );
 
-  useGSAP(() => (effect === "count" ? count() : roll()), { scope: ref, dependencies: [text] });
+  useGSAP(() => play.current(), { scope: ref, dependencies: [text] });
 
   return (
     <span ref={ref} data-slot="number-ticker" data-effect={effect} className={cn("inline-block tabular-nums", className)} style={style} {...props}>
