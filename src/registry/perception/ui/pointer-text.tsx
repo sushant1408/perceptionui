@@ -1,8 +1,7 @@
 "use client";
 
-import { animate, motionValue, type AnimationPlaybackControls } from "motion/react";
-import { useEffect, useRef, type ComponentProps, type ElementType } from "react";
-import { splitText, Spoken, useReducedMotion } from "@/registry/perception/lib/text-motion";
+import { useRef, type ComponentProps, type ElementType } from "react";
+import { bounceEase, gsap, SplitText, useGSAP } from "@/registry/perception/lib/text-motion";
 import { cn } from "@/registry/perception/lib/utils";
 
 export interface PointerTextOwnProps {
@@ -30,9 +29,9 @@ export interface PointerTextOwnProps {
   restWeight?: number;
   /** Pixels the nearest letter is pushed. Repel only. @defaultValue 18 */
   push?: number;
-  /** Milliseconds a letter's spring takes to settle. 250 for weight, 450 for repel. */
+  /** Milliseconds a letter takes to reach where the pointer sends it. 250 for weight, 450 for repel. */
   duration?: number;
-  /** How far a letter's spring overshoots, from 0 (none) to 1. 0 for weight, 0.4 for repel. */
+  /** How far a letter overshoots, from 0 (none) to 1. 0 for weight, 0.4 for repel. */
   bounce?: number;
   /** The text. */
   children: string;
@@ -43,9 +42,6 @@ export const POINTER_TEXT_DEFAULTS = {
   weight: { reach: 140, nearWeight: 100, restWeight: 600, duration: 250, bounce: 0 },
   repel: { reach: 110, push: 18, duration: 450, bounce: 0.4 },
 };
-
-/** A spring toward a target that can change mid-flight; each new target keeps the current velocity. */
-type Spring = { to: (target: number) => void; jump: (value: number) => void; stop: () => void };
 
 type PointerTextProps = PointerTextOwnProps & Omit<ComponentProps<"span">, "children">;
 
@@ -68,147 +64,102 @@ export function PointerText({
   ...props
 }: PointerTextProps) {
   const ref = useRef<HTMLElement>(null);
-  const still = useReducedMotion();
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || still) return;
-    const letters = [...el.querySelectorAll<HTMLElement>("[data-text-part]")];
-    const options = { visualDuration: duration / 1000, bounce };
-    let centers: { x: number; y: number }[] = [];
-    // The rest weight is read once here, where the text's classes already apply, so springs that
-    // are still settling keep going when the pointer comes straight back.
-    const restOf = () => restWeight ?? (Number.parseFloat(getComputedStyle(el).fontWeight) || 400);
-    let rest = restOf();
-    let pointer: { x: number; y: number } | null = null;
-    let over = false;
-    let frame = 0;
+  useGSAP(
+    () => {
+      const el = ref.current!;
+      const copy = el.querySelector<HTMLElement>("[data-slot=text-copy]")!;
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        const letters = SplitText.create(copy, { type: "words,chars", aria: "none" }).chars as HTMLElement[];
+        for (const letter of letters) letter.setAttribute("data-text-part", "");
+        // Read once here, where the text's classes already apply, so letters still settling keep
+        // going when the pointer comes straight back.
+        const rest = restWeight ?? (Number.parseFloat(getComputedStyle(el).fontWeight) || 400);
+        const at = { duration: duration / 1000, ease: bounceEase(bounce) };
+        const props = effect === "weight" ? ["fontWeight"] : ["x", "y"];
+        const resting = effect === "weight" ? [rest] : [0, 0];
 
-    const spring = (start: number, write: (value: number, target: number) => void): Spring => {
-      const value = motionValue(start);
-      let target = start;
-      let controls: AnimationPlaybackControls | undefined;
-      const unsubscribe = value.on("change", (latest) => write(latest, target));
-      return {
-        to: (next) => {
-          if (next === target) return;
-          target = next;
-          controls = animate(value, next, { type: "spring", ...options, onComplete: () => write(next, target) });
-        },
-        jump: (next) => {
-          controls?.stop();
-          target = next;
-          value.jump(next);
-        },
-        stop: () => {
-          controls?.stop();
-          unsubscribe();
-        },
-      };
-    };
+        // One quickTo per letter and property. A letter is styled while it moves; back at rest its
+        // inline style goes, so classes on the text apply whenever the pointer is away.
+        const letterState = letters.map((letter) => {
+          const targets = [...resting];
+          const clear = () => {
+            if (targets.every((target, k) => target === resting[k]) && !gsap.isTweening(letter))
+              gsap.set(letter, { clearProps: effect === "weight" ? "fontWeight" : "transform" });
+          };
+          const movers = props.map((prop) => gsap.quickTo(letter, prop, { ...at, onComplete: clear }));
+          return {
+            to: (next: number[]) =>
+              next.forEach((value, k) => {
+                if (value === targets[k]) return;
+                targets[k] = value;
+                movers[k](value);
+              }),
+          };
+        });
 
-    // One spring per letter and axis. A letter writes its style while it moves and clears it once
-    // it's back at rest, so classes on the text apply whenever the pointer is away.
-    const springs = letters.map((letter) => {
-      if (effect === "weight") {
-        return [
-          spring(rest, (value, target) => {
-            const atRest = target === rest && Math.round(value) === Math.round(rest);
-            letter.style.fontWeight = atRest ? "" : String(Math.round(value));
-          }),
-        ];
-      }
-      const offset = [0, 0];
-      const write = (axis: number) => (value: number) => {
-        offset[axis] = value;
-        const [x, y] = offset;
-        letter.style.translate = Math.abs(x) < 0.05 && Math.abs(y) < 0.05 ? "" : `${x.toFixed(1)}px ${y.toFixed(1)}px`;
-      };
-      return [spring(0, write(0)), spring(0, write(1))];
-    });
+        let centers: { x: number; y: number }[] = [];
+        let over = false;
+        // Measured on entry and on scroll while the pointer is over the text, not on every move.
+        const measure = () => {
+          centers = letters.map((letter) => {
+            const box = letter.getBoundingClientRect();
+            return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+          });
+        };
+        const aim = (pointer: { x: number; y: number } | null) =>
+          letterState.forEach((letter, i) => {
+            if (!pointer) return letter.to(resting);
+            const dx = centers[i].x - pointer.x;
+            const dy = centers[i].y - pointer.y;
+            const distance = Math.hypot(dx, dy);
+            const t = Math.max(0, 1 - distance / reach);
+            if (effect === "weight") return letter.to([Math.round(rest + (nearWeight - rest) * t * t * (3 - 2 * t))]);
+            if (t === 0 || distance === 0) return letter.to(resting);
+            const shift = push * t * t;
+            letter.to([(dx / distance) * shift, (dy / distance) * shift]);
+          });
+        let last: { x: number; y: number } | null = null;
+        const remeasure = () => {
+          measure();
+          aim(last);
+        };
+        const move = (event: PointerEvent) => {
+          if (event.pointerType === "touch") return;
+          // A pointer can already be over the text when it loads, with no enter event, so the
+          // first move starts it too.
+          if (!over) {
+            over = true;
+            measure();
+            window.addEventListener("scroll", remeasure, { passive: true });
+          }
+          last = { x: event.clientX, y: event.clientY };
+          aim(last);
+        };
+        const leave = () => {
+          over = false;
+          last = null;
+          window.removeEventListener("scroll", remeasure);
+          aim(null);
+        };
 
-    // Measured on entry and on scroll while the pointer is over the text, not on every move.
-    const measure = () => {
-      centers = letters.map((letter) => {
-        const box = letter.getBoundingClientRect();
-        return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+        el.addEventListener("pointerenter", move);
+        el.addEventListener("pointermove", move);
+        el.addEventListener("pointerleave", leave);
+        return () => {
+          el.removeEventListener("pointerenter", move);
+          el.removeEventListener("pointermove", move);
+          el.removeEventListener("pointerleave", leave);
+          window.removeEventListener("scroll", remeasure);
+        };
       });
-    };
-    const remeasure = () => {
-      measure();
-      schedule();
-    };
-    const draw = () => {
-      frame = 0;
-      letters.forEach((_, i) => {
-        const [first, second] = springs[i];
-        if (!pointer) {
-          first.to(effect === "weight" ? rest : 0);
-          second?.to(0);
-          return;
-        }
-        const dx = centers[i].x - pointer.x;
-        const dy = centers[i].y - pointer.y;
-        const distance = Math.hypot(dx, dy);
-        const t = Math.max(0, 1 - distance / reach);
-        if (effect === "weight") {
-          const eased = t * t * (3 - 2 * t);
-          first.to(rest + (nearWeight - rest) * eased);
-        } else if (t === 0 || distance === 0) {
-          first.to(0);
-          second.to(0);
-        } else {
-          const shift = push * t * t;
-          first.to((dx / distance) * shift);
-          second.to((dy / distance) * shift);
-        }
-      });
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(draw);
-    };
-    // A pointer can already be over the text when it loads, with no enter event to start it, so
-    // the first move starts it too.
-    const start = () => {
-      over = true;
-      const next = restOf();
-      if (next !== rest && effect === "weight") for (const [weight] of springs) weight.jump(next);
-      rest = next;
-      measure();
-      window.addEventListener("scroll", remeasure, { passive: true });
-    };
-    const move = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      if (!over) start();
-      pointer = { x: event.clientX, y: event.clientY };
-      schedule();
-    };
-    const leave = () => {
-      over = false;
-      pointer = null;
-      window.removeEventListener("scroll", remeasure);
-      schedule();
-    };
-
-    el.addEventListener("pointerenter", move);
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerleave", leave);
-    return () => {
-      cancelAnimationFrame(frame);
-      el.removeEventListener("pointerenter", move);
-      el.removeEventListener("pointermove", move);
-      el.removeEventListener("pointerleave", leave);
-      window.removeEventListener("scroll", remeasure);
-      for (const axes of springs) for (const spring of axes) spring.stop();
-      letters.forEach((letter) => {
-        letter.style.fontWeight = "";
-        letter.style.translate = "";
-      });
-    };
-  }, [still, effect, reach, nearWeight, restWeight, push, duration, bounce, children]);
+    },
+    { scope: ref, dependencies: [effect, reach, nearWeight, restWeight, push, duration, bounce, children], revertOnUpdate: true },
+  );
 
   return (
     <Comp
+      key={children}
       ref={ref}
       data-slot="pointer-text"
       data-effect={effect}
@@ -216,21 +167,10 @@ export function PointerText({
       style={effect === "weight" && restWeight !== undefined ? { fontWeight: restWeight, ...style } : style}
       {...props}
     >
-      <Spoken text={children}>
-        {splitText(children).map((token, k) =>
-          token.kind === "space" ? (
-            " "
-          ) : (
-            <span key={k} className="inline-block whitespace-nowrap">
-              {token.graphemes.map((g) => (
-                <span key={g.index} data-text-part="" className="inline-block whitespace-pre">
-                  {g.text}
-                </span>
-              ))}
-            </span>
-          ),
-        )}
-      </Spoken>
+      <span className="sr-only">{children}</span>
+      <span aria-hidden="true" data-slot="text-copy">
+        {children}
+      </span>
     </Comp>
   );
 }
