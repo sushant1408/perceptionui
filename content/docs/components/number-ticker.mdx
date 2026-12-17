@@ -1,0 +1,70 @@
+---
+title: Number Ticker
+description: A number that rolls or counts to its value, without shifting the line around it.
+---
+
+<ComponentPreview name="number-ticker-demo" controls="number-ticker" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/number-ticker.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="number-ticker" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { NumberTicker } from "@/components/ui/number-ticker";
+```
+
+```tsx
+<NumberTicker value={12480} />
+```
+
+By default it's an odometer: whenever `value` changes, each digit rolls to its new value, a little after the one before it. On the first paint it simply shows the number.
+
+Set `effect="count"` for a number that climbs from `from` (0 by default) when it scrolls into view, or as soon as the page paints with `trigger="mount"`. When `value` changes later, it counts on from the number it's showing.
+
+Digits keep one width and the number holds the width of its final value, so nothing beside it shifts while it moves.
+
+## Examples
+
+### Count
+
+<ComponentPreview name="number-ticker-count" />
+
+### Currency
+
+`format` takes any `Intl.NumberFormat` options, used as is. Without one, the number is grouped with no decimals. `locale` is `"en-US"` unless you pass your site's own: the visitor's locale isn't known on the server, and formatting it differently there would make the number jump when the page loads.
+
+<ComponentPreview name="number-ticker-currency" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/number-ticker.tsx" name="NumberTickerOwnProps" />
+
+It also accepts every prop of a `span`.
+
+When the number gains or loses a digit, as from 999 to 1,000, the odometer adds the new column without rolling it in. The digits that were already there still roll.
+
+## Accessibility
+
+- Screen readers hear the final, formatted value, never the digits in between.
+- For a number that changes while people watch, pass `aria-live="polite"` so screen readers announce the new value, as the demo does.
+- With reduced motion on, it shows the new value at once.
+- Without JavaScript, a count shows its final value.

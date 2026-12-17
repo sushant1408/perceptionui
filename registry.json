@@ -892,6 +892,71 @@
       ]
     },
     {
+      "name": "number-ticker",
+      "type": "registry:ui",
+      "title": "Number Ticker",
+      "description": "A number that rolls or counts to its value, without shifting the line around it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/number-ticker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker-demo",
+      "type": "registry:example",
+      "title": "Number Ticker demo",
+      "description": "An odometer that rolls to a new number on each press.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-ticker.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-ticker-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker-count",
+      "type": "registry:example",
+      "title": "Count",
+      "description": "A number that climbs from zero when it scrolls into view.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-ticker.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-ticker-count.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker-currency",
+      "type": "registry:example",
+      "title": "Currency",
+      "description": "A count formatted as euros in German.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/number-ticker.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/number-ticker-currency.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "word-swap",
       "type": "registry:ui",
       "title": "Word Swap",
