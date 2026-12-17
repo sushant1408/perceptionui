@@ -1913,6 +1913,76 @@
       ]
     },
     {
+      "name": "grain-text",
+      "type": "registry:ui",
+      "title": "Grain Text",
+      "description": "Text that materializes out of film grain.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/grain-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "grain-text-demo",
+      "type": "registry:example",
+      "title": "Grain Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/grain-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/grain-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "liquid-text",
+      "type": "registry:ui",
+      "title": "Liquid Text",
+      "description": "Text that arrives warped by a ripple, which settles flat.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/liquid-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "liquid-text-demo",
+      "type": "registry:example",
+      "title": "Liquid Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/liquid-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/liquid-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "shine-text",
       "type": "registry:ui",
       "title": "Shine Text",
