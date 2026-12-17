@@ -1,7 +1,7 @@
 /**
- * The Recede and Floating looks Sheet and Drawer share (spec, "Decided in Batch 3"). Both files
- * write these classes out (each must stand alone when copied); both test files check them here, so
- * a class that drifts in one fails its own tests.
+ * The Recede and Floating looks Sheet and Drawer share. Both files write these classes out (each
+ * must stand alone when copied); both test files check them here, so a class that drifts in one
+ * fails its own tests.
  */
 const ease = "ease-[cubic-bezier(0.32,0.72,0,1)]";
 

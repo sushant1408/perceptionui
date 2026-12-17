@@ -29,8 +29,8 @@ export interface SpinnerOwnProps {
 type SpinnerProps = SpinnerOwnProps & ComponentProps<"svg">;
 
 /**
- * Offsets a part's cycle by `ms`, so the parts move one after another. Offsets are negative: a part
- * starts mid-cycle instead of waiting, which would show its resting style and then snap on mount.
+ * Offsets a part's cycle by `ms`, so the parts move one after another. A negative offset starts the
+ * part mid-cycle; a positive one would show its resting style and then snap, unless that style is hidden.
  */
 const after = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 

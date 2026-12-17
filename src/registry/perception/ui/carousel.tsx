@@ -65,11 +65,7 @@ const MAX_FRAME_MS = 100;
 /** Whether focus came from the keyboard. */
 function keyboardFocus(target: EventTarget | null) {
   if (!(target instanceof Element)) return false;
-  try {
-    return target.matches(":focus-visible");
-  } catch {
-    return true;
-  }
+  return target.matches(":focus-visible");
 }
 
 const CarouselContext = createContext<CarouselContextValue | null>(null);

@@ -23,7 +23,6 @@ const gradient = "linear-gradient(90deg in oklch, #89b307 0%, #3b82f6 100%)";
 const MODES = { Color: undefined, Gradient: ["gradient"], Both: ["solid", "gradient"] } as const;
 type ModeChoice = keyof typeof MODES;
 
-/** Removes every line of `source` that contains `needle`. */
 const dropLines = (source: string, needle: string) =>
   source
     .split("\n")

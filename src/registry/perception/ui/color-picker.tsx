@@ -75,6 +75,7 @@ export interface ColorPickerOwnProps {
    * @defaultValue "hex"
    */
   defaultFormat?: Format;
+  /** Called when another format is picked. */
   onFormatChange?: (format: Format) => void;
   /**
    * Allows transparency. When false the value is always opaque and `ColorPickerAlpha` renders nothing.
@@ -772,6 +773,7 @@ function ColorPickerChannels({ className, ...props }: ComponentProps<"div">) {
 
 const subscribeToNothing = () => () => {};
 const browserHasEyeDropper = () => "EyeDropper" in window;
+// TypeScript's DOM types don't include the EyeDropper API yet.
 type EyeDropperApi = new () => { open: () => Promise<{ sRGBHex: string }> };
 
 /**
@@ -877,7 +879,7 @@ function ColorPickerModes({ className }: { className?: string }) {
   );
 }
 
-/** Dragging a stop further than this above or below the bar removes it on release. */
+/** Pixels a stop can be dragged above or below the bar before release removes it. */
 const REMOVE_DISTANCE = 32;
 const sortedStops = (g: Gradient) => [...g.stops].sort((a, b) => a.position - b.position);
 
@@ -1038,7 +1040,7 @@ function ColorPickerGradientStops({ className, ...props }: ComponentProps<"div">
               size="icon-sm"
               aria-label="Add stop"
               disabled={full || picker.disabled}
-              // At five stops the button stays focusable, so its tooltip can say why.
+              // At the stop limit the button stays focusable, so its tooltip can say why.
               focusableWhenDisabled={full && !picker.disabled}
               onClick={add}
               className="shrink-0"

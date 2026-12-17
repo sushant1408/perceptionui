@@ -239,11 +239,7 @@ function Sidebar({
   const keyboardFocusInside = () => {
     const active = document.activeElement;
     if (!container.current || !active || !container.current.contains(active)) return false;
-    try {
-      return active.matches(":focus-visible");
-    } catch {
-      return true;
-    }
+    return active.matches(":focus-visible");
   };
 
   const clearTimers = () => {
@@ -458,11 +454,11 @@ function Sidebar({
   );
 }
 
-/** Opens and closes the sidebar, or the sheet on phones. Cmd+B does the same. */
 /** The trigger's two icons: an icon swap, 200ms out of the Glide ease, instant with reduced motion. */
 const triggerIcon =
   "absolute inset-0 size-4 transition-[opacity,scale,filter] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
 
+/** Opens and closes the sidebar, or the sheet on phones. Cmd+B does the same. */
 function SidebarTrigger({ className, onClick, ...props }: ComponentProps<typeof Button>) {
   const { toggleSidebar, open, openMobile, isMobile } = useSidebar();
   return (
@@ -706,8 +702,8 @@ export interface SidebarMenuButtonOwnProps {
    */
   isActive?: boolean;
   /**
-   * `sm` is 28px, `default` 32px and `lg` 48px, for a header or footer row with an avatar. Rows grow to
-   * 44px on touch screens.
+   * `sm` is 28px, `default` 32px and `lg` 48px, for a header or footer row with an avatar. On touch
+   * screens `sm` and `default` grow to 44px.
    * @remarks `"default" | "sm" | "lg"`
    * @defaultValue "default"
    */

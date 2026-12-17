@@ -13,7 +13,7 @@ export default function TreeViewLazy() {
 
   const onExpandedChange = (next: string[]) => {
     setExpanded(next);
-    // Loads the remote folder the first time it opens.
+    // The timeout stands in for fetching the remote folder the first time it opens.
     if (next.includes("remote") && files === null) {
       setTimeout(() => setFiles(["deploy.yml", "release.ts", "rollback.ts"]), 800);
     }

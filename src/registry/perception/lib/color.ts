@@ -141,8 +141,6 @@ export function fromChannels(values: number[], alpha: number, format: Format, pr
 /** True when both colors write the same 8-digit hex. */
 export const sameColor = (a: Hsva, b: Hsva) => formatHex8(rgbOf(a)) === formatHex8(rgbOf(b));
 
-/* Gradients */
-
 export type GradientType = "linear" | "radial" | "conic";
 /** One color stop: `position` runs 0 to 100. Ids are numbers given in order, so server and browser agree. */
 export type GradientStop = { id: number; color: Hsva; position: number };

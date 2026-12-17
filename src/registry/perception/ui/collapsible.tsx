@@ -62,8 +62,7 @@ export interface CollapsibleContentOwnProps {
 
 /**
  * The content that opens and closes. The height eases open while the content fades in and rises 4px
- * behind it; on close the content leaves first. Closed content stays in the page as
- * `hidden="until-found"`, so the browser's find searches it and opens the section on a match.
+ * behind it; on close the content leaves first.
  */
 function CollapsibleContent({
   hiddenUntilFound = true,

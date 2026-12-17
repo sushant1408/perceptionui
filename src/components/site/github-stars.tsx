@@ -31,7 +31,6 @@ async function fetchStars(): Promise<number | null> {
 }
 
 
-/** A link to the repository, with its star count when there is one. */
 export function GitHubStarsLink({ stars, className }: { stars: number | null; className?: string }) {
   const count = stars === null ? null : formatStars(stars);
   return (

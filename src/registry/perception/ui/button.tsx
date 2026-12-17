@@ -40,8 +40,8 @@ export interface ButtonOwnProps {
    */
   variant?: keyof typeof variants;
   /**
-   * Height: 24px, 28px, 32px or 40px; the `icon` sizes are square. On touch screens `default` and
-   * `lg` grow to 44px, and the smaller sizes get a 44px hit area without changing how they look.
+   * Height: 24px, 28px, 32px or 40px; the `icon` sizes are square. On touch screens `default`, `lg`
+   * and `icon-lg` grow to 44px, and the smaller sizes get a 44px hit area without changing their look.
    * @remarks `"xs" | "sm" | "default" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"`
    * @defaultValue "default"
    */

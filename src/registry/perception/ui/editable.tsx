@@ -221,9 +221,8 @@ function Editable({
 }
 
 // The text and the field share one box: same padding, a negative margin that keeps the text where
-// it sat, and the font they inherit. Neither adds height, so starting to edit moves nothing.
-// On touch, at least 16px (iOS zooms into smaller fields); a larger inherited size stays. The
-// preview and the field share it, so starting to edit still moves nothing.
+// it sat, and the font they inherit. Neither adds height, so starting to edit moves nothing. On
+// touch the font is at least 16px (iOS zooms into smaller fields); a larger inherited size stays.
 const touchText = "pointer-coarse:text-[max(1em,1rem)]";
 // The text's 6px of padding sits outside the column on the left, so it lines up with text around it. On
 // the right it does too, unless something follows (the buttons): then a 4px margin plus the row's 4px
