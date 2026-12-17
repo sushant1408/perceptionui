@@ -41,7 +41,7 @@ export function scatter(i: number): number {
 }
 
 /** The text once for screen readers, and the animated copy hidden from them. */
-export function Spoken({ text, children }: { text: string; children: ReactNode }) {
+export function Spoken({ text, children }: { text: ReactNode; children: ReactNode }) {
   return (
     <>
       <span className="sr-only">{text}</span>
