@@ -1,0 +1,73 @@
+---
+title: Stack Text
+description: Text whose lines start piled on the first one and spread apart.
+---
+
+<ComponentPreview name="stack-text-demo" controls="stack-text" replay />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/stack-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Copy the entrance shell into your `lib` folder too. Every text entrance uses it.
+
+<ComponentSource name="text-entrance" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="stack-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { StackText } from "@/components/ui/stack-text";
+```
+
+```tsx
+<StackText as="h1">Components that refuse to be boring.</StackText>
+```
+
+Every line starts on top of the first one, then drops to its own place, `stagger` milliseconds after the line above it. It needs at least two lines to show: give it a narrow box or a longer text. A single line just appears.
+
+By default it waits until half of it is on screen, then plays once. Set `trigger="mount"` for a headline at the top of the page, so it plays as soon as the page paints. To play it again, change its React `key`.
+
+Set `as` to the element it should be, such as `h1` or `p`. It's a `span` otherwise.
+
+## Examples
+
+### A paragraph
+
+Three or more lines fan out further.
+
+<ComponentPreview name="stack-text-paragraph" replay />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/stack-text.tsx" name="StackTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once, as a sentence. The animated pieces are hidden from them.
+- With reduced motion on, it's a 200ms fade with no movement.
+- Without JavaScript, the text simply shows.

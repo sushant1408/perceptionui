@@ -1201,6 +1201,196 @@
       ]
     },
     {
+      "name": "lines-text",
+      "type": "registry:ui",
+      "title": "Lines Text",
+      "description": "Text whose lines rise into place, each from behind its own edge.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/lines-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "lines-text-demo",
+      "type": "registry:example",
+      "title": "Lines Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/lines-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/lines-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "shear-text",
+      "type": "registry:ui",
+      "title": "Shear Text",
+      "description": "Text whose words straighten up from a slant as they arrive.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/shear-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "shear-text-demo",
+      "type": "registry:example",
+      "title": "Shear Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/shear-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/shear-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "depth-text",
+      "type": "registry:ui",
+      "title": "Depth Text",
+      "description": "Text whose words travel in from far away, coming into focus.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/depth-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "depth-text-demo",
+      "type": "registry:example",
+      "title": "Depth Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/depth-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/depth-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "streak-text",
+      "type": "registry:ui",
+      "title": "Streak Text",
+      "description": "Text whose words slide in fast, trailing a blur that clears.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/streak-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "streak-text-demo",
+      "type": "registry:example",
+      "title": "Streak Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/streak-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/streak-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "stack-text",
+      "type": "registry:ui",
+      "title": "Stack Text",
+      "description": "Text whose lines start piled on the first one and spread apart.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/stack-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "stack-text-demo",
+      "type": "registry:example",
+      "title": "Stack Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/stack-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/stack-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "stack-text-paragraph",
+      "type": "registry:example",
+      "title": "A paragraph",
+      "description": "Three or more lines fan out further.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/stack-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/stack-text-paragraph.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "shine-text",
       "type": "registry:ui",
       "title": "Shine Text",

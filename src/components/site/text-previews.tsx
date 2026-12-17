@@ -11,6 +11,11 @@ import { FlipText } from "@/registry/perception/ui/flip-text";
 import { GlitchText } from "@/registry/perception/ui/glitch-text";
 import { HalvesText } from "@/registry/perception/ui/halves-text";
 import { MarkText } from "@/registry/perception/ui/mark-text";
+import { StackText } from "@/registry/perception/ui/stack-text";
+import { StreakText } from "@/registry/perception/ui/streak-text";
+import { DepthText } from "@/registry/perception/ui/depth-text";
+import { ShearText } from "@/registry/perception/ui/shear-text";
+import { LinesText } from "@/registry/perception/ui/lines-text";
 import { MaskText } from "@/registry/perception/ui/mask-text";
 import { Odometer } from "@/registry/perception/ui/odometer";
 import { PopText } from "@/registry/perception/ui/pop-text";
@@ -59,6 +64,11 @@ export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
       Refuse to <mark>be boring.</mark>
     </MarkText>
   ),
+  "lines-text": ({ replay }) => <LinesText key={replay} className="max-w-56 text-center text-xl font-semibold tracking-[-0.02em]">{line}</LinesText>,
+  "shear-text": ({ replay }) => <ShearText key={replay} className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">{line}</ShearText>,
+  "depth-text": ({ replay }) => <DepthText key={replay} className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">{line}</DepthText>,
+  "streak-text": ({ replay }) => <StreakText key={replay} className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">{line}</StreakText>,
+  "stack-text": ({ replay }) => <StackText key={replay} className="max-w-40 text-center text-xl font-semibold tracking-[-0.02em]">{line}</StackText>,
   "shine-text": ({ replay }) => <ShineText key={replay} className={look}>{line}</ShineText>,
   "wave-text": ({ replay }) => <WaveText key={replay} className={look}>{line}</WaveText>,
   "glitch-text": ({ replay }) => <GlitchText key={replay} className={look}>{line}</GlitchText>,
