@@ -55,14 +55,9 @@ export function onView(el: Element, trigger: Trigger, play: () => void): void {
     triggers.push(ScrollTrigger.create({ trigger: el, start, once: true, onEnter }));
 }
 
-/** Pauses `anim` while no part of `el` is on screen. */
-export function whileVisible(el: Element, anim: gsap.core.Animation): ScrollTrigger {
-  return ScrollTrigger.create({
-    trigger: el,
-    start: "top bottom",
-    end: "bottom top",
-    onToggle: (self) => void anim.paused(!self.isActive),
-  });
+/** Calls `onChange` with true when any part of `el` comes on screen, and false when none of it is. */
+export function whileVisible(el: Element, onChange: (visible: boolean) => void): ScrollTrigger {
+  return ScrollTrigger.create({ trigger: el, start: "top bottom", end: "bottom top", onToggle: (self) => onChange(self.isActive) });
 }
 
 export type Grapheme = { text: string; index: number };

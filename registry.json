@@ -1175,56 +1175,10 @@
           "type": "registry:ui"
         }
       ],
-      "css": {
-        "@utility animate-text-wave": {
-          "animation": "text-wave var(--text-period) ease-in-out infinite alternate"
-        },
-        "@utility animate-text-glitch": {
-          "animation": "text-glitch var(--text-every) steps(1) infinite"
-        },
-        "@utility animate-text-turn": {
-          "animation": "text-turn var(--text-turn) linear infinite"
-        },
-        "@keyframes text-wave": {
-          "from": {
-            "translate": "0 calc(var(--text-amp) * 0.5)"
-          },
-          "to": {
-            "translate": "0 calc(var(--text-amp) * -0.5)"
-          }
-        },
-        "@keyframes text-glitch": {
-          "0%": {
-            "opacity": "1",
-            "clip-path": "inset(10% 0 70% 0)",
-            "translate": "calc(var(--text-amp) * -1) 0"
-          },
-          "1.5%": {
-            "clip-path": "inset(55% 0 20% 0)",
-            "translate": "var(--text-amp) 0"
-          },
-          "3%": {
-            "clip-path": "inset(30% 0 45% 0)",
-            "translate": "calc(var(--text-amp) * -0.5) 0"
-          },
-          "4.5%": {
-            "clip-path": "inset(75% 0 5% 0)",
-            "translate": "var(--text-amp) 0"
-          },
-          "6%": {
-            "clip-path": "inset(0 0 85% 0)",
-            "translate": "calc(var(--text-amp) * -1) 0"
-          },
-          "8%, 100%": {
-            "opacity": "0"
-          }
-        },
-        "@keyframes text-turn": {
-          "to": {
-            "rotate": "360deg"
-          }
-        }
-      }
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
     },
     {
       "name": "text-loop-demo",

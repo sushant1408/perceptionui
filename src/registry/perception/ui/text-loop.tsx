@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ComponentProps, type CSSProperties, type ElementType, type ReactNode } from "react";
-import { splitText, Spoken, textEasing, useReducedMotion, useRunning } from "@/registry/perception/lib/text-motion";
+import { gsap, SplitText, textEasing, toEase, useGSAP, whileVisible } from "@/registry/perception/lib/text-motion";
 import { cn } from "@/registry/perception/lib/utils";
 
 export type TextLoopEffect = "shine" | "wave" | "glitch" | "circle";
@@ -89,87 +89,88 @@ export const TEXT_LOOP_DEFAULTS: Record<TextLoopEffect, Partial<Settings>> = {
 };
 
 const graphemes = (text: string) => [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(text)].map((g) => g.segment);
+const sec = (ms: number) => ms / 1000;
 
-function Shine({ text, s, running }: { text: string; s: Settings; running: boolean }) {
-  const band = useRef<HTMLSpanElement>(null);
-  const animation = useRef<Animation | null>(null);
-  useEffect(() => {
-    const el = band.current;
-    if (!el?.animate) return;
-    const cycle = s.duration + s.rest;
-    animation.current = el.animate(
-      [
-        { maskPosition: "100% 0", easing: textEasing.inOut },
-        { maskPosition: "0% 0", offset: s.duration / cycle },
-        { maskPosition: "0% 0" },
-      ],
-      { duration: cycle, iterations: Infinity },
+/** The glitch's five slices, as fractions of one burst cycle. */
+const slices = [
+  { at: 0, clipPath: "inset(10% 0% 70% 0%)", x: -1 },
+  { at: 0.015, clipPath: "inset(55% 0% 20% 0%)", x: 1 },
+  { at: 0.03, clipPath: "inset(30% 0% 45% 0%)", x: -0.5 },
+  { at: 0.045, clipPath: "inset(75% 0% 5% 0%)", x: 1 },
+  { at: 0.06, clipPath: "inset(0% 0% 85% 0%)", x: -1 },
+];
+
+/** One repeating timeline for the loop. */
+function loop(effect: TextLoopEffect, copy: HTMLElement, s: Settings): gsap.core.Timeline {
+  if (effect === "shine")
+    return gsap
+      .timeline({ repeat: -1, repeatDelay: sec(s.rest) })
+      .fromTo(
+        copy.querySelector("[data-text-band]"),
+        { maskPosition: "100% 0%" },
+        { maskPosition: "0% 0%", duration: sec(s.duration), ease: toEase(textEasing.inOut) },
+      );
+
+  if (effect === "wave") {
+    const { chars } = SplitText.create(copy, { type: "words,chars", aria: "none" });
+    const tl = gsap.timeline();
+    chars.forEach((char, i) =>
+      tl.fromTo(
+        char,
+        { y: s.amplitude / 2 },
+        { y: -s.amplitude / 2, duration: sec(s.period), ease: "sine.inOut", repeat: -1, yoyo: true },
+        i * sec(s.phase),
+      ),
     );
-    return () => animation.current?.cancel();
-  }, [s.duration, s.rest]);
-  useEffect(() => {
-    if (running) animation.current?.play();
-    else animation.current?.pause();
-  }, [running, s.duration, s.rest]);
+    // Start with every letter already moving.
+    return tl.time(chars.length * sec(s.phase) + sec(s.period) * 2);
+  }
 
-  const still = useReducedMotion();
+  if (effect === "glitch") {
+    const every = sec(Math.max(s.every, 2000));
+    const [first, second] = copy.querySelectorAll("[data-text-glitch]");
+    const tl = gsap.timeline({ repeat: -1 });
+    for (const slice of slices) {
+      tl.set(first, { opacity: 1, clipPath: slice.clipPath, x: slice.x * s.offset }, slice.at * every);
+      // The second copy runs the burst backwards, just before the next one starts.
+      tl.set(second, { opacity: 1, clipPath: slice.clipPath, x: slice.x * s.offset }, every * (1 - slice.at - 0.02));
+    }
+    return tl.set(first, { opacity: 0 }, 0.08 * every).set(second, { opacity: 0 }, every);
+  }
+
+  return gsap
+    .timeline({ repeat: -1 })
+    .to(copy.querySelector("[data-text-ring]"), { rotation: s.direction === "clockwise" ? 360 : -360, duration: sec(s.turn), ease: "none" });
+}
+
+function Shine({ text }: { text: string }) {
   return (
     <span className="inline-grid">
-      <span data-text-base="" className={cn("[grid-area:1/1] opacity-(--text-dim) motion-reduce:opacity-100", still && "opacity-100")}>
+      <span data-text-base="" className="[grid-area:1/1] opacity-(--text-dim) motion-reduce:opacity-100">
         {text}
       </span>
-      {still ? null : (
-        <span
-          ref={band}
-          data-text-band=""
-          className="[grid-area:1/1] [mask-image:linear-gradient(100deg,transparent_calc(50%-var(--text-band)),#000_50%,transparent_calc(50%+var(--text-band)))] [mask-position:100%_0] [mask-repeat:no-repeat] [mask-size:300%_100%] motion-reduce:hidden"
-        >
-          {text}
-        </span>
-      )}
+      <span
+        data-text-band=""
+        className="[grid-area:1/1] [mask-image:linear-gradient(100deg,transparent_calc(50%-var(--text-band)),#000_50%,transparent_calc(50%+var(--text-band)))] [mask-position:100%_0] [mask-repeat:no-repeat] [mask-size:300%_100%] motion-reduce:hidden"
+      >
+        {text}
+      </span>
     </span>
   );
 }
 
-function Wave({ text, s }: { text: string; s: Settings }) {
-  return splitText(text).map((token, k) =>
-    token.kind === "space" ? (
-      " "
-    ) : (
-      <span key={k} className="inline-block whitespace-nowrap">
-        {token.graphemes.map((g) => (
-          <span
-            key={g.index}
-            className="inline-block animate-text-wave whitespace-pre motion-reduce:animate-none"
-            // Negative delays start every letter mid-cycle, so the wave is already moving.
-            style={{ animationDelay: `${(g.index - 400) * s.phase}ms` }}
-          >
-            {g.text}
-          </span>
-        ))}
-      </span>
-    ),
-  );
-}
-
 function Glitch({ text }: { text: string }) {
-  const still = useReducedMotion();
-  // A paused animation still shows its current frame, a shifted slice, so the copies hide while stopped.
-  const copy =
-    "[grid-area:1/1] opacity-0 animate-text-glitch motion-reduce:hidden in-[[data-slot=text-loop][data-running=false]]:invisible";
+  // A stopped loop holds its current frame, which may be a shifted slice, so the copies hide while stopped.
+  const copy = "[grid-area:1/1] opacity-0 motion-reduce:hidden in-[[data-slot=text-loop][data-running=false]]:invisible";
   return (
     <span className="inline-grid">
       <span className="[grid-area:1/1]">{text}</span>
-      {still ? null : (
-        <>
-          <span data-text-glitch="" className={cn(copy, "text-primary")}>
-            {text}
-          </span>
-          <span data-text-glitch="" className={cn(copy, "text-muted-foreground [animation-direction:reverse]")}>
-            {text}
-          </span>
-        </>
-      )}
+      <span data-text-glitch="" className={cn(copy, "text-primary")}>
+        {text}
+      </span>
+      <span data-text-glitch="" className={cn(copy, "text-muted-foreground")}>
+        {text}
+      </span>
     </span>
   );
 }
@@ -178,7 +179,10 @@ function Circle({ text }: { text: string }) {
   const ring = graphemes(`${text} · `);
   return (
     <span className="relative inline-grid place-items-center align-middle">
-      <span className="relative block size-[calc(var(--text-radius)*2)] animate-text-turn font-mono text-(length:--text-size) leading-none font-medium tracking-normal [animation-direction:var(--text-direction)] motion-reduce:animate-none">
+      <span
+        data-text-ring=""
+        className="relative block size-[calc(var(--text-radius)*2)] font-mono text-(length:--text-size) leading-none font-medium tracking-normal"
+      >
         {ring.map((letter, i) => (
           <span
             key={i}
@@ -197,8 +201,8 @@ function Circle({ text }: { text: string }) {
 type TextLoopProps = TextLoopOwnProps & Omit<ComponentProps<"span">, "children">;
 
 /**
- * Text that keeps moving. It stops while hovered, off-screen or in a hidden tab, and stands still
- * under reduced motion. Screen readers hear the text once.
+ * Text that keeps moving. It stops while hovered, off-screen or `paused`, and stands still under
+ * reduced motion. Screen readers hear the text once.
  */
 export function TextLoop({
   effect = "shine",
@@ -213,7 +217,7 @@ export function TextLoop({
   ...rest
 }: TextLoopProps) {
   const ref = useRef<HTMLElement>(null);
-  const { running, hover } = useRunning(ref, paused, { onPointerEnter, onPointerLeave });
+  const live = useRef({ visible: false, hovered: false, paused, loop: undefined as gsap.core.Timeline | undefined });
 
   const own: Partial<Settings> = {};
   for (const key of Object.keys(base) as (keyof Settings)[]) {
@@ -222,35 +226,79 @@ export function TextLoop({
   const props = Object.fromEntries(Object.entries(rest).filter(([key]) => !(key in base)));
   const s: Settings = { ...base, ...TEXT_LOOP_DEFAULTS[effect], ...own };
 
+  /** Plays the loop only while it is on screen, not hovered and not paused. */
+  const sync = () => {
+    const { visible, hovered, paused, loop } = live.current;
+    const running = Boolean(loop) && visible && !hovered && !paused;
+    loop?.paused(!running);
+    ref.current?.setAttribute("data-running", String(running));
+  };
+
+  useEffect(() => {
+    live.current.paused = paused;
+    sync();
+  });
+
+  useGSAP(
+    () => {
+      const el = ref.current!;
+      const copy = el.querySelector<HTMLElement>("[data-slot=text-copy]")!;
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        live.current.loop = loop(effect, copy, s);
+        whileVisible(el, (visible) => {
+          live.current.visible = visible;
+          sync();
+        });
+        sync();
+        return () => {
+          live.current.loop = undefined;
+          sync();
+        };
+      });
+    },
+    { scope: ref, dependencies: [effect, children, JSON.stringify(s)], revertOnUpdate: true },
+  );
+
   const vars = {
     "--text-dim": s.dim,
     "--text-band": `${s.band}%`,
-    "--text-amp": `${effect === "glitch" ? s.offset : s.amplitude}px`,
-    "--text-period": `${s.period}ms`,
-    "--text-every": `${Math.max(s.every, 2000)}ms`,
     "--text-radius": `${s.radius}px`,
-    "--text-turn": `${s.turn}ms`,
     "--text-size": `${s.size}px`,
-    "--text-direction": s.direction === "clockwise" ? "normal" : "reverse",
   } as CSSProperties;
 
-  let copy: ReactNode;
-  if (effect === "shine") copy = <Shine text={children} s={s} running={running} />;
-  else if (effect === "wave") copy = <Wave text={children} s={s} />;
+  let copy: ReactNode = children;
+  if (effect === "shine") copy = <Shine text={children} />;
   else if (effect === "glitch") copy = <Glitch text={children} />;
-  else copy = <Circle text={children} />;
-  const spoken = <Spoken text={children}>{copy}</Spoken>;
+  else if (effect === "circle") copy = <Circle text={children} />;
+  const spoken = (
+    <>
+      <span className="sr-only">{children}</span>
+      <span aria-hidden="true" data-slot="text-copy" className={cn(effect === "wave" && "inline-block")}>
+        {copy}
+      </span>
+    </>
+  );
 
   return (
     <Comp
+      key={`${effect}:${children}`}
       ref={ref}
       data-slot="text-loop"
       data-effect={effect}
-      data-running={running}
-      className={cn("data-[running=false]:**:[animation-play-state:paused]", className)}
+      data-running="false"
+      className={className}
       style={{ ...vars, ...style }}
       {...props}
-      {...hover}
+      onPointerEnter={(event: React.PointerEvent<HTMLElement>) => {
+        live.current.hovered = true;
+        sync();
+        onPointerEnter?.(event as React.PointerEvent<HTMLSpanElement>);
+      }}
+      onPointerLeave={(event: React.PointerEvent<HTMLElement>) => {
+        live.current.hovered = false;
+        sync();
+        onPointerLeave?.(event as React.PointerEvent<HTMLSpanElement>);
+      }}
     >
       {effect === "circle" && center ? (
         // The center sits beside the hidden copy, so a link or button in it stays readable.
