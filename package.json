@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "registry:build": "node scripts/registry-css.mjs && shadcn build -o public/r",
+    "registry:build": "shadcn build -o public/r",
     "prebuild": "pnpm registry:build",
     "og:shots": "node scripts/og-shots.mjs"
   },

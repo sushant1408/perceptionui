@@ -2,7 +2,6 @@ import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 import { ComponentPreview } from "@/components/docs/component-preview";
 import { BaseUiLink } from "@/components/docs/base-ui-link";
-import { ComponentCss } from "@/components/docs/component-css";
 import { ComponentSource } from "@/components/docs/component-source";
 import { InstallCommand } from "@/components/docs/install-command";
 import { DocsTab, DocsTabs } from "@/components/docs/install-tabs";
@@ -16,7 +15,6 @@ export function getMDXComponents(components?: MDXComponents) {
     Tab: DocsTab,
     ComponentPreview,
     ComponentSource,
-    ComponentCss,
     PropsTable,
     BaseUiLink,
     InstallCommand,
