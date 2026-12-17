@@ -167,6 +167,10 @@
           "path": "src/registry/perception/lib/text-motion.tsx",
           "type": "registry:lib"
         }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
       ]
     },
     {

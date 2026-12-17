@@ -1,6 +1,69 @@
 "use client";
 
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { CustomEase } from "gsap/CustomEase";
+import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import { TextPlugin } from "gsap/TextPlugin";
 import { useEffect, useState, useSyncExternalStore, type PointerEventHandler, type ReactNode, type RefObject } from "react";
+
+if (typeof window !== "undefined") gsap.registerPlugin(useGSAP, SplitText, ScrollTrigger, TextPlugin, ScrambleTextPlugin, CustomEase);
+
+export { gsap, ScrollTrigger, SplitText, useGSAP };
+
+export const REDUCED = "(prefers-reduced-motion: reduce)";
+
+const customEases = new Map<string, string>();
+
+/** A GSAP ease name as is, or a CSS `cubic-bezier()` turned into a GSAP ease. */
+export function toEase(easing: string): string {
+  const bezier = /^cubic-bezier\(([^)]+)\)$/.exec(easing.trim());
+  if (!bezier) return easing;
+  const points = bezier[1].split(",").map((n) => Number(n.trim()));
+  const key = points.join(",");
+  let name = customEases.get(key);
+  if (!name) {
+    name = `text-${customEases.size}`;
+    CustomEase.create(name, `M0,0 C${points[0]},${points[1]} ${points[2]},${points[3]} 1,1`);
+    customEases.set(key, name);
+  }
+  return name;
+}
+
+/** GSAP has no springs: no bounce settles without overshoot, more bounce overshoots further. */
+export function bounceEase(bounce: number): string {
+  return bounce > 0 ? `back.out(${Math.round((1 + bounce * 3) * 100) / 100})` : "expo.out";
+}
+
+/**
+ * `"mount"` plays now. `"view"` plays once, when the element's top reaches the middle of the screen
+ * or half of it is in view, whichever comes first.
+ */
+export function onView(el: Element, trigger: Trigger, play: () => void): void {
+  if (trigger === "mount") return play();
+  const triggers: ScrollTrigger[] = [];
+  let played = false;
+  const onEnter = () => {
+    if (played) return;
+    played = true;
+    triggers.forEach((t) => t.kill());
+    play();
+  };
+  for (const start of ["top 50%", "center bottom"])
+    triggers.push(ScrollTrigger.create({ trigger: el, start, once: true, onEnter }));
+}
+
+/** Pauses `anim` while no part of `el` is on screen. */
+export function whileVisible(el: Element, anim: gsap.core.Animation): ScrollTrigger {
+  return ScrollTrigger.create({
+    trigger: el,
+    start: "top bottom",
+    end: "bottom top",
+    onToggle: (self) => void anim.paused(!self.isActive),
+  });
+}
 
 export type Grapheme = { text: string; index: number };
 
@@ -178,9 +241,10 @@ export const textEasing = {
   inOut: "cubic-bezier(0.65, 0, 0.35, 1)",
 } as const;
 
-const noScriptCss = '[data-text-state="waiting"],[data-text-state="waiting"] *{animation:none!important;opacity:1!important}';
+const noScriptCss =
+  '[data-text-hidden]{opacity:1!important}[data-text-state="waiting"],[data-text-state="waiting"] *{animation:none!important;opacity:1!important}';
 
-/** Without JavaScript nothing ever starts a `"view"` animation, so this shows the text as it ends. */
+/** Without JavaScript no entrance ever starts, so this shows the text as it ends. */
 export function TextNoScript() {
   return (
     <noscript>
