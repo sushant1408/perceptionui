@@ -317,7 +317,7 @@
  * --text-every, --text-turn and --text-dim, with --text-c on each letter for its distance from the
  * center. Delays are set per part by the component. -fade is the reduced-motion entrance.
  */
-@theme {
+@theme inline {
   --animate-text-rise: text-rise var(--text-duration) var(--text-easing) both;
   --animate-text-mask: text-mask var(--text-duration) var(--text-easing) both;
   --animate-text-blur: text-blur var(--text-duration) var(--text-easing) both;

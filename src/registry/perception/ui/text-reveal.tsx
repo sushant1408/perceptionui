@@ -201,11 +201,22 @@ function markedWords(text: string, ranges: [number, number][]) {
   return new Set(ranges.length ? words : index ? [index - 1] : []);
 }
 
+// Written out in full: Tailwind only generates classes it can read in the source.
+const animations = {
+  rise: "animate-text-rise",
+  mask: "animate-text-mask",
+  blur: "animate-text-blur",
+  pop: "animate-text-pop",
+  converge: "animate-text-converge",
+  flip: "animate-text-flip",
+  random: "animate-text-random",
+} as const;
+type LetterEffect = "rise" | "pop" | "converge" | "flip" | "random";
 const letterEffects = new Set<TextRevealEffect>(["rise", "pop", "converge", "flip", "random"]);
 const reduced = "motion-reduce:animate-text-fade";
 const ms = (value: number) => `${Math.round(value * 1000) / 1000}ms`;
 
-function Letters({ tokens, effect, s, count }: { tokens: Token[]; effect: TextRevealEffect; s: Settings; count: number }) {
+function Letters({ tokens, effect, s, count }: { tokens: Token[]; effect: LetterEffect; s: Settings; count: number }) {
   return tokens.map((token, k) =>
     token.kind === "space" ? (
       " "
@@ -217,7 +228,7 @@ function Letters({ tokens, effect, s, count }: { tokens: Token[]; effect: TextRe
             data-text-part=""
             className={cn(
               "inline-block whitespace-pre",
-              `animate-text-${effect}`,
+              animations[effect],
               effect === "flip" && "origin-bottom [backface-visibility:hidden]",
               reduced,
             )}
@@ -243,7 +254,7 @@ function Words({ tokens, effect, s }: { tokens: Token[]; effect: "mask" | "blur"
       <span
         key={k}
         data-text-part=""
-        className={cn("inline-block", `animate-text-${effect}`, reduced)}
+        className={cn("inline-block", animations[effect], reduced)}
         style={{ animationDelay: ms(s.delay + token.index * s.stagger) }}
       >
         {token.text}
@@ -424,7 +435,7 @@ export function TextReveal({
   } as CSSProperties;
 
   let copy: ReactNode;
-  if (letterEffects.has(effect)) copy = <Letters tokens={tokens} effect={effect} s={s} count={count} />;
+  if (letterEffects.has(effect)) copy = <Letters tokens={tokens} effect={effect as LetterEffect} s={s} count={count} />;
   else if (effect === "mask" || effect === "blur") copy = <Words tokens={tokens} effect={effect} s={s} />;
   else if (effect === "mark") copy = <Marked tokens={tokens} marked={markedWords(text, ranges)} s={s} />;
   else if (effect === "type") copy = <Typed text={text} s={s} playing={playing} />;
