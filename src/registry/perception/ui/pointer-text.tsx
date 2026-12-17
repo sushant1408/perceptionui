@@ -168,7 +168,8 @@ export function PointerText({
       {...props}
     >
       <span className="sr-only">{children}</span>
-      <span aria-hidden="true" data-slot="text-copy">
+      {/* Split letters can't kern, so the text doesn't either, and nothing jumps as it splits. */}
+      <span aria-hidden="true" data-slot="text-copy" className="[font-kerning:none]">
         {children}
       </span>
     </Comp>

@@ -438,7 +438,11 @@ export function TextReveal({
       <span
         aria-hidden="true"
         data-slot="text-copy"
-        className={cn(effect === "split" ? "inline-grid" : (effect === "wipe" || letterEffects.has(effect) || wordEffects.has(effect)) && "inline-block")}
+        className={cn(
+          effect === "split" ? "inline-grid" : (effect === "wipe" || letterEffects.has(effect) || wordEffects.has(effect)) && "inline-block",
+          // Split letters can't kern, so the text doesn't either: nothing jumps as it splits and joins again.
+          letterEffects.has(effect) && "[font-kerning:none]",
+        )}
       >
         {copy}
       </span>

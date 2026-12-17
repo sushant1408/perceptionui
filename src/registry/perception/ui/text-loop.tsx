@@ -273,7 +273,7 @@ export function TextLoop({
   const spoken = (
     <>
       <span className="sr-only">{children}</span>
-      <span aria-hidden="true" data-slot="text-copy" className={cn(effect === "wave" && "inline-block")}>
+      <span aria-hidden="true" data-slot="text-copy" className={cn(effect === "wave" && "inline-block [font-kerning:none]")}>
         {copy}
       </span>
     </>
