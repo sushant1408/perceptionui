@@ -1,27 +1,16 @@
 "use client";
 
+import { Children, isValidElement, useRef, type ComponentProps, type ElementType, type ReactNode } from "react";
 import {
-  Children,
-  isValidElement,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type ComponentProps,
-  type CSSProperties,
-  type ElementType,
-  type ReactNode,
-} from "react";
-import {
-  scatter,
-  splitText,
-  Spoken,
-  springEasing,
+  bounceEase,
+  gsap,
+  onView,
+  REDUCED,
+  SplitText,
   TextNoScript,
   textEasing,
-  useReducedMotion,
-  useTrigger,
-  type Token,
+  toEase,
+  useGSAP,
   type Trigger,
 } from "@/registry/perception/lib/text-motion";
 import { cn } from "@/registry/perception/lib/utils";
@@ -72,8 +61,9 @@ export interface TextRevealOwnProps {
   /** Milliseconds between one part and the next. Rise 18, mask 60, blur 80, pop 22, flip 25, scramble 28. */
   stagger?: number;
   /**
-   * Any CSS easing. `textEasing` from `text-motion` has the named curves. Out for rise, blur, flip
-   * and random; out expo for mask, converge and split; in-out for wipe and mark. Pop uses a spring.
+   * A GSAP ease name, like `"expo.out"`, or a CSS `cubic-bezier()`. `textEasing` from `text-motion`
+   * has the named curves. Out for rise, blur, flip and random; out expo for mask, converge and split;
+   * in-out for wipe and mark. Pop overshoots by `bounce` instead.
    */
   easing?: string;
   /** Pixels each part travels. Rise 12, split 60. */
@@ -82,7 +72,7 @@ export interface TextRevealOwnProps {
   blur?: number;
   /** Width of the wipe's soft edge, in percent. Wipe only. @defaultValue 20 */
   softness?: number;
-  /** How much the spring overshoots, from 0 to 1. Pop only. @defaultValue 0.4 */
+  /** How far letters overshoot, from 0 (none) to 1. Pop only. @defaultValue 0.4 */
   bounce?: number;
   /** The scale letters start at. Pop only. @defaultValue 0.3 */
   fromScale?: number;
@@ -201,197 +191,160 @@ function markedWords(text: string, ranges: [number, number][]) {
   return new Set(ranges.length ? words : index ? [index - 1] : []);
 }
 
-// Written out in full: Tailwind only generates classes it can read in the source.
-const animations = {
-  rise: "animate-text-rise",
-  mask: "animate-text-mask",
-  blur: "animate-text-blur",
-  pop: "animate-text-pop",
-  converge: "animate-text-converge",
-  flip: "animate-text-flip",
-  random: "animate-text-random",
-} as const;
-type LetterEffect = "rise" | "pop" | "converge" | "flip" | "random";
-const letterEffects = new Set<TextRevealEffect>(["rise", "pop", "converge", "flip", "random"]);
-const reduced = "motion-reduce:animate-text-fade";
-const ms = (value: number) => `${Math.round(value * 1000) / 1000}ms`;
+const sec = (ms: number) => ms / 1000;
+const glyphSets = {
+  symbols: "!<>-_\\/[]{}=+*^?#%&$@",
+  letters: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  binary: "01",
+};
+const markBar = {
+  highlight: "inset-x-[-0.08em] top-[0.08em] bottom-[0.02em] rounded-[0.12em] bg-primary",
+  underline: "inset-x-[-0.02em] bottom-[-0.02em] h-[0.09em] bg-primary",
+  strike: "inset-x-[-0.04em] top-[52%] h-[0.08em] bg-current",
+};
+const letterEffects = new Set<TextRevealEffect>(["rise", "pop", "converge", "flip", "random", "type"]);
+const wordEffects = new Set<TextRevealEffect>(["mask", "blur"]);
 
-function Letters({ tokens, effect, s, count }: { tokens: Token[]; effect: LetterEffect; s: Settings; count: number }) {
-  return tokens.map((token, k) =>
-    token.kind === "space" ? (
-      " "
-    ) : (
-      <span key={k} className={cn("inline-block whitespace-nowrap", effect === "flip" && "[perspective:600px]")}>
-        {token.graphemes.map((g) => (
-          <span
-            key={g.index}
-            data-text-part=""
-            className={cn(
-              "inline-block whitespace-pre",
-              animations[effect],
-              effect === "flip" && "origin-bottom [backface-visibility:hidden]",
-              reduced,
-            )}
-            style={
-              {
-                animationDelay: ms(s.delay + (effect === "random" ? scatter(g.index) * s.spread : g.index * s.stagger)),
-                "--text-c": g.index - (count - 1) / 2,
-              } as CSSProperties
-            }
-          >
-            {g.text}
-          </span>
-        ))}
-      </span>
-    ),
-  );
-}
-
-function Words({ tokens, effect, s }: { tokens: Token[]; effect: "mask" | "blur"; s: Settings }) {
-  return tokens.map((token, k) => {
-    if (token.kind === "space") return " ";
-    const part = (
+function Marked({ text, marked, s }: { text: string; marked: Set<number>; s: Settings }) {
+  let index = 0;
+  return text.split(/(\s+)/).map((part, k) => {
+    if (!part) return null;
+    if (/^\s+$/.test(part)) return " ";
+    const i = index++;
+    if (!marked.has(i)) return <span key={k}>{part}</span>;
+    return (
       <span
         key={k}
-        data-text-part=""
-        className={cn("inline-block", animations[effect], reduced)}
-        style={{ animationDelay: ms(s.delay + token.index * s.stagger) }}
+        data-text-marked=""
+        className={cn("relative isolate inline-block", s.markStyle === "highlight" && "text-[color-mix(in_oklch,var(--primary-foreground)_calc(var(--text-ink,1)*100%),currentColor)]")}
       >
-        {token.text}
-      </span>
-    );
-    if (effect === "blur") return part;
-    // The clip leaves room for descenders and the letters' side bearings.
-    return (
-      <span key={k} className="-mx-[0.06em] -mb-[0.14em] inline-block overflow-hidden px-[0.06em] pb-[0.14em] align-top">
+        <span data-text-bar="" className={cn("absolute -z-10 origin-left", markBar[s.markStyle], marked.has(i + 1) && "right-[-0.32em]")} />
         {part}
       </span>
     );
   });
 }
 
-const markBar = {
-  highlight: "inset-x-[-0.08em] top-[0.08em] bottom-[0.02em] rounded-[0.12em] bg-primary",
-  underline: "inset-x-[-0.02em] bottom-[-0.02em] h-[0.09em] bg-primary",
-  strike: "inset-x-[-0.04em] top-[52%] h-[0.08em] bg-current",
-};
+/** The animation for one effect, played on the aria-hidden copy. */
+function play(effect: TextRevealEffect, copy: HTMLElement, s: Settings): gsap.core.Animation | (() => void) | void {
+  const ease = toEase(s.easing);
+  const at = { duration: sec(s.duration), delay: sec(s.delay), ease };
+  const each = sec(s.stagger);
+  const pieces = (type: string, build: (split: SplitText) => gsap.core.Animation, mask?: "words") =>
+    SplitText.create(copy, {
+      type,
+      mask,
+      aria: "none",
+      autoSplit: true,
+      onSplit: (split) => {
+        if (mask) gsap.set(split.masks, { paddingBottom: "0.14em", marginBottom: "-0.14em", paddingInline: "0.06em", marginInline: "-0.06em" });
+        return build(split).eventCallback("onComplete", () => split.revert());
+      },
+    });
 
-function Marked({ tokens, marked, s }: { tokens: Token[]; marked: Set<number>; s: Settings }) {
-  let order = 0;
-  return tokens.map((token, k) => {
-    if (token.kind === "space") return " ";
-    if (!marked.has(token.index)) return <span key={k}>{token.text}</span>;
-    const delay = ms(s.delay + order++ * s.duration * 0.5);
-    const joinsNext = marked.has(token.index + 1);
-    const ink = s.markStyle === "highlight";
-    return (
-      <span
-        key={k}
-        data-text-marked=""
-        className={cn("relative isolate inline-block", ink && "animate-text-mark-ink text-primary-foreground motion-reduce:animate-none")}
-        style={ink ? { animationDelay: delay } : undefined}
-      >
-        <span
-          data-text-part=""
-          className={cn("absolute -z-10 origin-left animate-text-mark motion-reduce:animate-none", markBar[s.markStyle], joinsNext && "right-[-0.32em]")}
-          style={{ animationDelay: delay }}
-        />
-        {token.text}
-      </span>
+  if (effect === "rise") return void pieces("words,chars", (p) => gsap.from(p.chars, { ...at, opacity: 0, y: s.distance, stagger: each }));
+  if (effect === "pop")
+    return void pieces("words,chars", (p) => gsap.from(p.chars, { ...at, ease: bounceEase(s.bounce), opacity: 0, scale: s.fromScale, stagger: each }));
+  if (effect === "flip")
+    return void pieces("words,chars", (p) =>
+      gsap.from(p.chars, { ...at, opacity: 0, rotationX: s.angle, transformOrigin: "50% 100%", transformPerspective: 600, stagger: each }),
     );
-  });
-}
+  if (effect === "random")
+    return void pieces("words,chars", (p) =>
+      gsap.from(p.chars, { ...at, opacity: 0, filter: `blur(${s.blur}px)`, stagger: { amount: sec(s.spread), from: "random" } }),
+    );
+  if (effect === "converge")
+    return void pieces("words,chars", (p) => {
+      const em = parseFloat(getComputedStyle(copy).fontSize) || 16;
+      const center = (p.chars.length - 1) / 2;
+      return gsap.from(p.chars, { ...at, opacity: 0, x: (i: number) => (i - center) * s.spread * em });
+    });
+  if (effect === "mask") return void pieces("words", (p) => gsap.from(p.words, { ...at, yPercent: 115, stagger: each }), "words");
+  if (effect === "blur")
+    return void pieces("words", (p) => gsap.from(p.words, { ...at, opacity: 0, filter: `blur(${s.blur}px)`, yPercent: 13, stagger: each }));
 
-const subscribe = () => () => {};
-
-/** False while hydrating, so the server's full text matches the first render in the browser. */
-const useHydrated = () =>
-  useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
-
-function Typed({ text, s, playing }: { text: string; s: Settings; playing: boolean }) {
-  const letters = [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(text)].map((g) => g.segment);
-  const still = useReducedMotion();
-  const hydrated = useHydrated();
-  const [shown, setShown] = useState(0);
-  useEffect(() => {
-    if (!playing || still) return;
-    let i = 0;
-    let timer: ReturnType<typeof setTimeout>;
-    const next = () => {
-      i += 1;
-      setShown(i);
-      if (i >= letters.length) return;
+  if (effect === "type") {
+    const caret = s.caret === "none" ? null : document.createElement("span");
+    if (caret) {
+      caret.setAttribute("data-text-caret", "");
+      const bar = s.caret === "bar";
+      Object.assign(caret.style, {
+        display: "inline-block",
+        height: "1em",
+        verticalAlign: "-0.12em",
+        background: "currentColor",
+        width: bar ? "2px" : "0.55em",
+        marginRight: bar ? "-2px" : "-0.55em",
+        opacity: bar ? "1" : "0.35",
+      });
+    }
+    const split = SplitText.create(copy, { type: "words,chars", aria: "none" });
+    const chars = split.chars as HTMLElement[];
+    gsap.set(chars, { visibility: "hidden" });
+    if (caret) chars[0]?.before(caret);
+    const tl = gsap.timeline({
+      delay: sec(s.delay) + 0.3,
+      onComplete: () => {
+        split.revert();
+        if (!caret) return;
+        copy.append(caret);
+        gsap.to(caret, { opacity: 0, duration: 0.5, repeat: -1, yoyo: true, ease: "steps(1)" });
+      },
+    });
+    let t = 0;
+    chars.forEach((char, i) => {
+      tl.set(char, { visibility: "visible" }, t);
+      if (caret) tl.call(() => void char.after(caret), undefined, t);
       const wobble = 1 + (Math.random() * 2 - 1) * s.variance;
-      const stop = /[.,!?;:]/.test(letters[i - 1]) ? s.punctuationPause : 1;
-      timer = setTimeout(next, (1000 / s.speed) * wobble * stop);
-    };
-    timer = setTimeout(next, s.delay + 300);
-    return () => clearTimeout(timer);
-  }, [playing, still, letters.length, s.delay, s.speed, s.variance, s.punctuationPause, text]); // eslint-disable-line react-hooks/exhaustive-deps
+      const stop = /[.,!?;:]/.test(char.textContent ?? "") ? s.punctuationPause : 1;
+      if (i < chars.length - 1) t += (1 / s.speed) * wobble * stop;
+    });
+    return () => caret?.remove();
+  }
 
-  const count = !hydrated || still ? letters.length : shown;
-  const done = count >= letters.length;
-  return (
-    <>
-      <span data-text-typed="">{letters.slice(0, count).join("")}</span>
-      {s.caret !== "none" && hydrated && !still ? (
-        <span
-          className={cn(
-            "inline-block h-[1em] bg-current align-[-0.12em]",
-            s.caret === "bar" ? "-mr-[2px] w-[2px]" : "-mr-[0.55em] w-[0.55em] opacity-35",
-            done && "animate-text-caret",
-          )}
-        />
-      ) : null}
-      {done ? null : (
-        <span data-text-rest="" className="invisible">
-          {letters.slice(count).join("")}
-        </span>
-      )}
-    </>
-  );
-}
+  if (effect === "scramble") {
+    const text = copy.textContent ?? "";
+    const count = [...text].length;
+    return gsap.to(copy, {
+      duration: sec(s.scrambleTime + count * s.stagger),
+      delay: sec(s.delay),
+      ease: "none",
+      scrambleText: { text, chars: glyphSets[s.glyphs], revealDelay: sec(s.scrambleTime), speed: 50 / s.flicker, tweenLength: false },
+    });
+  }
 
-const glyphSets = {
-  symbols: "!<>-_\\/[]{}=+*^?#%&$@",
-  letters: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
-  binary: "01",
-};
+  if (effect === "wipe") {
+    const edge = s.softness / 2;
+    return gsap.fromTo(
+      copy,
+      {
+        maskImage: `linear-gradient(90deg, #000 ${50 - edge}%, transparent ${50 + edge}%)`,
+        maskRepeat: "no-repeat",
+        maskSize: "300% 100%",
+        maskPosition: "100% 0%",
+      },
+      { ...at, maskPosition: "0% 0%", clearProps: "maskImage,maskRepeat,maskSize,maskPosition" },
+    );
+  }
 
-function Scrambled({ text, s, playing }: { text: string; s: Settings; playing: boolean }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const still = useReducedMotion();
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !playing || still) return;
-    const letters = [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(text)].map((g) => g.segment);
-    const glyphs = glyphSets[s.glyphs];
-    const end = s.delay + s.scrambleTime + letters.length * s.stagger;
-    const start = performance.now();
-    let last = -Infinity;
-    let frame = 0;
-    const tick = (now: number) => {
-      const t = now - start;
-      if (now - last >= s.flicker || t >= end) {
-        last = now;
-        el.textContent = letters
-          .map((c, i) => (/\s/.test(c) || t >= s.delay + s.scrambleTime + i * s.stagger ? c : glyphs[Math.floor(Math.random() * glyphs.length)]))
-          .join("");
-      }
-      if (t < end) frame = requestAnimationFrame(tick);
-      else el.textContent = text;
-    };
-    frame = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(frame);
-      el.textContent = text;
-    };
-  }, [playing, still, text, s.delay, s.scrambleTime, s.stagger, s.flicker, s.glyphs]);
-  return <span ref={ref}>{text}</span>;
+  if (effect === "split") {
+    const [top, bottom] = copy.querySelectorAll<HTMLElement>("[data-text-half]");
+    return gsap
+      .timeline()
+      .from(top, { ...at, opacity: 0, x: -s.distance, clearProps: "transform,opacity" }, 0)
+      .from(bottom, { ...at, delay: sec(s.delay + s.secondDelay), opacity: 0, x: s.distance, clearProps: "transform,opacity" }, 0);
+  }
+
+  // mark
+  const tl = gsap.timeline({ delay: sec(s.delay) });
+  copy.querySelectorAll<HTMLElement>("[data-text-marked]").forEach((word, i) => {
+    const bar = word.querySelector("[data-text-bar]");
+    const start = i * sec(s.duration) * 0.5;
+    tl.from(bar, { duration: sec(s.duration), ease, scaleX: 0, clearProps: "transform" }, start);
+    if (s.markStyle === "highlight")
+      tl.fromTo(word, { "--text-ink": 0 }, { "--text-ink": 1, duration: sec(s.duration), ease, clearProps: "--text-ink" }, start);
+  });
+  return tl;
 }
 
 type TextRevealProps = TextRevealOwnProps & Omit<ComponentProps<"span">, "children">;
@@ -410,87 +363,70 @@ export function TextReveal({
   ...rest
 }: TextRevealProps) {
   const ref = useRef<HTMLElement>(null);
-  const state = useTrigger(ref, trigger);
   const own: Partial<Settings> = {};
   for (const key of Object.keys(base) as (keyof Settings)[]) {
     if (rest[key as keyof typeof rest] !== undefined) (own as Record<string, unknown>)[key] = rest[key as keyof typeof rest];
   }
   const props = Object.fromEntries(Object.entries(rest).filter(([key]) => !(key in base)));
   const s: Settings = { ...base, ...TEXT_REVEAL_DEFAULTS[effect], ...own };
-
   const { text, ranges } = readMarked(children);
-  const tokens = splitText(text);
-  const count = tokens.reduce((n, token) => (token.kind === "word" ? n + token.graphemes.length : n), 0);
-  const playing = state === "playing";
 
-  const vars = {
-    "--text-duration": ms(s.duration),
-    "--text-easing": effect === "pop" ? springEasing(s.bounce, s.duration) : s.easing,
-    "--text-distance": `${s.distance}px`,
-    "--text-blur": `${s.blur}px`,
-    "--text-spread": `${s.spread}em`,
-    "--text-angle": `${s.angle}deg`,
-    "--text-from-scale": s.fromScale,
-    "--text-softness": `${s.softness}%`,
-  } as CSSProperties;
+  useGSAP(
+    () => {
+      const el = ref.current!;
+      const copy = el.querySelector<HTMLElement>("[data-slot=text-copy]")!;
+      const media = gsap.matchMedia();
+      media.add({ still: REDUCED, moving: "(prefers-reduced-motion: no-preference)" }, (context) => {
+        let cleanup: (() => void) | void;
+        onView(el, trigger, () => {
+          el.removeAttribute("data-text-hidden");
+          if (context.conditions?.still) {
+            gsap.to(el, { opacity: 1, duration: 0.2, ease: "power1.out", delay: sec(s.delay) });
+            return;
+          }
+          gsap.set(el, { opacity: 1 });
+          const result = play(effect, copy, s);
+          if (typeof result === "function") cleanup = result;
+        });
+        return () => cleanup?.();
+      });
+    },
+    { scope: ref, dependencies: [text, effect, trigger, JSON.stringify(s)], revertOnUpdate: true },
+  );
 
-  let copy: ReactNode;
-  if (letterEffects.has(effect)) copy = <Letters tokens={tokens} effect={effect as LetterEffect} s={s} count={count} />;
-  else if (effect === "mask" || effect === "blur") copy = <Words tokens={tokens} effect={effect} s={s} />;
-  else if (effect === "mark") copy = <Marked tokens={tokens} marked={markedWords(text, ranges)} s={s} />;
-  else if (effect === "type") copy = <Typed text={text} s={s} playing={playing} />;
-  else if (effect === "scramble") copy = <Scrambled text={text} s={s} playing={playing} />;
-  else if (effect === "wipe")
-    copy = (
+  let copy: ReactNode = text;
+  if (effect === "mark") copy = <Marked text={text} marked={markedWords(text, ranges)} s={s} />;
+  else if (effect === "split")
+    copy = (["top", "bottom"] as const).map((half) => (
       <span
-        data-text-part=""
-        className={cn(
-          "inline-block animate-text-wipe [mask-image:linear-gradient(90deg,#000_calc(50%-var(--text-softness)/2),transparent_calc(50%+var(--text-softness)/2))] [mask-repeat:no-repeat] [mask-size:300%_100%]",
-          reduced,
-          "motion-reduce:[mask-image:none]",
-        )}
-        style={{ animationDelay: ms(s.delay) }}
+        key={half}
+        data-text-half={half}
+        className={cn("[grid-area:1/1]", half === "top" ? "[clip-path:inset(0_0_50%_0)]" : "[clip-path:inset(50%_0_0_0)]")}
       >
         {text}
       </span>
-    );
-  else
-    copy = (
-      <span className="inline-grid">
-        {(["top", "bottom"] as const).map((half) => (
-          <span
-            key={half}
-            data-text-part=""
-            className={cn(
-              "[grid-area:1/1] animate-text-split",
-              half === "top" ? "[clip-path:inset(0_0_50%_0)]" : "[clip-path:inset(50%_0_0_0)]",
-              reduced,
-            )}
-            style={
-              {
-                animationDelay: ms(s.delay + (half === "bottom" ? s.secondDelay : 0)),
-                "--text-from": `${half === "top" ? -s.distance : s.distance}px`,
-              } as CSSProperties
-            }
-          >
-            {text}
-          </span>
-        ))}
-      </span>
-    );
+    ));
 
   return (
     <Comp
+      key={`${effect}:${text}`}
       ref={ref}
       data-slot="text-reveal"
       data-effect={effect}
-      data-text-state={state}
-      className={cn("data-[text-state=waiting]:**:[animation-play-state:paused]", className)}
-      style={{ ...vars, ...style }}
+      data-text-hidden=""
+      className={className}
+      style={{ opacity: 0, ...style }}
       {...props}
     >
-      <Spoken text={effect === "mark" ? children : text}>{copy}</Spoken>
-      {trigger === "view" ? <TextNoScript /> : null}
+      <span className="sr-only">{effect === "mark" ? children : text}</span>
+      <span
+        aria-hidden="true"
+        data-slot="text-copy"
+        className={cn(effect === "split" ? "inline-grid" : (effect === "wipe" || letterEffects.has(effect) || wordEffects.has(effect)) && "inline-block")}
+      >
+        {copy}
+      </span>
+      <TextNoScript />
     </Comp>
   );
 }
