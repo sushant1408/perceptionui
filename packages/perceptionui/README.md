@@ -6,6 +6,7 @@ Shared Tailwind CSS utilities for [PerceptionUI](https://perceptionui.dev) compo
 - `animate-spinner-*`: the animations behind the Spinner variants.
 - `animate-skeleton-*`: the animations behind the Skeleton variants (pulse, wave, shimmer).
 - `animate-marquee-x`, `animate-marquee-y`: the endless loop behind Marquee.
+- `animate-text-*`: the animations behind the text components (TextReveal, TextLoop, ScrollText).
 - `scroll-fade` and its edge and size utilities: the edges of a scroll container fade out where there is more to scroll.
 
 ## Install

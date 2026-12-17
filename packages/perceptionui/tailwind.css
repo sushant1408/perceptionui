@@ -308,6 +308,163 @@
 }
 
 /*
+ * Text animations: animate-text-rise, -mask, -blur, -wipe, -pop, -converge, -flip, -random, -split,
+ * -mark, -mark-ink, -fade, -caret, -wave, -glitch, -turn, -read.
+ *
+ * Theme animations, so a project only ships the keyframes it uses. Each reads its timing and shape
+ * from variables the component sets on the element: --text-duration, --text-easing, --text-distance,
+ * --text-blur, --text-spread, --text-angle, --text-from-scale, --text-from, --text-amp, --text-period,
+ * --text-every, --text-turn and --text-dim, with --text-c on each letter for its distance from the
+ * center. Delays are set per part by the component. -fade is the reduced-motion entrance.
+ */
+@theme {
+  --animate-text-rise: text-rise var(--text-duration) var(--text-easing) both;
+  --animate-text-mask: text-mask var(--text-duration) var(--text-easing) both;
+  --animate-text-blur: text-blur var(--text-duration) var(--text-easing) both;
+  --animate-text-wipe: text-wipe var(--text-duration) var(--text-easing) both;
+  --animate-text-pop: text-pop var(--text-duration) var(--text-easing) both;
+  --animate-text-converge: text-converge var(--text-duration) var(--text-easing) both;
+  --animate-text-flip: text-flip var(--text-duration) var(--text-easing) both;
+  --animate-text-random: text-random var(--text-duration) var(--text-easing) both;
+  --animate-text-split: text-split var(--text-duration) var(--text-easing) both;
+  --animate-text-mark: text-mark var(--text-duration) var(--text-easing) both;
+  --animate-text-mark-ink: text-mark-ink var(--text-duration) var(--text-easing) both;
+  --animate-text-fade: text-fade 200ms ease-out both;
+  --animate-text-caret: text-caret 1s steps(1) infinite;
+  --animate-text-wave: text-wave var(--text-period) ease-in-out infinite alternate;
+  --animate-text-glitch: text-glitch var(--text-every) steps(1) infinite;
+  --animate-text-turn: text-turn var(--text-turn) linear infinite;
+  --animate-text-read: text-read linear both;
+
+  @keyframes text-rise {
+    from {
+      opacity: 0;
+      translate: 0 var(--text-distance);
+    }
+  }
+  /* The word sits in a clip, so it rises from below the line. */
+  @keyframes text-mask {
+    from {
+      translate: 0 115%;
+    }
+  }
+  @keyframes text-blur {
+    from {
+      opacity: 0;
+      filter: blur(var(--text-blur));
+      translate: 0 0.15em;
+    }
+  }
+  /* The element carries a mask three times its width; sliding it across reveals the text. */
+  @keyframes text-wipe {
+    from {
+      mask-position: 100% 0;
+    }
+    to {
+      mask-position: 0% 0;
+    }
+  }
+  /* Its easing is a spring as linear(), so the scale overshoots and settles. */
+  @keyframes text-pop {
+    from {
+      opacity: 0;
+      scale: var(--text-from-scale);
+    }
+  }
+  @keyframes text-converge {
+    from {
+      opacity: 0;
+      translate: calc(var(--text-c) * var(--text-spread)) 0;
+    }
+  }
+  @keyframes text-flip {
+    from {
+      opacity: 0;
+      transform: rotateX(var(--text-angle));
+    }
+  }
+  @keyframes text-random {
+    from {
+      opacity: 0;
+      filter: blur(var(--text-blur));
+    }
+  }
+  @keyframes text-split {
+    from {
+      opacity: 0;
+      translate: var(--text-from) 0;
+    }
+  }
+  @keyframes text-mark {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  /* currentColor on color is the inherited color, so the ink starts as the surrounding text. */
+  @keyframes text-mark-ink {
+    from {
+      color: currentColor;
+    }
+  }
+  @keyframes text-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes text-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes text-wave {
+    from {
+      translate: 0 calc(var(--text-amp) * 0.5);
+    }
+    to {
+      translate: 0 calc(var(--text-amp) * -0.5);
+    }
+  }
+  /* One burst in the first 8% of each cycle: five slices of the copy, offset by --text-amp. */
+  @keyframes text-glitch {
+    0% {
+      opacity: 1;
+      clip-path: inset(10% 0 70% 0);
+      translate: calc(var(--text-amp) * -1) 0;
+    }
+    1.5% {
+      clip-path: inset(55% 0 20% 0);
+      translate: var(--text-amp) 0;
+    }
+    3% {
+      clip-path: inset(30% 0 45% 0);
+      translate: calc(var(--text-amp) * -0.5) 0;
+    }
+    4.5% {
+      clip-path: inset(75% 0 5% 0);
+      translate: var(--text-amp) 0;
+    }
+    6% {
+      clip-path: inset(0 0 85% 0);
+      translate: calc(var(--text-amp) * -1) 0;
+    }
+    8%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes text-turn {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes text-read {
+    from {
+      opacity: var(--text-dim);
+    }
+  }
+}
+
+/*
  * Scroll fade: the edges of a scroll container dissolve where there is more to scroll to.
  *
  *   scroll-fade, scroll-fade-y      both block edges          (put it on the element that scrolls)
