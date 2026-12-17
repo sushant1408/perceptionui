@@ -1581,6 +1581,211 @@
       ]
     },
     {
+      "name": "ink-text",
+      "type": "registry:ui",
+      "title": "Ink Text",
+      "description": "Text drawn as an outline that fills with ink from the bottom up.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/ink-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "ink-text-demo",
+      "type": "registry:example",
+      "title": "Ink Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/ink-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/ink-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "iris-text",
+      "type": "registry:ui",
+      "title": "Iris Text",
+      "description": "Text that opens up through a growing circle.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/iris-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "iris-text-demo",
+      "type": "registry:example",
+      "title": "Iris Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/iris-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/iris-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "iris-text-corner",
+      "type": "registry:example",
+      "title": "From a corner",
+      "description": "With `origin=\"bottom-left\"`, it opens from the corner like a lens.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/iris-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/iris-text-corner.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "blinds-text",
+      "type": "registry:ui",
+      "title": "Blinds Text",
+      "description": "Text that shows through thin horizontal slats as they open.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/blinds-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "blinds-text-demo",
+      "type": "registry:example",
+      "title": "Blinds Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/blinds-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/blinds-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "block-text",
+      "type": "registry:ui",
+      "title": "Block Text",
+      "description": "Text revealed by a solid bar that sweeps across each line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/block-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "block-text-demo",
+      "type": "registry:example",
+      "title": "Block Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/block-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/block-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "block-text-foreground",
+      "type": "registry:example",
+      "title": "In the text color",
+      "description": "With `color=\"var(--foreground)\"`, the bar is the same ink as the words.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/block-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/block-text-foreground.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "read-along-text",
+      "type": "registry:ui",
+      "title": "Read Along Text",
+      "description": "Text whose words light up one at a time, at reading pace.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/read-along-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "read-along-text-demo",
+      "type": "registry:example",
+      "title": "Read Along Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/read-along-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/read-along-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "shine-text",
       "type": "registry:ui",
       "title": "Shine Text",

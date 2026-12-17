@@ -11,6 +11,11 @@ import { FlipText } from "@/registry/perception/ui/flip-text";
 import { GlitchText } from "@/registry/perception/ui/glitch-text";
 import { HalvesText } from "@/registry/perception/ui/halves-text";
 import { MarkText } from "@/registry/perception/ui/mark-text";
+import { ReadAlongText } from "@/registry/perception/ui/read-along-text";
+import { BlockText } from "@/registry/perception/ui/block-text";
+import { BlindsText } from "@/registry/perception/ui/blinds-text";
+import { IrisText } from "@/registry/perception/ui/iris-text";
+import { InkText } from "@/registry/perception/ui/ink-text";
 import { AfterglowText } from "@/registry/perception/ui/afterglow-text";
 import { DiagonalText } from "@/registry/perception/ui/diagonal-text";
 import { GrowText } from "@/registry/perception/ui/grow-text";
@@ -79,6 +84,11 @@ export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
   "grow-text": ({ replay }) => <GrowText key={replay} className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">{line}</GrowText>,
   "diagonal-text": ({ replay }) => <DiagonalText key={replay} className="max-w-56 text-center text-xl font-semibold tracking-[-0.02em]">{line}</DiagonalText>,
   "afterglow-text": ({ replay }) => <AfterglowText key={replay} color="var(--brand)" className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">{line}</AfterglowText>,
+  "ink-text": ({ replay }) => <InkText key={replay} className="text-3xl font-semibold tracking-[-0.03em] whitespace-nowrap">Refuse boring.</InkText>,
+  "iris-text": ({ replay }) => <IrisText key={replay} className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">{line}</IrisText>,
+  "blinds-text": ({ replay }) => <BlindsText key={replay} className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">{line}</BlindsText>,
+  "block-text": ({ replay }) => <BlockText key={replay} color="var(--brand)" className="text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">{line}</BlockText>,
+  "read-along-text": ({ replay }) => <ReadAlongText key={replay} className="max-w-56 text-center text-base">Every scroll and every page has something to say.</ReadAlongText>,
   "shine-text": ({ replay }) => <ShineText key={replay} className={look}>{line}</ShineText>,
   "wave-text": ({ replay }) => <WaveText key={replay} className={look}>{line}</WaveText>,
   "glitch-text": ({ replay }) => <GlitchText key={replay} className={look}>{line}</GlitchText>,
