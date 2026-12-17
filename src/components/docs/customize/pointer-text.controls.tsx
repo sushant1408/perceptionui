@@ -9,8 +9,8 @@ const { controls, chosen } = effectControls({
   effects: ["weight", "repel"],
   defaults: POINTER_TEXT_DEFAULTS,
   sliders: {
-    weight: [["reach", "Reach", 30, 400, 5], ["nearWeight", "Weight under pointer", 100, 900, 50], ["restWeight", "Weight at rest", 100, 900, 50]],
-    repel: [["reach", "Reach", 30, 300, 5], ["push", "Push", 2, 60, 1], ["settle", "Spring back", 100, 1200, 20]],
+    weight: [["reach", "Reach", 30, 400, 5], ["nearWeight", "Weight under pointer", 100, 900, 50], ["restWeight", "Weight at rest", 100, 900, 50], ["duration", "Duration", 50, 1000, 10], ["bounce", "Bounce", 0, 0.7, 0.05]],
+    repel: [["reach", "Reach", 30, 300, 5], ["push", "Push", 2, 60, 1], ["duration", "Duration", 100, 1200, 20], ["bounce", "Bounce", 0, 0.7, 0.05]],
   },
 });
 

@@ -1072,6 +1072,9 @@
           "path": "src/registry/perception/ui/pointer-text.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "motion"
       ]
     },
     {
