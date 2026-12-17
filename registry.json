@@ -698,6 +698,391 @@
       }
     },
     {
+      "name": "mask-text",
+      "type": "registry:ui",
+      "title": "Mask Text",
+      "description": "Text whose words slide up from behind their own line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/mask-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "mask-text-demo",
+      "type": "registry:example",
+      "title": "Mask Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/mask-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/mask-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "blur-text",
+      "type": "registry:ui",
+      "title": "Blur Text",
+      "description": "Text whose words come into focus as they rise.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/blur-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "blur-text-demo",
+      "type": "registry:example",
+      "title": "Blur Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/blur-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/blur-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "wipe-text",
+      "type": "registry:ui",
+      "title": "Wipe Text",
+      "description": "Text that a soft edge sweeps in.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/wipe-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "wipe-text-demo",
+      "type": "registry:example",
+      "title": "Wipe Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/wipe-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/wipe-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pop-text",
+      "type": "registry:ui",
+      "title": "Pop Text",
+      "description": "Text whose letters spring up from small, with a little overshoot.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/pop-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "pop-text-demo",
+      "type": "registry:example",
+      "title": "Pop Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pop-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pop-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "converge-text",
+      "type": "registry:ui",
+      "title": "Converge Text",
+      "description": "Text whose spread-out letters close in on the center.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/converge-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "converge-text-demo",
+      "type": "registry:example",
+      "title": "Converge Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/converge-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/converge-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "flip-text",
+      "type": "registry:ui",
+      "title": "Flip Text",
+      "description": "Text whose letters tip up into place in 3D.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/flip-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "flip-text-demo",
+      "type": "registry:example",
+      "title": "Flip Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/flip-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/flip-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "random-text",
+      "type": "registry:ui",
+      "title": "Random Text",
+      "description": "Text whose letters arrive in a scattered order.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/random-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "random-text-demo",
+      "type": "registry:example",
+      "title": "Random Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/random-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/random-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "halves-text",
+      "type": "registry:ui",
+      "title": "Halves Text",
+      "description": "Text whose top and bottom halves slide in from opposite sides.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/halves-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "halves-text-demo",
+      "type": "registry:example",
+      "title": "Halves Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/halves-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/halves-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "typewriter-text",
+      "type": "registry:ui",
+      "title": "Typewriter Text",
+      "description": "Text typed out with a caret, a little unevenly, pausing at punctuation.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/typewriter-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "typewriter-text-demo",
+      "type": "registry:example",
+      "title": "Typewriter Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/typewriter-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/typewriter-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "scramble-text",
+      "type": "registry:ui",
+      "title": "Scramble Text",
+      "description": "Text where random glyphs settle into the real letters.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/scramble-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "scramble-text-demo",
+      "type": "registry:example",
+      "title": "Scramble Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/scramble-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/scramble-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "mark-text",
+      "type": "registry:ui",
+      "title": "Mark Text",
+      "description": "Text that marks some of its words with a highlight, an underline or a strike.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-entrance.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/mark-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "mark-text-demo",
+      "type": "registry:example",
+      "title": "Mark Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/mark-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/mark-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "rise-text",
       "type": "registry:ui",
       "title": "Rise Text",
@@ -728,221 +1113,6 @@
       "files": [
         {
           "path": "src/registry/perception/examples/rise-text-demo.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-reveal",
-      "type": "registry:ui",
-      "title": "Text Reveal",
-      "description": "Text that arrives, in twelve entrances.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/utils.json",
-        "https://perceptionui.dev/r/text-motion.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/ui/text-reveal.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "dependencies": [
-        "gsap",
-        "@gsap/react"
-      ]
-    },
-    {
-      "name": "text-reveal-demo",
-      "type": "registry:example",
-      "title": "Text Reveal demo",
-      "description": "A headline that rises in, letter by letter.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-reveal.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-reveal-demo.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-reveal-rise",
-      "type": "registry:example",
-      "title": "Rise",
-      "description": "Letters fade up one after another.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-reveal.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-reveal-rise.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-reveal-mask",
-      "type": "registry:example",
-      "title": "Mask",
-      "description": "Words slide up from behind a line.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-reveal.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-reveal-mask.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-reveal-blur",
-      "type": "registry:example",
-      "title": "Blur",
-      "description": "Words come into focus.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-reveal.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-reveal-blur.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-reveal-wipe",
-      "type": "registry:example",
-      "title": "Wipe",
-      "description": "A soft edge sweeps the text in.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-reveal.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-reveal-wipe.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-reveal-pop",
-      "type": "registry:example",
-      "title": "Pop",
-      "description": "Letters spring up from small, with overshoot.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-reveal.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-reveal-pop.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-reveal-converge",
-      "type": "registry:example",
-      "title": "Converge",
-      "description": "Spread-out letters close in on the center.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-reveal.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-reveal-converge.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-reveal-flip",
-      "type": "registry:example",
-      "title": "Flip",
-      "description": "Letters tip up into place in 3D.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-reveal.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-reveal-flip.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-reveal-random",
-      "type": "registry:example",
-      "title": "Random",
-      "description": "Letters arrive in scattered order.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-reveal.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-reveal-random.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-reveal-split",
-      "type": "registry:example",
-      "title": "Split",
-      "description": "Top and bottom halves slide in from opposite sides.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-reveal.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-reveal-split.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-reveal-type",
-      "type": "registry:example",
-      "title": "Type",
-      "description": "Typed out with a caret, pausing at punctuation.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-reveal.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-reveal-type.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-reveal-scramble",
-      "type": "registry:example",
-      "title": "Scramble",
-      "description": "Random glyphs settle into the letters.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-reveal.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-reveal-scramble.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "text-reveal-mark",
-      "type": "registry:example",
-      "title": "Mark",
-      "description": "The last words get highlighted.",
-      "registryDependencies": [
-        "https://perceptionui.dev/r/text-reveal.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/text-reveal-mark.tsx",
           "type": "registry:example"
         }
       ]

@@ -786,21 +786,6 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       <div className={`size-9 rounded-full bg-(--sk-3) ${hl}`} />
     </div>
   ),
-  "text-reveal": () => (
-    <div className="flex w-44 flex-col gap-2.5">
-      <div className="flex items-end gap-1">
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <div
-            key={i}
-            className={`h-3.5 w-5 rounded-sm bg-(--sk-3) ${i === 0 ? hl : ""}`}
-            style={{ opacity: 1 - i * 0.16, transform: `translateY(${i * 1.5}px)` }}
-          />
-        ))}
-      </div>
-      {bar("w-full", "bg-(--sk-1)")}
-      {bar("w-2/3", "bg-(--sk-1)")}
-    </div>
-  ),
   "theme-switcher": () => (
     <div className="flex items-center gap-0.5 rounded-full bg-(--sk-1) p-1">
       <div className="flex size-8 items-center justify-center">
