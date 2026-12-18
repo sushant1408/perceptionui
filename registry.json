@@ -2141,6 +2141,91 @@
       ]
     },
     {
+      "name": "aurora-text",
+      "type": "registry:ui",
+      "title": "Aurora Text",
+      "description": "Text that a color drifts slowly through.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-looping.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/aurora-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "aurora-text-demo",
+      "type": "registry:example",
+      "title": "Aurora Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/aurora-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/aurora-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "drift-text",
+      "type": "registry:ui",
+      "title": "Drift Text",
+      "description": "Text whose letters each float on their own slow current.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-looping.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/drift-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "drift-text-demo",
+      "type": "registry:example",
+      "title": "Drift Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/drift-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/drift-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "drift-text-calm",
+      "type": "registry:example",
+      "title": "Calm",
+      "description": "One pixel of drift, no turn and a slow period suit body-size text.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/drift-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/drift-text-calm.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "slot-swap",
       "type": "registry:ui",
       "title": "Slot Swap",

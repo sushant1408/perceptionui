@@ -1,12 +1,14 @@
 "use client";
 
 import type { JSX } from "react";
+import { AuroraText } from "@/registry/perception/ui/aurora-text";
 import { BlurSwap } from "@/registry/perception/ui/blur-swap";
 import { BlurText } from "@/registry/perception/ui/blur-text";
 import { CircleText } from "@/registry/perception/ui/circle-text";
 import { ConvergeText } from "@/registry/perception/ui/converge-text";
 import { CountUp } from "@/registry/perception/ui/count-up";
 import { CubeSwap } from "@/registry/perception/ui/cube-swap";
+import { DriftText } from "@/registry/perception/ui/drift-text";
 import { FlipText } from "@/registry/perception/ui/flip-text";
 import { GlitchText } from "@/registry/perception/ui/glitch-text";
 import { HalvesText } from "@/registry/perception/ui/halves-text";
@@ -103,6 +105,8 @@ export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
   "wave-text": ({ replay }) => <WaveText key={replay} className={look}>{line}</WaveText>,
   "glitch-text": ({ replay }) => <GlitchText key={replay} className={look}>{line}</GlitchText>,
   "circle-text": ({ replay }) => <CircleText key={replay} radius={52} size={11} className="uppercase">PerceptionUI · Text</CircleText>,
+  "aurora-text": ({ replay }) => <AuroraText key={replay} color="var(--brand)" className={look}>{line}</AuroraText>,
+  "drift-text": ({ replay }) => <DriftText key={replay} className={look}>{line}</DriftText>,
   "slot-swap": swap(SlotSwap),
   "cube-swap": swap(CubeSwap),
   "blur-swap": swap(BlurSwap),
