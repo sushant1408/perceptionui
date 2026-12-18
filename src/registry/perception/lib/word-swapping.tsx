@@ -167,6 +167,10 @@ export function WordSwapper({
         return;
       }
       if (swap.previous === null) {
+        // New words can arrive mid-play and keep some of the old word elements, which the play would
+        // go on hiding, so it finishes before every word is cleared.
+        live.current.swapping?.progress(1);
+        live.current.swapping = undefined;
         gsap.set(play ? all : incoming, look ? { ...look.rest, clearProps: "transform,filter" } : { clearProps: "all" });
         fit(swap.index);
         return;

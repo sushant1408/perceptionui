@@ -70,7 +70,8 @@ export function CastText({
           el.removeEventListener("pointermove", move);
           el.removeEventListener("pointerleave", leave);
           // Reverting the movers strips the variables, which would leave no shadow, so it rests again.
-          gsap.set(el, { "--text-cx": 0, "--text-cy": rest });
+          // The rest is read from the element, which React has already given a new distance's value.
+          gsap.set(el, { "--text-cx": 0, "--text-cy": Number(el.dataset.textRest) });
         };
       });
     },
@@ -81,7 +82,7 @@ export function CastText({
   const shade = `color-mix(in oklch, currentColor ${strength}%, transparent)`;
   const shadow = `calc(var(--text-cx) * 1px) calc(var(--text-cy) * 1px) ${blur}px ${shade}, calc(var(--text-cx) * 0.35px) calc(var(--text-cy) * 0.35px) ${blur / 3}px ${shade}`;
   return (
-    <Comp key={children} ref={ref} data-slot="cast-text" style={{ "--text-cx": 0, "--text-cy": rest, textShadow: shadow, ...style } as CSSProperties} {...props}>
+    <Comp key={children} ref={ref} data-slot="cast-text" data-text-rest={rest} style={{ "--text-cx": 0, "--text-cy": rest, textShadow: shadow, ...style } as CSSProperties} {...props}>
       <TextCopy spoken={children}>{children}</TextCopy>
     </Comp>
   );

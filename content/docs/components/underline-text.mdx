@@ -44,7 +44,7 @@ import { UnderlineText } from "@/components/ui/underline-text";
 </p>
 ```
 
-Point at it. A line `thickness` pixels thick draws in under the text from the side the pointer came from, and leaves by the side it goes out. It renders inline, so it wraps with the sentence around it, and it suits links.
+Point at it. A line `thickness` pixels thick draws in under the text from the side the pointer came from, and leaves by the side it goes out. It renders inline, so it wraps with the sentence around it, and it suits links. Keyboard focus draws the line too, so a focused link shows it.
 
 Pass your brand color as `color`. It defaults to your theme's primary color.
 
@@ -67,5 +67,6 @@ It also accepts every prop of the element it renders.
 ## Accessibility
 
 - Screen readers hear the text once, as written.
+- Keyboard focus draws the line, as hovering does.
 - On a touch screen the line is always drawn, so a link still looks like a link.
 - With reduced motion on, the line appears and goes without drawing.

@@ -30,7 +30,7 @@ type UnderlineTextProps = UnderlineTextOwnProps & Omit<ComponentProps<"span">, "
 
 /**
  * Text whose underline draws in from the side the pointer enters, and leaves by the side it exits.
- * On a touch screen the line is always drawn.
+ * Keyboard focus draws it too. On a touch screen the line is always drawn.
  */
 export function UnderlineText({
   as: Comp = "span",
@@ -55,18 +55,40 @@ export function UnderlineText({
           const box = el.getBoundingClientRect();
           return x < box.left + box.width / 2 ? "0%" : "100%";
         };
-        const draw = (event: PointerEvent, line: string) => {
-          if (event.pointerType === "touch") return;
-          gsap.set(el, { "--text-side": side(event.clientX) });
-          gsap.to(el, { "--text-line": line, duration: reduce ? 0 : duration / 1000, ease: toEase(easing), overwrite: true });
+        // Drawn while the pointer is over it or it holds keyboard focus, so a focused link shows its line.
+        let hovered = false;
+        let focused = false;
+        const draw = (from: string) => {
+          gsap.set(el, { "--text-side": from });
+          gsap.to(el, { "--text-line": hovered || focused ? "100%" : "0%", duration: reduce ? 0 : duration / 1000, ease: toEase(easing), overwrite: true });
         };
-        const enter = (event: PointerEvent) => draw(event, "100%");
-        const leave = (event: PointerEvent) => draw(event, "0%");
+        const enter = (event: PointerEvent) => {
+          if (event.pointerType === "touch") return;
+          hovered = true;
+          draw(side(event.clientX));
+        };
+        const leave = (event: PointerEvent) => {
+          if (event.pointerType === "touch") return;
+          hovered = false;
+          draw(side(event.clientX));
+        };
+        const focus = () => {
+          focused = true;
+          draw("0%");
+        };
+        const blur = () => {
+          focused = false;
+          draw("100%");
+        };
         el.addEventListener("pointerenter", enter);
         el.addEventListener("pointerleave", leave);
+        el.addEventListener("focusin", focus);
+        el.addEventListener("focusout", blur);
         return () => {
           el.removeEventListener("pointerenter", enter);
           el.removeEventListener("pointerleave", leave);
+          el.removeEventListener("focusin", focus);
+          el.removeEventListener("focusout", blur);
         };
       });
     },
