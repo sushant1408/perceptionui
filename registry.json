@@ -2436,6 +2436,41 @@
       ]
     },
     {
+      "name": "anagram-swap",
+      "type": "registry:ui",
+      "title": "Anagram Swap",
+      "description": "A word in a sentence whose shared letters glide to their places in the next.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/word-swapping.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/anagram-swap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "anagram-swap-demo",
+      "type": "registry:example",
+      "title": "Anagram Swap demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/anagram-swap.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/anagram-swap-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "slot-swap-widest",
       "type": "registry:example",
       "title": "Widest width",

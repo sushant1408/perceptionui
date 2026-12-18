@@ -9,6 +9,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "afterglow-text": () => import("./afterglow-text.controls").then((m) => m.afterglowTextControls),
   "alert": () => import("./alert.controls").then((m) => m.alertControls),
   "alert-dialog": () => import("./alert-dialog.controls").then((m) => m.alertDialogControls),
+  "anagram-swap": () => import("./anagram-swap.controls").then((m) => m.anagramSwapControls),
   "aspect-ratio": () => import("./aspect-ratio.controls").then((m) => m.aspectRatioControls),
   "aurora-text": () => import("./aurora-text.controls").then((m) => m.auroraTextControls),
   "avatar": () => import("./avatar.controls").then((m) => m.avatarControls),

@@ -1,6 +1,7 @@
 "use client";
 
 import type { JSX, ReactNode } from "react";
+import { AnagramSwap } from "@/registry/perception/ui/anagram-swap";
 import { AuroraText } from "@/registry/perception/ui/aurora-text";
 import { BlurSwap } from "@/registry/perception/ui/blur-swap";
 import { BlurText } from "@/registry/perception/ui/blur-text";
@@ -116,6 +117,7 @@ export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
   "morph-swap": swap(MorphSwap),
   "cascade-swap": swap(CascadeSwap),
   "flap-swap": swap(FlapSwap),
+  "anagram-swap": swap(AnagramSwap),
   odometer: ({ replay }) => <Odometer key={replay} value={12480} className="text-3xl font-semibold tracking-[-0.03em]" />,
   "count-up": ({ replay }) => <CountUp key={replay} value={12480} className="text-3xl font-semibold tracking-[-0.03em]" />,
   "weight-text": ({ replay }) => <WeightText key={replay} className="text-2xl tracking-[-0.02em] whitespace-nowrap">{line}</WeightText>,

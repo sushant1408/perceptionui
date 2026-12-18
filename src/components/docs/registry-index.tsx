@@ -27,6 +27,7 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "alert-dialog-media": () => import("@/registry/perception/examples/alert-dialog-media"),
   "alert-dialog-small": () => import("@/registry/perception/examples/alert-dialog-small"),
   "alert-dialog-small-media": () => import("@/registry/perception/examples/alert-dialog-small-media"),
+  "anagram-swap-demo": () => import("@/registry/perception/examples/anagram-swap-demo"),
   "aspect-ratio-demo": () => import("@/registry/perception/examples/aspect-ratio-demo"),
   "aspect-ratio-portrait": () => import("@/registry/perception/examples/aspect-ratio-portrait"),
   "aspect-ratio-square": () => import("@/registry/perception/examples/aspect-ratio-square"),
