@@ -24,7 +24,7 @@ export interface PointerLettersProps extends Omit<ComponentProps<"span">, "child
 
 /**
  * The shell every pointer text runs in. It splits the text into letters for a mouse or a pen and
- * hands each move to `setup`. Touch does nothing, and under reduced motion the text stays whole.
+ * hands each move to `setup`. On a touch screen and under reduced motion the text stays whole.
  */
 export function PointerLetters({ as: Comp = "span", slot, children, setup, settings, ...props }: PointerLettersProps) {
   const ref = useRef<HTMLElement>(null);
@@ -33,7 +33,8 @@ export function PointerLetters({ as: Comp = "span", slot, children, setup, setti
     () => {
       const el = ref.current!;
       const copy = el.querySelector<HTMLElement>("[data-slot=text-copy]")!;
-      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      // A mouse or pen with motion allowed. On a touch screen there's no pointer to follow, so it stays whole.
+      gsap.matchMedia().add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
         const letters = SplitText.create(copy, { type: "words,chars", aria: "none" }).chars as HTMLElement[];
         for (const letter of letters) letter.setAttribute("data-text-part", "");
         const answer = setup(letters);
