@@ -2680,6 +2680,40 @@
       ]
     },
     {
+      "name": "tilt-text",
+      "type": "registry:ui",
+      "title": "Tilt Text",
+      "description": "Text that tilts toward the pointer, with a colored layer behind it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/tilt-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "tilt-text-demo",
+      "type": "registry:example",
+      "title": "Tilt Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tilt-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tilt-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "roll-text",
       "type": "registry:ui",
       "title": "Roll Text",
@@ -2709,6 +2743,89 @@
       "files": [
         {
           "path": "src/registry/perception/examples/roll-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "cast-text",
+      "type": "registry:ui",
+      "title": "Cast Text",
+      "description": "Text that casts a soft shadow away from the pointer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/cast-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "cast-text-demo",
+      "type": "registry:example",
+      "title": "Cast Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/cast-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/cast-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "underline-text",
+      "type": "registry:ui",
+      "title": "Underline Text",
+      "description": "An underline that draws in from the side the pointer enters.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/underline-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "underline-text-demo",
+      "type": "registry:example",
+      "title": "Underline Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/underline-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/underline-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "underline-text-link",
+      "type": "registry:example",
+      "title": "In a sentence",
+      "description": "As a link inside running text, with a thinner line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/underline-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/underline-text-link.tsx",
           "type": "registry:example"
         }
       ]

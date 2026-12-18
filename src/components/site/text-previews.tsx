@@ -6,6 +6,7 @@ import { AuroraText } from "@/registry/perception/ui/aurora-text";
 import { BlurSwap } from "@/registry/perception/ui/blur-swap";
 import { BlurText } from "@/registry/perception/ui/blur-text";
 import { CascadeSwap } from "@/registry/perception/ui/cascade-swap";
+import { CastText } from "@/registry/perception/ui/cast-text";
 import { CircleText } from "@/registry/perception/ui/circle-text";
 import { ConvergeText } from "@/registry/perception/ui/converge-text";
 import { CountUp } from "@/registry/perception/ui/count-up";
@@ -50,7 +51,9 @@ import { ScrambleText } from "@/registry/perception/ui/scramble-text";
 import { ScrollRevealText } from "@/registry/perception/ui/scroll-reveal-text";
 import { ShineText } from "@/registry/perception/ui/shine-text";
 import { SlotSwap } from "@/registry/perception/ui/slot-swap";
+import { TiltText } from "@/registry/perception/ui/tilt-text";
 import { TypewriterText } from "@/registry/perception/ui/typewriter-text";
+import { UnderlineText } from "@/registry/perception/ui/underline-text";
 import { WaveText } from "@/registry/perception/ui/wave-text";
 import { WeightText } from "@/registry/perception/ui/weight-text";
 import { WipeText } from "@/registry/perception/ui/wipe-text";
@@ -126,7 +129,10 @@ export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
   "weight-text": ({ replay }) => <WeightText key={replay} className="text-2xl tracking-[-0.02em] whitespace-nowrap">{line}</WeightText>,
   "repel-text": ({ replay }) => <RepelText key={replay} className={look}>{line}</RepelText>,
   "lens-text": ({ replay }) => <LensText key={replay} className={look}>{line}</LensText>,
+  "tilt-text": ({ replay }) => <TiltText key={replay} color="var(--brand)" className={look}>{line}</TiltText>,
   "roll-text": ({ replay }) => <RollText key={replay} className={look}>{line}</RollText>,
+  "cast-text": ({ replay }) => <CastText key={replay} className={look}>{line}</CastText>,
+  "underline-text": ({ replay }) => <UnderlineText key={replay} color="var(--brand)" className={look}>{line}</UnderlineText>,
   "flashlight-text": ({ replay }) => <FlashlightText key={replay} className={look}>{line}</FlashlightText>,
   "scroll-reveal-text": ({ replay }) => <ScrollRevealText key={replay} as="span" className={look}>{line}</ScrollRevealText>,
 };
