@@ -1,0 +1,62 @@
+---
+title: Assemble Text
+description: Text whose scattered letters drift into place as it scrolls up the page.
+---
+
+<ComponentPreview name="assemble-text-demo" controls="assemble-text" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/assemble-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="assemble-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { AssembleText } from "@/components/ui/assemble-text";
+```
+
+```tsx
+<AssembleText as="h2">Refuse to be boring.</AssembleText>
+```
+
+Scroll it up the page. Its letters start scattered, up to `scatter` pixels across and half that up or down, turned by up to `turn` degrees and faded out, and drift into place as the text moves from the bottom of the screen to just above the middle. Scroll back and they scatter again.
+
+`smoothing` is how many milliseconds the letters take to catch up with the scrollbar; at 0 they move exactly with it.
+
+It follows the page's own scroll, so text that starts on the first screen, below the line where it finishes, loads partway placed and finishes as the page scrolls. Give it room below the fold, or use an entrance for a hero.
+
+Its letters don't kern, so nothing jumps as the text splits. Before JavaScript loads it's whole.
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/assemble-text.tsx" name="AssembleTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once, as written. The split letters are hidden from them.
+- With reduced motion on, the text is whole and doesn't move.

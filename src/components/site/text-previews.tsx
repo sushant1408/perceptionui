@@ -2,6 +2,7 @@
 
 import type { JSX, ReactNode } from "react";
 import { AnagramSwap } from "@/registry/perception/ui/anagram-swap";
+import { AssembleText } from "@/registry/perception/ui/assemble-text";
 import { AuroraText } from "@/registry/perception/ui/aurora-text";
 import { BlurSwap } from "@/registry/perception/ui/blur-swap";
 import { BlurText } from "@/registry/perception/ui/blur-text";
@@ -54,6 +55,7 @@ import { SlotSwap } from "@/registry/perception/ui/slot-swap";
 import { TiltText } from "@/registry/perception/ui/tilt-text";
 import { TypewriterText } from "@/registry/perception/ui/typewriter-text";
 import { UnderlineText } from "@/registry/perception/ui/underline-text";
+import { VelocityText } from "@/registry/perception/ui/velocity-text";
 import { WaveText } from "@/registry/perception/ui/wave-text";
 import { WeightText } from "@/registry/perception/ui/weight-text";
 import { WipeText } from "@/registry/perception/ui/wipe-text";
@@ -135,4 +137,6 @@ export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
   "underline-text": ({ replay }) => <UnderlineText key={replay} color="var(--brand)" className={look}>{line}</UnderlineText>,
   "flashlight-text": ({ replay }) => <FlashlightText key={replay} className={look}>{line}</FlashlightText>,
   "scroll-reveal-text": ({ replay }) => <ScrollRevealText key={replay} as="span" className={look}>{line}</ScrollRevealText>,
+  "velocity-text": ({ replay }) => <VelocityText key={replay} className={look}>{line}</VelocityText>,
+  "assemble-text": ({ replay }) => <AssembleText key={replay} className={look}>{line}</AssembleText>,
 };

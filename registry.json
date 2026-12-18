@@ -2965,6 +2965,74 @@
       ]
     },
     {
+      "name": "velocity-text",
+      "type": "registry:ui",
+      "title": "Velocity Text",
+      "description": "Text that leans with how fast the page scrolls.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/velocity-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "velocity-text-demo",
+      "type": "registry:example",
+      "title": "Velocity Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/velocity-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/velocity-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "assemble-text",
+      "type": "registry:ui",
+      "title": "Assemble Text",
+      "description": "Text whose scattered letters drift into place as it scrolls up the page.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/assemble-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "assemble-text-demo",
+      "type": "registry:example",
+      "title": "Assemble Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/assemble-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/assemble-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "theme-switcher",
       "type": "registry:ui",
       "title": "Theme Switcher",

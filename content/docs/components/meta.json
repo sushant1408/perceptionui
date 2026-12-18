@@ -7,6 +7,7 @@
     "alert-dialog",
     "anagram-swap",
     "aspect-ratio",
+    "assemble-text",
     "aurora-text",
     "autocomplete",
     "avatar",
@@ -120,6 +121,7 @@
     "tree-view",
     "typewriter-text",
     "underline-text",
+    "velocity-text",
     "wave-text",
     "weight-text",
     "wipe-text"
