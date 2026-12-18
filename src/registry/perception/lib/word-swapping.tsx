@@ -8,6 +8,23 @@ export type Pose = gsap.TweenVars;
 /** Where a word comes in from, where it rests, and where it leaves to. */
 export type Look = { from: Pose; rest: Pose; to: Pose };
 
+/**
+ * Plays one swap, for swaps that animate the words themselves. It must end with the arriving word as
+ * plain text, with anything it split reverted, and the leaving word hidden (`autoAlpha: 0` will do).
+ * The shell clears the leaving word's styles once it's idle.
+ */
+export type SwapPlay = (leaving: HTMLElement, arriving: HTMLElement) => gsap.core.Animation;
+
+/** What every swap that plays its own animation takes. These always hold the widest word. */
+export interface WordSwapBaseProps {
+  /** The words it cycles through, starting with the first. Screen readers hear only the first. */
+  words: string[];
+  /** Milliseconds each word stays, from 800 to 6000. @defaultValue 2400 */
+  interval?: number;
+  /** Stops on the current word. @defaultValue false */
+  paused?: boolean;
+}
+
 /** The settings every word swap shares, with their defaults. */
 export interface WordSwapCommonProps {
   /** The words it cycles through, starting with the first. Screen readers hear only the first. */
@@ -34,7 +51,10 @@ export const WORD_SWAP_COMMON = { interval: 2200, duration: 500, bounce: 0, widt
 export interface WordSwapperProps extends WordSwapCommonProps, Omit<ComponentProps<"span">, "children"> {
   /** The `data-slot` of the component built on it. */
   slot: string;
-  look: Look;
+  /** Where each word comes in from, rests and leaves to. Give this or `play`. */
+  look?: Look;
+  /** Animates the two words itself. Give this or `look`; with it the line holds the widest word. */
+  play?: SwapPlay;
   copyClassName?: string;
   copyStyle?: CSSProperties;
   /** Classes for each word. */
@@ -48,11 +68,12 @@ export interface WordSwapperProps extends WordSwapCommonProps, Omit<ComponentPro
 export function WordSwapper({
   slot,
   look,
+  play,
   words,
   interval = WORD_SWAP_COMMON.interval,
   duration = WORD_SWAP_COMMON.duration,
   bounce = WORD_SWAP_COMMON.bounce,
-  width = WORD_SWAP_COMMON.width,
+  width: widthProp = WORD_SWAP_COMMON.width,
   paused = false,
   copyClassName,
   copyStyle,
@@ -63,13 +84,15 @@ export function WordSwapper({
   ...props
 }: WordSwapperProps) {
   const ref = useRef<HTMLSpanElement>(null);
+  // A swap that animates the words itself can't ease the line's width under them.
+  const width = play ? "widest" : widthProp;
   const [swap, setSwap] = useState({ index: 0, previous: null as number | null });
   const [wordsKey, setWordsKey] = useState(words.join("\n"));
   if (wordsKey !== words.join("\n")) {
     setWordsKey(words.join("\n"));
     setSwap({ index: 0, previous: null });
   }
-  const live = useRef({ visible: false, hovered: false, still: true, paused, count: words.length, interval, timer: undefined as gsap.core.Tween | undefined, placed: false, index: 0 });
+  const live = useRef({ visible: false, hovered: false, still: true, paused, count: words.length, interval, timer: undefined as gsap.core.Tween | undefined, placed: false, index: 0, swapping: undefined as gsap.core.Animation | undefined });
   const ease = bounceEase(bounce);
 
   /** Keeps one swap timer pending while the words may swap, and none otherwise. */
@@ -134,17 +157,34 @@ export function WordSwapper({
       const incoming = all[swap.index];
       live.current.index = swap.index;
       if (live.current.still) {
-        // A swap cut short by reduced motion would otherwise finish hiding its words.
+        // A swap cut short by reduced motion would otherwise finish hiding its words. A play
+        // finishes, so its own completion reverts what it split.
+        live.current.swapping?.progress(1);
+        live.current.swapping = undefined;
         gsap.killTweensOf(all);
-        gsap.set(all, { ...look.rest, clearProps: "transform,filter" });
+        gsap.set(all, look ? { ...look.rest, clearProps: "transform,filter" } : { clearProps: "all" });
         fit(swap.index);
         return;
       }
       if (swap.previous === null) {
-        gsap.set(incoming, { ...look.rest, clearProps: "transform,filter" });
+        gsap.set(play ? all : incoming, look ? { ...look.rest, clearProps: "transform,filter" } : { clearProps: "all" });
         fit(swap.index);
         return;
       }
+      if (play) {
+        live.current.swapping?.progress(1);
+        const index = swap.index;
+        live.current.swapping = gsap
+          .timeline({
+            onComplete: () => {
+              live.current.swapping = undefined;
+              setSwap((s) => (s.index === index ? { ...s, previous: null } : s));
+            },
+          })
+          .add(play(all[swap.previous], incoming));
+        return;
+      }
+      if (!look) return;
       const at = { duration: duration / 1000, ease, overwrite: "auto" as const };
       gsap.fromTo(all[swap.previous], look.rest, { ...look.to, ...at });
       gsap.fromTo(incoming, look.from, {

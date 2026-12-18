@@ -2331,6 +2331,111 @@
       ]
     },
     {
+      "name": "morph-swap",
+      "type": "registry:ui",
+      "title": "Morph Swap",
+      "description": "A word in a sentence that melts into the next.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/word-swapping.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/morph-swap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "morph-swap-demo",
+      "type": "registry:example",
+      "title": "Morph Swap demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/morph-swap.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/morph-swap-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "cascade-swap",
+      "type": "registry:ui",
+      "title": "Cascade Swap",
+      "description": "A word in a sentence whose next word rolls in letter by letter.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/word-swapping.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/cascade-swap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "cascade-swap-demo",
+      "type": "registry:example",
+      "title": "Cascade Swap demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/cascade-swap.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/cascade-swap-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "flap-swap",
+      "type": "registry:ui",
+      "title": "Flap Swap",
+      "description": "A word in a sentence whose letters flip over like a departures board.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/word-swapping.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/flap-swap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "flap-swap-demo",
+      "type": "registry:example",
+      "title": "Flap Swap demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/flap-swap.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/flap-swap-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "slot-swap-widest",
       "type": "registry:example",
       "title": "Widest width",

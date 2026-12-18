@@ -1,14 +1,16 @@
 "use client";
 
-import type { JSX } from "react";
+import type { JSX, ReactNode } from "react";
 import { AuroraText } from "@/registry/perception/ui/aurora-text";
 import { BlurSwap } from "@/registry/perception/ui/blur-swap";
 import { BlurText } from "@/registry/perception/ui/blur-text";
+import { CascadeSwap } from "@/registry/perception/ui/cascade-swap";
 import { CircleText } from "@/registry/perception/ui/circle-text";
 import { ConvergeText } from "@/registry/perception/ui/converge-text";
 import { CountUp } from "@/registry/perception/ui/count-up";
 import { CubeSwap } from "@/registry/perception/ui/cube-swap";
 import { DriftText } from "@/registry/perception/ui/drift-text";
+import { FlapSwap } from "@/registry/perception/ui/flap-swap";
 import { FlipText } from "@/registry/perception/ui/flip-text";
 import { GlitchText } from "@/registry/perception/ui/glitch-text";
 import { HalvesText } from "@/registry/perception/ui/halves-text";
@@ -16,6 +18,7 @@ import { MarkText } from "@/registry/perception/ui/mark-text";
 import { LiquidText } from "@/registry/perception/ui/liquid-text";
 import { GrainText } from "@/registry/perception/ui/grain-text";
 import { HalftoneText } from "@/registry/perception/ui/halftone-text";
+import { MorphSwap } from "@/registry/perception/ui/morph-swap";
 import { MosaicText } from "@/registry/perception/ui/mosaic-text";
 import { DustText } from "@/registry/perception/ui/dust-text";
 import { ReadAlongText } from "@/registry/perception/ui/read-along-text";
@@ -54,7 +57,7 @@ const look = "text-xl font-semibold tracking-[-0.02em] whitespace-nowrap";
 const line = "Refuse to be boring.";
 const words = ["boring.", "ordinary.", "safe."];
 
-const swap = (Swap: typeof SlotSwap): Preview =>
+const swap = (Swap: (props: { words: string[] }) => ReactNode): Preview =>
   function SwapPreview({ replay }) {
     return (
       <span key={replay} className={look}>
@@ -110,6 +113,9 @@ export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
   "slot-swap": swap(SlotSwap),
   "cube-swap": swap(CubeSwap),
   "blur-swap": swap(BlurSwap),
+  "morph-swap": swap(MorphSwap),
+  "cascade-swap": swap(CascadeSwap),
+  "flap-swap": swap(FlapSwap),
   odometer: ({ replay }) => <Odometer key={replay} value={12480} className="text-3xl font-semibold tracking-[-0.03em]" />,
   "count-up": ({ replay }) => <CountUp key={replay} value={12480} className="text-3xl font-semibold tracking-[-0.03em]" />,
   "weight-text": ({ replay }) => <WeightText key={replay} className="text-2xl tracking-[-0.02em] whitespace-nowrap">{line}</WeightText>,
