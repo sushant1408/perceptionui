@@ -2645,6 +2645,124 @@
       ]
     },
     {
+      "name": "lens-text",
+      "type": "registry:ui",
+      "title": "Lens Text",
+      "description": "Text whose letters swell near the pointer, like a magnifier passing over it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json",
+        "https://perceptionui.dev/r/text-pointer.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/lens-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "lens-text-demo",
+      "type": "registry:example",
+      "title": "Lens Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/lens-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/lens-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "roll-text",
+      "type": "registry:ui",
+      "title": "Roll Text",
+      "description": "Text whose letters roll over to a twin when the pointer arrives.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/roll-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "roll-text-demo",
+      "type": "registry:example",
+      "title": "Roll Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/roll-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/roll-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "flashlight-text",
+      "type": "registry:ui",
+      "title": "Flashlight Text",
+      "description": "Dim text, lit wherever the pointer shines.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json",
+        "https://perceptionui.dev/r/text-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/flashlight-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ]
+    },
+    {
+      "name": "flashlight-text-demo",
+      "type": "registry:example",
+      "title": "Flashlight Text demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/flashlight-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/flashlight-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "flashlight-text-hard",
+      "type": "registry:example",
+      "title": "Hard edge",
+      "description": "With `softness` at 0 the light has a crisp edge, like a spotlight.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/flashlight-text.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/flashlight-text-hard.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "rise-text",
       "type": "registry:ui",
       "title": "Rise Text",

@@ -12,9 +12,11 @@ import { CountUp } from "@/registry/perception/ui/count-up";
 import { CubeSwap } from "@/registry/perception/ui/cube-swap";
 import { DriftText } from "@/registry/perception/ui/drift-text";
 import { FlapSwap } from "@/registry/perception/ui/flap-swap";
+import { FlashlightText } from "@/registry/perception/ui/flashlight-text";
 import { FlipText } from "@/registry/perception/ui/flip-text";
 import { GlitchText } from "@/registry/perception/ui/glitch-text";
 import { HalvesText } from "@/registry/perception/ui/halves-text";
+import { LensText } from "@/registry/perception/ui/lens-text";
 import { MarkText } from "@/registry/perception/ui/mark-text";
 import { LiquidText } from "@/registry/perception/ui/liquid-text";
 import { GrainText } from "@/registry/perception/ui/grain-text";
@@ -32,6 +34,7 @@ import { DiagonalText } from "@/registry/perception/ui/diagonal-text";
 import { GrowText } from "@/registry/perception/ui/grow-text";
 import { EmboldenText } from "@/registry/perception/ui/embolden-text";
 import { FocusText } from "@/registry/perception/ui/focus-text";
+import { RollText } from "@/registry/perception/ui/roll-text";
 import { StackText } from "@/registry/perception/ui/stack-text";
 import { StreakText } from "@/registry/perception/ui/streak-text";
 import { DepthText } from "@/registry/perception/ui/depth-text";
@@ -122,5 +125,8 @@ export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
   "count-up": ({ replay }) => <CountUp key={replay} value={12480} className="text-3xl font-semibold tracking-[-0.03em]" />,
   "weight-text": ({ replay }) => <WeightText key={replay} className="text-2xl tracking-[-0.02em] whitespace-nowrap">{line}</WeightText>,
   "repel-text": ({ replay }) => <RepelText key={replay} className={look}>{line}</RepelText>,
+  "lens-text": ({ replay }) => <LensText key={replay} className={look}>{line}</LensText>,
+  "roll-text": ({ replay }) => <RollText key={replay} className={look}>{line}</RollText>,
+  "flashlight-text": ({ replay }) => <FlashlightText key={replay} className={look}>{line}</FlashlightText>,
   "scroll-reveal-text": ({ replay }) => <ScrollRevealText key={replay} as="span" className={look}>{line}</ScrollRevealText>,
 };
