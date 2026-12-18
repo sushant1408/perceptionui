@@ -1,0 +1,63 @@
+---
+title: Repel Text
+description: Text whose letters get pushed aside by the mouse and spring back.
+---
+
+<ComponentPreview name="repel-text-demo" controls="repel-text" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/repel-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Copy the pointer shell into your `lib` folder too. Every pointer text uses it.
+
+<ComponentSource name="text-pointer" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="repel-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { RepelText } from "@/components/ui/repel-text";
+```
+
+```tsx
+<RepelText as="h1">Refuse to be boring.</RepelText>
+```
+
+Move the mouse across it. The letters within `reach` of the pointer are pushed away from it, the nearest by `push` pixels, and spring back when it moves on.
+
+It answers a mouse or a pen. On a touch screen it's plain text, since there's no pointer to follow.
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/repel-text.tsx" name="RepelTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once. The letters it moves are hidden from them.
+- It only decorates: nothing depends on hovering it, and keyboard and touch users see the same text.
+- With reduced motion on, it doesn't follow the pointer at all.

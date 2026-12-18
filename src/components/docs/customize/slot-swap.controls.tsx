@@ -1,0 +1,27 @@
+"use client";
+
+import { SLOT_SWAP_DEFAULTS, SlotSwap } from "@/registry/perception/ui/slot-swap";
+import type { Control, ControlsDef } from "./types";
+
+const code = [{ tag: "SlotSwap" }];
+const controls: Control[] = [
+  { kind: "slider", prop: "interval", label: "Change every", min: 800, max: 6000, step: 100, default: SLOT_SWAP_DEFAULTS.interval, code },
+  { kind: "slider", prop: "duration", label: "Duration", min: 100, max: 1500, step: 10, default: SLOT_SWAP_DEFAULTS.duration, code },
+  { kind: "slider", prop: "bounce", label: "Bounce", min: 0, max: 0.7, step: 0.05, default: SLOT_SWAP_DEFAULTS.bounce, code },
+  { kind: "select", prop: "width", label: "Width", options: ["fit", "widest"], default: SLOT_SWAP_DEFAULTS.width, code },
+];
+
+const words = ["boring.", "ordinary.", "forgettable.", "safe."];
+
+/** The demo with the panel's settings. At defaults it renders exactly `slot-swap-demo.tsx`. */
+export const slotSwapControls: ControlsDef = {
+  controls,
+  render: (values) => {
+    const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
+    return (
+      <h2 className="max-w-xl text-center text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl">
+        Components that refuse to be <SlotSwap key={JSON.stringify(values)} words={words} {...changed} />
+      </h2>
+    );
+  },
+};

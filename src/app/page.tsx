@@ -122,6 +122,9 @@ export default function Home() {
                 <Link href="/components" className={buttonVariants({ size: "lg", variant: "outline" })}>
                   Browse components
                 </Link>
+                <Link href="/text-animations" className={buttonVariants({ size: "lg", variant: "outline" })}>
+                  Browse text animations
+                </Link>
               </div>
             </div>
           </section>

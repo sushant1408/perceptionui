@@ -1,0 +1,61 @@
+---
+title: Odometer
+description: A number whose digits roll to their new values, without shifting the line around it.
+---
+
+<ComponentPreview name="odometer-demo" controls="odometer" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/odometer.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="odometer" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { Odometer } from "@/components/ui/odometer";
+```
+
+```tsx
+<Odometer value={12480} />
+```
+
+Whenever `value` changes, each digit rolls to its new value, a little after the one before it. On the first paint it simply shows the number. Digits keep one width, so nothing beside it shifts while it rolls.
+
+`format` takes any `Intl.NumberFormat` options, used as is. Without one, the number is grouped with no decimals. `locale` is `"en-US"` unless you pass your site's own: the visitor's locale isn't known on the server, and formatting it differently there would make the number jump when the page loads.
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/odometer.tsx" name="OdometerOwnProps" />
+
+It also accepts every prop of a `span`.
+
+When the number gains or loses a digit, as from 999 to 1,000, it adds the new column without rolling it in. The digits that were already there still roll.
+
+## Accessibility
+
+- Screen readers hear the final, formatted value, never the digits in between.
+- For a number that changes while people watch, pass `aria-live="polite"` so screen readers announce the new value, as the demo does.
+- With reduced motion on, it shows the new value at once.

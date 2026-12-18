@@ -11,7 +11,7 @@ import { DocsSelect } from "../docs-select";
 import { PreviewStage } from "../preview-stage";
 import { loadPanel, warmPanelsOnServer } from "./controls-index";
 import { useSharedChoices } from "./customized-code";
-import { defaults } from "./defaults";
+import { defaults, isShown } from "./defaults";
 import type { Control, ControlsDef, ControlValue, ControlValues } from "./types";
 
 /**
@@ -32,7 +32,8 @@ export function CustomizeStage({ def, replay = false }: { def: ControlsDef; repl
   const shared = useSharedChoices(def);
   const values = shared ? shared.values : ownValues;
   const setValues = shared ? shared.setValues : setOwnValues;
-  const dirty = def.controls.some((control) => values[control.prop] !== control.default);
+  const shown = def.controls.filter((control) => isShown(control, values));
+  const dirty = shown.some((control) => values[control.prop] !== control.default);
   const set = (prop: string, value: ControlValue) => setValues((current) => ({ ...current, [prop]: value }));
   const panel = useRef<HTMLDivElement>(null);
 
@@ -64,7 +65,7 @@ export function CustomizeStage({ def, replay = false }: { def: ControlsDef; repl
             <TooltipContent>Reset to defaults</TooltipContent>
           </Tooltip>
         </div>
-        {def.controls.map((control) => (
+        {shown.map((control) => (
           <ControlField key={control.prop} control={control} value={values[control.prop]} onChange={(v) => set(control.prop, v)} />
         ))}
       </div>

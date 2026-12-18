@@ -1,0 +1,81 @@
+---
+title: Mark Text
+description: Text that marks some of its words with a highlight, an underline or a strike.
+---
+
+<ComponentPreview name="mark-text-demo" controls="mark-text" replay />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/mark-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Copy the entrance shell into your `lib` folder too. Every text entrance uses it.
+
+<ComponentSource name="text-entrance" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="mark-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { MarkText } from "@/components/ui/mark-text";
+```
+
+```tsx
+<MarkText as="h1">
+  Components that refuse to <mark>be boring.</mark>
+</MarkText>
+```
+
+Put the words to mark in a `<mark>`; with none, the last word is marked. Neighboring marked words share one mark. The colors follow your theme's `primary`.
+
+By default it waits until half of it is on screen, then plays once. Set `trigger="mount"` for a headline at the top of the page, so it plays as soon as the page paints. To play it again, change its React `key`.
+
+Set `as` to the element it should be, such as `h1` or `p`. It's a `span` otherwise.
+
+## Examples
+
+### Underline
+
+A line draws under the marked words.
+
+<ComponentPreview name="mark-text-underline" replay />
+
+### Strike
+
+A line strikes through the marked word.
+
+<ComponentPreview name="mark-text-strike" replay />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/mark-text.tsx" name="MarkTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once, as a sentence. The animated copy is hidden from them, so they never spell a word out.
+- With reduced motion on, it's a 200ms fade with no movement.
+- Without JavaScript, the text simply shows.

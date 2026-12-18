@@ -1,0 +1,66 @@
+---
+title: Pop Text
+description: Text whose letters spring up from small, with a little overshoot.
+---
+
+<ComponentPreview name="pop-text-demo" controls="pop-text" replay />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/pop-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Copy the entrance shell into your `lib` folder too. Every text entrance uses it.
+
+<ComponentSource name="text-entrance" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="pop-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { PopText } from "@/components/ui/pop-text";
+```
+
+```tsx
+<PopText as="h1">Components that refuse to be boring.</PopText>
+```
+
+Each letter grows from `fromScale` and overshoots a little before it settles. `bounce` sets how much.
+
+By default it waits until half of it is on screen, then plays once. Set `trigger="mount"` for a headline at the top of the page, so it plays as soon as the page paints. To play it again, change its React `key`.
+
+Set `as` to the element it should be, such as `h1` or `p`. It's a `span` otherwise.
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/pop-text.tsx" name="PopTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once, as a sentence. The animated letters are hidden from them, so they never spell a word out.
+- With reduced motion on, it's a 200ms fade with no movement.
+- Without JavaScript, the text simply shows.
+- It keeps accents and emoji whole. In right-to-left scripts that join their letters, such as Arabic, use Mask Text or Blur Text instead, since splitting letters breaks the joins.

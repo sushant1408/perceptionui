@@ -1,0 +1,61 @@
+---
+title: Tilt Text
+description: Text that tilts toward the pointer, with a colored layer behind it.
+---
+
+<ComponentPreview name="tilt-text-demo" controls="tilt-text" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/tilt-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="tilt-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { TiltText } from "@/components/ui/tilt-text";
+```
+
+```tsx
+<TiltText as="h1" color="var(--brand)">Refuse to be boring.</TiltText>
+```
+
+Move the mouse across it. The line tilts toward the pointer, up to `tilt` degrees at the edges, and a copy of the text in `color` sits `depth` pixels behind it, so the tilt shows depth. It flattens again when the pointer leaves.
+
+Pass your brand color as `color`. It defaults to your theme's primary color, which is near black in many themes, where the layer behind barely shows.
+
+The effect needs a mouse or a pen. On a touch screen, with reduced motion on, and before JavaScript loads, it's flat, with the colored layer exactly behind the text.
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/tilt-text.tsx" name="TiltTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once, as written. The colored layer is hidden from them.
+- It answers a mouse or a pen only. On a touch screen it's flat.
+- With reduced motion on, it's flat and doesn't move.

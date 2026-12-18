@@ -1,0 +1,70 @@
+---
+title: Circle Text
+description: Text set around a slowly turning ring.
+---
+
+<ComponentPreview name="circle-text-demo" controls="circle-text" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/circle-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Copy the loop shell into your `lib` folder too. Every text loop uses it.
+
+<ComponentSource name="text-looping" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="circle-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { CircleText } from "@/components/ui/circle-text";
+```
+
+```tsx
+<CircleText center={<ArrowUpRight aria-hidden />}>PerceptionUI · Components</CircleText>
+```
+
+It sets the letters around a ring itself and adds one ` · ` where the text meets its start. Keep it under about 40 characters, or the letters crowd. Put an icon or a link in the middle with `center`.
+
+It only runs while someone can see it. It stops while the pointer rests on it, while it's off-screen and while the tab is hidden, so a page full of loops costs nothing it doesn't show. Set `paused` to stop it yourself.
+
+## Examples
+
+### With a center
+
+<ComponentPreview name="circle-text-center" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/circle-text.tsx" name="CircleTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Anything that moves for more than five seconds next to other content needs a way to stop it ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)). It stops while hovered, but a loop beside text people read also needs a pause button: wire it to `paused`.
+- Screen readers hear the text once. The moving copy is hidden from them.
+- With reduced motion on, the ring holds still.
+- `center` sits outside the hidden copy, so a link or button in it stays reachable.

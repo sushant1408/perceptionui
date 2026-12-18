@@ -347,3 +347,19 @@ html:has([data-slot="site-header"]) {
     scale: 1;
   }
 }
+
+/*
+ * Sidebar tabs (components/docs/sidebar-tabs.tsx): with a tab chosen, the docs sidebar keeps only
+ * the top-level section marked for it. Links carry their marker as a child, folders inside their
+ * trigger button; nested pages carry none, so they follow their folder.
+ */
+html[data-sidebar-tab="components"]
+  :is(a:has(> [data-sidebar-section]), div:has(> button > [data-sidebar-section])):not(
+    :has(> [data-sidebar-section="components"], > button > [data-sidebar-section="components"])
+  ),
+html[data-sidebar-tab="text"]
+  :is(a:has(> [data-sidebar-section]), div:has(> button > [data-sidebar-section])):not(
+    :has(> [data-sidebar-section="text"], > button > [data-sidebar-section="text"])
+  ) {
+  display: none;
+}

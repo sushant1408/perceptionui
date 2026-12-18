@@ -1,0 +1,65 @@
+---
+title: Focus Text
+description: Text that comes into focus from the center outward.
+---
+
+<ComponentPreview name="focus-text-demo" controls="focus-text" replay />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/focus-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Copy the entrance shell into your `lib` folder too. Every text entrance uses it.
+
+<ComponentSource name="text-entrance" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="focus-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { FocusText } from "@/components/ui/focus-text";
+```
+
+```tsx
+<FocusText as="h1">Components that refuse to be boring.</FocusText>
+```
+
+The middle letter sharpens first and the focus spreads out to both ends, each letter starting `blur` pixels soft and a little large, `stagger` milliseconds after its neighbor.
+
+By default it waits until half of it is on screen, then plays once. Set `trigger="mount"` for a headline at the top of the page, so it plays as soon as the page paints. To play it again, change its React `key`.
+
+Set `as` to the element it should be, such as `h1` or `p`. It's a `span` otherwise.
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/focus-text.tsx" name="FocusTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once, as a sentence. The animated pieces are hidden from them.
+- With reduced motion on, it's a 200ms fade with no movement.
+- Without JavaScript, the text simply shows.
