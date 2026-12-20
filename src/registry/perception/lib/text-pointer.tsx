@@ -42,12 +42,24 @@ export function PointerLetters({ as: Comp = "span", slot, children, setup, setti
         let centers: Point[] = [];
         let over = false;
         let last: Point | null = null;
-        // Measured on entry and on scroll while the pointer is over the text, not on every move.
+        let measuredAt = "";
+        // Letters are measured on entry, on scroll, and whenever the text's own box has moved, as
+        // in a container that is still animating in; not on every move.
+        const boxKey = () => {
+          const box = el.getBoundingClientRect();
+          return `${box.left},${box.top},${box.width},${box.height}`;
+        };
+        // Each letter's transform is lifted for the reading, so a pushed or magnified letter is
+        // measured where it rests; nothing paints in between.
         const measure = () => {
+          measuredAt = boxKey();
+          const transforms = letters.map((letter) => letter.style.transform);
+          for (const letter of letters) letter.style.transform = "none";
           centers = letters.map((letter) => {
             const box = letter.getBoundingClientRect();
             return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
           });
+          letters.forEach((letter, i) => (letter.style.transform = transforms[i]));
         };
         const remeasure = () => {
           measure();
@@ -61,7 +73,7 @@ export function PointerLetters({ as: Comp = "span", slot, children, setup, setti
             over = true;
             measure();
             window.addEventListener("scroll", remeasure, { passive: true });
-          }
+          } else if (boxKey() !== measuredAt) measure();
           last = { x: event.clientX, y: event.clientY };
           answer.move(last, centers);
         };

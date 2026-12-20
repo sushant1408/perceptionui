@@ -65,7 +65,8 @@ type Preview = (props: { replay: number }) => JSX.Element;
 const look = "text-xl font-semibold tracking-[-0.02em] whitespace-nowrap";
 const line = "Refuse to be boring.";
 // Odometer rolls from the number it shows, so each replay hands it the next one instead of remounting.
-const ODOMETER_VALUES = [12480, 30915, 8762, 54031];
+// All five digits, so the card never changes width.
+const ODOMETER_VALUES = [12480, 30915, 87620, 54031];
 const words = ["boring.", "ordinary.", "safe."];
 
 const swap = (Swap: (props: { words: string[] }) => ReactNode): Preview =>

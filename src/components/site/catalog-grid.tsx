@@ -40,7 +40,8 @@ const sheet = [
 /** One gallery card. `action` is a small button in the top-right corner, above the card's link. */
 export function CatalogCard({ entry, n, action }: { entry: CatalogEntry; n: number; action?: ReactNode }) {
   const Sketch = SKETCHES[slugOf(entry)];
-  // A text component shows itself, live, and plays again when the card is pointed at or focused.
+  // A text component shows itself, live, and plays again when the card is pointed at or focused;
+  // a pointer text instead answers the pointer, which the card hands on to it.
   const Preview = TEXT_PREVIEWS[slugOf(entry)];
   const [replay, setReplay] = useState(0);
   const family = groupOf(entry);
