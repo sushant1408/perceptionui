@@ -33,7 +33,7 @@ const isTextPage = (node: PageTree.Node) => textSlugs.includes(slugOfPage(node))
 /** The text pages under a heading per group, in group order. A group with no pages gets no heading. */
 const grouped = (pages: PageTree.Node[]): PageTree.Node[] =>
   textGroups.flatMap((group) => {
-    const own = pages.filter((page) => group.slugs.includes(slugOfPage(page)));
+    const own = group.slugs.flatMap((slug) => pages.filter((page) => slugOfPage(page) === slug));
     return own.length ? [{ type: "separator" as const, name: group.name }, ...own] : [];
   });
 

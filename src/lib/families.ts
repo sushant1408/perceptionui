@@ -28,7 +28,7 @@ export type TextGroup = { name: "Entrances" | "Loops" | "Word swaps" | "Numbers"
 
 /** Every text animation, by what it does. Each one is its own component and page. */
 export const textGroups: TextGroup[] = [
-  { name: "Entrances", line: "Text that arrives, once.", slugs: ["rise-text", "mask-text", "blur-text", "wipe-text", "pop-text", "converge-text", "flip-text", "random-text", "halves-text", "typewriter-text", "scramble-text", "mark-text", "lines-text", "shear-text", "depth-text", "streak-text", "stack-text", "focus-text", "embolden-text", "grow-text", "diagonal-text", "afterglow-text", "ink-text", "iris-text", "blinds-text", "block-text", "read-along-text", "dust-text", "mosaic-text", "halftone-text", "grain-text", "liquid-text"] },
+  { name: "Entrances", line: "Text that arrives, once.", slugs: ["rise-text", "mask-text", "blur-text", "wipe-text", "pop-text", "converge-text", "flip-text", "random-text", "halves-text", "typewriter-text", "scramble-text", "mark-text", "lines-text", "shear-text", "depth-text", "block-text", "focus-text", "ink-text", "embolden-text", "afterglow-text", "streak-text", "iris-text", "diagonal-text", "stack-text", "blinds-text", "grow-text", "read-along-text", "dust-text", "mosaic-text", "halftone-text", "grain-text", "liquid-text"] },
   { name: "Loops", line: "Text that keeps moving while it's on screen.", slugs: ["shine-text", "wave-text", "glitch-text", "circle-text", "aurora-text", "drift-text"] },
   { name: "Word swaps", line: "One word that cycles through a list.", slugs: ["slot-swap", "cube-swap", "blur-swap", "morph-swap", "cascade-swap", "flap-swap", "anagram-swap"] },
   { name: "Numbers", line: "Numbers that roll and count.", slugs: ["odometer", "count-up"] },
