@@ -64,6 +64,8 @@ type Preview = (props: { replay: number }) => JSX.Element;
 
 const look = "text-xl font-semibold tracking-[-0.02em] whitespace-nowrap";
 const line = "Refuse to be boring.";
+// Odometer rolls from the number it shows, so each replay hands it the next one instead of remounting.
+const ODOMETER_VALUES = [12480, 30915, 8762, 54031];
 const words = ["boring.", "ordinary.", "safe."];
 
 const swap = (Swap: (props: { words: string[] }) => ReactNode): Preview =>
@@ -126,16 +128,16 @@ export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
   "cascade-swap": swap(CascadeSwap),
   "flap-swap": swap(FlapSwap),
   "anagram-swap": swap(AnagramSwap),
-  odometer: ({ replay }) => <Odometer key={replay} value={12480} className="text-3xl font-semibold tracking-[-0.03em]" />,
+  odometer: ({ replay }) => <Odometer value={ODOMETER_VALUES[replay % ODOMETER_VALUES.length]} className="text-3xl font-semibold tracking-[-0.03em]" />,
   "count-up": ({ replay }) => <CountUp key={replay} value={12480} className="text-3xl font-semibold tracking-[-0.03em]" />,
-  "weight-text": ({ replay }) => <WeightText key={replay} className="text-2xl tracking-[-0.02em] whitespace-nowrap">{line}</WeightText>,
-  "repel-text": ({ replay }) => <RepelText key={replay} className={look}>{line}</RepelText>,
-  "lens-text": ({ replay }) => <LensText key={replay} className={look}>{line}</LensText>,
-  "tilt-text": ({ replay }) => <TiltText key={replay} color="var(--brand)" className={look}>{line}</TiltText>,
-  "roll-text": ({ replay }) => <RollText key={replay} className={look}>{line}</RollText>,
-  "cast-text": ({ replay }) => <CastText key={replay} className={look}>{line}</CastText>,
-  "underline-text": ({ replay }) => <UnderlineText key={replay} color="var(--brand)" className={look}>{line}</UnderlineText>,
-  "flashlight-text": ({ replay }) => <FlashlightText key={replay} className={look}>{line}</FlashlightText>,
+  "weight-text": () => <WeightText className="text-2xl tracking-[-0.02em] whitespace-nowrap">{line}</WeightText>,
+  "repel-text": () => <RepelText className={look}>{line}</RepelText>,
+  "lens-text": () => <LensText className={look}>{line}</LensText>,
+  "tilt-text": () => <TiltText color="var(--brand)" className={look}>{line}</TiltText>,
+  "roll-text": () => <RollText className={look}>{line}</RollText>,
+  "cast-text": () => <CastText className={look}>{line}</CastText>,
+  "underline-text": () => <UnderlineText color="var(--brand)" className={look}>{line}</UnderlineText>,
+  "flashlight-text": () => <FlashlightText className={look}>{line}</FlashlightText>,
   "scroll-reveal-text": ({ replay }) => <ScrollRevealText key={replay} as="span" className={look}>{line}</ScrollRevealText>,
   "velocity-text": ({ replay }) => <VelocityText key={replay} className={look}>{line}</VelocityText>,
   "assemble-text": ({ replay }) => <AssembleText key={replay} className={look}>{line}</AssembleText>,

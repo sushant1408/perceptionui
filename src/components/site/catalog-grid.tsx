@@ -2,7 +2,7 @@
 
 import { ArrowRight, Search, SearchX, X } from "lucide-react";
 import Link from "next/link";
-import { type ReactNode, useRef, useState } from "react";
+import { type PointerEvent as ReactPointerEvent, type ReactNode, useRef, useState } from "react";
 import { FavoriteButton } from "@/components/favorites/favorite-button";
 import { type CatalogEntry, slugOf } from "@/lib/catalog";
 import { families, textGroups } from "@/lib/families";
@@ -17,6 +17,8 @@ import { TEXT_PREVIEWS } from "./text-previews";
 const ALL = "all";
 type Group = { name: string; slugs: string[] };
 const groupOf = (entry: CatalogEntry, groups: Group[] = [...families, ...textGroups]) => groups.find((group) => group.slugs.includes(slugOf(entry)))?.name;
+
+const pointerSlugs = textGroups.find((group) => group.name === "Pointer")!.slugs;
 
 const matches = (entry: CatalogEntry, query: string) =>
   `${entry.title} ${entry.description}`.toLowerCase().includes(query.trim().toLowerCase());
@@ -42,8 +44,23 @@ export function CatalogCard({ entry, n, action }: { entry: CatalogEntry; n: numb
   const Preview = TEXT_PREVIEWS[slugOf(entry)];
   const [replay, setReplay] = useState(0);
   const family = groupOf(entry);
+  const previewSheet = useRef<HTMLDivElement>(null);
+  // The link covers the card, so a pointer text can't feel the pointer itself: the card hands a
+  // mouse or pen on to it, with the same coordinates. The copies don't bubble, so they can't
+  // come back up into the card's own handlers.
+  const relay = Preview && pointerSlugs.includes(slugOf(entry))
+    ? (event: ReactPointerEvent) => {
+        const target = previewSheet.current?.firstElementChild;
+        if (!target || event.pointerType === "touch") return;
+        target.dispatchEvent(new PointerEvent(event.type, { clientX: event.clientX, clientY: event.clientY, pointerType: event.pointerType }));
+      }
+    : undefined;
   return (
-    <li className="group/card relative isolate flex flex-col overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_oklch(0_0_0/0.07),0_1px_2px_oklch(0_0_0/0.04)] transition-shadow duration-150 ease-out hover:shadow-[0_0_0_1px_oklch(0_0_0/0.12),0_12px_32px_-16px_oklch(0_0_0/0.22)] dark:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.07)] dark:hover:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.14)]">
+    <li
+      onPointerEnter={relay}
+      onPointerMove={relay}
+      onPointerLeave={relay}
+      className="group/card relative isolate flex flex-col overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_oklch(0_0_0/0.07),0_1px_2px_oklch(0_0_0/0.04)] transition-shadow duration-150 ease-out hover:shadow-[0_0_0_1px_oklch(0_0_0/0.12),0_12px_32px_-16px_oklch(0_0_0/0.22)] dark:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.07)] dark:hover:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.14)]">
       <div
         data-slot="sketch"
         aria-hidden="true"
@@ -68,7 +85,7 @@ export function CatalogCard({ entry, n, action }: { entry: CatalogEntry; n: numb
           ) : null}
         </div>
         {Preview ? (
-          <div className={cn(sheet, "max-w-[calc(100%-2rem)] overflow-clip")}>
+          <div ref={previewSheet} className={cn(sheet, "max-w-[calc(100%-2rem)] overflow-clip")}>
             <Preview replay={replay} />
           </div>
         ) : Sketch ? (

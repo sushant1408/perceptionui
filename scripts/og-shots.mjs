@@ -50,7 +50,7 @@ const TEXT_SHOT_AT = {
   "ink-text": 800,
   "iris-text": 380,
   "blinds-text": 550,
-  "block-text": 450,
+  "block-text": 750,
   "read-along-text": 1500,
   "dust-text": 900,
   "mosaic-text": 240,
