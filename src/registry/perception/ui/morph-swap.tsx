@@ -33,7 +33,6 @@ export function MorphSwap({ interval = MORPH_SWAP_DEFAULTS.interval, duration = 
       <WordSwapper
         slot="morph-swap"
         interval={interval}
-        copyClassName="[font-kerning:none]"
         play={(leaving, arriving) => {
           const copy = arriving.parentElement!;
           const melt = `blur(${blur}px)`;

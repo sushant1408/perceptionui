@@ -11,7 +11,7 @@ export interface FlashlightTextOwnProps {
    * @defaultValue "span"
    */
   as?: ElementType;
-  /** Pixels across the light's circle, from 40 to 300. @defaultValue 110 */
+  /** Pixels from the pointer to the light's edge, from 40 to 300. @defaultValue 110 */
   radius?: number;
   /** How gradually the light's edge fades, in percent of its radius, from 0 (a hard edge) to 100. @defaultValue 55 */
   softness?: number;

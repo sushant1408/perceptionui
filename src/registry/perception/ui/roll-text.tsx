@@ -35,7 +35,7 @@ export function RollText({ as: Comp = "span", duration = ROLL_TEXT_DEFAULTS.dura
     () => {
       const el = ref.current!;
       const copy = el.querySelector<HTMLElement>("[data-slot=text-copy]")!;
-      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.matchMedia().add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
         // Split only while the pointer is over it, so at rest it's the page's own text.
         let split: SplitText | null = null;
         let rolling: gsap.core.Tween | null = null;

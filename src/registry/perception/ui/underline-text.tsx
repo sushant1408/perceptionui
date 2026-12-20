@@ -30,7 +30,7 @@ type UnderlineTextProps = UnderlineTextOwnProps & Omit<ComponentProps<"span">, "
 
 /**
  * Text whose underline draws in from the side the pointer enters, and leaves by the side it exits.
- * Keyboard focus draws it too. On a touch screen the line is always drawn.
+ * Keyboard focus draws it too. On a touch screen, or with reduced motion on, the line is always drawn.
  */
 export function UnderlineText({
   as: Comp = "span",
@@ -48,9 +48,7 @@ export function UnderlineText({
   useGSAP(
     () => {
       const el = ref.current!;
-      gsap.matchMedia().add({ fine: "(hover: hover) and (pointer: fine)", reduce: "(prefers-reduced-motion: reduce)" }, (context) => {
-        const { fine, reduce } = context.conditions!;
-        if (!fine) return;
+      gsap.matchMedia().add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
         const side = (x: number) => {
           const box = el.getBoundingClientRect();
           return x < box.left + box.width / 2 ? "0%" : "100%";
@@ -60,7 +58,7 @@ export function UnderlineText({
         let focused = false;
         const draw = (from: string) => {
           gsap.set(el, { "--text-side": from });
-          gsap.to(el, { "--text-line": hovered || focused ? "100%" : "0%", duration: reduce ? 0 : duration / 1000, ease: toEase(easing), overwrite: true });
+          gsap.to(el, { "--text-line": hovered || focused ? "100%" : "0%", duration: duration / 1000, ease: toEase(easing), overwrite: true });
         };
         const enter = (event: PointerEvent) => {
           if (event.pointerType === "touch") return;
@@ -100,8 +98,8 @@ export function UnderlineText({
       key={children}
       ref={ref}
       data-slot="underline-text"
-      // Drawn by default, so touch screens show the line with no JavaScript; a mouse or pen hides it until hover.
-      className={cn("[--text-line:100%] [--text-side:0%] [@media(hover:hover)_and_(pointer:fine)]:[--text-line:0%]", className)}
+      // Drawn by default, so touch screens and reduced motion show the line with no JavaScript; a mouse or pen hides it until hover.
+      className={cn("[--text-line:100%] [--text-side:0%] [@media(hover:hover)_and_(pointer:fine)_and_(prefers-reduced-motion:no-preference)]:[--text-line:0%]", className)}
       style={
         {
           backgroundImage: `linear-gradient(${color}, ${color})`,

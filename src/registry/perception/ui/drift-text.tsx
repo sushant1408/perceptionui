@@ -42,7 +42,7 @@ export function DriftText({ amplitude = DRIFT_TEXT_DEFAULTS.amplitude, turn = DR
       settings={{ amplitude, turn, period }}
       build={(copy) => {
         const { chars } = SplitText.create(copy, { type: "words,chars", aria: "none" });
-        // Each repeat picks a new spot, angle and pace for each letter.
+        // Each letter's pace is set once; its spot and angle are redrawn on every repeat.
         return gsap.timeline().add(
           gsap.to(chars, {
             x: () => gsap.utils.random(-amplitude, amplitude),
