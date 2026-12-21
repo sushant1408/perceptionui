@@ -3,11 +3,14 @@
 import { useFetchSearch } from "fumadocs-core/search/client";
 import type { SharedProps } from "fumadocs-ui/contexts/search";
 import {
+  ArrowDown,
+  ArrowUp,
   BookOpen,
   Box,
   Check,
   Clock,
   Copy,
+  CornerDownLeft,
   Download,
   ExternalLink,
   FileText,
@@ -32,6 +35,7 @@ import { useThemeChoice } from "@/components/site/reveal";
 import { toggleFavorite, useFavorites } from "@/lib/favorites";
 import { useRecentPages } from "@/lib/recent-pages";
 import type { SearchEntry, SearchSection } from "@/lib/search-entries";
+import { cn } from "@/registry/perception/lib/utils";
 import { Command, CommandDialog, CommandGroup, CommandInput, CommandItem, CommandList } from "@/registry/perception/ui/command";
 import { Kbd } from "@/registry/perception/ui/kbd";
 import { Spinner } from "@/registry/perception/ui/spinner";
@@ -288,10 +292,11 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
                     key={row.value}
                     value={row.value}
                     onSelect={row.run}
-                    className={row.indent ? "ps-7 pointer-coarse:min-h-11" : "pointer-coarse:min-h-11"}
+                    // A row with a description grows past Command's one-line height to hold both lines.
+                    className={cn("pointer-coarse:min-h-11", row.indent && "ps-7", row.description && "h-auto py-2")}
                   >
                     {row.icon}
-                    <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span data-slot="search-title" className="truncate">{row.title}</span>
                       {row.description ? <span className="truncate text-xs text-muted-foreground">{row.description}</span> : null}
                     </span>
@@ -315,11 +320,19 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
           ) : (
             <>
               <span className="flex items-center gap-1.5">
-                <Kbd>↑</Kbd>
-                <Kbd>↓</Kbd> move
+                <Kbd aria-label="Up">
+                  <ArrowUp aria-hidden />
+                </Kbd>
+                <Kbd aria-label="Down">
+                  <ArrowDown aria-hidden />
+                </Kbd>{" "}
+                move
               </span>
               <span className="flex items-center gap-1.5">
-                <Kbd>↵</Kbd> open
+                <Kbd aria-label="Enter">
+                  <CornerDownLeft aria-hidden />
+                </Kbd>{" "}
+                open
               </span>
               {highlightedRow?.install ? (
                 <span className="flex items-center gap-1.5">
