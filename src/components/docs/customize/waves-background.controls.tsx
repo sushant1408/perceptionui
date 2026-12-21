@@ -22,6 +22,7 @@ const controls: Control[] = [
 /** The demo with the panel's settings. At defaults it renders exactly `waves-background-demo.tsx`. */
 export const wavesBackgroundControls: ControlsDef = {
   controls,
+  layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (

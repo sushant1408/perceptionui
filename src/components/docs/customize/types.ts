@@ -38,5 +38,10 @@ export type ControlValues = Record<string, ControlValue>;
 
 export type ControlsDef = {
   controls: readonly Control[];
+  /**
+   * Where the panel sits. Beside the preview by default; `"below"` puts it under a full-width
+   * preview with its controls in two columns, for wide demos with many settings.
+   */
+  layout?: "side" | "below";
   render: (values: ControlValues) => ReactNode;
 };

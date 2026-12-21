@@ -20,6 +20,7 @@ const controls: Control[] = [
 /** The demo with the panel's settings. At defaults it renders exactly `field-background-demo.tsx`. */
 export const fieldBackgroundControls: ControlsDef = {
   controls,
+  layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (
