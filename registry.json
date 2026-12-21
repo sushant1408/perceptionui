@@ -10721,6 +10721,63 @@
       ]
     },
     {
+      "name": "chart-composed-demo",
+      "type": "registry:example",
+      "title": "Composed chart",
+      "description": "Bars for each month and a line for the running average, on one axis.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-composed-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-composed-range",
+      "type": "registry:example",
+      "title": "Composed chart with a band",
+      "description": "A shaded band from a range area, with the median as a line.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-composed-range.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-composed-stacked",
+      "type": "registry:example",
+      "title": "Composed chart with stacked bars",
+      "description": "Stacked bars against last year's total as a dashed line.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-composed-stacked.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "chart-demo",
       "type": "registry:example",
       "title": "Chart demo",

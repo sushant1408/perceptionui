@@ -1,0 +1,76 @@
+---
+title: Composed Chart
+description: Bars, lines and areas on one axis, each with its own motion, for an amount and its context.
+---
+
+<ComponentPreview name="chart-composed-demo" />
+
+## Installation
+
+A composed chart is a [Chart](/docs/components/chart) with Recharts' `ComposedChart` inside, in a [Card](/docs/components/card), so there's no component of its own to install.
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/chart.json https://perceptionui.dev/r/card.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Add [Chart](/docs/components/chart#installation) and [Card](/docs/components/card) by following their Manual steps.
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Bar, CartesianGrid, ComposedChart, Line, XAxis } from "recharts";
+import { ChartBar, ChartContainer, ChartTooltip, ChartTooltipContent, useChartMotion } from "@/components/ui/chart";
+```
+
+```tsx
+function Series() {
+  const bars = useChartMotion("bar");
+  const line = useChartMotion("line");
+  return (
+    <>
+      <Bar dataKey="visitors" fill="var(--color-visitors)" shape={<ChartBar />} {...bars} />
+      <Line dataKey="average" type="monotone" stroke="var(--color-average)" strokeWidth={2} dot={false} {...line} />
+    </>
+  );
+}
+
+<ChartContainer config={config} className="aspect-auto h-56 w-full">
+  <ComposedChart accessibilityLayer data={data}>
+    <CartesianGrid vertical={false} />
+    <XAxis dataKey="month" />
+    <ChartTooltip content={<ChartTooltipContent />} />
+    <Series />
+  </ComposedChart>
+</ChartContainer>;
+```
+
+Each series keeps its own motion: the bars rise in their sweep while the line draws over them. Read `useChartMotion` once per kind. See [Motion](/docs/components/chart#motion).
+
+Use a composed chart when one series gives another its context: the months against their average, this year against last, a median inside its spread. Keep every series on one axis and in one unit. Two measures on two scales make any crossing of the lines meaningless; put them in two charts side by side instead.
+
+## Examples
+
+### Range
+
+An `Area` whose value is a pair, `[low, high]`, draws a band between the two. Here it's where the middle 80% of requests fall, with the median as a line inside it. The tooltip's `formatter` prints the pair as a span.
+
+<ComponentPreview name="chart-composed-range" />
+
+### Stacked
+
+Bars stacked by `stackId`, with last year's total as a dashed line, so the reader sees both what this year is made of and how it compares.
+
+<ComponentPreview name="chart-composed-stacked" />
+
+## Accessibility
+
+- Recharts' `accessibilityLayer` makes the chart focusable: arrow keys move between categories and the tooltip reads every series out.
+- A legend names every series, and the lines differ from the bars in shape, so nothing is told apart by color alone.
+- With reduced motion the bars and lines appear complete and change without animating.

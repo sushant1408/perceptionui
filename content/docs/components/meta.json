@@ -27,6 +27,7 @@
     "chart",
     "chart-area",
     "chart-bar",
+    "chart-composed",
     "chart-line",
     "chart-pie",
     "chart-radar",
