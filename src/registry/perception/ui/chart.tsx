@@ -81,6 +81,13 @@ const inView = (entry: IntersectionObserverEntry) =>
   entry.isIntersecting &&
   (entry.intersectionRatio >= 0.35 || (entry.rootBounds != null && entry.intersectionRect.height >= 0.35 * entry.rootBounds.height));
 
+export interface ChartContainerOwnProps {
+  /** Each series' label, color (or `theme` colors) and icon, by its data key. */
+  config: ChartConfig;
+  /** The size the chart draws at before the box is measured. */
+  initialDimension?: { width: number; height: number };
+}
+
 /**
  * Sizes a Recharts chart, themes it from `config` and holds its motion. The chart mounts when 35% of
  * the box is in view, so the entrance plays where it's seen; give the box a height or an aspect ratio.
@@ -92,11 +99,7 @@ function ChartContainer({
   config,
   initialDimension = { width: 320, height: 200 },
   ...props
-}: ComponentProps<"div"> & {
-  config: ChartConfig;
-  children: ReactNode;
-  initialDimension?: { width: number; height: number };
-}) {
+}: ComponentProps<"div"> & ChartContainerOwnProps) {
   const uniqueId = useId();
   const chartId = `chart-${id ?? uniqueId.replace(/:/g, "")}`;
   const box = useRef<HTMLDivElement>(null);
@@ -163,7 +166,7 @@ function ChartContainer({
           "[&_.recharts-label-list]:transition-opacity [&_.recharts-label-list]:duration-150 [&:not([data-entered])_.recharts-label-list]:opacity-0",
           "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-axis-tick_text]:tabular-nums [&_.recharts-polar-angle-axis-tick_text]:fill-muted-foreground",
           "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border",
-          "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-muted-foreground/50 [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted-foreground/8",
+          "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-muted-foreground/50 [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted-foreground/8 [&_.recharts-rectangle.recharts-tooltip-cursor]:stroke-transparent",
           "[&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-radial-bar-background-sector]:fill-muted-foreground/10",
           "[&_.recharts-layer]:outline-hidden [&_.recharts-sector]:outline-hidden [&_.recharts-surface]:outline-hidden",
           className,
@@ -210,6 +213,19 @@ function ChartTooltip(props: ComponentProps<typeof RechartsPrimitive.Tooltip>) {
 
 const numbers = new Intl.NumberFormat("en-US");
 
+export interface ChartTooltipContentOwnProps {
+  /** The swatch beside each value. */
+  indicator?: "dot" | "line" | "dashed";
+  /** Leaves out the label above the values. */
+  hideLabel?: boolean;
+  /** Leaves out the swatches. */
+  hideIndicator?: boolean;
+  /** The data field that names each value's series in the config, in place of its data key. */
+  nameKey?: string;
+  /** The data field that names the label in the config. */
+  labelKey?: string;
+}
+
 function ChartTooltipContent({
   active,
   payload,
@@ -225,13 +241,9 @@ function ChartTooltipContent({
   nameKey,
   labelKey,
 }: ComponentProps<typeof RechartsPrimitive.Tooltip> &
-  ComponentProps<"div"> & {
-    hideLabel?: boolean;
-    hideIndicator?: boolean;
-    indicator?: "line" | "dot" | "dashed";
-    nameKey?: string;
-    labelKey?: string;
-  } & Omit<DefaultTooltipContentProps<TooltipValueType, number | string>, "accessibilityLayer">) {
+  ComponentProps<"div"> &
+  ChartTooltipContentOwnProps &
+  Omit<DefaultTooltipContentProps<TooltipValueType, number | string>, "accessibilityLayer">) {
   const { config } = useChart();
 
   const tooltipLabel = useMemo(() => {
@@ -316,6 +328,13 @@ function ChartTooltipContent({
 
 const ChartLegend = RechartsPrimitive.Legend;
 
+export interface ChartLegendContentOwnProps {
+  /** Shows a color swatch even where the config gives the series an icon. */
+  hideIcon?: boolean;
+  /** The data field that names each item in the config, such as a pie's `browser`. */
+  nameKey?: string;
+}
+
 /** The legend. Pointing at an item highlights its series and fades the others. */
 function ChartLegendContent({
   className,
@@ -323,7 +342,7 @@ function ChartLegendContent({
   payload,
   verticalAlign = "bottom",
   nameKey,
-}: ComponentProps<"div"> & { hideIcon?: boolean; nameKey?: string } & DefaultLegendContentProps) {
+}: ComponentProps<"div"> & ChartLegendContentOwnProps & DefaultLegendContentProps) {
   const { config, setHighlight } = useChart();
   if (!payload?.length) return null;
   return (

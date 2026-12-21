@@ -378,3 +378,9 @@ html[data-sidebar-tab="text"]
   ) {
   display: none;
 }
+html[data-sidebar-tab="charts"]
+  :is(a:has(> [data-sidebar-section]), div:has(> button > [data-sidebar-section])):not(
+    :has(> [data-sidebar-section="charts"], > button > [data-sidebar-section="charts"])
+  ) {
+  display: none;
+}
