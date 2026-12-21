@@ -10367,6 +10367,40 @@
       ]
     },
     {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Charts on Recharts that sweep in once, morph when the data changes, and theme from a config.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "cssVars": {
+        "light": {
+          "chart-1": "oklch(0.601 0.151 125)",
+          "chart-2": "oklch(0.68 0.172 254.9)",
+          "chart-3": "oklch(0.471 0.2 344.9)",
+          "chart-4": "oklch(0.681 0.2 38.1)",
+          "chart-5": "oklch(0.68 0.133 227.9)"
+        },
+        "dark": {
+          "chart-1": "oklch(0.689 0.173 124.9)",
+          "chart-2": "oklch(0.639 0.197 255.1)",
+          "chart-3": "oklch(0.52 0.2 344.8)",
+          "chart-4": "oklch(0.699 0.196 37.9)",
+          "chart-5": "oklch(0.641 0.124 227.6)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/perception/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "carousel-demo",
       "type": "registry:example",
       "title": "Carousel demo",

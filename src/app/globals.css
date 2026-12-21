@@ -82,6 +82,11 @@
   --brand-tint: oklch(0.235 0.036 125);
   --logo-front: oklch(0.55 0.006 125);
   --logo-back: var(--color-acid-200);
+  --chart-1: oklch(0.689 0.173 124.9);
+  --chart-2: oklch(0.639 0.197 255.1);
+  --chart-3: oklch(0.52 0.2 344.8);
+  --chart-4: oklch(0.699 0.196 37.9);
+  --chart-5: oklch(0.641 0.124 227.6);
 }
 
 [data-theme="light"] {
@@ -118,6 +123,11 @@
   --brand-tint: oklch(0.945 0.045 125);
   --logo-front: var(--color-neutral-950);
   --logo-back: oklch(0.71 0.177 125);
+  --chart-1: oklch(0.601 0.151 125);
+  --chart-2: oklch(0.68 0.172 254.9);
+  --chart-3: oklch(0.471 0.2 344.9);
+  --chart-4: oklch(0.681 0.2 38.1);
+  --chart-5: oklch(0.68 0.133 227.9);
 }
 
 /*
@@ -187,6 +197,11 @@
   --color-brand-tint: var(--brand-tint);
   --color-logo-front: var(--logo-front);
   --color-logo-back: var(--logo-back);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
 }
 
 body {
