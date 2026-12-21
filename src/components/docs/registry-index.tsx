@@ -152,6 +152,7 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "command-basic": () => import("@/registry/perception/examples/command-basic"),
   "command-demo": () => import("@/registry/perception/examples/command-demo"),
   "command-dialog": () => import("@/registry/perception/examples/command-dialog"),
+  "command-preview": () => import("@/registry/perception/examples/command-preview"),
   "command-groups": () => import("@/registry/perception/examples/command-groups"),
   "command-scrollable": () => import("@/registry/perception/examples/command-scrollable"),
   "command-shortcuts": () => import("@/registry/perception/examples/command-shortcuts"),
