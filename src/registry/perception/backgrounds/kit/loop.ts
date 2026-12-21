@@ -1,20 +1,22 @@
 /**
- * Calls `frame(t, dt)` every animation frame while `el` is on screen and the tab is visible. Time is
- * scaled by `speed()` and a frame never advances more than 50ms, so a long pause doesn't jump. Calls
+ * Calls `frame(t, dt, real)` every animation frame while `el` is on screen and the tab is visible. `t` and
+ * `dt` are scaled by `speed()`; `real` is the unscaled frame time, for what answers the pointer, which
+ * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump. Calls
  * `resize` when the element's box changes and `theme` when the page's theme changes. With reduced
  * motion it draws one still frame, and again only on resize or theme change. Returns a cleanup.
  */
-export function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number): void }) {
+export function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number): void }) {
   let raf = 0;
   let last = 0;
   let t = 0;
   let onScreen = true;
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const tick = (now: number) => {
-    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)) * hooks.speed();
+    const real = Math.min(0.05, Math.max(0, (now - last) / 1000));
+    const dt = real * hooks.speed();
     last = now;
     t += dt;
-    hooks.frame(t, dt);
+    hooks.frame(t, dt, real);
     raf = !motion.matches && onScreen && !document.hidden ? requestAnimationFrame(tick) : 0;
   };
   const start = () => {
@@ -22,7 +24,7 @@ export function runLoop(el: HTMLElement, hooks: { speed: () => number; resize():
     last = performance.now();
     raf = requestAnimationFrame(tick);
   };
-  const redraw = () => (motion.matches ? hooks.frame(t, 0) : start());
+  const redraw = () => (motion.matches ? hooks.frame(t, 0, 0) : start());
   const resize = new ResizeObserver(() => {
     hooks.resize();
     redraw();

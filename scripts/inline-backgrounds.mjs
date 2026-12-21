@@ -3,7 +3,20 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-export const BACKGROUNDS = ["aurora-background", "contours-background", "halftone-background", "pixels-background", "horizon-background"];
+export const BACKGROUNDS = [
+  "aurora-background",
+  "contours-background",
+  "halftone-background",
+  "pixels-background",
+  "horizon-background",
+  "field-background",
+  "flow-background",
+  "beams-background",
+  "waves-background",
+  "rain-background",
+  "constellation-background",
+  "glyphs-background",
+];
 
 const SOURCE_DIR = "src/registry/perception/backgrounds";
 const OUT_DIR = "src/registry/perception/ui";

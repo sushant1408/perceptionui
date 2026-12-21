@@ -50,11 +50,11 @@ export function ShaderLayer(props: {
         dpr = fitCanvas(canvas).dpr;
       },
       theme: resolve,
-      frame(t, dt) {
+      frame(t, _dt, real) {
         const { colors, rate, pointer: tracks, uniforms } = latest.current;
         const { color, accentColor, secondaryColor = accentColor } = colors;
         if (`${color}|${accentColor}|${secondaryColor}` !== resolvedFor) resolve();
-        pointer.ease(dt, 8);
+        pointer.ease(real, 8);
         const { sx, sy, on } = pointer.p;
         const here = tracks && on > 0.01;
         program.set("u_res", [canvas.width, canvas.height]);

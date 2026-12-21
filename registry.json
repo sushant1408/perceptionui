@@ -12174,6 +12174,111 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "field-background",
+      "type": "registry:ui",
+      "title": "Field Background",
+      "description": "A breathing dot grid that lifts toward the pointer and ripples on click.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/field-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "flow-background",
+      "type": "registry:ui",
+      "title": "Flow Background",
+      "description": "Streaks carried along slowly curving currents.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/flow-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "beams-background",
+      "type": "registry:ui",
+      "title": "Beams Background",
+      "description": "A faint grid with pulses of light running along its lines.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/beams-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waves-background",
+      "type": "registry:ui",
+      "title": "Waves Background",
+      "description": "Stacked lines rolling in slow waves, parting around the pointer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/waves-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rain-background",
+      "type": "registry:ui",
+      "title": "Rain Background",
+      "description": "Rings spreading from random points, like drops on still water.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/rain-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "constellation-background",
+      "type": "registry:ui",
+      "title": "Constellation Background",
+      "description": "Drifting points that link up when they pass close and reach for the pointer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/constellation-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glyphs-background",
+      "type": "registry:ui",
+      "title": "Glyphs Background",
+      "description": "Waves of monospace characters surfacing and scrambling under the pointer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/glyphs-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
