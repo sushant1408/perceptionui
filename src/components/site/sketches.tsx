@@ -217,6 +217,24 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
+  "chart-bar": () => (
+    <div className={`${panel} flex w-40 flex-col gap-2 p-3`}>
+      {bar("w-1/2", "bg-(--sk-3)", "h-1")}
+      <div className="flex h-16 items-end gap-2 border-b border-(--sk-0) pb-px">
+        {[
+          [60, 35],
+          [85, 55],
+          [70, 45],
+          [100, 65],
+        ].map(([one, two], i) => (
+          <div key={i} className="flex h-full flex-1 items-end gap-0.5">
+            <div style={{ height: `${one}%` }} className={`flex-1 rounded-t-[2px] ${i === 3 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`} />
+            <div style={{ height: `${two}%` }} className="flex-1 rounded-t-[2px] bg-(--sk-1) ring-1 ring-(--sk-2) ring-inset" />
+          </div>
+        ))}
+      </div>
+    </div>
+  ),
   checkbox: () => (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center gap-2">

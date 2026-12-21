@@ -1,0 +1,85 @@
+---
+title: Bar Chart
+description: Bars that rise from their baseline in a left-to-right sweep, for comparing amounts.
+---
+
+<ComponentPreview name="chart-bar-demo" />
+
+## Installation
+
+A bar chart is a [Chart](/docs/components/chart) with Recharts' `BarChart` inside, in a [Card](/docs/components/card), so there's no component of its own to install.
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/chart.json https://perceptionui.dev/r/card.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Add [Chart](/docs/components/chart#installation) and [Card](/docs/components/card) by following their Manual steps.
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import { ChartBar, ChartContainer, ChartTooltip, ChartTooltipContent, useChartMotion } from "@/components/ui/chart";
+```
+
+```tsx
+function Bars() {
+  const motion = useChartMotion("bar");
+  return (
+    <>
+      <Bar dataKey="desktop" fill="var(--color-desktop)" shape={<ChartBar />} {...motion} />
+      <Bar dataKey="mobile" fill="var(--color-mobile)" shape={<ChartBar series={1} />} {...motion} />
+    </>
+  );
+}
+
+<ChartContainer config={config} className="aspect-auto h-56 w-full">
+  <BarChart accessibilityLayer data={data} barGap={4}>
+    <CartesianGrid vertical={false} />
+    <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
+    <ChartTooltip content={<ChartTooltipContent />} />
+    <Bars />
+  </BarChart>
+</ChartContainer>;
+```
+
+`ChartBar` draws each bar. It rounds the end away from the baseline, rises once in a sweep from left to right, and steps back while another month or series is pointed at. `series` is a bar's place in its group, so the second bar rises 22ms after the first. See [Motion](/docs/components/chart#motion).
+
+## Examples
+
+### Horizontal
+
+`layout="vertical"` lays the bars on their side. They grow from the left and round on the right. With the values labeled at the ends, the value axis can go.
+
+<ComponentPreview name="chart-bar-horizontal" />
+
+### Stacked
+
+Give both bars the same `stackId`. `square` on the lower segment keeps its corners square, so only the top of the stack is round, and a 2px `stroke` in the card color parts the segments.
+
+<ComponentPreview name="chart-bar-stacked" />
+
+### Negative
+
+A bar below zero rounds at its bottom, the end away from the zero line. Drops take a second color through `Cell`, so a reader doesn't have to find the zero line to tell them apart.
+
+<ComponentPreview name="chart-bar-negative" />
+
+### Active
+
+`fillOpacity` on each `Cell` steps every bar back but one, and a label names its value.
+
+<ComponentPreview name="chart-bar-active" />
+
+## Accessibility
+
+- Recharts' `accessibilityLayer` makes the chart focusable: arrow keys move between bars and the tooltip reads each one out.
+- The legend names every series in text, so no series is told apart by color alone. The negative example colors drops too, but the bar's direction says it first.
+- With reduced motion the bars appear at full height and change without animating.

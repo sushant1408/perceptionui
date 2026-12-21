@@ -163,7 +163,7 @@ function ChartContainer({
           // The chart is focusable for keyboard reading: its focus lights the box's edge.
           "outline-1 -outline-offset-1 outline-transparent transition-[outline-color,box-shadow] duration-150 ease-out has-[.recharts-surface:focus-visible]:outline-ring has-[.recharts-surface:focus-visible]:ring-2 has-[.recharts-surface:focus-visible]:ring-ring/20",
           // Labels wait for the entrance, so they never float over bars still rising.
-          "[&_.recharts-label-list]:transition-opacity [&_.recharts-label-list]:duration-150 [&:not([data-entered])_.recharts-label-list]:opacity-0",
+          "[&_.recharts-label-list]:transition-opacity [&_.recharts-label-list]:duration-150 [&:not([data-entered])_.recharts-label-list]:opacity-0 [&_.recharts-label-list_text]:fill-foreground!",
           "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-axis-tick_text]:tabular-nums [&_.recharts-polar-angle-axis-tick_text]:fill-muted-foreground",
           "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border",
           "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-muted-foreground/50 [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted-foreground/8 [&_.recharts-rectangle.recharts-tooltip-cursor]:stroke-transparent",
@@ -407,6 +407,8 @@ function useChartMotion(kind: ChartKind): {
 export interface ChartBarOwnProps {
   /** The series' place in a group of bars, from 0, so the second rises just after the first. */
   series?: number;
+  /** A segment inside a stack: no rounded corners, so only the stack's far end is round. */
+  square?: boolean;
 }
 
 type ChartBarProps = ComponentProps<typeof RechartsPrimitive.Rectangle> &
@@ -425,7 +427,7 @@ type ChartBarProps = ComponentProps<typeof RechartsPrimitive.Rectangle> &
  * A bar for `shape={<ChartBar />}`: rounded on the end away from its baseline, rising once from that
  * baseline in a left-to-right stagger, and fading while another category or series is pointed at.
  */
-function ChartBar({ index = 0, series = 0, stackedBarStart, payload, dataKey, ...props }: ChartBarProps) {
+function ChartBar({ index = 0, series = 0, square = false, stackedBarStart, payload, dataKey, ...props }: ChartBarProps) {
   const { reduced, entered, highlight } = useChart();
   // The tooltip's points, whether the pointer, a finger or the arrow keys chose them.
   const active = RechartsPrimitive.useActiveTooltipDataPoints();
@@ -436,7 +438,7 @@ function ChartBar({ index = 0, series = 0, stackedBarStart, payload, dataKey, ..
   const rise = useRef(!entered && !reduced);
   const { x = 0, y = 0, width = 0, height = 0 } = props;
   // Recharts mirrors the corners of a bar with a negative length, so this rounds the far end either way.
-  const radius: [number, number, number, number] = sideways ? [0, 4, 4, 0] : [4, 4, 0, 0];
+  const radius: [number, number, number, number] = square ? [0, 0, 0, 0] : sideways ? [0, 4, 4, 0] : [4, 4, 0, 0];
   const origin = sideways ? `${stackedBarStart ?? x}px ${y + height / 2}px` : `${x + width / 2}px ${stackedBarStart ?? y + height}px`;
 
   useLayoutEffect(() => {

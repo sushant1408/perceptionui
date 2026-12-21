@@ -10625,6 +10625,101 @@
       ]
     },
     {
+      "name": "chart-bar-active",
+      "type": "registry:example",
+      "title": "Bar chart with one bar emphasized",
+      "description": "The busiest month at full strength, the others stepped back.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-bar-active.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-bar-demo",
+      "type": "registry:example",
+      "title": "Bar chart",
+      "description": "Two series side by side, by month.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-bar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-bar-horizontal",
+      "type": "registry:example",
+      "title": "Horizontal bar chart",
+      "description": "Bars that grow sideways, labeled at their ends.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-bar-horizontal.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-bar-negative",
+      "type": "registry:example",
+      "title": "Bar chart with negative values",
+      "description": "Gains and drops either side of zero, each rounded at its end.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-bar-negative.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-bar-stacked",
+      "type": "registry:example",
+      "title": "Stacked bar chart",
+      "description": "Two series stacked, parted by a 2px edge, round only at the top.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-bar-stacked.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "chart-demo",
       "type": "registry:example",
       "title": "Chart demo",
