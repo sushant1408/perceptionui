@@ -52,7 +52,7 @@ export default function ChartRadialDemo() {
       </CardHeader>
       <CardContent>
         <ChartContainer config={config} className="mx-auto aspect-square h-72">
-          <RadialBarChart accessibilityLayer data={data} startAngle={90} endAngle={-270} innerRadius={30} outerRadius={110}>
+          <RadialBarChart accessibilityLayer data={data} startAngle={90} endAngle={-270} cy="43%" innerRadius={26} outerRadius={98}>
             <ChartTooltip cursor={false} content={<ChartTooltipContent nameKey="browser" hideLabel />} />
             <ChartLegend content={<ChartLegendContent nameKey="browser" className="flex-wrap gap-x-4 gap-y-2" />} />
             <Bars />

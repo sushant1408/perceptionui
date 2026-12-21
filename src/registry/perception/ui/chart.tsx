@@ -24,6 +24,8 @@ import { cn } from "@/registry/perception/lib/utils";
 export const CHART_MOTION = {
   entrance: 1100,
   stagger: 45,
+  /** The longest the stagger spreads, so a long series sweeps in as fast as a 13-bar one. */
+  sweep: 540,
   groupOffset: 22,
   morph: 600,
   glide: 220,
@@ -52,6 +54,8 @@ type ChartContextValue = {
   entered: boolean;
   /** The data has changed since the entrance, so series morph to it. */
   morphing: boolean;
+  /** The delay between neighboring bars as they rise: 45ms, or less for a long series. */
+  step: number;
   /** The series key a legend item is pointing at. */
   highlight: string | null;
   setHighlight: (key: string | null) => void;
@@ -128,8 +132,9 @@ function ChartContainer({
   }, [noObserver]);
 
   const data = isValidElement<{ data?: unknown[] }>(children) ? children.props.data : undefined;
-  // The bars' stagger lengthens the entrance by one step per category.
+  // The bars' stagger lengthens the entrance by one step per category; long series take smaller steps.
   const categories = data?.length ?? 0;
+  const step = categories > 1 ? Math.min(CHART_MOTION.stagger, CHART_MOTION.sweep / (categories - 1)) : CHART_MOTION.stagger;
 
   // Series switch to the morph timing in the render that brings new data, never on their own:
   // Recharts replays an animation whose timing changes, and starts a fresh one for new data.
@@ -142,13 +147,13 @@ function ChartContainer({
 
   useEffect(() => {
     if (!seen || entered) return;
-    const timer = setTimeout(() => setEntered(true), CHART_MOTION.entrance + CHART_MOTION.stagger * categories + 80);
+    const timer = setTimeout(() => setEntered(true), CHART_MOTION.entrance + step * categories + 80);
     return () => clearTimeout(timer);
-  }, [seen, entered, categories]);
+  }, [seen, entered, categories, step]);
 
   const value = useMemo(
-    () => ({ config, reduced, entered: entered || reduced, morphing, highlight, setHighlight }),
-    [config, reduced, entered, morphing, highlight],
+    () => ({ config, reduced, entered: entered || reduced, morphing, step, highlight, setHighlight }),
+    [config, reduced, entered, morphing, step, highlight],
   );
 
   return (
@@ -163,7 +168,7 @@ function ChartContainer({
           // The chart is focusable for keyboard reading: its focus lights the box's edge.
           "outline-1 -outline-offset-1 outline-transparent transition-[outline-color,box-shadow] duration-150 ease-out has-[.recharts-surface:focus-visible]:outline-ring has-[.recharts-surface:focus-visible]:ring-2 has-[.recharts-surface:focus-visible]:ring-ring/20",
           // Labels wait for the entrance, so they never float over bars still rising.
-          "[&_.recharts-label-list]:transition-opacity [&_.recharts-label-list]:duration-150 [&:not([data-entered])_.recharts-label-list]:opacity-0 [&_.recharts-label-list_text]:fill-foreground!",
+          "[&_.recharts-label-list]:transition-opacity [&_.recharts-label-list]:duration-150 [&:not([data-entered])_.recharts-label-list]:opacity-0 [&_.recharts-label-list_text:not([class*='fill-'])]:fill-foreground!",
           "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-axis-tick_text]:tabular-nums [&_.recharts-polar-angle-axis-tick_text]:fill-muted-foreground",
           "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border",
           "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-muted-foreground/50 [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted-foreground/8 [&_.recharts-rectangle.recharts-tooltip-cursor]:stroke-transparent",
@@ -431,7 +436,7 @@ type ChartBarProps = ComponentProps<typeof RechartsPrimitive.Rectangle> &
  * baseline in a left-to-right stagger, and fading while another category or series is pointed at.
  */
 function ChartBar({ index = 0, series = 0, square = false, stackedBarStart, payload, dataKey, ...props }: ChartBarProps) {
-  const { reduced, entered, highlight } = useChart();
+  const { reduced, entered, step, highlight } = useChart();
   // The tooltip's points, whether the pointer, a finger or the arrow keys chose them.
   const active = RechartsPrimitive.useActiveTooltipDataPoints();
   const pointed = active != null && active.length > 0 && !active.includes(payload);
@@ -451,11 +456,11 @@ function ChartBar({ index = 0, series = 0, square = false, stackedBarStart, payl
     // Not every environment has element.animate (jsdom); the bar then simply appears.
     group.current?.animate?.([{ transform: `${axis}(0)` }, { transform: `${axis}(1)` }], {
       duration: CHART_MOTION.entrance,
-      delay: index * CHART_MOTION.stagger + series * CHART_MOTION.groupOffset,
+      delay: index * step + series * CHART_MOTION.groupOffset,
       easing: CHART_MOTION.enter,
       fill: "backwards",
     });
-  }, [sideways, index, series]);
+  }, [sideways, index, series, step]);
 
   return (
     <g

@@ -27,6 +27,8 @@ const config = {
   other: { label: "Other", color: "var(--chart-5)" },
 } satisfies ChartConfig;
 
+const name = (row: (typeof data)[number]) => config[row.browser as keyof typeof config].label;
+
 /** The bars, each named where it starts, inside the chart so they can read its motion. */
 function Bars() {
   const motion = useChartMotion("radial");
@@ -35,11 +37,19 @@ function Bars() {
       {data.map((row) => (
         <Cell key={row.browser} fill={row.fill} />
       ))}
+      {/* Text on a ring takes the ink it reads on: white on chart-3, black on the rest (5.5:1 or more). */}
       <LabelList
         position="insideStart"
         fontSize={11}
+        className="fill-black!"
         // Recharts reads valueAccessor only without a dataKey.
-        valueAccessor={(entry: { payload: (typeof data)[number] }) => config[entry.payload.browser as keyof typeof config].label}
+        valueAccessor={(entry: { payload: (typeof data)[number] }) => (entry.payload.browser === "firefox" ? undefined : name(entry.payload))}
+      />
+      <LabelList
+        position="insideStart"
+        fontSize={11}
+        className="fill-white!"
+        valueAccessor={(entry: { payload: (typeof data)[number] }) => (entry.payload.browser === "firefox" ? name(entry.payload) : undefined)}
       />
     </RadialBar>
   );
