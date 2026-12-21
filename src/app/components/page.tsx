@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { shareMetadata } from "@/lib/share";
 import { CatalogPage } from "@/components/site/catalog-page";
 import { catalogEntries, slugOf } from "@/lib/catalog";
-import { textSlugs } from "@/lib/families";
+import { chartSlugs, textSlugs } from "@/lib/families";
 import { source } from "@/lib/source";
 
 const title = "Components";
@@ -15,8 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default function ComponentsPage() {
-  // Text animations have their own gallery.
-  const entries = catalogEntries(source.getPages(), "components").filter((entry) => !textSlugs.includes(slugOf(entry)));
+  // Text animations and charts have galleries of their own.
+  const own = new Set([...textSlugs, ...chartSlugs]);
+  const entries = catalogEntries(source.getPages(), "components").filter((entry) => !own.has(slugOf(entry)));
   return (
     <CatalogPage
       title="Components"

@@ -45,6 +45,8 @@ const manager = (name: Manager): SiteAction => ({
 export const SITE_ACTIONS: SiteAction[] = [
   goTo("goto-components", "Components", "/components", "Every component, grouped by what it does.", ["gallery"]),
   goTo("goto-text", "Text animations", "/text-animations", "Text that arrives, loops, swaps, counts and answers the pointer.", ["gallery", "motion"]),
+  goTo("goto-charts", "Charts", "/charts", "Every chart type, and which one fits your data.", ["gallery", "graphs", "data"]),
+  goTo("goto-backgrounds", "Backgrounds", "/backgrounds", "Animated backgrounds that sit behind your content.", ["gallery", "motion", "shaders"]),
   goTo("goto-utilities", "Utilities", "/utilities", "The pieces the components share, for your own work."),
   goTo("goto-favorites", "Favorites", "/favorites", "The components you saved, with one command to install them all.", ["saved", "hearts"]),
   goTo("goto-introduction", "Introduction", "/docs", "What PerceptionUI is and how it's built.", ["docs", "start"]),

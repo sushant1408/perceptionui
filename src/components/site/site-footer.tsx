@@ -15,6 +15,8 @@ const columns = [
     links: [
       { href: "/components", label: "Components" },
       { href: "/text-animations", label: "Text animations" },
+      { href: "/charts", label: "Charts" },
+      { href: "/backgrounds", label: "Backgrounds" },
       { href: "/utilities", label: "Utilities" },
       { href: "/docs", label: "Docs" },
       { href: "/docs/installation", label: "Installation" },
