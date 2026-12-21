@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { primaryInstallCommand, toCopyMarkdown } from "@/components/docs/copy-markdown";
+import { SectionCrumb } from "@/components/docs/section-crumb";
 import { CopyPageButton } from "@/components/docs/copy-page";
 import { PageActions } from "@/components/favorites/page-actions";
 import { InstallCopyButton } from "@/components/docs/package-manager";
@@ -37,7 +38,7 @@ export default async function Page({ params }: PageProps<"/docs/[[...slug]]">) {
       full={page.data.full}
       // Favorites is a sidebar link, not a docs page, so Previous and Next step over it.
       footer={{ items: docsNeighbours(source.getPageTree(), page.url) }}
-      slots={{ toc: { provider: TOCProvider, main: TOC, popover: TOCPopover } }}
+      slots={{ toc: { provider: TOCProvider, main: TOC, popover: TOCPopover }, breadcrumb: SectionCrumb }}
     >
       {/* On phones the actions move below the title instead of squeezing it. */}
       <div className="flex items-start justify-between gap-4 max-sm:flex-col max-sm:gap-3">
