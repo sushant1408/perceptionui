@@ -4,6 +4,7 @@ import { Logo } from "@/components/brand/logo";
 import { SiteThemeSwitcher } from "@/components/site/site-theme-switcher";
 import { cn } from "@/registry/perception/lib/utils";
 import { GitHubStars, GitHubStarsLink } from "./github-stars";
+import { SearchButton } from "./search-button";
 
 const linkLook =
   "inline-flex h-10 items-center rounded-md px-3 text-sm font-medium text-muted-foreground outline-1 -outline-offset-1 outline-transparent transition-[color,outline-color,box-shadow] duration-150 ease-out hover:text-foreground focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20";
@@ -21,6 +22,7 @@ export function SiteHeader() {
       </Link>
       <div className="flex items-center gap-1">
         {/* On phones the footer carries the links, so the bar keeps to one line. */}
+        <SearchButton />
         <nav aria-label="Main" className="flex items-center gap-1 max-sm:hidden">
           <Link href="/docs" className={linkLook}>
             Docs
