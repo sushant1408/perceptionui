@@ -5,5 +5,6 @@
 export const PATTERNS: Record<string, readonly string[]> = {
   "chart-area": ["chart", "card"],
   "chart-bar": ["chart", "card"],
+  "chart-line": ["chart", "card"],
   "date-picker": ["calendar", "popover"],
 };

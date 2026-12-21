@@ -235,6 +235,31 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
+  "chart-line": () => (
+    <div className={`${panel} flex w-40 flex-col gap-2 p-3`}>
+      {bar("w-1/2", "bg-(--sk-3)", "h-1")}
+      {/* 136 x 64: each line is a run of thin rotated bars between its points. */}
+      <div className="relative h-16 w-34 border-b border-(--sk-0)">
+        {[
+          [44, 30, 36, 18, 24, 8],
+          [56, 50, 53, 42, 46, 36],
+        ].map((line, l) =>
+          line.slice(1).map((y, i) => {
+            const x0 = i * 27.2;
+            const dy = y - line[i];
+            return (
+              <div
+                key={`${l}-${i}`}
+                className={`absolute h-0.5 origin-left rounded-full ${l === 0 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`}
+                // Fixed precision, so the server and the browser write the same style.
+                style={{ left: `${x0.toFixed(1)}px`, top: `${line[i]}px`, width: `${Math.hypot(27.2, dy).toFixed(2)}px`, transform: `rotate(${Math.atan2(dy, 27.2).toFixed(4)}rad)` }}
+              />
+            );
+          }),
+        )}
+      </div>
+    </div>
+  ),
   checkbox: () => (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center gap-2">

@@ -10740,6 +10740,101 @@
       ]
     },
     {
+      "name": "chart-line-demo",
+      "type": "registry:example",
+      "title": "Line chart",
+      "description": "One series as a smooth line, by month.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-line-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-line-dots",
+      "type": "registry:example",
+      "title": "Line chart with dots",
+      "description": "A dot on every point, ringed in the card color.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-line-dots.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-line-labeled",
+      "type": "registry:example",
+      "title": "Line chart with end labels",
+      "description": "Each line named once, at its end, in place of a legend.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-line-labeled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-line-multiple",
+      "type": "registry:example",
+      "title": "Line chart with three series",
+      "description": "Three lines, named in the legend.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-line-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-line-step",
+      "type": "registry:example",
+      "title": "Step line chart",
+      "description": "A count that jumps, drawn in steps.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-line-step.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "chart-tooltip-dot",
       "type": "registry:example",
       "title": "Chart tooltip with dots",
