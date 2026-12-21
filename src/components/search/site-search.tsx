@@ -36,15 +36,8 @@ import { Command, CommandDialog, CommandGroup, CommandInput, CommandItem, Comman
 import { Kbd } from "@/registry/perception/ui/kbd";
 import { Spinner } from "@/registry/perception/ui/spinner";
 import { matchActions, SITE_ACTIONS, type SiteAction } from "./actions";
-import { groupResults, type ResultRow } from "./results";
+import { groupResults } from "./results";
 import { useSearchEntries } from "./search-entries-provider";
-
-/** What the preview panel shows for the highlighted row. */
-export type Highlight =
-  | { kind: "page"; entry: SearchEntry }
-  | { kind: "section"; row: ResultRow }
-  | { kind: "action"; action: SiteAction }
-  | null;
 
 type Row = {
   value: string;
@@ -54,7 +47,6 @@ type Row = {
   indent?: boolean;
   checked?: boolean;
   install: string | null;
-  highlight: Highlight;
   run: () => void;
 };
 
@@ -77,6 +69,9 @@ const actionIcons: Record<string, LucideIcon> = {
 };
 
 const icon = (Icon: LucideIcon) => <Icon aria-hidden />;
+
+/** Common components, offered before typing for quick access. */
+const POPULAR = ["button", "input", "dialog", "select", "dropdown-menu", "toast"];
 
 const noSubscription = () => () => {};
 const onApple = () => /mac|iphone|ipad/i.test(navigator.userAgent);
@@ -135,7 +130,6 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
     icon: icon(Icon ?? sectionIcons[entry.section]),
     description: entry.description,
     install: entry.install,
-    highlight: { kind: "page", entry },
     run: () => go(entry.url),
   });
 
@@ -153,10 +147,9 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
         ) : (
           icon(actionIcons[action.id] ?? ExternalLink)
         ),
-      description: action.hint,
+      description: action.description,
       checked,
       install: null,
-      highlight: { kind: "action", action },
       run: () => {
         if (run.kind === "navigate") go(run.href);
         else if (run.kind === "theme") applyChoice(run.choice);
@@ -170,7 +163,7 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
   };
 
   const actionGroups = (actions: SiteAction[]): Group[] =>
-    (["Go to", "Actions"] as const)
+    (["Go to", "Theme", "Package manager", "Links"] as const)
       .map((heading) => ({ heading, rows: actions.filter((action) => action.group === heading).map(actionRow) }))
       .filter((group) => group.rows.length > 0);
 
@@ -191,7 +184,6 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
           icon: icon(Copy),
           description: toManager(install, manager),
           install,
-          highlight: { kind: "page", entry: current },
           run: () => copy(toManager(install, manager), "Copied install command"),
         },
       ];
@@ -201,7 +193,6 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
           title: saved ? "Remove from favorites" : "Add to favorites",
           icon: icon(saved ? HeartOff : Heart),
           install,
-          highlight: { kind: "page", entry: current },
           run: () => toggleFavorite(current.slug),
         });
       rows.push({
@@ -209,7 +200,6 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
         title: "Copy page link",
         icon: icon(Link2),
         install,
-        highlight: { kind: "page", entry: current },
         run: () => copy(`${location.origin}${current.url}`, "Copied page link"),
       });
       groups.push({ heading: "This page", rows });
@@ -220,6 +210,12 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
     if (recentRows.length) groups.push({ heading: "Recent", rows: recentRows });
     const favoriteRows = (favorites ?? []).flatMap((slug) => (bySlug.has(slug) ? [pageRow(bySlug.get(slug)!, `favorite:${slug}`, Heart)] : []));
     if (favoriteRows.length) groups.push({ heading: "Favorites", rows: favoriteRows });
+    const shown = new Set([...recentRows, ...favoriteRows].map((row) => row.title));
+    const popularRows = POPULAR.flatMap((slug) => {
+      const entry = bySlug.get(slug);
+      return entry && !shown.has(entry.title) ? [pageRow(entry, `popular:${slug}`)] : [];
+    });
+    if (popularRows.length) groups.push({ heading: "Popular", rows: popularRows });
     groups.push(...actionGroups(SITE_ACTIONS));
   } else {
     const results = data ? groupResults(data.items, entries) : [];
@@ -234,7 +230,6 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
               icon: icon(Hash),
               indent: true,
               install: row.page?.install ?? null,
-              highlight: { kind: "section", row },
               run: () => go(row.url),
             },
       ),
@@ -265,7 +260,7 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
       open={open}
       onOpenChange={onOpenChange}
       handle={dialogHandle}
-      size="xl"
+      size="lg"
       title="Search PerceptionUI"
       description="Search the docs, or run an action."
     >
@@ -280,8 +275,7 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
           />
           {slow ? <Spinner aria-label="Searching" className="absolute end-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /> : null}
         </div>
-        <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
-          <CommandList className="max-h-[min(26rem,60dvh)] md:h-[26rem] md:max-h-none md:border-e md:border-border">
+        <CommandList className="max-h-[min(26rem,60dvh)]">
             {empty ? (
               <p data-slot="search-empty" className="px-3 pt-5 pb-3 text-center text-sm text-balance text-muted-foreground">
                 No results for &quot;{query}&quot;
@@ -299,16 +293,14 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
                     {row.icon}
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span data-slot="search-title" className="truncate">{row.title}</span>
-                      {row.description ? <span className="truncate text-xs text-muted-foreground md:hidden">{row.description}</span> : null}
+                      {row.description ? <span className="truncate text-xs text-muted-foreground">{row.description}</span> : null}
                     </span>
                     {row.checked ? <Check data-slot="search-check" aria-label="Current" className="ms-auto" /> : null}
                   </CommandItem>
                 ))}
               </CommandGroup>
             ))}
-          </CommandList>
-          <aside aria-hidden className="max-md:hidden" />
-        </div>
+        </CommandList>
         <div
           data-slot="search-footer"
           aria-live="polite"
