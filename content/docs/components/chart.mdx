@@ -139,7 +139,56 @@ A chart pasted from shadcn works as it is, with these colors, the tooltip and th
 
 ## Examples
 
-The chart types have pages of their own: [Area](/docs/components/chart-area), [Bar](/docs/components/chart-bar), [Line](/docs/components/chart-line), [Pie](/docs/components/chart-pie), [Radar](/docs/components/chart-radar) and [Radial](/docs/components/chart-radial).
+### Which chart to use
+
+Start from what the reader should take away, not from the data's shape.
+
+| To show | Use |
+| --- | --- |
+| How amounts compare across categories | [Bar](#bar) |
+| A trend over time, or several trends side by side | [Line](#line) |
+| A total over time, and what it's made of | [Area](#area) |
+| How one whole splits into a few parts | [Pie](#pie) |
+| One thing's profile across several measures | [Radar](#radar) |
+| Progress toward a goal, or a few amounts as rings | [Radial](#radial) |
+
+When two fit, pick Bar or Line. Lengths along a shared baseline are the easiest thing for people to compare; angles, areas and rings are harder.
+
+### Area
+
+<ComponentPreview name="chart-area-demo" />
+
+Use it for a total that changes over time when the size of the total matters, such as visitors per month. Stack the areas to show how each part adds up to the whole. Reach for Line instead when there are more than three series, since the areas cover each other, or when only the trend matters. More examples on the [Area page](/docs/components/chart-area).
+
+### Bar
+
+<ComponentPreview name="chart-bar-demo" />
+
+Use it to compare amounts: across categories, or across a few periods. Bars always start at zero, so their lengths are honest. Lay them out horizontally when the labels are long, stack them for parts of a whole per category, and let them go below the baseline for gains and losses. Reach for Line when there are more than about 12 points in time. More examples on the [Bar page](/docs/components/chart-bar).
+
+### Line
+
+<ComponentPreview name="chart-line-demo" />
+
+Use it for a trend over time, especially with many points, and to compare the shape of several series. Draw it as steps for values that jump and hold, such as prices or plan limits. Reach for Bar when there are only a few points, or when the reader compares single values rather than the trend. More examples on the [Line page](/docs/components/chart-line).
+
+### Pie
+
+<ComponentPreview name="chart-pie-demo" />
+
+Use it for how one whole splits into parts, with two to five slices, when the share matters more than the exact amount. Reach for Bar when slices are close in size, when there are more than five, or when the reader compares two wholes; angles are hard to compare. More examples on the [Pie page](/docs/components/chart-pie).
+
+### Radar
+
+<ComponentPreview name="chart-radar-demo" />
+
+Use it for one thing's profile across three to eight measures on the same scale, such as a product's scores, and to compare two or three of those profiles by their shape. Reach for Bar when the measures use different units, or when exact values matter more than the shape. More examples on the [Radar page](/docs/components/chart-radar).
+
+### Radial
+
+<ComponentPreview name="chart-radial-demo" />
+
+Use it for progress toward a goal, a single headline number, or a few amounts shown as rings. Reach for Bar to compare the amounts precisely, since an outer ring looks bigger than an inner ring of the same value. More examples on the [Radial page](/docs/components/chart-radial).
 
 ### Tooltip with dots
 
