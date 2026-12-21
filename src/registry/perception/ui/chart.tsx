@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useCallback,
   type ComponentProps,
   type ComponentType,
   createContext,
@@ -48,12 +49,8 @@ export type ChartConfig = Record<
 
 type ChartContextValue = {
   config: ChartConfig;
-  /** The visitor asked for reduced motion: charts appear complete and never morph. */
-  reduced: boolean;
   /** The entrance has played. */
   entered: boolean;
-  /** The data has changed since the entrance, so series morph to it. */
-  morphing: boolean;
   /** The delay between neighboring bars as they rise: 45ms, or less for a long series. */
   step: number;
   /** The series key a legend item is pointing at. */
@@ -61,11 +58,29 @@ type ChartContextValue = {
   setHighlight: (key: string | null) => void;
 };
 
+/**
+ * Kept apart from the rest because series read it, and Recharts redraws a pie, radial or radar from
+ * scratch whenever its series re-renders: the entrance ending or a legend hover mustn't cause one.
+ */
+type ChartMotionValue = {
+  /** The visitor asked for reduced motion: charts appear complete and never morph. */
+  reduced: boolean;
+  /** The data has changed since the entrance, so series morph to it. */
+  morphing: boolean;
+};
+
 const ChartContext = createContext<ChartContextValue | null>(null);
+const ChartMotionContext = createContext<ChartMotionValue | null>(null);
 
 function useChart() {
   const context = useContext(ChartContext);
   if (!context) throw new Error("useChart must be used inside a <ChartContainer>.");
+  return context;
+}
+
+function useMotion() {
+  const context = useContext(ChartMotionContext);
+  if (!context) throw new Error("useChartMotion must be used inside a <ChartContainer>.");
   return context;
 }
 
@@ -98,6 +113,7 @@ export interface ChartContainerOwnProps {
  */
 function ChartContainer({
   id,
+  ref,
   className,
   children,
   config,
@@ -107,6 +123,15 @@ function ChartContainer({
   const uniqueId = useId();
   const chartId = `chart-${id ?? uniqueId.replace(/:/g, "")}`;
   const box = useRef<HTMLDivElement>(null);
+  // Your ref gets the box too: the chart still needs it to know when it's in view.
+  const setBox = useCallback(
+    (node: HTMLDivElement | null) => {
+      box.current = node;
+      if (typeof ref === "function") ref(node);
+      else if (ref) ref.current = node;
+    },
+    [ref],
+  );
   const [inViewOnce, setSeen] = useState(false);
   // Without IntersectionObserver (jsdom, old browsers) the chart shows at once.
   const noObserver = useSyncExternalStore(noSubscribe, () => typeof IntersectionObserver === "undefined", () => false);
@@ -151,22 +176,23 @@ function ChartContainer({
     return () => clearTimeout(timer);
   }, [seen, entered, categories, step]);
 
-  const value = useMemo(
-    () => ({ config, reduced, entered: entered || reduced, morphing, step, highlight, setHighlight }),
-    [config, reduced, entered, morphing, step, highlight],
-  );
+  const value = useMemo(() => ({ config, entered: entered || reduced, step, highlight, setHighlight }), [config, reduced, entered, step, highlight]);
+  const motion = useMemo(() => ({ reduced, morphing }), [reduced, morphing]);
 
   return (
     <ChartContext.Provider value={value}>
+     <ChartMotionContext.Provider value={motion}>
       <div
-        ref={box}
+        ref={setBox}
         data-slot="chart"
         data-chart={chartId}
         data-entered={entered || reduced ? "" : undefined}
+        // The chart's style fades every slice, ring and radar shape of another series.
+        data-highlight={highlight ?? undefined}
         className={cn(
           "flex aspect-video justify-center rounded-lg text-xs",
           // The chart is focusable for keyboard reading: its focus lights the box's edge.
-          "outline-1 -outline-offset-1 outline-transparent transition-[outline-color,box-shadow] duration-150 ease-out has-[.recharts-surface:focus-visible]:outline-ring has-[.recharts-surface:focus-visible]:ring-2 has-[.recharts-surface:focus-visible]:ring-ring/20",
+          "outline-1 -outline-offset-1 outline-transparent transition-[outline-color,box-shadow] duration-150 ease-out has-[:focus-visible]:outline-ring has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/20",
           // Labels wait for the entrance, so they never float over bars still rising.
           "[&_.recharts-label-list]:transition-opacity [&_.recharts-label-list]:duration-150 [&:not([data-entered])_.recharts-label-list]:opacity-0 [&_.recharts-label-list_text:not([class*='fill-'])]:fill-foreground!",
           "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-axis-tick_text]:tabular-nums [&_.recharts-polar-angle-axis-tick_text]:fill-muted-foreground",
@@ -181,31 +207,51 @@ function ChartContainer({
         <ChartStyle id={chartId} config={config} />
         {seen && children ? <RechartsPrimitive.ResponsiveContainer initialDimension={initialDimension}>{children}</RechartsPrimitive.ResponsiveContainer> : null}
       </div>
+     </ChartMotionContext.Provider>
     </ChartContext.Provider>
   );
 }
 
 const chartSelector = (id: string) => "[data-chart=" + id + "]";
+const attribute = (name: string, value: string) => "[" + name + '="' + value + '"]';
 
-/** Writes a `--color-<key>` variable for each series, per theme, scoped to one chart. */
+/**
+ * Writes a `--color-<key>` variable for each series, per theme, scoped to one chart, and the fades of
+ * slices, rings and radar shapes. Those are styles, not props: a prop change would make Recharts redraw
+ * the shapes from scratch, so no fade could play. A shape is matched to its series by its fill.
+ */
 function ChartStyle({ id, config }: { id: string; config: ChartConfig }) {
+  const chart = chartSelector(id);
   const colorConfig = Object.entries(config).filter(([, item]) => item.theme ?? item.color);
-  if (!colorConfig.length) return null;
-  const css = Object.entries(THEMES)
-    .map(([theme, prefix]) => {
-      const lines = colorConfig.map(([key, item]) => {
-        const color = item.theme?.[theme as keyof typeof THEMES] ?? item.color;
-        return color ? `  --color-${key}: ${color};` : null;
-      });
-      return `${prefix} ${chartSelector(id)} {\n${lines.filter(Boolean).join("\n")}\n}`;
-    })
-    .join("\n");
-  return <style dangerouslySetInnerHTML={{ __html: css }} />;
+  const colors = colorConfig.length
+    ? Object.entries(THEMES).map(([theme, prefix]) => {
+        const lines = colorConfig.map(([key, item]) => {
+          const color = item.theme?.[theme as keyof typeof THEMES] ?? item.color;
+          return color ? `  --color-${key}: ${color};` : null;
+        });
+        return `${prefix} ${chart} {\n${lines.filter(Boolean).join("\n")}\n}`;
+      })
+    : [];
+  const slice = ".recharts-sector:not(.recharts-radial-bar-background-sector)";
+  const fades = [
+    `:where(${chart} .recharts-sector) { transition: opacity 150ms ease-out; }`,
+    `:where(${chart} .recharts-polygon) { transition: fill-opacity 150ms ease-out, stroke-opacity 150ms ease-out; }`,
+    `@media (hover: hover) {\n  ${chart} .recharts-surface:has(${slice}:hover) .recharts-sector:not(:hover):not(.recharts-radial-bar-background-sector) { opacity: ${CHART_MOTION.dim}; }\n}`,
+    ...Object.keys(config).flatMap((key) => {
+      const pointed = chart + attribute("data-highlight", key);
+      const fill = attribute("fill", `var(--color-${key})`);
+      return [
+        `${pointed} .recharts-sector:not(${fill}):not(.recharts-radial-bar-background-sector) { opacity: ${CHART_MOTION.dim}; }`,
+        `${pointed} .recharts-polygon:not(${fill}) { fill-opacity: 0.03; stroke-opacity: ${CHART_MOTION.dim}; }`,
+      ];
+    }),
+  ];
+  return <style dangerouslySetInnerHTML={{ __html: [...colors, ...fades].join("\n") }} />;
 }
 
 /** Recharts' Tooltip, gliding between points unless the visitor asked for reduced motion. */
 function ChartTooltip(props: ComponentProps<typeof RechartsPrimitive.Tooltip>) {
-  const reduced = useContext(ChartContext)?.reduced ?? false;
+  const reduced = useContext(ChartMotionContext)?.reduced ?? false;
   return (
     <RechartsPrimitive.Tooltip
       isAnimationActive={!reduced}
@@ -215,8 +261,6 @@ function ChartTooltip(props: ComponentProps<typeof RechartsPrimitive.Tooltip>) {
     />
   );
 }
-
-const numbers = new Intl.NumberFormat("en-US");
 
 export interface ChartTooltipContentOwnProps {
   /** The swatch beside each value. */
@@ -317,7 +361,7 @@ function ChartTooltipContent({
                       </div>
                       {item.value != null && (
                         <span className="font-mono font-medium whitespace-nowrap text-foreground tabular-nums">
-                          {typeof item.value === "number" ? numbers.format(item.value) : String(item.value)}
+                          {typeof item.value === "number" ? item.value.toLocaleString() : String(item.value)}
                         </span>
                       )}
                     </div>
@@ -399,7 +443,7 @@ function useChartMotion(kind: ChartKind): {
   animationEasing?: ComponentProps<typeof RechartsPrimitive.Line>["animationEasing"];
   animationBegin?: number;
 } {
-  const { reduced, morphing } = useChart();
+  const { reduced, morphing } = useMotion();
   if (reduced) return { isAnimationActive: false };
   if (morphing) return { isAnimationActive: true, animationDuration: CHART_MOTION.morph, animationEasing: CHART_MOTION.enter, animationBegin: 0 };
   if (kind === "bar") return { isAnimationActive: false };
@@ -435,8 +479,13 @@ type ChartBarProps = ComponentProps<typeof RechartsPrimitive.Rectangle> &
  * A bar for `shape={<ChartBar />}`: rounded on the end away from its baseline, rising once from that
  * baseline in a left-to-right stagger, and fading while another category or series is pointed at.
  */
-function ChartBar({ index = 0, series = 0, square = false, stackedBarStart, payload, dataKey, ...props }: ChartBarProps) {
-  const { reduced, entered, step, highlight } = useChart();
+function ChartBar({ index = 0, series, square, stackedBarStart, payload, dataKey, ...props }: ChartBarProps) {
+  const { entered, step, highlight } = useChart();
+  const { reduced } = useMotion();
+  // Recharts spreads the data row into these props too, so a row's own `series` or `square` field
+  // lands here when the bar doesn't set one: only a number and `true` count.
+  const place = typeof series === "number" && Number.isFinite(series) ? series : 0;
+  const flat = square === true;
   // The tooltip's points, whether the pointer, a finger or the arrow keys chose them.
   const active = RechartsPrimitive.useActiveTooltipDataPoints();
   const pointed = active != null && active.length > 0 && !active.includes(payload);
@@ -446,7 +495,7 @@ function ChartBar({ index = 0, series = 0, square = false, stackedBarStart, payl
   const rise = useRef(!entered && !reduced);
   const { x = 0, y = 0, width = 0, height = 0 } = props;
   // Recharts mirrors the corners of a bar with a negative length, so this rounds the far end either way.
-  const radius: [number, number, number, number] = square ? [0, 0, 0, 0] : sideways ? [0, 4, 4, 0] : [4, 4, 0, 0];
+  const radius: [number, number, number, number] = flat ? [0, 0, 0, 0] : sideways ? [0, 4, 4, 0] : [4, 4, 0, 0];
   const origin = sideways ? `${stackedBarStart ?? x}px ${y + height / 2}px` : `${x + width / 2}px ${stackedBarStart ?? y + height}px`;
 
   useLayoutEffect(() => {
@@ -456,11 +505,11 @@ function ChartBar({ index = 0, series = 0, square = false, stackedBarStart, payl
     // Not every environment has element.animate (jsdom); the bar then simply appears.
     group.current?.animate?.([{ transform: `${axis}(0)` }, { transform: `${axis}(1)` }], {
       duration: CHART_MOTION.entrance,
-      delay: index * step + series * CHART_MOTION.groupOffset,
+      delay: index * step + place * CHART_MOTION.groupOffset,
       easing: CHART_MOTION.enter,
       fill: "backwards",
     });
-  }, [sideways, index, series, step]);
+  }, [sideways, index, place, step]);
 
   return (
     <g

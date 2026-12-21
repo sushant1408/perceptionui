@@ -9,7 +9,6 @@ import {
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
-  useChartHighlight,
   useChartMotion,
 } from "@/registry/perception/ui/chart";
 
@@ -42,11 +41,10 @@ function SliceLabel({ x, y, textAnchor, value }: PieLabelRenderProps) {
 /** The slices, inside the chart so they can read its motion. */
 function Slices() {
   const motion = useChartMotion("pie");
-  const { opacity } = useChartHighlight();
   return (
-    <Pie data={data} dataKey="visitors" nameKey="browser" outerRadius="72%" label={SliceLabel} labelLine={false} startAngle={90} endAngle={-270} {...motion}>
+    <Pie data={data} dataKey="visitors" nameKey="browser" outerRadius="72%" label={SliceLabel} labelLine={false} startAngle={90} endAngle={-270} rootTabIndex={-1} {...motion}>
       {data.map((row) => (
-        <Cell key={row.browser} fill={row.fill} stroke="var(--card)" strokeWidth={2} opacity={opacity(row.browser)} />
+        <Cell key={row.browser} fill={row.fill} stroke="var(--card)" strokeWidth={2} />
       ))}
     </Pie>
   );

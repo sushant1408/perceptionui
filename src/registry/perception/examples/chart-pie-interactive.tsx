@@ -53,7 +53,7 @@ function Slice(props: PieSectorShapeProps) {
     <Sector
       {...props}
       stroke="var(--card)"
-      className="transition-transform duration-220 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
+      className="transition-[opacity,transform] duration-220 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
       style={{ transform: `translate(${(Math.cos(angle) * out).toFixed(2)}px, ${(Math.sin(angle) * out).toFixed(2)}px)` }}
     />
   );
@@ -69,7 +69,7 @@ const cells = data.map((row) => <Cell key={row.month} fill={row.fill} />);
 const Slices = memo(function Slices() {
   const motion = useChartMotion("pie");
   return (
-    <Pie data={data} dataKey="stars" nameKey="month" innerRadius={56} startAngle={90} endAngle={-270} shape={Slice} {...motion}>
+    <Pie data={data} dataKey="stars" nameKey="month" innerRadius={56} startAngle={90} endAngle={-270} shape={Slice} rootTabIndex={-1} {...motion}>
       {cells}
     </Pie>
   );

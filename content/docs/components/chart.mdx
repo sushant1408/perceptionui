@@ -135,7 +135,7 @@ A chart pasted from shadcn works as it is, with these colors, the tooltip and th
 
 ### Legend
 
-`ChartLegend` is Recharts' `Legend`. Pass it `content={<ChartLegendContent />}`, which lists each series by its config label. Long labels are cut short, with the full label on hover. Pointing at an item fades the other series; read that in your series with `useChartHighlight().opacity(key)`.
+`ChartLegend` is Recharts' `Legend`. Pass it `content={<ChartLegendContent />}`, which lists each series by its config label. Long labels are cut short, with the full label on hover. Pointing at an item fades the other series. Slices, rings and radar shapes fade on their own, matched by their fill, so give each one its series' `var(--color-<key>)`. Bars fade inside `ChartBar`. For lines and areas, read the highlight in your series with `useChartHighlight().opacity(key)`.
 
 ## Examples
 
@@ -181,7 +181,7 @@ It also accepts every prop of a `div`. Its one child is a Recharts chart.
 
 <PropsTable path="src/registry/perception/ui/chart.tsx" name="ChartBarOwnProps" />
 
-`useChartMotion(kind)` returns the animation props for a series of that kind: `"line"`, `"area"`, `"bar"`, `"pie"`, `"radar"` or `"radial"`. `useChartHighlight()` returns the series a legend item is pointing at and an `opacity(key)` for fading the others. `chartDot` is the props for a series' `activeDot`.
+`useChartMotion(kind)` returns the animation props for a series of that kind: `"line"`, `"area"`, `"bar"`, `"pie"`, `"radar"` or `"radial"`. `useChartHighlight()` returns the series a legend item is pointing at and an `opacity(key)` for fading the other lines and areas. `chartDot` is the props for a series' `activeDot`.
 
 ## Accessibility
 

@@ -9,7 +9,6 @@ import {
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
-  useChartHighlight,
   useChartMotion,
 } from "@/registry/perception/ui/chart";
 
@@ -33,14 +32,13 @@ const config = {
   other: { label: "Other browsers and in-app views", color: "var(--muted-foreground)" },
 } satisfies ChartConfig;
 
-/** The slices, inside the chart so they can read its motion and the legend's highlight. */
+/** The slices, inside the chart so they can read its motion. */
 function Slices() {
   const motion = useChartMotion("pie");
-  const { opacity } = useChartHighlight();
   return (
-    <Pie data={data} dataKey="visitors" nameKey="browser" startAngle={90} endAngle={-270} {...motion}>
+    <Pie data={data} dataKey="visitors" nameKey="browser" startAngle={90} endAngle={-270} rootTabIndex={-1} {...motion}>
       {data.map((row) => (
-        <Cell key={row.browser} fill={row.fill} stroke="var(--card)" strokeWidth={2} opacity={opacity(row.browser)} className="transition-opacity duration-150 ease-out" />
+        <Cell key={row.browser} fill={row.fill} stroke="var(--card)" strokeWidth={2} />
       ))}
     </Pie>
   );

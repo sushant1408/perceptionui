@@ -9,7 +9,6 @@ import {
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
-  useChartHighlight,
   useChartMotion,
 } from "@/registry/perception/ui/chart";
 
@@ -30,14 +29,13 @@ const config = {
   other: { label: "Other", color: "var(--chart-5)" },
 } satisfies ChartConfig;
 
-/** The bars, inside the chart so they can read its motion and the legend's highlight. */
+/** The bars, inside the chart so they can read its motion. */
 function Bars() {
   const motion = useChartMotion("radial");
-  const { opacity } = useChartHighlight();
   return (
     <RadialBar dataKey="visitors" background cornerRadius={4} {...motion}>
       {data.map((row) => (
-        <Cell key={row.browser} fill={row.fill} opacity={opacity(row.browser)} className="transition-opacity duration-150 ease-out" />
+        <Cell key={row.browser} fill={row.fill} />
       ))}
     </RadialBar>
   );

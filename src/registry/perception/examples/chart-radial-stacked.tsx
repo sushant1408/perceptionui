@@ -9,7 +9,6 @@ import {
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
-  useChartHighlight,
   useChartMotion,
 } from "@/registry/perception/ui/chart";
 
@@ -26,10 +25,9 @@ const legend = (["desktop", "mobile"] as const).map((key) => ({ value: key, data
 const total = data[0].desktop + data[0].mobile;
 const count = new Intl.NumberFormat("en-US");
 
-/** The two parts of the ring, inside the chart so they can read its motion and the legend's highlight. */
+/** The two parts of the ring, inside the chart so they can read its motion. */
 function Bars() {
   const motion = useChartMotion("radial");
-  const { opacity } = useChartHighlight();
   return (
     <>
       <RadialBar
@@ -39,8 +37,6 @@ function Bars() {
         fill="var(--color-desktop)"
         stroke="var(--card)"
         strokeWidth={2}
-        opacity={opacity("desktop")}
-        className="transition-opacity duration-150 ease-out"
         {...motion}
       />
       <RadialBar
@@ -50,8 +46,6 @@ function Bars() {
         fill="var(--color-mobile)"
         stroke="var(--card)"
         strokeWidth={2}
-        opacity={opacity("mobile")}
-        className="transition-opacity duration-150 ease-out"
         {...motion}
       />
     </>

@@ -9,7 +9,6 @@ import {
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
-  useChartHighlight,
   useChartMotion,
 } from "@/registry/perception/ui/chart";
 
@@ -33,11 +32,10 @@ const config = {
 /** The slices, inside the chart so they can read its motion. A 2px card-colored edge parts each one. */
 function Slices() {
   const motion = useChartMotion("pie");
-  const { opacity } = useChartHighlight();
   return (
-    <Pie data={data} dataKey="visitors" nameKey="browser" innerRadius={52} cornerRadius={4} paddingAngle={2} startAngle={90} endAngle={-270} {...motion}>
+    <Pie data={data} dataKey="visitors" nameKey="browser" innerRadius={52} cornerRadius={4} paddingAngle={2} startAngle={90} endAngle={-270} rootTabIndex={-1} {...motion}>
       {data.map((row) => (
-        <Cell key={row.browser} fill={row.fill} stroke="none" opacity={opacity(row.browser)} className="transition-opacity duration-150 ease-out" />
+        <Cell key={row.browser} fill={row.fill} stroke="none" />
       ))}
     </Pie>
   );

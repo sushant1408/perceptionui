@@ -9,7 +9,6 @@ import {
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
-  useChartHighlight,
   useChartMotion,
 } from "@/registry/perception/ui/chart";
 
@@ -25,13 +24,9 @@ const config = {
   desktop: { label: "Desktop", color: "var(--chart-1)" },
   mobile: { label: "Mobile", color: "var(--chart-2)" },
 } satisfies ChartConfig;
-/** A shape's fill: 0.25 at rest, 0.03 while another series is highlighted. */
-const fill = (faded: boolean) => (faded ? 0.03 : 0.25);
-
-/** The shapes, inside the chart so they can read its motion and the legend's highlight. */
+/** The shapes, inside the chart so they can read its motion. */
 function Shapes() {
   const motion = useChartMotion("radar");
-  const { highlight, opacity } = useChartHighlight();
   return (
     <>
       <Radar
@@ -39,9 +34,7 @@ function Shapes() {
         stroke="var(--color-desktop)"
         strokeWidth={2}
         fill="var(--color-desktop)"
-        fillOpacity={fill(highlight != null && highlight !== "desktop")}
-        strokeOpacity={opacity("desktop")}
-        className="[&_path]:transition-[fill-opacity,stroke-opacity] [&_path]:duration-150 [&_path]:ease-out"
+        fillOpacity={0.25}
         {...motion}
       />
       <Radar
@@ -49,9 +42,7 @@ function Shapes() {
         stroke="var(--color-mobile)"
         strokeWidth={2}
         fill="var(--color-mobile)"
-        fillOpacity={fill(highlight != null && highlight !== "mobile")}
-        strokeOpacity={opacity("mobile")}
-        className="[&_path]:transition-[fill-opacity,stroke-opacity] [&_path]:duration-150 [&_path]:ease-out"
+        fillOpacity={0.25}
         {...motion}
       />
     </>

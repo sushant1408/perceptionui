@@ -9,7 +9,6 @@ import {
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
-  useChartHighlight,
   useChartMotion,
 } from "@/registry/perception/ui/chart";
 
@@ -36,11 +35,10 @@ const count = new Intl.NumberFormat("en-US");
 /** The slices, inside the chart so they can read its motion. The total sits in the hole. */
 function Slices() {
   const motion = useChartMotion("pie");
-  const { opacity } = useChartHighlight();
   return (
-    <Pie data={data} dataKey="visitors" nameKey="browser" innerRadius={60} strokeWidth={2} startAngle={90} endAngle={-270} {...motion}>
+    <Pie data={data} dataKey="visitors" nameKey="browser" innerRadius={60} strokeWidth={2} startAngle={90} endAngle={-270} rootTabIndex={-1} {...motion}>
       {data.map((row) => (
-        <Cell key={row.browser} fill={row.fill} stroke="var(--card)" opacity={opacity(row.browser)} />
+        <Cell key={row.browser} fill={row.fill} stroke="var(--card)" />
       ))}
       <Label
         content={({ viewBox }) =>
