@@ -13,6 +13,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -102,7 +103,7 @@ function ChartContainer({
   const box = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
   const reduced = useReducedMotion();
-  const [entered] = useState(false);
+  const [entered, setEntered] = useState(false);
   const [highlight, setHighlight] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -121,7 +122,16 @@ function ChartContainer({
   }, []);
 
   const chart = Children.only(children);
-  const own = chart.props as ChartHandlers;
+  const own = chart.props as ChartHandlers & { data?: unknown[] };
+  // The bars' stagger lengthens the entrance by one step per category.
+  const categories = own.data?.length ?? 0;
+
+  useEffect(() => {
+    if (!seen || entered) return;
+    const timer = setTimeout(() => setEntered(true), CHART_MOTION.entrance + CHART_MOTION.stagger * categories + 80);
+    return () => clearTimeout(timer);
+  }, [seen, entered, categories]);
+
   const tracked = isValidElement(chart)
     ? cloneElement(chart as ReactElement<ChartHandlers>, {
         onMouseMove: (state, event) => {
@@ -348,6 +358,85 @@ function ChartLegendContent({
   );
 }
 
+export type ChartKind = "line" | "area" | "bar" | "pie" | "radar" | "radial";
+
+/**
+ * Animation props for a series, to spread onto it: the entrance while it plays (lines and areas draw,
+ * pies sweep, radars grow), then a 600ms morph for data changes. Bars rise through `ChartBar` instead.
+ */
+function useChartMotion(kind: ChartKind): {
+  isAnimationActive: boolean;
+  animationDuration?: number;
+  animationEasing?: ComponentProps<typeof RechartsPrimitive.Line>["animationEasing"];
+} {
+  const { reduced, entered } = useChart();
+  if (reduced) return { isAnimationActive: false };
+  if (entered) return { isAnimationActive: true, animationDuration: CHART_MOTION.morph, animationEasing: CHART_MOTION.enter };
+  if (kind === "bar") return { isAnimationActive: false };
+  return {
+    isAnimationActive: true,
+    animationDuration: CHART_MOTION.entrance,
+    animationEasing: kind === "line" || kind === "area" ? CHART_MOTION.draw : CHART_MOTION.enter,
+  };
+}
+
+type ChartBarProps = ComponentProps<typeof RechartsPrimitive.Rectangle> & {
+  /** The category, from Recharts. */
+  index?: number;
+  /** The series' place in a group of bars, so the second rises just after the first. */
+  series?: number;
+  /** The bar's baseline, from Recharts. */
+  stackedBarStart?: number;
+};
+
+/**
+ * A bar for `shape={<ChartBar />}`: rounded on the end away from its baseline, rising once from that
+ * baseline in a left-to-right stagger, and fading while another category is under the pointer.
+ */
+function ChartBar({ index = 0, series = 0, stackedBarStart, ...props }: ChartBarProps) {
+  const { reduced, entered, activeIndex } = useChart();
+  const sideways = RechartsPrimitive.useChartLayout() === "vertical";
+  const group = useRef<SVGGElement>(null);
+  const rise = useRef(!entered && !reduced);
+  const { x = 0, y = 0, width = 0, height = 0 } = props;
+  // Recharts mirrors the corners of a bar with a negative length, so this rounds the far end either way.
+  const radius: [number, number, number, number] = sideways ? [0, 4, 4, 0] : [4, 4, 0, 0];
+  const origin = sideways ? `${stackedBarStart ?? x}px ${y + height / 2}px` : `${x + width / 2}px ${stackedBarStart ?? y + height}px`;
+
+  useLayoutEffect(() => {
+    if (!rise.current) return;
+    rise.current = false;
+    const axis = sideways ? "scaleX" : "scaleY";
+    group.current?.animate([{ transform: `${axis}(0)` }, { transform: `${axis}(1)` }], {
+      duration: CHART_MOTION.entrance,
+      delay: index * CHART_MOTION.stagger + series * CHART_MOTION.groupOffset,
+      easing: CHART_MOTION.enter,
+      fill: "backwards",
+    });
+  }, [sideways, index, series]);
+
+  return (
+    <g
+      ref={group}
+      data-slot="chart-bar"
+      data-radius={radius.join(",")}
+      opacity={activeIndex == null || activeIndex === index ? 1 : CHART_MOTION.dim}
+      className="transition-opacity duration-150 ease-out"
+      style={{ transformOrigin: origin }}
+    >
+      <RechartsPrimitive.Rectangle {...props} radius={radius} />
+    </g>
+  );
+}
+
+/** Props for a series' `activeDot`: 8px across with a 2px ring in the card color, popping in. */
+const chartDot = {
+  r: 4,
+  strokeWidth: 2,
+  stroke: "var(--card)",
+  className: "transition-[r] duration-160 ease-out starting:[r:0] motion-reduce:transition-none",
+};
+
 /** The highlighted series, and the opacity a series should take: 1, or 0.3 while another is highlighted. */
 function useChartHighlight() {
   const { highlight } = useChart();
@@ -372,6 +461,8 @@ function configFor(config: ChartConfig, payload: unknown, key: string) {
 }
 
 export {
+  ChartBar,
+  chartDot,
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
@@ -380,4 +471,5 @@ export {
   ChartTooltipContent,
   useChart,
   useChartHighlight,
+  useChartMotion,
 };
