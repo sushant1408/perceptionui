@@ -188,6 +188,146 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
+  chart: () => (
+    <div className={`${panel} flex w-40 flex-col gap-2 p-3`}>
+      {bar("w-1/2", "bg-(--sk-3)", "h-1")}
+      <div className="flex h-16 items-end gap-1.5 border-b border-(--sk-0) pb-px">
+        {[45, 70, 55, 100, 80].map((height, i) => (
+          <div
+            key={i}
+            style={{ height: `${height}%` }}
+            className={`flex-1 origin-bottom rounded-t-[2px] ${i === 3 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`}
+          />
+        ))}
+      </div>
+    </div>
+  ),
+  "chart-area": () => (
+    <div className={`${panel} flex w-40 flex-col gap-2 p-3`}>
+      {bar("w-1/2", "bg-(--sk-3)", "h-1")}
+      <div className="relative h-16 border-b border-(--sk-0)">
+        <div
+          className="absolute inset-0 bg-(--sk-2)"
+          style={{ clipPath: "polygon(0 55%, 20% 30%, 40% 42%, 60% 12%, 80% 24%, 100% 4%, 100% 100%, 0 100%)" }}
+        />
+        <div
+          className={`absolute inset-0 bg-(--sk-3) ${hl}`}
+          style={{ clipPath: "polygon(0 80%, 20% 66%, 40% 72%, 60% 50%, 80% 60%, 100% 42%, 100% 100%, 0 100%)" }}
+        />
+      </div>
+    </div>
+  ),
+  "chart-bar": () => (
+    <div className={`${panel} flex w-40 flex-col gap-2 p-3`}>
+      {bar("w-1/2", "bg-(--sk-3)", "h-1")}
+      <div className="flex h-16 items-end gap-2 border-b border-(--sk-0) pb-px">
+        {[
+          [60, 35],
+          [85, 55],
+          [70, 45],
+          [100, 65],
+        ].map(([one, two], i) => (
+          <div key={i} className="flex h-full flex-1 items-end gap-0.5">
+            <div style={{ height: `${one}%` }} className={`flex-1 rounded-t-[2px] ${i === 3 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`} />
+            <div style={{ height: `${two}%` }} className="flex-1 rounded-t-[2px] bg-(--sk-1) ring-1 ring-(--sk-2) ring-inset" />
+          </div>
+        ))}
+      </div>
+    </div>
+  ),
+  "chart-line": () => (
+    <div className={`${panel} flex w-40 flex-col gap-2 p-3`}>
+      {bar("w-1/2", "bg-(--sk-3)", "h-1")}
+      {/* 136 x 64: each line is a run of thin rotated bars between its points. */}
+      <div className="relative h-16 w-34 border-b border-(--sk-0)">
+        {[
+          [44, 30, 36, 18, 24, 8],
+          [56, 50, 53, 42, 46, 36],
+        ].map((line, l) =>
+          line.slice(1).map((y, i) => {
+            const x0 = i * 27.2;
+            const dy = y - line[i];
+            return (
+              <div
+                key={`${l}-${i}`}
+                className={`absolute h-0.5 origin-left rounded-full ${l === 0 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`}
+                // Fixed precision, so the server and the browser write the same style.
+                style={{ left: `${x0.toFixed(1)}px`, top: `${line[i]}px`, width: `${Math.hypot(27.2, dy).toFixed(2)}px`, transform: `rotate(${Math.atan2(dy, 27.2).toFixed(4)}rad)` }}
+              />
+            );
+          }),
+        )}
+      </div>
+    </div>
+  ),
+  "chart-pie": () => (
+    <div className={`${panel} flex w-40 items-center gap-3 p-3`}>
+      {/* A donut from gradients: the gray ring, then the picked slice on top. */}
+      <div className="relative size-16 shrink-0">
+        <div
+          className="absolute inset-0 rounded-full"
+          style={{
+            background: "conic-gradient(var(--sk-2) 0 38%, var(--sk-1) 0 70%, var(--sk-2) 0 100%)",
+            mask: "radial-gradient(circle, transparent 46%, #000 47%)",
+          }}
+        />
+        <div
+          className={`absolute inset-0 rounded-full bg-(--sk-3) ${hl}`}
+          style={{
+            mask: "radial-gradient(circle, transparent 46%, #000 47%), conic-gradient(from 252deg, #000 0 30%, transparent 0)",
+            maskComposite: "intersect",
+          }}
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-1.5">
+        {bar("w-full", "bg-(--sk-3)", "h-1")}
+        {bar("w-3/4", "bg-(--sk-2)", "h-1")}
+        {bar("w-1/2", "bg-(--sk-2)", "h-1")}
+      </div>
+    </div>
+  ),
+  "chart-radar": () => (
+    <div className={`${panel} flex w-40 items-center justify-center p-3`}>
+      {/* A hexagon grid with a smaller shape inside, both from clip-path. */}
+      <div className="relative size-20">
+        <div
+          className="absolute inset-0 bg-(--sk-0)"
+          style={{ clipPath: "polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%)" }}
+        />
+        <div
+          className="absolute inset-0 bg-(--sk-1)"
+          style={{ clipPath: "polygon(50% 2%, 91% 26%, 91% 74%, 50% 98%, 9% 74%, 9% 26%)" }}
+        />
+        <div
+          className={`absolute inset-0 bg-(--sk-3) ${hl}`}
+          style={{ clipPath: "polygon(50% 14%, 84% 30%, 74% 64%, 50% 80%, 22% 66%, 30% 34%)" }}
+        />
+      </div>
+    </div>
+  ),
+  "chart-radial": () => (
+    <div className={`${panel} flex w-40 items-center justify-center p-3`}>
+      {/* Three rings from conic gradients, each cut to a band; the outer one is the picked series. */}
+      <div className="relative size-20">
+        {[
+          { inset: "inset-0", share: 82, tone: `bg-(--sk-3) ${hl}` },
+          { inset: "inset-2.5", share: 64, tone: "bg-(--sk-2)" },
+          { inset: "inset-5", share: 46, tone: "bg-(--sk-2)" },
+        ].map((ring) => (
+          <div key={ring.inset} className={`absolute ${ring.inset} rounded-full`}>
+            <div className="absolute inset-0 rounded-full bg-(--sk-0)" style={{ mask: "radial-gradient(circle, transparent 72%, #000 73%)" }} />
+            <div
+              className={`absolute inset-0 rounded-full ${ring.tone}`}
+              style={{
+                mask: `radial-gradient(circle, transparent 72%, #000 73%), conic-gradient(#000 0 ${ring.share}%, transparent 0)`,
+                maskComposite: "intersect",
+              }}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  ),
   checkbox: () => (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center gap-2">

@@ -1,0 +1,92 @@
+---
+title: Area Chart
+description: Areas that draw in from the left, for amounts over time and how they add up.
+---
+
+<ComponentPreview name="chart-area-demo" />
+
+## Installation
+
+An area chart is a [Chart](/docs/components/chart) with Recharts' `AreaChart` inside, in a [Card](/docs/components/card), so there's no component of its own to install.
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/chart.json https://perceptionui.dev/r/card.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Add [Chart](/docs/components/chart#installation) and [Card](/docs/components/card) by following their Manual steps.
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
+import { ChartContainer, chartDot, ChartTooltip, ChartTooltipContent, useChartHighlight, useChartMotion } from "@/components/ui/chart";
+```
+
+```tsx
+function Series() {
+  const motion = useChartMotion("area");
+  const { opacity } = useChartHighlight();
+  return (
+    <Area
+      dataKey="desktop"
+      type="natural"
+      stroke="var(--color-desktop)"
+      fill="var(--color-desktop)"
+      fillOpacity={0.2}
+      style={{ opacity: opacity("desktop") }}
+      activeDot={chartDot}
+      {...motion}
+    />
+  );
+}
+
+<ChartContainer config={config} className="aspect-auto h-56 w-full">
+  <AreaChart accessibilityLayer data={data}>
+    <CartesianGrid vertical={false} />
+    <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
+    <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+    <Series />
+  </AreaChart>
+</ChartContainer>;
+```
+
+Each area draws in from the left the first time the chart is a third in view, and moves to new values after that. The series sits in its own component so `useChartMotion` can read the chart's motion; see [Motion](/docs/components/chart#motion).
+
+## Examples
+
+### Straight lines
+
+`type="linear"` joins the points with straight segments, for data where a smooth curve would suggest values between them.
+
+<ComponentPreview name="chart-area-linear" />
+
+### Stacked
+
+The same `stackId` on both areas stacks them, so the top edge is the total.
+
+<ComponentPreview name="chart-area-stacked" />
+
+### Gradient
+
+A `linearGradient` per series fades each area toward the baseline. Give the ids a `useId()` prefix so two charts on one page don't share them.
+
+<ComponentPreview name="chart-area-gradient" />
+
+### Interactive
+
+A [Toggle Group](/docs/components/toggle-group) picks the last 7, 30 or 90 days, and the areas morph to the new range.
+
+<ComponentPreview name="chart-area-interactive" />
+
+## Accessibility
+
+- Recharts' `accessibilityLayer` makes the chart focusable: arrow keys move between points and the tooltip reads each one out.
+- The legend names every series in text, so no series is told apart by color alone.
+- With reduced motion the areas appear complete and change without animating.

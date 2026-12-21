@@ -10367,6 +10367,41 @@
       ]
     },
     {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Charts on Recharts that sweep in once, morph when the data changes, and theme from a config.",
+      "dependencies": [
+        "recharts@3.11.3",
+        "react-is@^19"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "cssVars": {
+        "light": {
+          "chart-1": "oklch(0.601 0.151 125)",
+          "chart-2": "oklch(0.68 0.172 254.9)",
+          "chart-3": "oklch(0.471 0.2 344.9)",
+          "chart-4": "oklch(0.681 0.2 38.1)",
+          "chart-5": "oklch(0.68 0.133 227.9)"
+        },
+        "dark": {
+          "chart-1": "oklch(0.689 0.173 124.9)",
+          "chart-2": "oklch(0.639 0.197 255.1)",
+          "chart-3": "oklch(0.52 0.2 344.8)",
+          "chart-4": "oklch(0.699 0.196 37.9)",
+          "chart-5": "oklch(0.641 0.124 227.6)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/perception/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "carousel-demo",
       "type": "registry:example",
       "title": "Carousel demo",
@@ -10490,6 +10525,655 @@
       "files": [
         {
           "path": "src/registry/perception/examples/carousel-wheel.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-area-demo",
+      "type": "registry:example",
+      "title": "Area chart",
+      "description": "Two series as smooth areas, by month.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-area-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-area-gradient",
+      "type": "registry:example",
+      "title": "Area chart with a gradient",
+      "description": "Areas that fade out toward the baseline.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-area-gradient.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-area-interactive",
+      "type": "registry:example",
+      "title": "Interactive area chart",
+      "description": "90 days of visitors with a 7, 30 and 90 day toggle.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-area-interactive.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-area-linear",
+      "type": "registry:example",
+      "title": "Area chart with straight lines",
+      "description": "Areas drawn point to point, with no smoothing.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-area-linear.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-area-stacked",
+      "type": "registry:example",
+      "title": "Stacked area chart",
+      "description": "One series stacked on another, so the top edge is the total.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-area-stacked.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-bar-active",
+      "type": "registry:example",
+      "title": "Bar chart with one bar emphasized",
+      "description": "The busiest month at full strength, the others stepped back.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-bar-active.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-bar-demo",
+      "type": "registry:example",
+      "title": "Bar chart",
+      "description": "Two series side by side, by month.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-bar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-bar-horizontal",
+      "type": "registry:example",
+      "title": "Horizontal bar chart",
+      "description": "Bars that grow sideways, labeled at their ends.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-bar-horizontal.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-bar-negative",
+      "type": "registry:example",
+      "title": "Bar chart with negative values",
+      "description": "Gains and drops either side of zero, each rounded at its end.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-bar-negative.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-bar-stacked",
+      "type": "registry:example",
+      "title": "Stacked bar chart",
+      "description": "Two series stacked, parted by a 2px edge, round only at the top.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-bar-stacked.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-demo",
+      "type": "registry:example",
+      "title": "Chart demo",
+      "description": "A bar chart of installs by device, with a year toggle that morphs the bars.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-line-demo",
+      "type": "registry:example",
+      "title": "Line chart",
+      "description": "One series as a smooth line, by month.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-line-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-line-dots",
+      "type": "registry:example",
+      "title": "Line chart with dots",
+      "description": "A dot on every point, ringed in the card color.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-line-dots.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-line-labeled",
+      "type": "registry:example",
+      "title": "Line chart with end labels",
+      "description": "Each line named once, at its end, in place of a legend.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-line-labeled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-line-multiple",
+      "type": "registry:example",
+      "title": "Line chart with three series",
+      "description": "Three lines, named in the legend.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-line-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-line-step",
+      "type": "registry:example",
+      "title": "Step line chart",
+      "description": "A count that jumps, drawn in steps.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-line-step.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-pie-demo",
+      "type": "registry:example",
+      "title": "Pie chart",
+      "description": "A donut of visitors by browser, with the total in the middle.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-pie-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-pie-interactive",
+      "type": "registry:example",
+      "title": "Interactive pie chart",
+      "description": "A month picked from a Select pulls out its slice.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-pie-interactive.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-pie-labeled",
+      "type": "registry:example",
+      "title": "Pie chart with labels",
+      "description": "Each slice's count beside it.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-pie-labeled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-pie-legend",
+      "type": "registry:example",
+      "title": "Pie chart with a legend",
+      "description": "Six slices named in a legend, the smallest folded into one gray slice.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-pie-legend.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-pie-separated",
+      "type": "registry:example",
+      "title": "Separated pie chart",
+      "description": "Slices parted by a gap, with rounded corners.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-pie-separated.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radar-demo",
+      "type": "registry:example",
+      "title": "Radar chart",
+      "description": "One series as a shape that grows from the center.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radar-dots",
+      "type": "registry:example",
+      "title": "Radar chart with dots",
+      "description": "A dot on each spoke, ringed in the card color.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radar-dots.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radar-grid-circle",
+      "type": "registry:example",
+      "title": "Radar chart with a circle grid",
+      "description": "Rings instead of polygons behind the shape.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radar-grid-circle.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radar-multiple",
+      "type": "registry:example",
+      "title": "Radar chart with two series",
+      "description": "Two shapes; the legend fades the other one's fill.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radar-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radial-demo",
+      "type": "registry:example",
+      "title": "Radial bar chart",
+      "description": "Rings that sweep clockwise from the top, one per browser.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radial-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radial-label",
+      "type": "registry:example",
+      "title": "Radial bar chart with labels",
+      "description": "Each ring named where it starts.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radial-label.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radial-stacked",
+      "type": "registry:example",
+      "title": "Stacked radial bar chart",
+      "description": "One ring split in two, with the total in the middle.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radial-stacked.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radial-text",
+      "type": "registry:example",
+      "title": "Radial bar chart with text",
+      "description": "One value against a goal, with the count in the middle.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radial-text.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-tooltip-dot",
+      "type": "registry:example",
+      "title": "Chart tooltip with dots",
+      "description": "The default tooltip, a dot beside each value.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-tooltip-dot.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-tooltip-line",
+      "type": "registry:example",
+      "title": "Chart tooltip with lines",
+      "description": "A tooltip with a bar beside each value.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-tooltip-line.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-tooltip-dashed",
+      "type": "registry:example",
+      "title": "Chart tooltip with dashes",
+      "description": "A tooltip with a dashed mark beside each value.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-tooltip-dashed.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-tooltip-no-label",
+      "type": "registry:example",
+      "title": "Chart tooltip without a label",
+      "description": "A tooltip that shows only the values.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-tooltip-no-label.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-tooltip-formatter",
+      "type": "registry:example",
+      "title": "Chart tooltip with a formatter",
+      "description": "A tooltip that words each value its own way.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-tooltip-formatter.tsx",
           "type": "registry:example"
         }
       ]
