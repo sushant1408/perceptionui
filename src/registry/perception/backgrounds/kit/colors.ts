@@ -17,5 +17,3 @@ export function resolveColor(el: Element, css: string): RGB {
   const [r, g, b] = colorProbe.getImageData(0, 0, 1, 1).data;
   return [r / 255, g / 255, b / 255];
 }
-
-export const rgba = ([r, g, b]: RGB, a: number) => `rgba(${Math.round(r * 255)},${Math.round(g * 255)},${Math.round(b * 255)},${a})`;

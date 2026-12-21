@@ -12099,6 +12099,81 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "aurora-background",
+      "type": "registry:ui",
+      "title": "Aurora Background",
+      "description": "Soft ribbons of colored light drifting along the top edge.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/aurora-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "contours-background",
+      "type": "registry:ui",
+      "title": "Contours Background",
+      "description": "Topographic lines over terrain that slowly reshapes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/contours-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "halftone-background",
+      "type": "registry:ui",
+      "title": "Halftone Background",
+      "description": "Print-style dots that swell and empty, lighting up under the pointer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/halftone-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pixels-background",
+      "type": "registry:ui",
+      "title": "Pixels Background",
+      "description": "Square cells switching on and off, sparkling under the pointer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/pixels-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "horizon-background",
+      "type": "registry:ui",
+      "title": "Horizon Background",
+      "description": "A grid floor gliding toward a softly lit horizon.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/horizon-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
