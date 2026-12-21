@@ -20,7 +20,6 @@ export default function TextAnimationsPage() {
   const entries = textSlugs.flatMap((slug) => bySlug.get(slug) ?? []);
   return (
     <CatalogPage
-      current="/text-animations"
       title="Text animations"
       intro={`${entries.length} text animations on GSAP. Each one installs on its own, with its own page and settings.`}
       entries={entries}

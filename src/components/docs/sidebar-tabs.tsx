@@ -1,13 +1,13 @@
 "use client";
 
-import { CaseSensitive, ImageIcon, LayoutGrid, Puzzle } from "lucide-react";
+import { CaseSensitive, ChartArea, ImageIcon, LayoutGrid, Puzzle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
-import { textSlugs as textSlugList } from "@/lib/families";
+import { chartSlugs as chartSlugList, textSlugs as textSlugList } from "@/lib/families";
 import { ToggleGroup, ToggleGroupItem } from "@/registry/perception/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/perception/ui/tooltip";
 
-type SidebarTab = "all" | "components" | "text";
+type SidebarTab = "all" | "components" | "text" | "charts";
 
 // One choice shared by the desktop sidebar and the mobile drawer, which each render the tabs. It
 // lives as long as the docs layout, so it holds across pages and starts over at All on reload.
@@ -33,18 +33,21 @@ const subscribe = (listener: () => void) => {
 };
 
 const textSlugs = new Set(textSlugList);
+const chartSlugs = new Set(chartSlugList);
 
 /** The tab whose section holds this page. */
 function tabFor(pathname: string): SidebarTab | null {
   const slug = pathname.match(/^\/docs\/components\/([^/]+)/)?.[1];
   if (!slug) return null;
-  return textSlugs.has(slug) ? "text" : "components";
+  if (textSlugs.has(slug)) return "text";
+  return chartSlugs.has(slug) ? "charts" : "components";
 }
 
 const tabs = [
   { value: "all", label: "All", icon: LayoutGrid },
   { value: "components", label: "Components", icon: Puzzle },
   { value: "text", label: "Text animations", icon: CaseSensitive },
+  { value: "charts", label: "Charts", icon: ChartArea },
 ] as const;
 
 /** Icon tabs above the docs sidebar that narrow it to one section. Each names itself in a tooltip. */

@@ -1,17 +1,25 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
-import { REPOSITORY_URL } from "./github-stars";
-import { SITE_LINKS } from "./site-header";
+import { cn } from "@/registry/perception/lib/utils";
+import { REPOSITORY_URL } from "@/lib/repository";
 import { SiteThemeSwitcher } from "./site-theme-switcher";
 import { Wordmark } from "./wordmark";
 
 const footerLink =
   "rounded-sm text-sm text-muted-foreground outline-1 -outline-offset-1 outline-transparent transition-[color,outline-color,box-shadow] duration-150 ease-out hover:text-foreground focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20";
 
-// The sections are listed again here because on phones the header hides them.
 const columns = [
-  { title: "Product", links: [...SITE_LINKS, { href: "/docs/installation", label: "Installation" }] },
+  {
+    title: "Product",
+    links: [
+      { href: "/components", label: "Components" },
+      { href: "/text-animations", label: "Text animations" },
+      { href: "/utilities", label: "Utilities" },
+      { href: "/docs", label: "Docs" },
+      { href: "/docs/installation", label: "Installation" },
+    ],
+  },
   {
     title: "Start with",
     links: [
@@ -60,7 +68,21 @@ export function SiteFooter({ children }: { children?: ReactNode }) {
       </div>
       <Wordmark />
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-6 text-sm text-muted-foreground">
-        <span>2026 PerceptionUI. MIT licensed.</span>
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span>2026 PerceptionUI</span>
+          <span aria-hidden="true">·</span>
+          <span>MIT licensed</span>
+          {/* On phones the credit takes its own line, so no dot is left hanging. */}
+          <span aria-hidden="true" className="max-sm:hidden">
+            ·
+          </span>
+          <span className="max-sm:basis-full">
+            Built with love by{" "}
+            <Link href="https://x.com/sushant1408" className={cn(footerLink, "font-medium text-foreground/80")}>
+              @sushant1408
+            </Link>
+          </span>
+        </p>
         <SiteThemeSwitcher variant="switch" />
       </div>
     </footer>

@@ -1,0 +1,74 @@
+---
+title: Radar Chart
+description: Shapes that grow from the center, for comparing several measures at once.
+---
+
+<ComponentPreview name="chart-radar-demo" />
+
+## Installation
+
+A radar chart is a [Chart](/docs/components/chart) with Recharts' `RadarChart` inside, in a [Card](/docs/components/card), so there's no component of its own to install.
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/chart.json https://perceptionui.dev/r/card.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Add [Chart](/docs/components/chart#installation) and [Card](/docs/components/card) by following their Manual steps.
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, useChartMotion } from "@/components/ui/chart";
+```
+
+```tsx
+function Shapes() {
+  const motion = useChartMotion("radar");
+  return <Radar dataKey="desktop" stroke="var(--color-desktop)" strokeWidth={2} fill="var(--color-desktop)" fillOpacity={0.25} {...motion} />;
+}
+
+<ChartContainer config={config} className="mx-auto aspect-square h-64">
+  <RadarChart accessibilityLayer data={data}>
+    <PolarGrid />
+    <PolarAngleAxis dataKey="month" />
+    <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+    <Shapes />
+  </RadarChart>
+</ChartContainer>;
+```
+
+The shape grows from the center the first time the chart is a third in view. See [Motion](/docs/components/chart#motion).
+
+## Examples
+
+### Multiple
+
+With two shapes, pointing at one in the legend fades the other's outline to 0.3 and its fill to 0.03, so the one you picked reads alone. The fills sit at 0.25, low enough to see one shape through the other.
+
+<ComponentPreview name="chart-radar-multiple" />
+
+### Dots
+
+A dot on each spoke, ringed in the card color.
+
+<ComponentPreview name="chart-radar-dots" />
+
+### Circle grid
+
+`gridType="circle"` draws rings behind the shape instead of polygons.
+
+<ComponentPreview name="chart-radar-grid-circle" />
+
+## Accessibility
+
+- Recharts' `accessibilityLayer` makes the chart focusable: arrow keys move between spokes and the tooltip reads each one out.
+- The angle axis names every spoke, and a legend names every series, so nothing is told apart by color alone.
+- With reduced motion the shapes appear at full size and change without animating.

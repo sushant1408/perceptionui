@@ -92,13 +92,26 @@ export interface CommandOwnProps {
    * @defaultValue "Command menu"
    */
   label?: string;
+  /**
+   * Called when the highlight moves to another item, by keyboard, pointer or a changed list, with that item's
+   * `value` (its text when it has none). Called with `null` when no item is shown. Use it to show more about
+   * the highlighted item beside the list.
+   */
+  onHighlightChange?: (value: string | null) => void;
 }
 
 /**
  * A search field over a list of commands. Typing filters the list; the arrows move the highlight
  * while focus stays in the field, and Enter runs the highlighted item.
  */
-function Command({ filter = true, label = "Command menu", className, children, ...props }: CommandOwnProps & ComponentProps<"div">) {
+function Command({
+  filter = true,
+  label = "Command menu",
+  onHighlightChange,
+  className,
+  children,
+  ...props
+}: CommandOwnProps & ComponentProps<"div">) {
   const [search, setSearch] = useState("");
   const [active, setActive] = useState<string | null>(null);
   const [count, register] = useCounter();
@@ -106,8 +119,10 @@ function Command({ filter = true, label = "Command menu", className, children, .
   const listRef = useRef<HTMLDivElement>(null);
 
   // Keep a highlight on a shown, enabled item: the first one after each search, or when the
-  // highlighted one is filtered out, disabled or swapped for another. It checks after every
-  // render because items can change without their number changing.
+  // highlighted one is filtered out, disabled or swapped for another. A new search scrolls the list
+  // back to its top, so the highlight and its group heading show; otherwise it scrolls only if the
+  // first item is out of view. It checks after every render because items can change without their
+  // number changing.
   const lastSearch = useRef(search);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- on purpose; setActive only runs when the highlight is invalid
   useLayoutEffect(() => {
@@ -115,9 +130,23 @@ function Command({ filter = true, label = "Command menu", className, children, .
     const searched = lastSearch.current !== search;
     lastSearch.current = search;
     if (searched || !items.some((item) => item.id === active)) {
-      const first = items[0]?.id ?? null;
-      if (first !== active) setActive(first);
+      const first = items[0] ?? null;
+      if ((first?.id ?? null) !== active) setActive(first?.id ?? null);
+      const list = listRef.current;
+      if (list && first && (searched || first.getBoundingClientRect().top < list.getBoundingClientRect().top)) list.scrollTop = 0;
     }
+  });
+
+  // Reports the highlighted item's value whenever it changes. Checked after every render, since an item can
+  // keep its place in the list while its value changes.
+  const reported = useRef<string | null | undefined>(undefined);
+  useLayoutEffect(() => {
+    const value = active ? (document.getElementById(active)?.getAttribute("data-value") ?? null) : null;
+    // Items are shown but the highlight hasn't landed yet: it will on the next render.
+    if (value === null && enabledItems(listRef.current).length > 0) return;
+    if (value === reported.current) return;
+    reported.current = value;
+    onHighlightChange?.(value);
   });
 
   const state = useMemo(

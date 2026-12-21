@@ -1,0 +1,92 @@
+---
+title: Line Chart
+description: Lines that draw in from the left, for a trend over time.
+---
+
+<ComponentPreview name="chart-line-demo" />
+
+## Installation
+
+A line chart is a [Chart](/docs/components/chart) with Recharts' `LineChart` inside, in a [Card](/docs/components/card), so there's no component of its own to install.
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/chart.json https://perceptionui.dev/r/card.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Add [Chart](/docs/components/chart#installation) and [Card](/docs/components/card) by following their Manual steps.
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { CartesianGrid, Line, LineChart, XAxis } from "recharts";
+import { ChartContainer, chartDot, ChartTooltip, ChartTooltipContent, useChartHighlight, useChartMotion } from "@/components/ui/chart";
+```
+
+```tsx
+function Series() {
+  const motion = useChartMotion("line");
+  const { opacity } = useChartHighlight();
+  return (
+    <Line
+      dataKey="stars"
+      type="natural"
+      stroke="var(--color-stars)"
+      strokeWidth={2}
+      dot={false}
+      activeDot={chartDot}
+      style={{ opacity: opacity("stars") }}
+      {...motion}
+    />
+  );
+}
+
+<ChartContainer config={config} className="aspect-auto h-56 w-full">
+  <LineChart accessibilityLayer data={data}>
+    <CartesianGrid vertical={false} />
+    <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
+    <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+    <Series />
+  </LineChart>
+</ChartContainer>;
+```
+
+Each line draws in from the left the first time the chart is a third in view. `chartDot` marks the point under the pointer: 8px across, with a 2px ring in the card color. See [Motion](/docs/components/chart#motion).
+
+## Examples
+
+### Multiple
+
+Up to five series take the five chart colors in order. Pointing at one in the legend steps the others back.
+
+<ComponentPreview name="chart-line-multiple" />
+
+### Dots
+
+A dot on every point, for data measured only at those points. The ring in the card color keeps dots apart where lines cross.
+
+<ComponentPreview name="chart-line-dots" />
+
+### Step
+
+`type="step"` holds each value until the next one, for counts that jump rather than drift.
+
+<ComponentPreview name="chart-line-step" />
+
+### Labeled
+
+A `LabelList` with a `valueAccessor` names each line once, at its last point, so there's no legend to look across to. Leave room on the right with the chart's `margin`.
+
+<ComponentPreview name="chart-line-labeled" />
+
+## Accessibility
+
+- Recharts' `accessibilityLayer` makes the chart focusable: arrow keys move between points and the tooltip reads each one out.
+- A legend or end labels name every line in text, so no line is told apart by color alone.
+- With reduced motion the lines appear complete and change without animating.

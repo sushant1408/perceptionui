@@ -1,10 +1,9 @@
 import { Star } from "lucide-react";
 import { cacheLife } from "next/cache";
 import { BrandLogo } from "@/components/brand-logo";
+import { REPOSITORY, REPOSITORY_URL } from "@/lib/repository";
 import { cn } from "@/registry/perception/lib/utils";
 
-export const REPOSITORY = "sushant1408/perceptionui";
-export const REPOSITORY_URL = `https://github.com/${REPOSITORY}`;
 
 /** A star count as GitHub shows it: 999, 1.2k, 12.3k, 1.3m. */
 export function formatStars(stars: number): string {
@@ -14,13 +13,17 @@ export function formatStars(stars: number): string {
   return short(stars / 1_000_000, "m");
 }
 
-/** The repository's star count, read at most once an hour. Null while the repository is private or GitHub can't be reached. */
-async function fetchStars(): Promise<number | null> {
-  "use cache";
-  cacheLife("hours");
+/** The repository's star count, or null when GitHub refuses or can't be reached. */
+async function readStars(): Promise<number | null> {
+  // Logged in, the token gets its own 5,000 requests an hour; without it, the build and server machines share 60 an hour per address.
+  const token = process.env.GITHUB_TOKEN;
   try {
     const response = await fetch(`https://api.github.com/repos/${REPOSITORY}`, {
-      headers: { Accept: "application/vnd.github+json", "User-Agent": "perceptionui.dev" },
+      headers: {
+        Accept: "application/vnd.github+json",
+        "User-Agent": "perceptionui.dev",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
     });
     if (!response.ok) return null;
     const { stargazers_count: stars } = (await response.json()) as { stargazers_count?: unknown };
@@ -30,6 +33,14 @@ async function fetchStars(): Promise<number | null> {
   }
 }
 
+/** The star count, kept for an hour. A miss is kept only for minutes, so the count returns soon after GitHub answers again. */
+async function fetchStars(): Promise<number | null> {
+  "use cache";
+  const stars = await readStars();
+  if (stars === null) cacheLife("minutes");
+  else cacheLife("hours");
+  return stars;
+}
 
 export function GitHubStarsLink({ stars, className }: { stars: number | null; className?: string }) {
   const count = stars === null ? null : formatStars(stars);

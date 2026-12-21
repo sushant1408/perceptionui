@@ -4,19 +4,13 @@ import { Logo } from "@/components/brand/logo";
 import { SiteThemeSwitcher } from "@/components/site/site-theme-switcher";
 import { cn } from "@/registry/perception/lib/utils";
 import { GitHubStars, GitHubStarsLink } from "./github-stars";
-
-export const SITE_LINKS = [
-  { href: "/components", label: "Components" },
-  { href: "/text-animations", label: "Text animations" },
-  { href: "/utilities", label: "Utilities" },
-  { href: "/docs", label: "Docs" },
-] as const;
+import { SearchButton } from "./search-button";
 
 const linkLook =
-  "inline-flex h-10 items-center rounded-md px-3 text-sm font-medium text-muted-foreground outline-1 -outline-offset-1 outline-transparent transition-[color,outline-color,box-shadow] duration-150 ease-out hover:text-foreground focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20 aria-[current=page]:text-foreground";
+  "inline-flex h-10 items-center rounded-md px-3 text-sm font-medium text-muted-foreground outline-1 -outline-offset-1 outline-transparent transition-[color,outline-color,box-shadow] duration-150 ease-out hover:text-foreground focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20";
 
-/** The site's top bar, kept in view as the page scrolls: logo, the main sections, the GitHub link with its stars, and the theme toggle. */
-export function SiteHeader({ current }: { current?: (typeof SITE_LINKS)[number]["href"] }) {
+/** The site's top bar, kept in view as the page scrolls: logo, the docs link, the GitHub link with its stars, and the theme toggle. */
+export function SiteHeader() {
   return (
     <header
       data-slot="site-header"
@@ -27,13 +21,12 @@ export function SiteHeader({ current }: { current?: (typeof SITE_LINKS)[number][
         <Logo />
       </Link>
       <div className="flex items-center gap-1">
-        {/* On phones the sections move to the footer, so the bar keeps to one line. */}
+        {/* On phones the footer carries the links, so the bar keeps to one line. */}
+        <SearchButton />
         <nav aria-label="Main" className="flex items-center gap-1 max-sm:hidden">
-          {SITE_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} aria-current={link.href === current ? "page" : undefined} className={linkLook}>
-              {link.label}
-            </Link>
-          ))}
+          <Link href="/docs" className={linkLook}>
+            Docs
+          </Link>
         </nav>
         {/* The count is cached for an hour; until it's read, the plain link holds its place. */}
         <Suspense fallback={<GitHubStarsLink stars={null} />}>

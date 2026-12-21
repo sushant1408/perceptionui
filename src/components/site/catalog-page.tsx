@@ -7,7 +7,6 @@ import { SiteHeader } from "./site-header";
 
 /** A gallery page: the site header, a title and intro, and the grid of docs pages. */
 export function CatalogPage({
-  current,
   title,
   intro,
   entries,
@@ -15,7 +14,6 @@ export function CatalogPage({
   favorites,
   groups,
 }: {
-  current: "/components" | "/text-animations" | "/utilities";
   title: string;
   intro: ReactNode;
   entries: CatalogEntry[];
@@ -25,7 +23,7 @@ export function CatalogPage({
 }) {
   return (
     <div className="flex flex-1 flex-col">
-      <SiteHeader current={current} />
+      <SiteHeader />
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-6 pt-10 pb-24">
         <div className="flex max-w-3xl flex-col gap-4">
           <h1 className="text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-5xl">{title}</h1>
