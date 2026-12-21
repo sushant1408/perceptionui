@@ -36,7 +36,8 @@ export function toSearchEntry(page: { url: string; data: { title?: string; descr
     description: page.data.description ?? "",
     section,
     family: section === "guides" ? null : familyOf(slug),
-    install: primaryInstallCommand(raw),
+    // A guide's commands set up a project or a framework; they aren't this page's install.
+    install: section === "guides" ? null : primaryInstallCommand(raw),
     slug,
   };
 }

@@ -119,9 +119,10 @@ function Command({
   const listRef = useRef<HTMLDivElement>(null);
 
   // Keep a highlight on a shown, enabled item: the first one after each search, or when the
-  // highlighted one is filtered out, disabled or swapped for another. The list scrolls back to
-  // its top with it, so the new highlight and its group heading are in view. It checks after
-  // every render because items can change without their number changing.
+  // highlighted one is filtered out, disabled or swapped for another. A new search scrolls the list
+  // back to its top, so the highlight and its group heading show; otherwise it scrolls only if the
+  // first item is out of view. It checks after every render because items can change without their
+  // number changing.
   const lastSearch = useRef(search);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- on purpose; setActive only runs when the highlight is invalid
   useLayoutEffect(() => {
@@ -129,9 +130,10 @@ function Command({
     const searched = lastSearch.current !== search;
     lastSearch.current = search;
     if (searched || !items.some((item) => item.id === active)) {
-      const first = items[0]?.id ?? null;
-      if (first !== active) setActive(first);
-      if (listRef.current) listRef.current.scrollTop = 0;
+      const first = items[0] ?? null;
+      if ((first?.id ?? null) !== active) setActive(first?.id ?? null);
+      const list = listRef.current;
+      if (list && first && (searched || first.getBoundingClientRect().top < list.getBoundingClientRect().top)) list.scrollTop = 0;
     }
   });
 
@@ -405,11 +407,11 @@ export interface CommandDialogOwnProps {
    */
   description?: string;
   /**
-   * Width of the dialog: 24rem, 28rem, 36rem, or 52rem for `xl`, wide enough for a list with a panel beside it.
-   * @remarks `"sm" | "default" | "lg" | "xl"`
+   * Width of the dialog.
+   * @remarks `"sm" | "default" | "lg"`
    * @defaultValue "default"
    */
-  size?: "sm" | "default" | "lg" | "xl";
+  size?: "sm" | "default" | "lg";
 }
 
 /** A Command in a Dialog, for a palette opened with a shortcut like Cmd+K. Put a Command inside. */
@@ -422,11 +424,7 @@ function CommandDialog({
 }: CommandDialogOwnProps & Omit<ComponentProps<typeof Dialog>, "children"> & { children?: ReactNode }) {
   return (
     <Dialog {...props}>
-      <DialogContent
-        size={size === "xl" ? "lg" : size}
-        className={size === "xl" ? "w-[min(52rem,calc(100vw-2rem))]" : undefined}
-        showCloseButton={false}
-      >
+      <DialogContent size={size} showCloseButton={false}>
         <DialogHeader className="sr-only">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>

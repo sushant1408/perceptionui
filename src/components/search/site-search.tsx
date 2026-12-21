@@ -88,7 +88,7 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
   const entries = useSearchEntries();
   const router = useRouter();
   const pathname = usePathname();
-  const { search, onSearchChange, isLoading, data } = useFetchSearch({ api: "/api/search", delayMs: 100 });
+  const { search, onSearchChange, isLoading, data, error } = useFetchSearch({ api: "/api/search", delayMs: 100 });
   const recent = useRecentPages();
   const favorites = useFavorites();
   const manager = usePackageManager();
@@ -174,7 +174,7 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
   const query = search.trim();
   const current = byUrl.get(pathname);
   let groups: Group[];
-  let empty = false;
+  let empty: string | null = null;
 
   if (!query) {
     groups = [];
@@ -239,8 +239,9 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
       ),
     }));
     groups.push(...actionGroups(matchActions(query, SITE_ACTIONS)));
-    if (groups.length === 0 && data && !isLoading) {
-      empty = true;
+    if (groups.length === 0 && (data || error) && !isLoading) {
+      // A failed search never ran, so it can't claim there were no results.
+      empty = error && data?.query !== query ? "Search is unavailable right now." : `No results for "${query}"`;
       groups = actionGroups(SITE_ACTIONS.filter((action) => action.id === "goto-components" || action.id === "goto-text"));
     }
   }
@@ -282,14 +283,15 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
         <CommandList className="max-h-[min(26rem,60dvh)]">
             {empty ? (
               <p data-slot="search-empty" className="px-3 pt-5 pb-3 text-center text-sm text-balance text-muted-foreground">
-                No results for &quot;{query}&quot;
+                {empty}
               </p>
             ) : null}
             {groups.map((group) => (
               <CommandGroup key={group.heading} heading={group.heading}>
                 {group.rows.map((row) => (
                   <CommandItem
-                    key={row.value}
+                    // Rows from a new answer are new rows, so Command highlights the first of them.
+                    key={`${data?.query ?? ""}:${row.value}`}
                     value={row.value}
                     onSelect={row.run}
                     // A row with a description grows past Command's one-line height to hold both lines.
@@ -308,16 +310,22 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
         </CommandList>
         <div
           data-slot="search-footer"
-          aria-live="polite"
-          // Key hints mean nothing on touch, and ⌘C can't be pressed there.
-          className="flex h-10 items-center gap-4 border-t border-border px-3 text-xs text-muted-foreground pointer-coarse:hidden"
+          // Key hints mean nothing on touch, and ⌘C can't be pressed there; a copy message still shows.
+          className={cn(
+            "flex h-10 items-center gap-4 border-t border-border px-3 text-xs text-muted-foreground",
+            !flash && "pointer-coarse:hidden",
+          )}
         >
-          {flash ? (
-            <span className="flex items-center gap-1.5 text-foreground">
-              <Check aria-hidden className="size-3.5" />
-              {flash}
-            </span>
-          ) : (
+          {/* Only the copy message is announced; the key hints change with every move. */}
+          <span data-slot="search-status" aria-live="polite" className={flash ? "flex items-center gap-1.5 text-foreground" : "sr-only"}>
+            {flash ? (
+              <>
+                <Check aria-hidden className="size-3.5" />
+                {flash}
+              </>
+            ) : null}
+          </span>
+          {flash ? null : (
             <>
               <span className="flex items-center gap-1.5">
                 <Kbd aria-label="Up">
