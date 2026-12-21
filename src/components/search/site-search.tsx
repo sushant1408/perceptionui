@@ -23,6 +23,7 @@ import {
   Type,
   Wrench,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { type KeyboardEvent, type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { applyChoice } from "@/brand/theme";
@@ -77,6 +78,9 @@ const actionIcons: Record<string, LucideIcon> = {
 };
 
 const icon = (Icon: LucideIcon) => <Icon aria-hidden />;
+
+// The panel brings every sketch and text preview with it, so it loads when the dialog first opens.
+const SearchPanel = dynamic(() => import("./search-panel").then((module) => module.SearchPanel), { ssr: false });
 
 const noSubscription = () => () => {};
 const onApple = () => /mac|iphone|ipad/i.test(navigator.userAgent);
@@ -307,7 +311,9 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
               </CommandGroup>
             ))}
           </CommandList>
-          <aside aria-hidden className="max-md:hidden" />
+          <aside className="max-md:hidden">
+            <SearchPanel highlight={highlightedRow?.highlight ?? null} manager={manager} />
+          </aside>
         </div>
         <div
           data-slot="search-footer"

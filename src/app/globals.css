@@ -5,6 +5,18 @@
 @import "fumadocs-ui/css/preset.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* A gallery sketch plays while its card is pointed at or focused, or when a parent asks it to,
+ * as the site search's preview panel does. Pointing only counts on devices that really hover. */
+@custom-variant sketch-on {
+  @media (hover: hover) {
+    &:where(.group\/card:hover *) {
+      @slot;
+    }
+  }
+  &:where(.group\/card:has(:focus-visible) *, [data-sketch-play] *) {
+    @slot;
+  }
+}
 
 /* Brand scales. Tailwind's default palette is cleared in reset-colors.css. */
 @theme {

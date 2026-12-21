@@ -35,8 +35,8 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
-const hl = "transition-colors duration-200 ease-out group-hover/card:!bg-primary group-has-[:focus-visible]/card:!bg-primary";
-const hlText = "transition-colors duration-200 ease-out group-hover/card:!text-primary group-has-[:focus-visible]/card:!text-primary";
+const hl = "transition-colors duration-200 ease-out sketch-on:!bg-primary";
+const hlText = "transition-colors duration-200 ease-out sketch-on:!text-primary";
 const bar = (w: string, tone = "bg-(--sk-2)", h = "h-1.5") => <div className={`${h} ${w} rounded-full ${tone}`} />;
 const panel = "rounded-md bg-(--sk-1)";
 const icon = "size-3 text-(--sk-3)";
@@ -594,7 +594,7 @@ export const SKETCHES: Record<string, () => ReactNode> = {
         {(i) => (
           <Star
             key={i}
-            className={`size-5 ${i < 3 ? `fill-(--sk-3) text-(--sk-3) ${i < 3 ? "transition-colors duration-200 group-hover/card:fill-primary group-hover/card:text-primary" : ""}` : "text-(--sk-2)"}`}
+            className={`size-5 ${i < 3 ? `fill-(--sk-3) text-(--sk-3) ${i < 3 ? "transition-colors duration-200 sketch-on:fill-primary sketch-on:text-primary" : ""}` : "text-(--sk-2)"}`}
             strokeWidth={1.5}
           />
         )}
@@ -666,7 +666,7 @@ export const SKETCHES: Record<string, () => ReactNode> = {
     </div>
   ),
   skeleton: () => (
-    <div className="flex w-40 items-center gap-2.5 motion-safe:group-hover/card:animate-pulse">
+    <div className="flex w-40 items-center gap-2.5 motion-safe:sketch-on:animate-pulse">
       <div className="size-9 shrink-0 rounded-full bg-(--sk-1)" />
       <div className="flex flex-1 flex-col gap-2">
         {bar("w-full", "bg-(--sk-1)", "h-2")}
@@ -678,13 +678,13 @@ export const SKETCHES: Record<string, () => ReactNode> = {
     <div className="relative h-4 w-40">
       <div className="absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-(--sk-1)" />
       {/* The fill and the thumb move together: same 300ms, same ease. The fill is clipped, not resized, so its round ends stay round. */}
-      <div className="absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-(--sk-3) [clip-path:inset(0_40%_0_0_round_9999px)] transition-[clip-path,background-color] duration-300 ease-out group-hover/card:!bg-primary group-has-[:focus-visible]/card:!bg-primary motion-safe:group-hover/card:[clip-path:inset(0_20%_0_0_round_9999px)] motion-safe:group-has-[:focus-visible]/card:[clip-path:inset(0_20%_0_0_round_9999px)]" />
-      <div className="absolute top-1/2 left-3/5 size-4 -translate-1/2 rounded-full border-2 border-(--sk-3) bg-(--sk-stage) transition-[left] duration-300 ease-out motion-safe:group-hover/card:left-4/5 motion-safe:group-has-[:focus-visible]/card:left-4/5" />
+      <div className="absolute top-1/2 h-1.5 w-full -translate-y-1/2 rounded-full bg-(--sk-3) [clip-path:inset(0_40%_0_0_round_9999px)] transition-[clip-path,background-color] duration-300 ease-out sketch-on:!bg-primary motion-safe:sketch-on:[clip-path:inset(0_20%_0_0_round_9999px)]" />
+      <div className="absolute top-1/2 left-3/5 size-4 -translate-1/2 rounded-full border-2 border-(--sk-3) bg-(--sk-stage) transition-[left] duration-300 ease-out motion-safe:sketch-on:left-4/5" />
     </div>
   ),
   spinner: () => (
     <div
-      className={`size-10 rounded-full border-[3px] border-(--sk-1) border-t-(--sk-3) motion-safe:group-hover/card:animate-spin transition-colors duration-200 group-hover/card:border-t-primary`}
+      className={`size-10 rounded-full border-[3px] border-(--sk-1) border-t-(--sk-3) motion-safe:sketch-on:animate-spin transition-colors duration-200 sketch-on:border-t-primary`}
     />
   ),
   switch: () => (
@@ -697,7 +697,7 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
       <div className="flex items-center gap-2">
         <div className="flex h-5 w-9 items-center rounded-full bg-(--sk-1) p-0.5">
-          <div className="size-4 rounded-full bg-(--sk-stage) transition-transform duration-200 ease-out motion-safe:group-hover/card:translate-x-4" />
+          <div className="size-4 rounded-full bg-(--sk-stage) transition-transform duration-200 ease-out motion-safe:sketch-on:translate-x-4" />
         </div>
         {bar("w-12")}
       </div>
@@ -781,7 +781,7 @@ export const SKETCHES: Record<string, () => ReactNode> = {
     <div className="relative h-16 w-40">
       <div className={`${panel} absolute inset-x-3 top-0 h-10 opacity-60`} />
       <div className={`${panel} absolute inset-x-0 top-3 flex items-center gap-2 px-2.5 py-2`}>
-        <CircleCheck className="size-3.5 shrink-0 text-(--sk-3) transition-colors duration-200 ease-out group-hover/card:!text-primary group-has-[:focus-visible]/card:!text-primary" />
+        <CircleCheck className="size-3.5 shrink-0 text-(--sk-3) transition-colors duration-200 ease-out sketch-on:!text-primary" />
         <div className="flex flex-col gap-1">
           {bar("w-16", "bg-(--sk-0)", "h-1")}
           {bar("w-24", "bg-(--sk-1)", "h-1")}
