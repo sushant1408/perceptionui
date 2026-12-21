@@ -345,15 +345,18 @@ function ChartLegendContent({
 }: ComponentProps<"div"> & ChartLegendContentOwnProps & DefaultLegendContentProps) {
   const { config, setHighlight } = useChart();
   if (!payload?.length) return null;
+  // Recharts sorts legend items by name; the config's order is the one its colors follow.
+  const order = Object.keys(config);
+  const items = payload
+    .filter((item) => item.type !== "none")
+    .map((item) => ({ item, key: configKeyFor(config, item, `${nameKey ?? item.dataKey ?? "value"}`) }))
+    .sort((a, b) => (order.indexOf(a.key) + 1 || order.length + 1) - (order.indexOf(b.key) + 1 || order.length + 1));
   return (
     <div
       data-slot="chart-legend"
       className={cn("flex min-w-0 flex-wrap items-center justify-center gap-x-4 gap-y-1.5", verticalAlign === "top" ? "pb-3" : "pt-3", className)}
     >
-      {payload
-        .filter((item) => item.type !== "none")
-        .map((item, index) => {
-          const key = configKeyFor(config, item, `${nameKey ?? item.dataKey ?? "value"}`);
+      {items.map(({ item, key }, index) => {
           const itemConfig = config[key];
           const name = typeof itemConfig?.label === "string" ? itemConfig.label : undefined;
           return (

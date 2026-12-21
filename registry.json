@@ -10835,6 +10835,102 @@
       ]
     },
     {
+      "name": "chart-pie-demo",
+      "type": "registry:example",
+      "title": "Pie chart",
+      "description": "A donut of visitors by browser, with the total in the middle.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-pie-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-pie-interactive",
+      "type": "registry:example",
+      "title": "Interactive pie chart",
+      "description": "A month picked from a Select pulls out its slice.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-pie-interactive.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-pie-labeled",
+      "type": "registry:example",
+      "title": "Pie chart with labels",
+      "description": "Each slice's count beside it.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-pie-labeled.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-pie-legend",
+      "type": "registry:example",
+      "title": "Pie chart with a legend",
+      "description": "Six slices named in a legend, the smallest folded into one gray slice.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-pie-legend.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-pie-separated",
+      "type": "registry:example",
+      "title": "Separated pie chart",
+      "description": "Slices parted by a gap, with rounded corners.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-pie-separated.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "chart-tooltip-dot",
       "type": "registry:example",
       "title": "Chart tooltip with dots",

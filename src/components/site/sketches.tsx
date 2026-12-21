@@ -260,6 +260,32 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
+  "chart-pie": () => (
+    <div className={`${panel} flex w-40 items-center gap-3 p-3`}>
+      {/* A donut from gradients: the gray ring, then the picked slice on top. */}
+      <div className="relative size-16 shrink-0">
+        <div
+          className="absolute inset-0 rounded-full"
+          style={{
+            background: "conic-gradient(var(--sk-2) 0 38%, var(--sk-1) 0 70%, var(--sk-2) 0 100%)",
+            mask: "radial-gradient(circle, transparent 46%, #000 47%)",
+          }}
+        />
+        <div
+          className={`absolute inset-0 rounded-full bg-(--sk-3) ${hl}`}
+          style={{
+            mask: "radial-gradient(circle, transparent 46%, #000 47%), conic-gradient(from 252deg, #000 0 30%, transparent 0)",
+            maskComposite: "intersect",
+          }}
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-1.5">
+        {bar("w-full", "bg-(--sk-3)", "h-1")}
+        {bar("w-3/4", "bg-(--sk-2)", "h-1")}
+        {bar("w-1/2", "bg-(--sk-2)", "h-1")}
+      </div>
+    </div>
+  ),
   checkbox: () => (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center gap-2">

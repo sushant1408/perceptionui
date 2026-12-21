@@ -1,0 +1,85 @@
+---
+title: Pie Chart
+description: Slices that sweep in clockwise from 12 o'clock, for how a whole splits into parts.
+---
+
+<ComponentPreview name="chart-pie-demo" />
+
+## Installation
+
+A pie chart is a [Chart](/docs/components/chart) with Recharts' `PieChart` inside, in a [Card](/docs/components/card), so there's no component of its own to install.
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/chart.json https://perceptionui.dev/r/card.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Add [Chart](/docs/components/chart#installation) and [Card](/docs/components/card) by following their Manual steps.
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Cell, Pie, PieChart } from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, useChartHighlight, useChartMotion } from "@/components/ui/chart";
+```
+
+```tsx
+function Slices() {
+  const motion = useChartMotion("pie");
+  const { opacity } = useChartHighlight();
+  return (
+    <Pie data={data} dataKey="visitors" nameKey="browser" innerRadius={60} startAngle={90} endAngle={-270} {...motion}>
+      {data.map((row) => (
+        <Cell key={row.browser} fill={row.fill} stroke="var(--card)" strokeWidth={2} opacity={opacity(row.browser)} />
+      ))}
+    </Pie>
+  );
+}
+
+<ChartContainer config={config} className="mx-auto aspect-square h-56">
+  <PieChart accessibilityLayer>
+    <ChartTooltip content={<ChartTooltipContent nameKey="browser" hideLabel />} />
+    <Slices />
+  </PieChart>
+</ChartContainer>;
+```
+
+Each row names its slice in the config through `nameKey` and takes its color as `fill: "var(--color-chrome)"`. `startAngle={90}` and `endAngle={-270}` start the sweep at 12 o'clock and run it clockwise, the way a clock is read. Recharts starts at 3 o'clock and runs counterclockwise unless you set both. A 2px stroke in the card color parts the slices.
+
+## Examples
+
+### Labeled
+
+A `label` component puts each slice's count just outside it, in the text color rather than the slice's.
+
+<ComponentPreview name="chart-pie-labeled" />
+
+### Legend
+
+Five colors name five slices. Fold the rest into one gray slice, so a sixth color never has to be told apart. Pass the legend the same `nameKey` as the pie, and pointing at a name picks out its slice.
+
+<ComponentPreview name="chart-pie-legend" />
+
+### Separated
+
+`paddingAngle` opens a gap between the slices and `cornerRadius` rounds their corners.
+
+<ComponentPreview name="chart-pie-separated" />
+
+### Interactive
+
+A [Select](/docs/components/select) picks a month. The pie's `shape` slides that slice 10px out along its middle with a transform, which eases where a bigger radius would jump, and the middle shows its count.
+
+<ComponentPreview name="chart-pie-interactive" />
+
+## Accessibility
+
+- Recharts' `accessibilityLayer` makes the chart focusable: arrow keys move between slices and the tooltip reads each one out.
+- A legend, labels or the tooltip names every slice in text, so no slice is told apart by color alone.
+- With reduced motion the pie appears whole and changes without animating.

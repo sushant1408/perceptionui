@@ -28,6 +28,7 @@
     "chart-area",
     "chart-bar",
     "chart-line",
+    "chart-pie",
     "checkbox",
     "circle-text",
     "code-block",
