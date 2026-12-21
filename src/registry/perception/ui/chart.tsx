@@ -187,7 +187,7 @@ function ChartContainer({
         data-slot="chart"
         data-chart={chartId}
         data-entered={entered || reduced ? "" : undefined}
-        // The chart's style fades every slice, ring and radar shape of another series.
+        // The chart's style fades every slice, ring, radar shape, funnel step and scatter point of another series.
         data-highlight={highlight ?? undefined}
         className={cn(
           "flex aspect-video justify-center rounded-lg text-xs",
@@ -217,8 +217,9 @@ const attribute = (name: string, value: string) => "[" + name + '="' + value + '
 
 /**
  * Writes a `--color-<key>` variable for each series, per theme, scoped to one chart, and the fades of
- * slices, rings and radar shapes. Those are styles, not props: a prop change would make Recharts redraw
- * the shapes from scratch, so no fade could play. A shape is matched to its series by its fill.
+ * slices, rings, radar shapes, funnel steps and scatter points. Those are styles, not props: a prop
+ * change would make Recharts redraw the shapes from scratch, so no fade could play. A shape is matched
+ * to its series by its fill.
  */
 function ChartStyle({ id, config }: { id: string; config: ChartConfig }) {
   const chart = chartSelector(id);
@@ -236,13 +237,17 @@ function ChartStyle({ id, config }: { id: string; config: ChartConfig }) {
   const fades = [
     `:where(${chart} .recharts-sector) { transition: opacity 150ms ease-out; }`,
     `:where(${chart} .recharts-polygon) { transition: fill-opacity 150ms ease-out, stroke-opacity 150ms ease-out; }`,
-    `@media (hover: hover) {\n  ${chart} .recharts-surface:has(${slice}:hover) .recharts-sector:not(:hover):not(.recharts-radial-bar-background-sector) { opacity: ${CHART_MOTION.dim}; }\n}`,
+    `:where(${chart} .recharts-trapezoid) { transition: opacity 150ms ease-out; }`,
+    `:where(${chart} .recharts-scatter-symbol) { transition: opacity 150ms ease-out; }`,
+    `@media (hover: hover) {\n  ${chart} .recharts-surface:has(${slice}:hover) .recharts-sector:not(:hover):not(.recharts-radial-bar-background-sector) { opacity: ${CHART_MOTION.dim}; }\n  ${chart} .recharts-surface:has(.recharts-trapezoid:hover) .recharts-trapezoid:not(:hover) { opacity: ${CHART_MOTION.dim}; }\n}`,
     ...Object.keys(config).flatMap((key) => {
       const pointed = chart + attribute("data-highlight", key);
       const fill = attribute("fill", `var(--color-${key})`);
       return [
         `${pointed} .recharts-sector:not(${fill}):not(.recharts-radial-bar-background-sector) { opacity: ${CHART_MOTION.dim}; }`,
         `${pointed} .recharts-polygon:not(${fill}) { fill-opacity: 0.03; stroke-opacity: ${CHART_MOTION.dim}; }`,
+        `${pointed} .recharts-trapezoid:not(${fill}) { opacity: ${CHART_MOTION.dim}; }`,
+        `${pointed} .recharts-scatter-symbol:not(:has(${fill})) { opacity: ${CHART_MOTION.dim}; }`,
       ];
     }),
   ];
@@ -431,11 +436,11 @@ function ChartLegendContent({
   );
 }
 
-export type ChartKind = "line" | "area" | "bar" | "pie" | "radar" | "radial";
+export type ChartKind = "line" | "area" | "bar" | "pie" | "radar" | "radial" | "scatter" | "funnel";
 
 /**
  * Animation props for a series, to spread onto it: the entrance while it plays (lines and areas draw,
- * pies sweep, radars grow), then a 600ms morph for data changes. Bars rise through `ChartBar` instead.
+ * pies sweep, radars and funnel steps grow, scatter points swell), then a 600ms morph for data changes. Bars rise through `ChartBar` instead.
  */
 function useChartMotion(kind: ChartKind): {
   isAnimationActive: boolean;
