@@ -1,0 +1,78 @@
+---
+title: Funnel Chart
+description: Steps that grow from their centers, for how many people make it through each stage of a flow.
+---
+
+<ComponentPreview name="chart-funnel-demo" />
+
+## Installation
+
+A funnel chart is a [Chart](/docs/components/chart) with Recharts' `FunnelChart` inside, in a [Card](/docs/components/card), so there's no component of its own to install.
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/chart.json https://perceptionui.dev/r/card.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Add [Chart](/docs/components/chart#installation) and [Card](/docs/components/card) by following their Manual steps.
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Funnel, FunnelChart, LabelList } from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, useChartMotion } from "@/components/ui/chart";
+```
+
+```tsx
+const data = [
+  { step: "visited", people: 4200, fill: "var(--color-visited)" },
+  { step: "read", people: 2650, fill: "var(--color-read)" },
+  // ...
+];
+
+function Steps() {
+  const motion = useChartMotion("funnel");
+  return (
+    <Funnel data={data} dataKey="people" nameKey="step" stroke="var(--card)" strokeWidth={2} lastShapeType="rectangle" {...motion}>
+      <LabelList position="right" dataKey="step" />
+    </Funnel>
+  );
+}
+
+<ChartContainer config={config} className="aspect-auto h-64 w-full">
+  <FunnelChart accessibilityLayer margin={{ right: 136 }}>
+    <ChartTooltip cursor={false} content={<ChartTooltipContent nameKey="step" hideLabel />} />
+    <Steps />
+  </FunnelChart>
+</ChartContainer>;
+```
+
+Give each step's row its own `fill`, from the config, as with a pie's slices. Leave room on the right with the chart's `margin` for the labels. Each step grows from its center the first time the chart is a third in view, and pointing at one fades the others. See [Motion](/docs/components/chart#motion).
+
+Use a funnel for a flow people move through in order, where each step can only lose people: sign-up, checkout, onboarding. Its width shows how many are left; label the numbers too, since widths are hard to compare. For steps people can skip or repeat, use a [Bar Chart](/docs/components/chart-bar).
+
+## Examples
+
+### Conversion
+
+A custom label gives the share of visitors who reached each step, next to the step's name. Where the share falls fastest is the step to look at first.
+
+<ComponentPreview name="chart-funnel-conversion" />
+
+### Legend
+
+Without labels, a legend names the steps. Pointing at one fades the others.
+
+<ComponentPreview name="chart-funnel-legend" />
+
+## Accessibility
+
+- Recharts' `accessibilityLayer` makes the chart focusable: arrow keys move between steps and the tooltip reads each one out.
+- Labels or a legend name every step, so nothing is told apart by color alone.
+- With reduced motion the steps appear at full size and change without animating.

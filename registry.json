@@ -10798,6 +10798,63 @@
       ]
     },
     {
+      "name": "chart-funnel-conversion",
+      "type": "registry:example",
+      "title": "Funnel chart with conversion",
+      "description": "Each step labeled with the share of visitors who reached it.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-funnel-conversion.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-funnel-legend",
+      "type": "registry:example",
+      "title": "Funnel chart with a legend",
+      "description": "Checkout steps named in a legend that fades the others.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-funnel-legend.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-funnel-demo",
+      "type": "registry:example",
+      "title": "Funnel chart",
+      "description": "Five steps from a visit to a star, each named to its right.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-funnel-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "chart-line-demo",
       "type": "registry:example",
       "title": "Line chart",

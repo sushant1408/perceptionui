@@ -28,6 +28,7 @@
     "chart-area",
     "chart-bar",
     "chart-composed",
+    "chart-funnel",
     "chart-line",
     "chart-pie",
     "chart-radar",
