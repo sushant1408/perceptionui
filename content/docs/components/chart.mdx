@@ -12,20 +12,24 @@ description: Charts on Recharts that sweep in once, morph when the data changes,
 
 <InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/chart.json" />
 
-The CLI also adds the five chart colors to your CSS. If your project already has `--chart-1` to `--chart-5`, they're replaced; to keep yours, set them again after the added block.
+The CLI adds the five chart colors to your CSS only where they're missing: it never replaces variables your project already has. A project started with `shadcn init` already defines `--chart-1` to `--chart-5` in grays, so to use these colors, replace those values with the block under Manual.
+
+It also installs `react-is@^19`, which Recharts needs at your React's version. On React 18, run `npm install react-is@18` afterwards.
 
 </Tab>
 <Tab value="Manual">
 
 Install Recharts:
 
-<InstallCommand command="npm install recharts@3.11.3" />
+<InstallCommand command="npm install recharts@3.11.3 react-is@^19" />
+
+Recharts reads React elements through `react-is`, so it has to match your React. On React 18, use `react-is@18`.
 
 Copy the component into your components folder:
 
 <ComponentSource name="chart" />
 
-Add the chart colors to your CSS, next to your other theme variables:
+Add the chart colors to your CSS, next to your other theme variables, replacing any `--chart-*` values already there:
 
 ```css
 :root {

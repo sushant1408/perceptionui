@@ -10372,7 +10372,8 @@
       "title": "Chart",
       "description": "Charts on Recharts that sweep in once, morph when the data changes, and theme from a config.",
       "dependencies": [
-        "recharts@3.11.3"
+        "recharts@3.11.3",
+        "react-is@^19"
       ],
       "registryDependencies": [
         "https://perceptionui.dev/r/utils.json"
