@@ -92,13 +92,26 @@ export interface CommandOwnProps {
    * @defaultValue "Command menu"
    */
   label?: string;
+  /**
+   * Called when the highlight moves to another item, by keyboard, pointer or a changed list, with that item's
+   * `value` (its text when it has none). Called with `null` when no item is shown. Use it to show more about
+   * the highlighted item beside the list.
+   */
+  onHighlightChange?: (value: string | null) => void;
 }
 
 /**
  * A search field over a list of commands. Typing filters the list; the arrows move the highlight
  * while focus stays in the field, and Enter runs the highlighted item.
  */
-function Command({ filter = true, label = "Command menu", className, children, ...props }: CommandOwnProps & ComponentProps<"div">) {
+function Command({
+  filter = true,
+  label = "Command menu",
+  onHighlightChange,
+  className,
+  children,
+  ...props
+}: CommandOwnProps & ComponentProps<"div">) {
   const [search, setSearch] = useState("");
   const [active, setActive] = useState<string | null>(null);
   const [count, register] = useCounter();
@@ -118,6 +131,18 @@ function Command({ filter = true, label = "Command menu", className, children, .
       const first = items[0]?.id ?? null;
       if (first !== active) setActive(first);
     }
+  });
+
+  // Reports the highlighted item's value whenever it changes. Checked after every render, since an item can
+  // keep its place in the list while its value changes.
+  const reported = useRef<string | null | undefined>(undefined);
+  useLayoutEffect(() => {
+    const value = active ? (document.getElementById(active)?.getAttribute("data-value") ?? null) : null;
+    // Items are shown but the highlight hasn't landed yet: it will on the next render.
+    if (value === null && enabledItems(listRef.current).length > 0) return;
+    if (value === reported.current) return;
+    reported.current = value;
+    onHighlightChange?.(value);
   });
 
   const state = useMemo(
@@ -378,11 +403,11 @@ export interface CommandDialogOwnProps {
    */
   description?: string;
   /**
-   * Width of the dialog.
-   * @remarks `"sm" | "default" | "lg"`
+   * Width of the dialog: 24rem, 28rem, 36rem, or 52rem for `xl`, wide enough for a list with a panel beside it.
+   * @remarks `"sm" | "default" | "lg" | "xl"`
    * @defaultValue "default"
    */
-  size?: "sm" | "default" | "lg";
+  size?: "sm" | "default" | "lg" | "xl";
 }
 
 /** A Command in a Dialog, for a palette opened with a shortcut like Cmd+K. Put a Command inside. */
@@ -395,7 +420,11 @@ function CommandDialog({
 }: CommandDialogOwnProps & Omit<ComponentProps<typeof Dialog>, "children"> & { children?: ReactNode }) {
   return (
     <Dialog {...props}>
-      <DialogContent size={size} showCloseButton={false}>
+      <DialogContent
+        size={size === "xl" ? "lg" : size}
+        className={size === "xl" ? "w-[min(52rem,calc(100vw-2rem))]" : undefined}
+        showCloseButton={false}
+      >
         <DialogHeader className="sr-only">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>

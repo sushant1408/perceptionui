@@ -11077,6 +11077,24 @@
       ]
     },
     {
+      "name": "command-preview",
+      "type": "registry:example",
+      "title": "Command preview",
+      "description": "A panel beside the list that shows more about the highlighted item.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/command.json"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/command-preview.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
