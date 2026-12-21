@@ -17,11 +17,13 @@ const order: { section: SearchSection; heading: ResultGroup["heading"] }[] = [
   { section: "guides", heading: "Guides" },
 ];
 
-/** The text a reader sees: no tags, no code ticks, one space between words. */
+/** The text a reader sees: no tags, code ticks, emphasis or link targets, one space between words. */
 const plain = (content: string) =>
   content
     .replace(/<[^>]*>/g, " ")
     .replace(/`/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/(\*\*|__|\*|\b_)(\S(?:.*?\S)?)\1/g, "$2")
     .replace(/\s+/g, " ")
     .trim();
 

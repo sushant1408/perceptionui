@@ -119,8 +119,9 @@ function Command({
   const listRef = useRef<HTMLDivElement>(null);
 
   // Keep a highlight on a shown, enabled item: the first one after each search, or when the
-  // highlighted one is filtered out, disabled or swapped for another. It checks after every
-  // render because items can change without their number changing.
+  // highlighted one is filtered out, disabled or swapped for another. The list scrolls back to
+  // its top with it, so the new highlight and its group heading are in view. It checks after
+  // every render because items can change without their number changing.
   const lastSearch = useRef(search);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- on purpose; setActive only runs when the highlight is invalid
   useLayoutEffect(() => {
@@ -130,6 +131,7 @@ function Command({
     if (searched || !items.some((item) => item.id === active)) {
       const first = items[0]?.id ?? null;
       if (first !== active) setActive(first);
+      if (listRef.current) listRef.current.scrollTop = 0;
     }
   });
 

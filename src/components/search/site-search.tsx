@@ -279,7 +279,7 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
             value={search}
             onValueChange={onSearchChange}
             onKeyDown={onKeyDown}
-            placeholder="Search components, docs and actions..."
+            placeholder="Search docs and actions..."
             className="pe-8"
           />
           {slow ? <Spinner aria-label="Searching" className="absolute end-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /> : null}
@@ -318,7 +318,8 @@ export function SiteSearch({ open, onOpenChange, dialogHandle }: SharedProps) {
         <div
           data-slot="search-footer"
           aria-live="polite"
-          className="flex h-10 items-center gap-4 border-t border-border px-3 text-xs text-muted-foreground"
+          // Key hints mean nothing on touch, and ⌘C can't be pressed there.
+          className="flex h-10 items-center gap-4 border-t border-border px-3 text-xs text-muted-foreground pointer-coarse:hidden"
         >
           {flash ? (
             <span className="flex items-center gap-1.5 text-foreground">
