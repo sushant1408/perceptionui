@@ -39,6 +39,8 @@ const hl = "transition-colors duration-200 ease-out group-hover/card:!bg-primary
 const hlText = "transition-colors duration-200 ease-out group-hover/card:!text-primary group-has-[:focus-visible]/card:!text-primary";
 const bar = (w: string, tone = "bg-(--sk-2)", h = "h-1.5") => <div className={`${h} ${w} rounded-full ${tone}`} />;
 const panel = "rounded-md bg-(--sk-1)";
+/** The composed sketch's average line: its height at each bar, in px from the top. */
+const average = [36, 26, 28, 30, 24];
 const icon = "size-3 text-(--sk-3)";
 
 function Rows({ n, children }: { n: number; children: (i: number) => ReactNode }) {
@@ -235,6 +237,46 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
+  "chart-composed": () => (
+    <div className={`${panel} flex w-40 flex-col gap-2 p-3`}>
+      {bar("w-1/2", "bg-(--sk-3)", "h-1")}
+      {/* 136 x 64: bars, with the running average as a line of rotated segments over them. */}
+      <div className="relative flex h-16 w-34 items-end gap-2 border-b border-(--sk-0) pb-px">
+        {[45, 80, 60, 50, 70].map((height, i) => (
+          <div key={i} style={{ height: `${height}%` }} className="flex-1 rounded-t-[2px] bg-(--sk-2)" />
+        ))}
+        {average.slice(1).map((y, i) => {
+          const x0 = 11 + i * 28.5;
+          const dy = y - average[i];
+          return (
+            <div
+              key={i}
+              className={`absolute h-0.5 origin-left rounded-full bg-(--sk-3) ${hl}`}
+              // Fixed precision, so the server and the browser write the same style.
+              style={{ left: `${x0.toFixed(1)}px`, top: `${average[i]}px`, width: `${Math.hypot(28.5, dy).toFixed(2)}px`, transform: `rotate(${Math.atan2(dy, 28.5).toFixed(4)}rad)` }}
+            />
+          );
+        })}
+      </div>
+    </div>
+  ),
+  "chart-funnel": () => (
+    <div className={`${panel} flex w-40 flex-col items-center gap-1 p-3`}>
+      {/* Steps that narrow, each a trapezoid from clip-path; the second is the picked one. */}
+      {[
+        { width: "w-full", inset: 10 },
+        { width: "w-4/5", inset: 12 },
+        { width: "w-3/5", inset: 15 },
+        { width: "w-2/5", inset: 18 },
+      ].map((step, i) => (
+        <div
+          key={i}
+          className={`h-3.5 ${step.width} ${i === 1 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`}
+          style={{ clipPath: `polygon(0 0, 100% 0, ${100 - step.inset}% 100%, ${step.inset}% 100%)` }}
+        />
+      ))}
+    </div>
+  ),
   "chart-line": () => (
     <div className={`${panel} flex w-40 flex-col gap-2 p-3`}>
       {bar("w-1/2", "bg-(--sk-3)", "h-1")}
@@ -324,6 +366,33 @@ export const SKETCHES: Record<string, () => ReactNode> = {
               }}
             />
           </div>
+        ))}
+      </div>
+    </div>
+  ),
+  "chart-scatter": () => (
+    <div className={`${panel} flex w-40 flex-col gap-2 p-3`}>
+      {bar("w-1/2", "bg-(--sk-3)", "h-1")}
+      {/* 136 x 64: points rising left to right, a few off the trend; the last one is picked. */}
+      <div className="relative h-16 w-34 border-b border-l border-(--sk-0)">
+        {[
+          [8, 48],
+          [20, 44],
+          [30, 36],
+          [44, 38],
+          [52, 28],
+          [66, 24],
+          [76, 30],
+          [88, 16],
+          [100, 12],
+          [40, 14],
+          [112, 6],
+        ].map(([x, y], i, all) => (
+          <div
+            key={i}
+            className={`absolute size-2 rounded-full ${i === all.length - 1 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`}
+            style={{ left: `${x}px`, top: `${y}px` }}
+          />
         ))}
       </div>
     </div>

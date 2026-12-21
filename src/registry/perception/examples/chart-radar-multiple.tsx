@@ -57,7 +57,7 @@ export default function ChartRadarMultiple() {
         <CardDescription>Point at a series in the legend to see its shape alone.</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={config} className="mx-auto aspect-square h-64">
+        <ChartContainer config={config} className="aspect-auto h-64 w-full">
           <RadarChart accessibilityLayer data={data} cy="45%" outerRadius="70%">
             <PolarGrid />
             <PolarAngleAxis dataKey="measure" />

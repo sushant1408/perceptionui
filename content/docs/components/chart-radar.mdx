@@ -35,7 +35,7 @@ function Shapes() {
   return <Radar dataKey="score" stroke="var(--color-score)" strokeWidth={2} fill="var(--color-score)" fillOpacity={0.25} {...motion} />;
 }
 
-<ChartContainer config={config} className="mx-auto aspect-square h-64">
+<ChartContainer config={config} className="aspect-auto h-64 w-full">
   <RadarChart accessibilityLayer data={data}>
     <PolarGrid />
     <PolarAngleAxis dataKey="measure" />

@@ -46,7 +46,7 @@ export default function ChartRadarDemo() {
         <CardDescription>How developers rated the library this quarter, out of 100.</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={config} className="mx-auto aspect-square h-64">
+        <ChartContainer config={config} className="aspect-auto h-64 w-full">
           <RadarChart accessibilityLayer data={data}>
             <PolarGrid />
             <PolarAngleAxis dataKey="measure" />

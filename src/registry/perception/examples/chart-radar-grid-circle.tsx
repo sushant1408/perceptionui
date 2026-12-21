@@ -46,7 +46,7 @@ export default function ChartRadarGridCircle() {
         <CardDescription>Rings instead of polygons behind the shape.</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={config} className="mx-auto aspect-square h-64">
+        <ChartContainer config={config} className="aspect-auto h-64 w-full">
           <RadarChart accessibilityLayer data={data}>
             <PolarGrid gridType="circle" />
             <PolarAngleAxis dataKey="measure" />
