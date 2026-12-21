@@ -10529,6 +10529,102 @@
       ]
     },
     {
+      "name": "chart-area-demo",
+      "type": "registry:example",
+      "title": "Area chart",
+      "description": "Two series as smooth areas, by month.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-area-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-area-gradient",
+      "type": "registry:example",
+      "title": "Area chart with a gradient",
+      "description": "Areas that fade out toward the baseline.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-area-gradient.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-area-interactive",
+      "type": "registry:example",
+      "title": "Interactive area chart",
+      "description": "90 days of visitors with a 7, 30 and 90 day toggle.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json",
+        "https://perceptionui.dev/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-area-interactive.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-area-linear",
+      "type": "registry:example",
+      "title": "Area chart with straight lines",
+      "description": "Areas drawn point to point, with no smoothing.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-area-linear.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-area-stacked",
+      "type": "registry:example",
+      "title": "Stacked area chart",
+      "description": "One series stacked on another, so the top edge is the total.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-area-stacked.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "chart-demo",
       "type": "registry:example",
       "title": "Chart demo",

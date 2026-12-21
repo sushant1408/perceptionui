@@ -202,6 +202,21 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
+  "chart-area": () => (
+    <div className={`${panel} flex w-40 flex-col gap-2 p-3`}>
+      {bar("w-1/2", "bg-(--sk-3)", "h-1")}
+      <div className="relative h-16 border-b border-(--sk-0)">
+        <div
+          className="absolute inset-0 bg-(--sk-2)"
+          style={{ clipPath: "polygon(0 55%, 20% 30%, 40% 42%, 60% 12%, 80% 24%, 100% 4%, 100% 100%, 0 100%)" }}
+        />
+        <div
+          className={`absolute inset-0 bg-(--sk-3) ${hl}`}
+          style={{ clipPath: "polygon(0 80%, 20% 66%, 40% 72%, 60% 50%, 80% 60%, 100% 42%, 100% 100%, 0 100%)" }}
+        />
+      </div>
+    </div>
+  ),
   checkbox: () => (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center gap-2">
