@@ -2,16 +2,23 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { REPOSITORY_URL } from "./github-stars";
-import { SITE_LINKS } from "./site-header";
 import { SiteThemeSwitcher } from "./site-theme-switcher";
 import { Wordmark } from "./wordmark";
 
 const footerLink =
   "rounded-sm text-sm text-muted-foreground outline-1 -outline-offset-1 outline-transparent transition-[color,outline-color,box-shadow] duration-150 ease-out hover:text-foreground focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20";
 
-// The sections are listed again here because on phones the header hides them.
 const columns = [
-  { title: "Product", links: [...SITE_LINKS, { href: "/docs/installation", label: "Installation" }] },
+  {
+    title: "Product",
+    links: [
+      { href: "/components", label: "Components" },
+      { href: "/text-animations", label: "Text animations" },
+      { href: "/utilities", label: "Utilities" },
+      { href: "/docs", label: "Docs" },
+      { href: "/docs/installation", label: "Installation" },
+    ],
+  },
   {
     title: "Start with",
     links: [
