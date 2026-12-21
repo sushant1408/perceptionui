@@ -296,13 +296,13 @@ export const SKETCHES: Record<string, () => ReactNode> = {
           className="absolute inset-0 rounded-full"
           style={{
             background: "conic-gradient(var(--sk-2) 0 38%, var(--sk-1) 0 70%, var(--sk-2) 0 100%)",
-            mask: "radial-gradient(circle, transparent 46%, #000 47%)",
+            mask: "radial-gradient(closest-side, transparent 65%, #000 66%)",
           }}
         />
         <div
           className={`absolute inset-0 rounded-full bg-(--sk-3) ${hl}`}
           style={{
-            mask: "radial-gradient(circle, transparent 46%, #000 47%), conic-gradient(from 252deg, #000 0 30%, transparent 0)",
+            mask: "radial-gradient(closest-side, transparent 65%, #000 66%), conic-gradient(from 252deg, #000 0 30%, transparent 0)",
             maskComposite: "intersect",
           }}
         />
@@ -337,17 +337,22 @@ export const SKETCHES: Record<string, () => ReactNode> = {
     <div className={`${panel} flex w-40 items-center justify-center p-3`}>
       {/* Three rings from conic gradients, each cut to a band; the outer one is the picked series. */}
       <div className="relative size-20">
+        {/* Each band is 7px wide whatever the ring's size, so `cut` is where it starts, as a share of the radius.
+            The faint track behind each one shows the part of the goal not reached. */}
         {[
-          { inset: "inset-0", share: 82, tone: `bg-(--sk-3) ${hl}` },
-          { inset: "inset-2.5", share: 64, tone: "bg-(--sk-2)" },
-          { inset: "inset-5", share: 46, tone: "bg-(--sk-2)" },
+          { inset: "inset-0", cut: 82.5, share: 82, tone: `bg-(--sk-3) ${hl}` },
+          { inset: "inset-2.5", cut: 76.5, share: 64, tone: "bg-(--sk-2)" },
+          { inset: "inset-5", cut: 65, share: 46, tone: "bg-(--sk-2)" },
         ].map((ring) => (
           <div key={ring.inset} className={`absolute ${ring.inset} rounded-full`}>
-            <div className="absolute inset-0 rounded-full bg-(--sk-0)" style={{ mask: "radial-gradient(circle, transparent 72%, #000 73%)" }} />
+            <div
+              className="absolute inset-0 rounded-full bg-(--sk-2)/40"
+              style={{ mask: `radial-gradient(closest-side, transparent ${ring.cut}%, #000 ${ring.cut + 1}%)` }}
+            />
             <div
               className={`absolute inset-0 rounded-full ${ring.tone}`}
               style={{
-                mask: `radial-gradient(circle, transparent 72%, #000 73%), conic-gradient(#000 0 ${ring.share}%, transparent 0)`,
+                mask: `radial-gradient(closest-side, transparent ${ring.cut}%, #000 ${ring.cut + 1}%), conic-gradient(#000 0 ${ring.share}%, transparent 0)`,
                 maskComposite: "intersect",
               }}
             />
