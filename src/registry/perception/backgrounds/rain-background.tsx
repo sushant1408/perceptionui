@@ -12,13 +12,13 @@ export interface RainBackgroundProps {
   accentColor?: string;
   /** How fast rings spread, as a multiple of 60 pixels per second, from 0 to 3. @defaultValue 1 */
   speed?: number;
-  /** How many drops land each second, from 0.1 to 6. @defaultValue 1.4 */
+  /** How many drops land each second, from 0.1 to 8. @defaultValue 1.4 */
   dropsPerSecond?: number;
-  /** How far a ring spreads before it fades out, in pixels, from 60 to 600. @defaultValue 220 */
+  /** How far a ring spreads before it fades out, in pixels, from 40 to 600. @defaultValue 220 */
   reach?: number;
   /** How many rings each drop sends out, from 1 to 8. @defaultValue 3 */
   rings?: number;
-  /** The gap between a drop's rings, in pixels, from 6 to 60. @defaultValue 22 */
+  /** The gap between a drop's rings, in pixels, from 6 to 80. @defaultValue 22 */
   ringGap?: number;
   /** The width of a ring, in pixels, from 0.5 to 3. @defaultValue 1 */
   lineWidth?: number;
@@ -54,9 +54,20 @@ function rainScene(ctx: CanvasRenderingContext2D, _canvas: HTMLCanvasElement, re
   const drop = (born: number) => drops.push({ x: Math.random() * size.width, y: Math.random() * size.height, born, accent: Math.random() < read().accentShare });
   return {
     resize(next) {
+      // A box that grows or shrinks keeps its rings, moved with it. Only the first real size opens
+      // with rings already spreading.
+      const fresh = size.width <= 1 || size.height <= 1;
+      const kx = next.width / Math.max(1, size.width);
+      const ky = next.height / Math.max(1, size.height);
       size = next;
+      if (!fresh) {
+        for (const d of drops) {
+          d.x *= kx;
+          d.y *= ky;
+        }
+        return;
+      }
       drops = [];
-      // Open with rings already spreading.
       for (let i = 0; i < 8; i++) drop(now - (Math.random() * read().reach) / SPREAD);
     },
     frame(t, dt, _size, colors) {

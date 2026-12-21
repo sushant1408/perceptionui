@@ -1,12 +1,13 @@
 "use client";
 
+import { cn } from "@/registry/perception/lib/utils";
 import { type CanvasScene, CanvasLayer } from "./kit/canvas-layer";
 import { trackPointer } from "./kit/pointer";
 import { rgba } from "./kit/rgba";
 import { noise3 } from "./kit/value-noise";
 
 export interface GlyphsBackgroundProps {
-  /** Classes for the layer. It fills its nearest positioned parent; give that parent `relative`. The characters use the layer's font, monospace by default. */
+  /** Classes for the layer. It fills its nearest positioned parent; give that parent `relative`. The characters use the layer's font, monospace unless a class here sets another. */
   className?: string;
   /** The color of the characters: any CSS color. @defaultValue "var(--muted-foreground)" */
   color?: string;
@@ -18,9 +19,9 @@ export interface GlyphsBackgroundProps {
   interactive?: boolean;
   /** The characters drawn, picked at random. @defaultValue "01{}[]()<>/\\|=+-*:;.,_#$%&" */
   characters?: string;
-  /** The width of one character's cell, in pixels, from 8 to 40. @defaultValue 16 */
+  /** The width of one character's cell, in pixels, from 10 to 40. @defaultValue 16 */
   cellSize?: number;
-  /** How much of the area shows characters at once, from 0.05 to 1. @defaultValue 0.42 */
+  /** How much of the area shows characters at once, from 0 to 1. @defaultValue 0.42 */
   density?: number;
   /** The size of the waves: higher is smaller and busier, from 0.3 to 6. @defaultValue 1.4 */
   scale?: number;
@@ -143,8 +144,7 @@ export function GlyphsBackground({
   return (
     <CanvasLayer
       slot="glyphs-background"
-      className={className}
-      canvasClassName="font-mono"
+      className={cn("font-mono", className)}
       speed={speed}
       colors={{ color, accentColor }}
       props={{ interactive, characters, cellSize, density, scale, scramble, opacity, pointerRadius, glow }}

@@ -7,10 +7,10 @@ import type { Control, ControlsDef } from "./types";
 const code = [{ tag: "RainBackground" }];
 const controls: Control[] = [
   { kind: "slider", prop: "speed", label: "Speed", min: 0, max: 3, step: 0.05, default: RAIN_BACKGROUND_DEFAULTS.speed, code },
-  { kind: "slider", prop: "dropsPerSecond", label: "Drops per second", min: 0.1, max: 6, step: 0.1, default: RAIN_BACKGROUND_DEFAULTS.dropsPerSecond, code },
-  { kind: "slider", prop: "reach", label: "Reach", min: 60, max: 600, step: 10, default: RAIN_BACKGROUND_DEFAULTS.reach, code },
+  { kind: "slider", prop: "dropsPerSecond", label: "Drops per second", min: 0.1, max: 8, step: 0.1, default: RAIN_BACKGROUND_DEFAULTS.dropsPerSecond, code },
+  { kind: "slider", prop: "reach", label: "Reach", min: 40, max: 600, step: 10, default: RAIN_BACKGROUND_DEFAULTS.reach, code },
   { kind: "slider", prop: "rings", label: "Rings", min: 1, max: 8, step: 1, default: RAIN_BACKGROUND_DEFAULTS.rings, code },
-  { kind: "slider", prop: "ringGap", label: "Ring gap", min: 6, max: 60, step: 1, default: RAIN_BACKGROUND_DEFAULTS.ringGap, code },
+  { kind: "slider", prop: "ringGap", label: "Ring gap", min: 6, max: 80, step: 1, default: RAIN_BACKGROUND_DEFAULTS.ringGap, code },
   { kind: "slider", prop: "lineWidth", label: "Line width", min: 0.5, max: 3, step: 0.25, default: RAIN_BACKGROUND_DEFAULTS.lineWidth, code },
   { kind: "slider", prop: "opacity", label: "Opacity", min: 0.05, max: 1, step: 0.01, default: RAIN_BACKGROUND_DEFAULTS.opacity, code },
   { kind: "slider", prop: "accentShare", label: "Accent share", min: 0, max: 1, step: 0.05, default: RAIN_BACKGROUND_DEFAULTS.accentShare, code },

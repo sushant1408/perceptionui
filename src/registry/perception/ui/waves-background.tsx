@@ -36,9 +36,11 @@ function resolveColor(el: Element, css: string): RGB {
 /**
  * Calls `frame(t, dt, real)` every animation frame while `el` is on screen and the tab is visible. `t` and
  * `dt` are scaled by `speed()`; `real` is the unscaled frame time, for what answers the pointer, which
- * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump. Calls
+ * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump.
+ * A resize draws straight away: setting a canvas's size clears it, and the browser paints before the
+ * next animation frame. Returns `stop`, and `redraw` for a still frame to show new props. Calls
  * `resize` when the element's box changes and `theme` when the page's theme changes. With reduced
- * motion it draws one still frame, and again only on resize or theme change. Returns a cleanup.
+ * motion it draws one still frame, and again only on resize, theme change or `redraw()`.
  */
 function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number): void }) {
   let raf = 0;
@@ -62,7 +64,8 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
   const redraw = () => (motion.matches ? hooks.frame(t, 0, 0) : start());
   const resize = new ResizeObserver(() => {
     hooks.resize();
-    redraw();
+    hooks.frame(t, 0, 0);
+    if (!motion.matches) start();
   });
   const visibility = new IntersectionObserver(([entry]) => {
     onScreen = entry?.isIntersecting ?? true;
@@ -84,7 +87,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
   hooks.resize();
   hooks.theme();
   redraw();
-  return () => {
+  const stop = () => {
     cancelAnimationFrame(raf);
     raf = 0;
     resize.disconnect();
@@ -93,6 +96,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     document.removeEventListener("visibilitychange", onTab);
     motion.removeEventListener("change", onMotion);
   };
+  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0) };
 }
 
 type CanvasSize = { width: number; height: number; dpr: number };
@@ -113,7 +117,6 @@ type CanvasScene = {
 function CanvasLayer<P>(props: {
   slot: string;
   className?: string;
-  canvasClassName?: string;
   speed: number;
   colors: { color: string; accentColor: string };
   props: P;
@@ -122,8 +125,11 @@ function CanvasLayer<P>(props: {
   const root = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const latest = useRef(props);
+  const redraw = useRef<() => void>(null);
   useEffect(() => {
     latest.current = props;
+    // A running loop picks new props up on its next frame; a still one (reduced motion) needs a draw.
+    redraw.current?.();
   });
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -138,7 +144,7 @@ function CanvasLayer<P>(props: {
       resolvedFor = `${color}|${accentColor}`;
       colors = { color: resolveColor(canvas, color), accent: resolveColor(canvas, accentColor) };
     };
-    const stop = runLoop(root.current!, {
+    const loop = runLoop(root.current!, {
       speed: () => latest.current.speed,
       resize() {
         size = fitCanvas(canvas);
@@ -153,14 +159,16 @@ function CanvasLayer<P>(props: {
         scene.frame(t, dt, size, colors, real);
       },
     });
+    redraw.current = loop.redraw;
     return () => {
-      stop();
+      redraw.current = null;
+      loop.stop();
       scene.dispose?.();
     };
   }, []);
   return (
     <div ref={root} aria-hidden="true" data-slot={props.slot} className={cn("pointer-events-none absolute inset-0 overflow-hidden", props.className)}>
-      <canvas ref={canvasRef} className={cn("size-full", props.canvasClassName)} />
+      <canvas ref={canvasRef} className="size-full" />
     </div>
   );
 }
@@ -215,9 +223,9 @@ export interface WavesBackgroundProps {
   speed?: number;
   /** Whether lines near the pointer bow away from it. @defaultValue true */
   interactive?: boolean;
-  /** How many lines are stacked down the height, from 4 to 80. @defaultValue 24 */
+  /** How many lines are stacked down the height, from 6 to 80. @defaultValue 24 */
   lines?: number;
-  /** How far a line swings up and down, in pixels, from 0 to 160. @defaultValue 44 */
+  /** How far a line swings up and down, in pixels, from 0 to 80. @defaultValue 44 */
   amplitude?: number;
   /** How many waves fit across the width, from 0.2 to 6. @defaultValue 1.4 */
   waves?: number;
@@ -225,9 +233,9 @@ export interface WavesBackgroundProps {
   lineWidth?: number;
   /** How opaque the lines are, from 0.03 to 0.6. @defaultValue 0.16 */
   opacity?: number;
-  /** Every how many lines one is in the accent color, from 0 (none) to 12. @defaultValue 6 */
+  /** Every how many lines one is in the accent color, from 0 (none) to 20. @defaultValue 6 */
   accentEvery?: number;
-  /** How far the pointer reaches, in pixels, from 40 to 400. @defaultValue 160 */
+  /** How far the pointer reaches, in pixels, from 0 (off) to 400. @defaultValue 160 */
   pointerRadius?: number;
   /** How far lines part around the pointer, in pixels, from 0 to 120. @defaultValue 40 */
   part?: number;
@@ -276,7 +284,7 @@ function wavesScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, re
         ctx.beginPath();
         for (let x = -STEP; x <= w + STEP; x += STEP) {
           let y = base + Math.sin(x * f + t * WAVE_PACE + phase) * amplitude + Math.sin(x * f * 2.3 - t * WAVE_PACE * 0.7 + phase * 1.7) * amplitude * 0.35;
-          if (on > 0.001) {
+          if (on > 0.001 && pointerRadius > 0) {
             const dx = x - sx;
             const dy = y - sy;
             const fall = Math.exp(-(dx * dx + dy * dy) / (pointerRadius * pointerRadius)) * on;

@@ -36,9 +36,11 @@ function resolveColor(el: Element, css: string): RGB {
 /**
  * Calls `frame(t, dt, real)` every animation frame while `el` is on screen and the tab is visible. `t` and
  * `dt` are scaled by `speed()`; `real` is the unscaled frame time, for what answers the pointer, which
- * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump. Calls
+ * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump.
+ * A resize draws straight away: setting a canvas's size clears it, and the browser paints before the
+ * next animation frame. Returns `stop`, and `redraw` for a still frame to show new props. Calls
  * `resize` when the element's box changes and `theme` when the page's theme changes. With reduced
- * motion it draws one still frame, and again only on resize or theme change. Returns a cleanup.
+ * motion it draws one still frame, and again only on resize, theme change or `redraw()`.
  */
 function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number): void }) {
   let raf = 0;
@@ -62,7 +64,8 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
   const redraw = () => (motion.matches ? hooks.frame(t, 0, 0) : start());
   const resize = new ResizeObserver(() => {
     hooks.resize();
-    redraw();
+    hooks.frame(t, 0, 0);
+    if (!motion.matches) start();
   });
   const visibility = new IntersectionObserver(([entry]) => {
     onScreen = entry?.isIntersecting ?? true;
@@ -84,7 +87,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
   hooks.resize();
   hooks.theme();
   redraw();
-  return () => {
+  const stop = () => {
     cancelAnimationFrame(raf);
     raf = 0;
     resize.disconnect();
@@ -93,6 +96,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     document.removeEventListener("visibilitychange", onTab);
     motion.removeEventListener("change", onMotion);
   };
+  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0) };
 }
 
 type CanvasSize = { width: number; height: number; dpr: number };
@@ -113,7 +117,6 @@ type CanvasScene = {
 function CanvasLayer<P>(props: {
   slot: string;
   className?: string;
-  canvasClassName?: string;
   speed: number;
   colors: { color: string; accentColor: string };
   props: P;
@@ -122,8 +125,11 @@ function CanvasLayer<P>(props: {
   const root = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const latest = useRef(props);
+  const redraw = useRef<() => void>(null);
   useEffect(() => {
     latest.current = props;
+    // A running loop picks new props up on its next frame; a still one (reduced motion) needs a draw.
+    redraw.current?.();
   });
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -138,7 +144,7 @@ function CanvasLayer<P>(props: {
       resolvedFor = `${color}|${accentColor}`;
       colors = { color: resolveColor(canvas, color), accent: resolveColor(canvas, accentColor) };
     };
-    const stop = runLoop(root.current!, {
+    const loop = runLoop(root.current!, {
       speed: () => latest.current.speed,
       resize() {
         size = fitCanvas(canvas);
@@ -153,14 +159,16 @@ function CanvasLayer<P>(props: {
         scene.frame(t, dt, size, colors, real);
       },
     });
+    redraw.current = loop.redraw;
     return () => {
-      stop();
+      redraw.current = null;
+      loop.stop();
       scene.dispose?.();
     };
   }, []);
   return (
     <div ref={root} aria-hidden="true" data-slot={props.slot} className={cn("pointer-events-none absolute inset-0 overflow-hidden", props.className)}>
-      <canvas ref={canvasRef} className={cn("size-full", props.canvasClassName)} />
+      <canvas ref={canvasRef} className="size-full" />
     </div>
   );
 }
@@ -223,9 +231,12 @@ function beamsScene(ctx: CanvasRenderingContext2D, _canvas: HTMLCanvasElement, r
   };
   return {
     resize(next) {
+      // A box that grows or shrinks keeps its beams; leaving the box retires them as usual. Only the
+      // first real size opens mid-flight, with a few beams already on their way.
+      const fresh = size.width <= 1 || size.height <= 1;
       size = next;
+      if (!fresh) return;
       beams = [];
-      // Open mid-flight: a few beams already on their way.
       for (let i = 0; i < 6; i++) {
         const beam = launch();
         beam.head += beam.dir * Math.random() * (beam.horizontal ? size.width : size.height) * 0.8;

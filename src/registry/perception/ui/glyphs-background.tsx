@@ -36,9 +36,11 @@ function resolveColor(el: Element, css: string): RGB {
 /**
  * Calls `frame(t, dt, real)` every animation frame while `el` is on screen and the tab is visible. `t` and
  * `dt` are scaled by `speed()`; `real` is the unscaled frame time, for what answers the pointer, which
- * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump. Calls
+ * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump.
+ * A resize draws straight away: setting a canvas's size clears it, and the browser paints before the
+ * next animation frame. Returns `stop`, and `redraw` for a still frame to show new props. Calls
  * `resize` when the element's box changes and `theme` when the page's theme changes. With reduced
- * motion it draws one still frame, and again only on resize or theme change. Returns a cleanup.
+ * motion it draws one still frame, and again only on resize, theme change or `redraw()`.
  */
 function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number): void }) {
   let raf = 0;
@@ -62,7 +64,8 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
   const redraw = () => (motion.matches ? hooks.frame(t, 0, 0) : start());
   const resize = new ResizeObserver(() => {
     hooks.resize();
-    redraw();
+    hooks.frame(t, 0, 0);
+    if (!motion.matches) start();
   });
   const visibility = new IntersectionObserver(([entry]) => {
     onScreen = entry?.isIntersecting ?? true;
@@ -84,7 +87,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
   hooks.resize();
   hooks.theme();
   redraw();
-  return () => {
+  const stop = () => {
     cancelAnimationFrame(raf);
     raf = 0;
     resize.disconnect();
@@ -93,6 +96,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     document.removeEventListener("visibilitychange", onTab);
     motion.removeEventListener("change", onMotion);
   };
+  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0) };
 }
 
 type CanvasSize = { width: number; height: number; dpr: number };
@@ -113,7 +117,6 @@ type CanvasScene = {
 function CanvasLayer<P>(props: {
   slot: string;
   className?: string;
-  canvasClassName?: string;
   speed: number;
   colors: { color: string; accentColor: string };
   props: P;
@@ -122,8 +125,11 @@ function CanvasLayer<P>(props: {
   const root = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const latest = useRef(props);
+  const redraw = useRef<() => void>(null);
   useEffect(() => {
     latest.current = props;
+    // A running loop picks new props up on its next frame; a still one (reduced motion) needs a draw.
+    redraw.current?.();
   });
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -138,7 +144,7 @@ function CanvasLayer<P>(props: {
       resolvedFor = `${color}|${accentColor}`;
       colors = { color: resolveColor(canvas, color), accent: resolveColor(canvas, accentColor) };
     };
-    const stop = runLoop(root.current!, {
+    const loop = runLoop(root.current!, {
       speed: () => latest.current.speed,
       resize() {
         size = fitCanvas(canvas);
@@ -153,14 +159,16 @@ function CanvasLayer<P>(props: {
         scene.frame(t, dt, size, colors, real);
       },
     });
+    redraw.current = loop.redraw;
     return () => {
-      stop();
+      redraw.current = null;
+      loop.stop();
       scene.dispose?.();
     };
   }, []);
   return (
     <div ref={root} aria-hidden="true" data-slot={props.slot} className={cn("pointer-events-none absolute inset-0 overflow-hidden", props.className)}>
-      <canvas ref={canvasRef} className={cn("size-full", props.canvasClassName)} />
+      <canvas ref={canvasRef} className="size-full" />
     </div>
   );
 }
@@ -221,7 +229,7 @@ function noise3(x: number, y: number, z: number) {
 }
 
 export interface GlyphsBackgroundProps {
-  /** Classes for the layer. It fills its nearest positioned parent; give that parent `relative`. The characters use the layer's font, monospace by default. */
+  /** Classes for the layer. It fills its nearest positioned parent; give that parent `relative`. The characters use the layer's font, monospace unless a class here sets another. */
   className?: string;
   /** The color of the characters: any CSS color. @defaultValue "var(--muted-foreground)" */
   color?: string;
@@ -233,9 +241,9 @@ export interface GlyphsBackgroundProps {
   interactive?: boolean;
   /** The characters drawn, picked at random. @defaultValue "01{}[]()<>/\\|=+-*:;.,_#$%&" */
   characters?: string;
-  /** The width of one character's cell, in pixels, from 8 to 40. @defaultValue 16 */
+  /** The width of one character's cell, in pixels, from 10 to 40. @defaultValue 16 */
   cellSize?: number;
-  /** How much of the area shows characters at once, from 0.05 to 1. @defaultValue 0.42 */
+  /** How much of the area shows characters at once, from 0 to 1. @defaultValue 0.42 */
   density?: number;
   /** The size of the waves: higher is smaller and busier, from 0.3 to 6. @defaultValue 1.4 */
   scale?: number;
@@ -358,8 +366,7 @@ export function GlyphsBackground({
   return (
     <CanvasLayer
       slot="glyphs-background"
-      className={className}
-      canvasClassName="font-mono"
+      className={cn("font-mono", className)}
       speed={speed}
       colors={{ color, accentColor }}
       props={{ interactive, characters, cellSize, density, scale, scramble, opacity, pointerRadius, glow }}

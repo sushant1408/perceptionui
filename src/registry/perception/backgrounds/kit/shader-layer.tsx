@@ -26,8 +26,11 @@ export function ShaderLayer(props: {
 }) {
   const root = useRef<HTMLDivElement>(null);
   const latest = useRef(props);
+  const redraw = useRef<() => void>(null);
   useEffect(() => {
     latest.current = props;
+    // A running loop picks new props up on its next frame; a still one (reduced motion) needs a draw.
+    redraw.current?.();
   });
   const { fragment } = props;
   useEffect(() => {
@@ -48,7 +51,7 @@ export function ShaderLayer(props: {
       resolvedFor = `${color}|${accentColor}|${secondaryColor}`;
       resolved = { color: resolveColor(canvas, color), accent: resolveColor(canvas, accentColor), secondary: resolveColor(canvas, secondaryColor) };
     };
-    const stop = runLoop(root.current!, {
+    const loop = runLoop(root.current!, {
       speed: () => latest.current.speed,
       resize() {
         dpr = fitCanvas(canvas).dpr;
@@ -69,8 +72,10 @@ export function ShaderLayer(props: {
         program.draw();
       },
     });
+    redraw.current = loop.redraw;
     return () => {
-      stop();
+      redraw.current = null;
+      loop.stop();
       pointer.dispose();
       program.dispose();
       canvas.remove();

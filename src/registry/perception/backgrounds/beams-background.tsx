@@ -58,9 +58,12 @@ function beamsScene(ctx: CanvasRenderingContext2D, _canvas: HTMLCanvasElement, r
   };
   return {
     resize(next) {
+      // A box that grows or shrinks keeps its beams; leaving the box retires them as usual. Only the
+      // first real size opens mid-flight, with a few beams already on their way.
+      const fresh = size.width <= 1 || size.height <= 1;
       size = next;
+      if (!fresh) return;
       beams = [];
-      // Open mid-flight: a few beams already on their way.
       for (let i = 0; i < 6; i++) {
         const beam = launch();
         beam.head += beam.dir * Math.random() * (beam.horizontal ? size.width : size.height) * 0.8;

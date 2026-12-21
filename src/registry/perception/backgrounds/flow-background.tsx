@@ -84,7 +84,19 @@ function flowScene(ctx: CanvasRenderingContext2D, _canvas: HTMLCanvasElement, re
   };
   return {
     resize(next) {
+      // A box that grows or shrinks keeps its streaks, stretched to the new size. Only the first real
+      // size, or one after a collapse to nothing, fills the field afresh.
+      const fresh = size.width <= 1 || size.height <= 1 || !particles.length;
+      const kx = next.width / Math.max(1, size.width);
+      const ky = next.height / Math.max(1, size.height);
       size = next;
+      if (!fresh) {
+        for (const p of particles) {
+          p.xs = p.xs.map((x) => x * kx);
+          p.ys = p.ys.map((y) => y * ky);
+        }
+        return;
+      }
       particles = [];
       populate();
       // Settle the field before the first frame, so it opens on currents, not on dots.

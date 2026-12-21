@@ -57,8 +57,11 @@ vec4 over(vec4 top, vec4 under){ return top + under * (1.0 - top.a); }
 void main(){
   vec2 uv = gl_FragCoord.xy / u_res;
   float h = u_horizon;
-  float band = exp(-pow((uv.y - h) / 0.06, 2.0));
-  float halo = exp(-pow((uv.y - h) / 0.22, 2.0)) * 0.35;
+  // Squared by multiplying: GLSL leaves the power of a negative base undefined, and below the horizon it is.
+  float bd = (uv.y - h) / 0.06;
+  float hd = (uv.y - h) / 0.22;
+  float band = exp(-bd * bd);
+  float halo = exp(-hd * hd) * 0.35;
   float g = clamp((band * 0.5 + halo) * u_glow, 0.0, 1.0);
   vec4 c = vec4(u_accent * g, g);
   if (uv.y < h) {

@@ -8,8 +8,8 @@ const code = [{ tag: "GlyphsBackground" }];
 const controls: Control[] = [
   { kind: "slider", prop: "speed", label: "Speed", min: 0, max: 3, step: 0.05, default: GLYPHS_BACKGROUND_DEFAULTS.speed, code },
   { kind: "toggle", prop: "interactive", label: "Follow the pointer", default: GLYPHS_BACKGROUND_DEFAULTS.interactive, code },
-  { kind: "slider", prop: "cellSize", label: "Cell size", min: 8, max: 40, step: 1, default: GLYPHS_BACKGROUND_DEFAULTS.cellSize, code },
-  { kind: "slider", prop: "density", label: "Density", min: 0.05, max: 1, step: 0.01, default: GLYPHS_BACKGROUND_DEFAULTS.density, code },
+  { kind: "slider", prop: "cellSize", label: "Cell size", min: 10, max: 40, step: 1, default: GLYPHS_BACKGROUND_DEFAULTS.cellSize, code },
+  { kind: "slider", prop: "density", label: "Density", min: 0, max: 1, step: 0.01, default: GLYPHS_BACKGROUND_DEFAULTS.density, code },
   { kind: "slider", prop: "scale", label: "Scale", min: 0.3, max: 6, step: 0.1, default: GLYPHS_BACKGROUND_DEFAULTS.scale, code },
   { kind: "slider", prop: "scramble", label: "Scramble", min: 0, max: 8, step: 0.1, default: GLYPHS_BACKGROUND_DEFAULTS.scramble, code },
   { kind: "slider", prop: "opacity", label: "Opacity", min: 0.05, max: 1, step: 0.01, default: GLYPHS_BACKGROUND_DEFAULTS.opacity, code },

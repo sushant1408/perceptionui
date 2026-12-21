@@ -21,13 +21,13 @@ export interface ConstellationBackgroundProps {
   linkDistance?: number;
   /** The radius of a point, in pixels, from 0.5 to 4. @defaultValue 1.4 */
   dotSize?: number;
-  /** The width of a link, in pixels, from 0.3 to 2. @defaultValue 0.8 */
+  /** The width of a link, in pixels, from 0.3 to 2.5. @defaultValue 0.8 */
   lineWidth?: number;
   /** How opaque the links are at their shortest, from 0.03 to 0.6. @defaultValue 0.16 */
   opacity?: number;
-  /** How far the pointer reaches, in pixels, from 40 to 500. @defaultValue 220 */
+  /** How far the pointer reaches, in pixels, from 0 (off) to 500. @defaultValue 220 */
   pointerRadius?: number;
-  /** How strongly points lean toward the pointer, from 0 to 2. @defaultValue 0.6 */
+  /** How strongly points lean toward the pointer, from 0 to 3. @defaultValue 0.6 */
   pull?: number;
 }
 
@@ -64,8 +64,16 @@ function constellationScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasEle
   };
   return {
     resize(next) {
+      // A box that grows or shrinks keeps its points, stretched to the new size.
+      const fresh = size.width <= 1 || size.height <= 1;
+      const kx = next.width / Math.max(1, size.width);
+      const ky = next.height / Math.max(1, size.height);
       size = next;
-      stars = [];
+      if (fresh) stars = [];
+      for (const s of stars) {
+        s.x *= kx;
+        s.y *= ky;
+      }
       populate();
     },
     frame(_t, dt, { width: w, height: h }, colors, real) {

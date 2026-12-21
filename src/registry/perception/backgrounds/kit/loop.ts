@@ -1,9 +1,11 @@
 /**
  * Calls `frame(t, dt, real)` every animation frame while `el` is on screen and the tab is visible. `t` and
  * `dt` are scaled by `speed()`; `real` is the unscaled frame time, for what answers the pointer, which
- * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump. Calls
+ * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump.
+ * A resize draws straight away: setting a canvas's size clears it, and the browser paints before the
+ * next animation frame. Returns `stop`, and `redraw` for a still frame to show new props. Calls
  * `resize` when the element's box changes and `theme` when the page's theme changes. With reduced
- * motion it draws one still frame, and again only on resize or theme change. Returns a cleanup.
+ * motion it draws one still frame, and again only on resize, theme change or `redraw()`.
  */
 export function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number): void }) {
   let raf = 0;
@@ -27,7 +29,8 @@ export function runLoop(el: HTMLElement, hooks: { speed: () => number; resize():
   const redraw = () => (motion.matches ? hooks.frame(t, 0, 0) : start());
   const resize = new ResizeObserver(() => {
     hooks.resize();
-    redraw();
+    hooks.frame(t, 0, 0);
+    if (!motion.matches) start();
   });
   const visibility = new IntersectionObserver(([entry]) => {
     onScreen = entry?.isIntersecting ?? true;
@@ -49,7 +52,7 @@ export function runLoop(el: HTMLElement, hooks: { speed: () => number; resize():
   hooks.resize();
   hooks.theme();
   redraw();
-  return () => {
+  const stop = () => {
     cancelAnimationFrame(raf);
     raf = 0;
     resize.disconnect();
@@ -58,4 +61,5 @@ export function runLoop(el: HTMLElement, hooks: { speed: () => number; resize():
     document.removeEventListener("visibilitychange", onTab);
     motion.removeEventListener("change", onMotion);
   };
+  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0) };
 }

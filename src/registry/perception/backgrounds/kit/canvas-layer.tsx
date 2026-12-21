@@ -22,7 +22,6 @@ export type CanvasScene = {
 export function CanvasLayer<P>(props: {
   slot: string;
   className?: string;
-  canvasClassName?: string;
   speed: number;
   colors: { color: string; accentColor: string };
   props: P;
@@ -31,8 +30,11 @@ export function CanvasLayer<P>(props: {
   const root = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const latest = useRef(props);
+  const redraw = useRef<() => void>(null);
   useEffect(() => {
     latest.current = props;
+    // A running loop picks new props up on its next frame; a still one (reduced motion) needs a draw.
+    redraw.current?.();
   });
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -47,7 +49,7 @@ export function CanvasLayer<P>(props: {
       resolvedFor = `${color}|${accentColor}`;
       colors = { color: resolveColor(canvas, color), accent: resolveColor(canvas, accentColor) };
     };
-    const stop = runLoop(root.current!, {
+    const loop = runLoop(root.current!, {
       speed: () => latest.current.speed,
       resize() {
         size = fitCanvas(canvas);
@@ -62,14 +64,16 @@ export function CanvasLayer<P>(props: {
         scene.frame(t, dt, size, colors, real);
       },
     });
+    redraw.current = loop.redraw;
     return () => {
-      stop();
+      redraw.current = null;
+      loop.stop();
       scene.dispose?.();
     };
   }, []);
   return (
     <div ref={root} aria-hidden="true" data-slot={props.slot} className={cn("pointer-events-none absolute inset-0 overflow-hidden", props.className)}>
-      <canvas ref={canvasRef} className={cn("size-full", props.canvasClassName)} />
+      <canvas ref={canvasRef} className="size-full" />
     </div>
   );
 }

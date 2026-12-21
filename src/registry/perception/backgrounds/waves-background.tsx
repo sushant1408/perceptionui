@@ -15,9 +15,9 @@ export interface WavesBackgroundProps {
   speed?: number;
   /** Whether lines near the pointer bow away from it. @defaultValue true */
   interactive?: boolean;
-  /** How many lines are stacked down the height, from 4 to 80. @defaultValue 24 */
+  /** How many lines are stacked down the height, from 6 to 80. @defaultValue 24 */
   lines?: number;
-  /** How far a line swings up and down, in pixels, from 0 to 160. @defaultValue 44 */
+  /** How far a line swings up and down, in pixels, from 0 to 80. @defaultValue 44 */
   amplitude?: number;
   /** How many waves fit across the width, from 0.2 to 6. @defaultValue 1.4 */
   waves?: number;
@@ -25,9 +25,9 @@ export interface WavesBackgroundProps {
   lineWidth?: number;
   /** How opaque the lines are, from 0.03 to 0.6. @defaultValue 0.16 */
   opacity?: number;
-  /** Every how many lines one is in the accent color, from 0 (none) to 12. @defaultValue 6 */
+  /** Every how many lines one is in the accent color, from 0 (none) to 20. @defaultValue 6 */
   accentEvery?: number;
-  /** How far the pointer reaches, in pixels, from 40 to 400. @defaultValue 160 */
+  /** How far the pointer reaches, in pixels, from 0 (off) to 400. @defaultValue 160 */
   pointerRadius?: number;
   /** How far lines part around the pointer, in pixels, from 0 to 120. @defaultValue 40 */
   part?: number;
@@ -76,7 +76,7 @@ function wavesScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, re
         ctx.beginPath();
         for (let x = -STEP; x <= w + STEP; x += STEP) {
           let y = base + Math.sin(x * f + t * WAVE_PACE + phase) * amplitude + Math.sin(x * f * 2.3 - t * WAVE_PACE * 0.7 + phase * 1.7) * amplitude * 0.35;
-          if (on > 0.001) {
+          if (on > 0.001 && pointerRadius > 0) {
             const dx = x - sx;
             const dy = y - sy;
             const fall = Math.exp(-(dx * dx + dy * dy) / (pointerRadius * pointerRadius)) * on;

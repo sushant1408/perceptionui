@@ -53,9 +53,11 @@ function fieldScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, re
   // Ripples answer a click, so they run on real time: a slowed or paused background still ripples.
   const ripples: { x: number; y: number; t: number }[] = [];
   let now = 0;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   const onDown = (e: PointerEvent) => {
     const { interactive, rippleSpeed } = read();
-    if (!interactive || rippleSpeed === 0) return;
+    // A still frame can't play a ripple out; it would stay on screen, frozen.
+    if (!interactive || rippleSpeed === 0 || still.matches) return;
     // Clicks meant for the content on top never ripple.
     if (e.target instanceof Element && e.target.closest("a, button, input, select, textarea, label, summary, [role=button]")) return;
     const r = canvas.getBoundingClientRect();

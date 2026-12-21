@@ -36,9 +36,11 @@ function resolveColor(el: Element, css: string): RGB {
 /**
  * Calls `frame(t, dt, real)` every animation frame while `el` is on screen and the tab is visible. `t` and
  * `dt` are scaled by `speed()`; `real` is the unscaled frame time, for what answers the pointer, which
- * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump. Calls
+ * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump.
+ * A resize draws straight away: setting a canvas's size clears it, and the browser paints before the
+ * next animation frame. Returns `stop`, and `redraw` for a still frame to show new props. Calls
  * `resize` when the element's box changes and `theme` when the page's theme changes. With reduced
- * motion it draws one still frame, and again only on resize or theme change. Returns a cleanup.
+ * motion it draws one still frame, and again only on resize, theme change or `redraw()`.
  */
 function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number): void }) {
   let raf = 0;
@@ -62,7 +64,8 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
   const redraw = () => (motion.matches ? hooks.frame(t, 0, 0) : start());
   const resize = new ResizeObserver(() => {
     hooks.resize();
-    redraw();
+    hooks.frame(t, 0, 0);
+    if (!motion.matches) start();
   });
   const visibility = new IntersectionObserver(([entry]) => {
     onScreen = entry?.isIntersecting ?? true;
@@ -84,7 +87,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
   hooks.resize();
   hooks.theme();
   redraw();
-  return () => {
+  const stop = () => {
     cancelAnimationFrame(raf);
     raf = 0;
     resize.disconnect();
@@ -93,6 +96,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     document.removeEventListener("visibilitychange", onTab);
     motion.removeEventListener("change", onMotion);
   };
+  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0) };
 }
 
 /** The pointer over an element, in its coordinates, eased toward where it is, with a presence that fades when it leaves the window. */
@@ -209,8 +213,11 @@ function ShaderLayer(props: {
 }) {
   const root = useRef<HTMLDivElement>(null);
   const latest = useRef(props);
+  const redraw = useRef<() => void>(null);
   useEffect(() => {
     latest.current = props;
+    // A running loop picks new props up on its next frame; a still one (reduced motion) needs a draw.
+    redraw.current?.();
   });
   const { fragment } = props;
   useEffect(() => {
@@ -231,7 +238,7 @@ function ShaderLayer(props: {
       resolvedFor = `${color}|${accentColor}|${secondaryColor}`;
       resolved = { color: resolveColor(canvas, color), accent: resolveColor(canvas, accentColor), secondary: resolveColor(canvas, secondaryColor) };
     };
-    const stop = runLoop(root.current!, {
+    const loop = runLoop(root.current!, {
       speed: () => latest.current.speed,
       resize() {
         dpr = fitCanvas(canvas).dpr;
@@ -252,8 +259,10 @@ function ShaderLayer(props: {
         program.draw();
       },
     });
+    redraw.current = loop.redraw;
     return () => {
-      stop();
+      redraw.current = null;
+      loop.stop();
       pointer.dispose();
       program.dispose();
       canvas.remove();
@@ -319,8 +328,11 @@ vec4 over(vec4 top, vec4 under){ return top + under * (1.0 - top.a); }
 void main(){
   vec2 uv = gl_FragCoord.xy / u_res;
   float h = u_horizon;
-  float band = exp(-pow((uv.y - h) / 0.06, 2.0));
-  float halo = exp(-pow((uv.y - h) / 0.22, 2.0)) * 0.35;
+  // Squared by multiplying: GLSL leaves the power of a negative base undefined, and below the horizon it is.
+  float bd = (uv.y - h) / 0.06;
+  float hd = (uv.y - h) / 0.22;
+  float band = exp(-bd * bd);
+  float halo = exp(-hd * hd) * 0.35;
   float g = clamp((band * 0.5 + halo) * u_glow, 0.0, 1.0);
   vec4 c = vec4(u_accent * g, g);
   if (uv.y < h) {
