@@ -9,6 +9,9 @@ import { themeScript } from "@/brand/theme";
 import { ThemeFollow } from "@/components/site/theme-follow";
 import { installScript } from "@/components/docs/install-tabs";
 import { favoritesScript } from "@/lib/favorites-script";
+import { searchEntries } from "@/lib/search-entries";
+import { SiteSearch } from "@/components/search/site-search";
+import { SearchEntriesProvider } from "@/components/search/search-entries-provider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -30,7 +33,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
@@ -48,17 +51,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: favoritesScript }} />
       </head>
       <body className="min-h-full flex flex-col">
-        {/* Fumadocs' own theme switching is off: data-theme and the pre-paint script stay in charge. */}
-        <RootProvider theme={{ enabled: false }} components={{ Link: DocsLink }}>
-          <ThemeFollow />
-          {/* The page recedes behind any open drawer or sheet, as the components' docs describe. */}
-          <DrawerProvider>
-            <DrawerIndentBackground />
-            <DrawerIndent className="flex flex-1 flex-col">
-              <TooltipProvider>{children}</TooltipProvider>
-            </DrawerIndent>
-          </DrawerProvider>
-        </RootProvider>
+        <SearchEntriesProvider entries={await searchEntries()}>
+          {/* Fumadocs' own theme switching is off: data-theme and the pre-paint script stay in charge. */}
+          <RootProvider
+            theme={{ enabled: false }}
+            components={{ Link: DocsLink }}
+            search={{ SearchDialog: SiteSearch }}
+          >
+            <ThemeFollow />
+            {/* The page recedes behind any open drawer or sheet, as the components' docs describe. */}
+            <DrawerProvider>
+              <DrawerIndentBackground />
+              <DrawerIndent className="flex flex-1 flex-col">
+                <TooltipProvider>{children}</TooltipProvider>
+              </DrawerIndent>
+            </DrawerProvider>
+          </RootProvider>
+        </SearchEntriesProvider>
       </body>
     </html>
   );

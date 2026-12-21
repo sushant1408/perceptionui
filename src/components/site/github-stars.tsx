@@ -1,10 +1,9 @@
 import { Star } from "lucide-react";
 import { cacheLife } from "next/cache";
 import { BrandLogo } from "@/components/brand-logo";
+import { REPOSITORY, REPOSITORY_URL } from "@/lib/repository";
 import { cn } from "@/registry/perception/lib/utils";
 
-export const REPOSITORY = "sushant1408/perceptionui";
-export const REPOSITORY_URL = `https://github.com/${REPOSITORY}`;
 
 /** A star count as GitHub shows it: 999, 1.2k, 12.3k, 1.3m. */
 export function formatStars(stars: number): string {

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { cn } from "@/registry/perception/lib/utils";
-import { REPOSITORY_URL } from "./github-stars";
+import { REPOSITORY_URL } from "@/lib/repository";
 import { SiteThemeSwitcher } from "./site-theme-switcher";
 import { Wordmark } from "./wordmark";
 

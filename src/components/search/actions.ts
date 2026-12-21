@@ -1,6 +1,6 @@
 import type { ThemeChoice } from "@/brand/theme";
 import type { Manager } from "@/components/docs/package-manager";
-import { REPOSITORY_URL } from "@/components/site/github-stars";
+import { REPOSITORY_URL } from "@/lib/repository";
 
 /** Something the search dialog can do besides open a search result. */
 export type SiteAction = {
