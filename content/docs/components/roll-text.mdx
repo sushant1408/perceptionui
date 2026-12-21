@@ -1,0 +1,61 @@
+---
+title: Roll Text
+description: Text whose letters roll over to a twin when the pointer arrives.
+---
+
+<ComponentPreview name="roll-text-demo" controls="roll-text" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/roll-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="roll-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { RollText } from "@/components/ui/roll-text";
+```
+
+```tsx
+<RollText as="h1">Refuse to be boring.</RollText>
+```
+
+Point at it. Each letter rolls up out of sight as its twin rolls in from below, one after another `stagger` milliseconds apart, and they roll back when the pointer leaves. It suits short labels, like a link or a button.
+
+It's split into letters only while the pointer is over it, so at rest it's plain text that wraps and selects like any other. Its letters don't kern, so nothing jumps as they split.
+
+The effect needs a mouse or a pen. On a touch screen it's plain text.
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/roll-text.tsx" name="RollTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once, as written. The split letters are hidden from them.
+- It answers a mouse or a pen only. On a touch screen it's plain text.
+- With reduced motion on, it's plain text and doesn't move.

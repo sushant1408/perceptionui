@@ -5,7 +5,7 @@
 //
 // Needs the dev server running (pnpm dev), or BASE_URL pointing at a build. Drives your installed
 // Chrome through playwright-core, so nothing is downloaded. Commit the PNGs it writes.
-import { mkdirSync, readdirSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
@@ -33,6 +33,78 @@ const SETUP = {
   tooltip: { action: "hover" },
 };
 const STAGE = { width: 720, height: 630 };
+
+// Text components are captured mid-motion, at this many milliseconds after the demo loads (450 if
+// not listed), with motion on: at rest they'd all show the same sentence.
+const TEXT_SHOT_AT = {
+  "lines-text": 200,
+  "shear-text": 500,
+  "depth-text": 600,
+  "streak-text": 450,
+  "stack-text": 150,
+  "focus-text": 600,
+  "embolden-text": 700,
+  "grow-text": 600,
+  "diagonal-text": 500,
+  "afterglow-text": 700,
+  "ink-text": 800,
+  "iris-text": 380,
+  "blinds-text": 550,
+  "block-text": 750,
+  "read-along-text": 1500,
+  "dust-text": 900,
+  "mosaic-text": 240,
+  "halftone-text": 900,
+  "grain-text": 750,
+  "liquid-text": 500,
+  "mask-text": 260,
+  "converge-text": 160,
+  "wipe-text": 600,
+  "halves-text": 130,
+  "typewriter-text": 1000,
+  "scramble-text": 650,
+  "mark-text": 650,
+  "count-up": 250,
+  "shine-text": 950,
+  "glitch-text": 90,
+  "slot-swap": 2290,
+  "cube-swap": 2290,
+  "blur-swap": 2300,
+  odometer: 350,
+  "weight-text": 500,
+  "repel-text": 500,
+  "aurora-text": 1600,
+  "drift-text": 1200,
+  // Swaps: one interval, then half a swap.
+  // Morph's melt eases in, so the visual midpoint is past half its duration.
+  "morph-swap": 3000,
+  "cascade-swap": 2700,
+  "flap-swap": 2580,
+  "anagram-swap": 2850,
+  "lens-text": 400,
+  "roll-text": 260,
+  "flashlight-text": 600,
+  "tilt-text": 700,
+  "cast-text": 700,
+  "underline-text": 300,
+  "assemble-text": 250,
+};
+// Scroll text sits this many pixels lower on the stage, so its trigger finds it partway through its range.
+const TEXT_LOWER = { "assemble-text": 190 };
+// What a text demo needs before it moves: a pointer over its text, or a press of its button.
+const TEXT_SETUP = {
+  "weight-text": "hover",
+  "repel-text": "hover",
+  "lens-text": "hover",
+  "roll-text": "hover",
+  "flashlight-text": "hover",
+  "tilt-text": "hover",
+  "cast-text": "hover",
+  "underline-text": "hover",
+  odometer: "press",
+};
+const textSlugs = [...readFileSync("src/lib/families.ts", "utf8").match(/export const textGroups[\s\S]*?\n\];/)[0].matchAll(/"([a-z]+(?:-[a-z]+)*)"/g)]
+  .map((match) => match[1]);
 
 // Hidden for the capture: the dev badge, dimmed backdrops and the page background, so only the
 // component lands on the card.
@@ -66,10 +138,55 @@ const context = await browser.newContext({
 });
 await context.addInitScript(() => localStorage.setItem("theme", "dark"));
 const page = await context.newPage();
+const moving = await browser.newContext({ viewport: STAGE, deviceScaleFactor: 2, colorScheme: "dark", reducedMotion: "reduce" });
+await moving.addInitScript(() => localStorage.setItem("theme", "dark"));
+const textPage = await moving.newPage();
+
+/**
+ * Loads a text demo still, then turns motion on, which starts each effect from its first frame, and
+ * returns once it's mid-motion. Waiting for the page to load first would outlast the animations.
+ */
+async function textStage(name) {
+  // A count only plays once, as it comes into view, so it loads moving and waits for the count.
+  await textPage.emulateMedia({ reducedMotion: name === "count-up" ? "no-preference" : "reduce" });
+  const response = await textPage.goto(`${BASE_URL}/og/stage/${name}-demo`, { waitUntil: "networkidle" });
+  if (!response?.ok()) throw new Error(`stage returned ${response?.status()}`);
+  if (TEXT_LOWER[name]) await textPage.evaluate((y) => (document.querySelector("[data-capture] > div").style.translate = `0 ${y}px`), TEXT_LOWER[name]);
+  if (name === "count-up") await textPage.waitForFunction(() => document.querySelector("[data-number-value]")?.textContent !== "0");
+  else await textPage.emulateMedia({ reducedMotion: "no-preference" });
+  const setup = TEXT_SETUP[name];
+  // The pointer or press starts the motion, and the wait counts from there.
+  if (setup === "hover") {
+    await textPage.waitForTimeout(300);
+    const box = await textPage.locator("[data-capture] [data-slot=text-copy]").first().boundingBox();
+    await textPage.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2, { steps: 6 });
+  }
+  if (setup === "press") {
+    await textPage.locator("[data-capture] button").first().click();
+    await textPage.mouse.move(0, 0);
+  }
+  await textPage.waitForTimeout(TEXT_SHOT_AT[name] ?? 450);
+  return textPage;
+}
 
 let failed = 0;
 for (const name of names) {
   try {
+    if (textSlugs.includes(name)) {
+      const stage = await textStage(name);
+      await stage.addStyleTag({ content: CAPTURE_CSS });
+      const clip = await stage.evaluate(() => {
+        const r = document.querySelector("[data-capture] > div > *").getBoundingClientRect();
+        const pad = 40;
+        const x = Math.max(0, r.left - pad);
+        const y = Math.max(0, r.top - pad);
+        return { x, y, width: Math.min(innerWidth, r.right + pad) - x, height: Math.min(innerHeight, r.bottom + pad) - y };
+      });
+      await stage.screenshot({ path: `${OUT}/${name}.png`, clip, omitBackground: true, animations: "allow" });
+      await stage.mouse.move(0, 0);
+      console.log(`shot ${name}`);
+      continue;
+    }
     const { action, popupOnly = false, viewport = STAGE } = SETUP[name] ?? {};
     await page.setViewportSize(viewport);
     const response = await page.goto(`${BASE_URL}/og/stage/${name}-demo`, { waitUntil: "networkidle" });

@@ -1,0 +1,71 @@
+---
+title: Scroll Reveal Text
+description: Text that lights up word by word as you scroll, tied to the scrollbar.
+---
+
+<ComponentPreview name="scroll-reveal-text-demo" controls="scroll-reveal-text" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/scroll-reveal-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="scroll-reveal-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { ScrollRevealText } from "@/components/ui/scroll-reveal-text";
+```
+
+```tsx
+<ScrollRevealText>Every detail matters, so each component here was built, tuned and rebuilt.</ScrollRevealText>
+```
+
+Each word starts at `dim` opacity and lights up on its own as it moves up the screen. It starts once the word is `start` percent of the way through its trip across the viewport, and is fully lit `length` percent later. The scrollbar drives it directly, so it moves exactly as fast as you scroll, stops when you stop, and runs backwards when you scroll back up.
+
+It runs on GSAP's ScrollTrigger. Without JavaScript, the text simply shows in full.
+
+Text near the very end of a page can't scroll far enough up to finish lighting. Give it room below, or lower `start` and `length` so it finishes sooner. Text near the very top starts out already lit, as the demo above does, since it's already part of the way up the screen when the page opens.
+
+It follows the page's scroll. Inside a box that scrolls on its own, such as a panel with `overflow: auto`, scrolling that box doesn't light the words; only scrolling the page does.
+
+## Examples
+
+### In an article
+
+Scroll down to this one to see it light up as it comes into view.
+
+<ComponentPreview name="scroll-reveal-text-article" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/scroll-reveal-text.tsx" name="ScrollRevealTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once, as a sentence, whatever has lit up.
+- Unread words start at 20% opacity, which is too faint to read on purpose. Keep the text short enough that people scroll through it, and don't put anything they must read in it without a way to see it whole.
+- With reduced motion on, the text shows in full and nothing changes as you scroll.

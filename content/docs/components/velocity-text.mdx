@@ -1,0 +1,58 @@
+---
+title: Velocity Text
+description: Text that leans with how fast the page scrolls.
+---
+
+<ComponentPreview name="velocity-text-demo" controls="velocity-text" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/velocity-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="velocity-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { VelocityText } from "@/components/ui/velocity-text";
+```
+
+```tsx
+<VelocityText as="h2">Refuse to be boring.</VelocityText>
+```
+
+Scroll the page. The text leans from its left edge with the scroll speed, one degree for every `resistance` pixels a second, up to `lean` degrees, and settles upright when scrolling stops.
+
+It renders as a block so it can lean from its left edge. It only listens while it's on screen.
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/velocity-text.tsx" name="VelocityTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once, as written.
+- With reduced motion on, it stays upright.

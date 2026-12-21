@@ -1,0 +1,72 @@
+---
+title: Underline Text
+description: An underline that draws in from the side the pointer enters.
+---
+
+<ComponentPreview name="underline-text-demo" controls="underline-text" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/underline-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="underline-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { UnderlineText } from "@/components/ui/underline-text";
+```
+
+```tsx
+<p>
+  Read the <UnderlineText as="a" href="/changelog" color="var(--brand)">full changelog</UnderlineText>.
+</p>
+```
+
+Point at it. A line `thickness` pixels thick draws in under the text from the side the pointer came from, and leaves by the side it goes out. It renders inline, so it wraps with the sentence around it, and it suits links. Keyboard focus draws the line too, so a focused link shows it.
+
+Pass your brand color as `color`. It defaults to your theme's primary color.
+
+On a touch screen there's no hover, so the line is always drawn, with no JavaScript needed. With reduced motion on, the line is always drawn too.
+
+## Examples
+
+### In a sentence
+
+As a link inside running text, with a thinner line.
+
+<ComponentPreview name="underline-text-link" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/underline-text.tsx" name="UnderlineTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once, as written.
+- Keyboard focus draws the line, as hovering does.
+- On a touch screen the line is always drawn, so a link still looks like a link.
+- With reduced motion on, the line is always drawn, so nothing moves.

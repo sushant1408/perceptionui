@@ -7,6 +7,7 @@ import { GitHubStars, GitHubStarsLink } from "./github-stars";
 
 export const SITE_LINKS = [
   { href: "/components", label: "Components" },
+  { href: "/text-animations", label: "Text animations" },
   { href: "/utilities", label: "Utilities" },
   { href: "/docs", label: "Docs" },
 ] as const;

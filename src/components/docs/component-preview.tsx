@@ -29,7 +29,8 @@ export async function ComponentPreview({
   const code = <CodeBlock code={file.code} lang="tsx" />;
 
   const tabs = (
-    <Tabs items={["Preview", "Code"]}>
+    // clip, not hidden: hidden makes a scroll container, which scroll-driven examples would follow.
+    <Tabs items={["Preview", "Code"]} className="overflow-clip">
       <Tab value="Preview" className="p-0">
         {framed ? (
           <FramedPreview name={name} />

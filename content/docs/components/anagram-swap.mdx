@@ -1,0 +1,69 @@
+---
+title: Anagram Swap
+description: A word in a sentence whose shared letters glide to their places in the next.
+---
+
+<ComponentPreview name="anagram-swap-demo" controls="anagram-swap" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/anagram-swap.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Copy the word swap shell into your `lib` folder too. Every word swap uses it.
+
+<ComponentSource name="word-swapping" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="anagram-swap" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { AnagramSwap } from "@/components/ui/anagram-swap";
+```
+
+```tsx
+<h1>
+  Components that refuse to be <AnagramSwap words={["boring.", "ordinary.", "safe."]} />
+</h1>
+```
+
+Put it inside the sentence, where the word goes. It starts on the first word and moves to the next every `interval` milliseconds, then wraps around. The letters the two words share glide from their old places to their new ones, while the rest blur away and blur in. A letter matches its twin whatever its case, and a repeated letter matches one twin each, in order.
+
+It suits words that share letters, like "boring." and "ordinary."; between words with nothing in common, every letter leaves and arrives instead.
+
+The line holds the widest word's width, so the rest of the sentence never moves. Its words don't kern, so nothing jumps as the letters split and join again.
+
+It only runs while someone can see it. It stops while the pointer rests on it, while it's off-screen and while the tab is hidden. Set `paused` to stop it yourself.
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/anagram-swap.tsx" name="AnagramSwapOwnProps" />
+
+It also accepts every prop of a `span`.
+
+## Accessibility
+
+- Screen readers hear the sentence with the first word only. The changing copy is hidden from them, and nothing is announced on each change, because that would interrupt the sentence.
+- Anything that moves for more than five seconds next to other content needs a way to stop it ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)). It stops while hovered; next to text people read, also give them a pause button wired to `paused`.
+- With reduced motion on, it stays on the first word.

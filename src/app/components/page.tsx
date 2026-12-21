@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { shareMetadata } from "@/lib/share";
 import { CatalogPage } from "@/components/site/catalog-page";
-import { catalogEntries } from "@/lib/catalog";
+import { catalogEntries, slugOf } from "@/lib/catalog";
+import { textSlugs } from "@/lib/families";
 import { source } from "@/lib/source";
 
 const title = "Components";
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
 };
 
 export default function ComponentsPage() {
-  const entries = catalogEntries(source.getPages(), "components");
+  // Text animations have their own gallery.
+  const entries = catalogEntries(source.getPages(), "components").filter((entry) => !textSlugs.includes(slugOf(entry)));
   return (
     <CatalogPage
       current="/components"

@@ -1,0 +1,68 @@
+---
+title: Count Up
+description: A number that counts up to its value, without shifting the line around it.
+---
+
+<ComponentPreview name="count-up-demo" controls="count-up" replay />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/count-up.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="count-up" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { CountUp } from "@/components/ui/count-up";
+```
+
+```tsx
+<CountUp value={48200} />
+```
+
+It climbs from `from` (0 by default) when it scrolls into view, or as soon as the page paints with `trigger="mount"`. The count takes `duration` milliseconds however large the number, and lands on it exactly. When `value` changes later, it counts on from the number it's showing.
+
+The number holds the width of its final value, so nothing beside it shifts while it counts.
+
+## Examples
+
+### Currency
+
+`format` takes any `Intl.NumberFormat` options, used as is. Without one, the number is grouped with no decimals. `locale` is `"en-US"` unless you pass your site's own: the visitor's locale isn't known on the server, and formatting it differently there would make the number jump when the page loads.
+
+<ComponentPreview name="count-up-currency" replay />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/count-up.tsx" name="CountUpOwnProps" />
+
+It also accepts every prop of a `span`.
+
+## Accessibility
+
+- Screen readers hear the final, formatted value, never the numbers in between.
+- For a number that changes while people watch, pass `aria-live="polite"` so screen readers announce the new value.
+- With reduced motion on, it shows the value at once.
+- Without JavaScript, it shows its final value.

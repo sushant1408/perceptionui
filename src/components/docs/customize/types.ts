@@ -11,6 +11,8 @@ export type Control = (
 ) & {
   /** How a choice other than the default is written into the example's code on the Code tab. */
   code?: readonly CodeEdit[] | CodeRewrite;
+  /** Shows the control only when this holds, for a setting that belongs to one choice of another. A hidden control is ignored. */
+  when?: (values: ControlValues) => boolean;
 };
 
 export type ControlValue = string | number | boolean;

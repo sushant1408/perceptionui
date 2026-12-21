@@ -1,0 +1,67 @@
+---
+title: Morph Swap
+description: A word in a sentence that melts into the next.
+---
+
+<ComponentPreview name="morph-swap-demo" controls="morph-swap" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/morph-swap.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Copy the word swap shell into your `lib` folder too. Every word swap uses it.
+
+<ComponentSource name="word-swapping" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="morph-swap" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { MorphSwap } from "@/components/ui/morph-swap";
+```
+
+```tsx
+<h1>
+  Components that refuse to be <MorphSwap words={["boring.", "ordinary.", "safe."]} />
+</h1>
+```
+
+Put it inside the sentence, where the word goes. It starts on the first word and moves to the next every `interval` milliseconds, then wraps around. The word blurs as the next one sharpens, and where the two blurs touch they run together, so one word seems to melt into the other. `blur` sets how soft the middle of the melt gets.
+
+The line holds the widest word's width, so the rest of the sentence never moves.
+
+It only runs while someone can see it. It stops while the pointer rests on it, while it's off-screen and while the tab is hidden. Set `paused` to stop it yourself.
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/morph-swap.tsx" name="MorphSwapOwnProps" />
+
+It also accepts every prop of a `span`.
+
+## Accessibility
+
+- Screen readers hear the sentence with the first word only. The changing copy is hidden from them, and nothing is announced on each change, because that would interrupt the sentence.
+- Anything that moves for more than five seconds next to other content needs a way to stop it ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)). It stops while hovered; next to text people read, also give them a pause button wired to `paused`.
+- With reduced motion on, it stays on the first word.

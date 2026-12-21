@@ -2,19 +2,23 @@
 
 import { ArrowRight, Search, SearchX, X } from "lucide-react";
 import Link from "next/link";
-import { type ReactNode, useRef, useState } from "react";
+import { type PointerEvent as ReactPointerEvent, type ReactNode, useRef, useState } from "react";
 import { FavoriteButton } from "@/components/favorites/favorite-button";
 import { type CatalogEntry, slugOf } from "@/lib/catalog";
-import { families } from "@/lib/families";
+import { families, textGroups } from "@/lib/families";
 import { Button } from "@/registry/perception/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/registry/perception/ui/empty";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/registry/perception/ui/input-group";
 import { ToggleGroup, ToggleGroupItem } from "@/registry/perception/ui/toggle-group";
 import { cn } from "@/registry/perception/lib/utils";
 import { SKETCHES } from "./sketches";
+import { TEXT_PREVIEWS } from "./text-previews";
 
 const ALL = "all";
-const familyOf = (entry: CatalogEntry) => families.find((family) => family.slugs.includes(slugOf(entry)))?.name;
+type Group = { name: string; slugs: string[] };
+const groupOf = (entry: CatalogEntry, groups: Group[] = [...families, ...textGroups]) => groups.find((group) => group.slugs.includes(slugOf(entry)))?.name;
+
+const pointerSlugs = textGroups.find((group) => group.name === "Pointer")!.slugs;
 
 const matches = (entry: CatalogEntry, query: string) =>
   `${entry.title} ${entry.description}`.toLowerCase().includes(query.trim().toLowerCase());
@@ -36,9 +40,28 @@ const sheet = [
 /** One gallery card. `action` is a small button in the top-right corner, above the card's link. */
 export function CatalogCard({ entry, n, action }: { entry: CatalogEntry; n: number; action?: ReactNode }) {
   const Sketch = SKETCHES[slugOf(entry)];
-  const family = familyOf(entry);
+  // A text component shows itself, live, and plays again when the card is pointed at or focused;
+  // a pointer text instead answers the pointer, which the card hands on to it.
+  const Preview = TEXT_PREVIEWS[slugOf(entry)];
+  const [replay, setReplay] = useState(0);
+  const family = groupOf(entry);
+  const previewSheet = useRef<HTMLDivElement>(null);
+  // The link covers the card, so a pointer text can't feel the pointer itself: the card hands a
+  // mouse or pen on to it, with the same coordinates. The copies don't bubble, so they can't
+  // come back up into the card's own handlers.
+  const relay = Preview && pointerSlugs.includes(slugOf(entry))
+    ? (event: ReactPointerEvent) => {
+        const target = previewSheet.current?.firstElementChild;
+        if (!target || event.pointerType === "touch") return;
+        target.dispatchEvent(new PointerEvent(event.type, { clientX: event.clientX, clientY: event.clientY, pointerType: event.pointerType }));
+      }
+    : undefined;
   return (
-    <li className="group/card relative isolate flex flex-col overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_oklch(0_0_0/0.07),0_1px_2px_oklch(0_0_0/0.04)] transition-shadow duration-150 ease-out hover:shadow-[0_0_0_1px_oklch(0_0_0/0.12),0_12px_32px_-16px_oklch(0_0_0/0.22)] dark:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.07)] dark:hover:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.14)]">
+    <li
+      onPointerEnter={relay}
+      onPointerMove={relay}
+      onPointerLeave={relay}
+      className="group/card relative isolate flex flex-col overflow-hidden rounded-2xl bg-card shadow-[0_0_0_1px_oklch(0_0_0/0.07),0_1px_2px_oklch(0_0_0/0.04)] transition-shadow duration-150 ease-out hover:shadow-[0_0_0_1px_oklch(0_0_0/0.12),0_12px_32px_-16px_oklch(0_0_0/0.22)] dark:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.07)] dark:hover:shadow-[inset_0_0_0_1px_oklch(1_0_0/0.14)]">
       <div
         data-slot="sketch"
         aria-hidden="true"
@@ -62,7 +85,11 @@ export function CatalogCard({ entry, n, action }: { entry: CatalogEntry; n: numb
             </span>
           ) : null}
         </div>
-        {Sketch ? (
+        {Preview ? (
+          <div ref={previewSheet} className={cn(sheet, "max-w-[calc(100%-2rem)] overflow-clip")}>
+            <Preview replay={replay} />
+          </div>
+        ) : Sketch ? (
           <div className={sheet}>
             <Sketch />
           </div>
@@ -72,6 +99,8 @@ export function CatalogCard({ entry, n, action }: { entry: CatalogEntry; n: numb
         {/* The link covers the whole card; its name is the title. */}
         <Link
           href={entry.url}
+          onPointerEnter={Preview ? () => setReplay((r) => r + 1) : undefined}
+          onFocus={Preview ? () => setReplay((r) => r + 1) : undefined}
           className="flex items-center justify-between gap-2 font-medium outline-none after:absolute after:inset-0 after:rounded-[inherit] after:outline-1 after:-outline-offset-1 after:outline-transparent after:transition-[outline-color,box-shadow] after:duration-150 focus-visible:after:outline-ring focus-visible:after:ring-2 focus-visible:after:ring-ring/20"
         >
           {entry.title}
@@ -98,14 +127,16 @@ export function CatalogCard({ entry, n, action }: { entry: CatalogEntry; n: numb
 
 /**
  * A grid of docs pages, each a card with a sketch, its name and description. With `searchLabel`, a
- * field filters it; when the pages belong to families, chips filter by family too.
+ * field filters it; when the pages belong to `groups` (families by default), chips filter by group too.
  */
 export function CatalogGrid({
   entries,
+  groups = families,
   searchLabel,
   favorites = false,
 }: {
   entries: CatalogEntry[];
+  groups?: Group[];
   searchLabel?: string;
   /** Puts a heart on each card that saves it to favorites. */
   favorites?: boolean;
@@ -115,8 +146,8 @@ export function CatalogGrid({
   const field = useRef<HTMLInputElement>(null);
 
   // Numbers belong to the component, so they stay put while filtering.
-  const numbered = entries.map((entry, i) => ({ entry, n: i + 1, family: familyOf(entry) }));
-  const chips = families
+  const numbered = entries.map((entry, i) => ({ entry, n: i + 1, family: groupOf(entry, groups) }));
+  const chips = groups
     .map((f) => ({ name: f.name, count: numbered.filter((item) => item.family === f.name).length }))
     .filter((f) => f.count > 0);
   const shown = numbered.filter(

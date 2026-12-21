@@ -1,0 +1,61 @@
+---
+title: Cast Text
+description: Text that casts a soft shadow away from the pointer.
+---
+
+<ComponentPreview name="cast-text-demo" controls="cast-text" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/cast-text.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Install GSAP, which runs the animation:
+
+<InstallCommand command="npm install gsap @gsap/react" />
+
+Copy the shared text motion file into your `lib` folder. Every text component uses it.
+
+<ComponentSource name="text-motion" />
+
+Then copy the component into your components folder:
+
+<ComponentSource name="cast-text" />
+
+</Tab>
+</Tabs>
+
+GSAP is free under its own [Standard License](https://gsap.com/standard-license).
+
+## Usage
+
+```tsx
+import { CastText } from "@/components/ui/cast-text";
+```
+
+```tsx
+<CastText as="h1">Refuse to be boring.</CastText>
+```
+
+Move the mouse around it. The pointer acts as a light: a soft shadow falls away from it, up to `distance` pixels long, and grows as the pointer moves further off. It settles just below the text when the pointer leaves.
+
+The shadow is mixed from the text's own color at `strength` percent, so it follows the text through a theme switch.
+
+The effect needs a mouse or a pen. On a touch screen and with reduced motion on, the shadow rests just below the text.
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/cast-text.tsx" name="CastTextOwnProps" />
+
+It also accepts every prop of the element it renders.
+
+## Accessibility
+
+- Screen readers hear the text once, as written.
+- It answers a mouse or a pen only. On a touch screen the shadow rests below the text.
+- With reduced motion on, the shadow rests and doesn't move.
