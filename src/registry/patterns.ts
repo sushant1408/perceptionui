@@ -9,5 +9,6 @@ export const PATTERNS: Record<string, readonly string[]> = {
   "chart-pie": ["chart", "card"],
   "chart-radar": ["chart", "card"],
   "chart-radial": ["chart", "card"],
+  "chart-scatter": ["chart", "card"],
   "date-picker": ["calendar", "popover"],
 };

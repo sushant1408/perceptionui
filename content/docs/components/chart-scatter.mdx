@@ -1,0 +1,71 @@
+---
+title: Scatter Chart
+description: Points that swell in from their centers, for how two measures relate.
+---
+
+<ComponentPreview name="chart-scatter-demo" />
+
+## Installation
+
+A scatter chart is a [Chart](/docs/components/chart) with Recharts' `ScatterChart` inside, in a [Card](/docs/components/card), so there's no component of its own to install.
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/chart.json https://perceptionui.dev/r/card.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Add [Chart](/docs/components/chart#installation) and [Card](/docs/components/card) by following their Manual steps.
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { CartesianGrid, Scatter, ScatterChart, XAxis, YAxis } from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, useChartMotion } from "@/components/ui/chart";
+```
+
+```tsx
+function Points() {
+  const motion = useChartMotion("scatter");
+  return <Scatter name="pages" data={data} fill="var(--color-pages)" {...motion} />;
+}
+
+<ChartContainer config={config} className="aspect-auto h-64 w-full">
+  <ScatterChart accessibilityLayer>
+    <CartesianGrid />
+    <XAxis type="number" dataKey="weight" name="weight" domain={["auto", "auto"]} />
+    <YAxis type="number" dataKey="load" name="load" domain={["auto", "auto"]} />
+    <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel hideIndicator />} />
+    <Points />
+  </ScatterChart>
+</ChartContainer>;
+```
+
+Both axes are numbers, so give each a `type="number"` and the field it reads. Recharts starts a number axis at zero; `domain={["auto", "auto"]}` fits it to the data instead. Name each axis after a config key, as `name="weight"` above, and the tooltip labels the values from the config. Each point swells in from its center the first time the chart is a third in view. See [Motion](/docs/components/chart#motion).
+
+Use a scatter chart to show whether two measures move together, and to spot the points that don't follow the rest. With more than a few hundred points they pile up; bin them into a heatmap instead.
+
+## Examples
+
+### Multiple
+
+Two series, told apart by color and by shape: circles for desktop, diamonds for mobile. Pointing at one in the legend fades the other.
+
+<ComponentPreview name="chart-scatter-multiple" />
+
+### Bubble
+
+A `ZAxis` sizes each point by a third value, here the page's visitors. People read a bubble's area, so keep the range wide enough to tell sizes apart and the bubbles see-through enough to show the ones behind.
+
+<ComponentPreview name="chart-scatter-bubble" />
+
+## Accessibility
+
+- Recharts' `accessibilityLayer` makes the chart focusable: arrow keys move between points and the tooltip reads each one out.
+- Both axes print their units, and series differ in shape as well as color, so nothing is told apart by color alone.
+- With reduced motion the points appear at full size and move without animating.

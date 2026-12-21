@@ -22,7 +22,7 @@ export const families: Family[] = [
     line: "Structure and media, with nothing jumping as it loads.",
     slugs: ["accordion", "aspect-ratio", "avatar", "card", "carousel", "code-block", "collapsible", "highlight", "image", "item", "marquee", "resizable", "scroll-area", "separator", "table"],
   },
-  { name: "Charts", line: "Data that tells its story as it arrives.", slugs: ["chart", "chart-area", "chart-bar", "chart-line", "chart-pie", "chart-radar", "chart-radial"] },
+  { name: "Charts", line: "Data that tells its story as it arrives.", slugs: ["chart", "chart-area", "chart-bar", "chart-line", "chart-pie", "chart-radar", "chart-radial", "chart-scatter"] },
 ];
 
 /** The chart pages, in sidebar order: the Chart page, then one per chart type. */

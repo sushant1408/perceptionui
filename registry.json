@@ -11084,6 +11084,63 @@
       ]
     },
     {
+      "name": "chart-scatter-demo",
+      "type": "registry:example",
+      "title": "Scatter chart",
+      "description": "Pages plotted by weight and load time, swelling in from their centers.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-scatter-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-scatter-multiple",
+      "type": "registry:example",
+      "title": "Scatter chart with two series",
+      "description": "Desktop and mobile, as circles and diamonds; the legend fades the other set.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-scatter-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-scatter-bubble",
+      "type": "registry:example",
+      "title": "Bubble chart",
+      "description": "A third value sizes each point, from a ZAxis.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-scatter-bubble.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "chart-tooltip-dot",
       "type": "registry:example",
       "title": "Chart tooltip with dots",
