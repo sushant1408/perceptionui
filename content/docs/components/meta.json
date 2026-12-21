@@ -29,6 +29,8 @@
     "chart-bar",
     "chart-line",
     "chart-pie",
+    "chart-radar",
+    "chart-radial",
     "checkbox",
     "circle-text",
     "code-block",

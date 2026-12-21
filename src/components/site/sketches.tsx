@@ -286,6 +286,48 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
+  "chart-radar": () => (
+    <div className={`${panel} flex w-40 items-center justify-center p-3`}>
+      {/* A hexagon grid with a smaller shape inside, both from clip-path. */}
+      <div className="relative size-20">
+        <div
+          className="absolute inset-0 bg-(--sk-0)"
+          style={{ clipPath: "polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%)" }}
+        />
+        <div
+          className="absolute inset-0 bg-(--sk-1)"
+          style={{ clipPath: "polygon(50% 2%, 91% 26%, 91% 74%, 50% 98%, 9% 74%, 9% 26%)" }}
+        />
+        <div
+          className={`absolute inset-0 bg-(--sk-3) ${hl}`}
+          style={{ clipPath: "polygon(50% 14%, 84% 30%, 74% 64%, 50% 80%, 22% 66%, 30% 34%)" }}
+        />
+      </div>
+    </div>
+  ),
+  "chart-radial": () => (
+    <div className={`${panel} flex w-40 items-center justify-center p-3`}>
+      {/* Three rings from conic gradients, each cut to a band; the outer one is the picked series. */}
+      <div className="relative size-20">
+        {[
+          { inset: "inset-0", share: 82, tone: `bg-(--sk-3) ${hl}` },
+          { inset: "inset-2.5", share: 64, tone: "bg-(--sk-2)" },
+          { inset: "inset-5", share: 46, tone: "bg-(--sk-2)" },
+        ].map((ring) => (
+          <div key={ring.inset} className={`absolute ${ring.inset} rounded-full`}>
+            <div className="absolute inset-0 rounded-full bg-(--sk-0)" style={{ mask: "radial-gradient(circle, transparent 72%, #000 73%)" }} />
+            <div
+              className={`absolute inset-0 rounded-full ${ring.tone}`}
+              style={{
+                mask: `radial-gradient(circle, transparent 72%, #000 73%), conic-gradient(#000 0 ${ring.share}%, transparent 0)`,
+                maskComposite: "intersect",
+              }}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  ),
   checkbox: () => (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center gap-2">

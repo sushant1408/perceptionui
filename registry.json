@@ -10931,6 +10931,158 @@
       ]
     },
     {
+      "name": "chart-radar-demo",
+      "type": "registry:example",
+      "title": "Radar chart",
+      "description": "One series as a shape that grows from the center.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radar-dots",
+      "type": "registry:example",
+      "title": "Radar chart with dots",
+      "description": "A dot on each spoke, ringed in the card color.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radar-dots.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radar-grid-circle",
+      "type": "registry:example",
+      "title": "Radar chart with a circle grid",
+      "description": "Rings instead of polygons behind the shape.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radar-grid-circle.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radar-multiple",
+      "type": "registry:example",
+      "title": "Radar chart with two series",
+      "description": "Two shapes; the legend fades the other one's fill.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radar-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radial-demo",
+      "type": "registry:example",
+      "title": "Radial bar chart",
+      "description": "Rings that sweep clockwise from the top, one per browser.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radial-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radial-label",
+      "type": "registry:example",
+      "title": "Radial bar chart with labels",
+      "description": "Each ring named where it starts.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radial-label.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radial-stacked",
+      "type": "registry:example",
+      "title": "Stacked radial bar chart",
+      "description": "One ring split in two, with the total in the middle.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radial-stacked.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chart-radial-text",
+      "type": "registry:example",
+      "title": "Radial bar chart with text",
+      "description": "One value against a goal, with the count in the middle.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "https://perceptionui.dev/r/chart.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/chart-radial-text.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "chart-tooltip-dot",
       "type": "registry:example",
       "title": "Chart tooltip with dots",

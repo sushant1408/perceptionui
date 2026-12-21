@@ -1,0 +1,78 @@
+---
+title: Radial Chart
+description: Rings that sweep clockwise from 12 o'clock, for a few amounts or one against a goal.
+---
+
+<ComponentPreview name="chart-radial-demo" />
+
+## Installation
+
+A radial chart is a [Chart](/docs/components/chart) with Recharts' `RadialBarChart` inside, in a [Card](/docs/components/card), so there's no component of its own to install.
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/chart.json https://perceptionui.dev/r/card.json" />
+
+</Tab>
+<Tab value="Manual">
+
+Add [Chart](/docs/components/chart#installation) and [Card](/docs/components/card) by following their Manual steps.
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Cell, RadialBar, RadialBarChart } from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, useChartMotion } from "@/components/ui/chart";
+```
+
+```tsx
+function Bars() {
+  const motion = useChartMotion("radial");
+  return (
+    <RadialBar dataKey="visitors" background cornerRadius={4} {...motion}>
+      {data.map((row) => (
+        <Cell key={row.browser} fill={row.fill} />
+      ))}
+    </RadialBar>
+  );
+}
+
+<ChartContainer config={config} className="mx-auto aspect-square h-64">
+  <RadialBarChart accessibilityLayer data={data} startAngle={90} endAngle={-270} innerRadius={30} outerRadius={110}>
+    <ChartTooltip content={<ChartTooltipContent nameKey="browser" hideLabel />} />
+    <Bars />
+  </RadialBarChart>
+</ChartContainer>;
+```
+
+`startAngle={90}` and `endAngle={-270}` start each ring at 12 o'clock and sweep it clockwise, like a pie. `background` draws the empty track behind each ring. See [Motion](/docs/components/chart#motion).
+
+## Examples
+
+### Label
+
+A `LabelList` at `insideStart` names each ring where it starts, in place of a legend.
+
+<ComponentPreview name="chart-radial-label" />
+
+### Stacked
+
+Two `RadialBar`s with the same `stackId` split one ring. A 2px edge in the card color parts them, and the total sits in the middle. Recharts gives a radial chart one legend item per data row, not per series, so this legend names the two series itself.
+
+<ComponentPreview name="chart-radial-stacked" />
+
+### Text
+
+A `PolarAngleAxis` with `domain={[0, goal]}` fills the ring at the goal, not at the value, so 200 of 250 sweeps four fifths of the way round.
+
+<ComponentPreview name="chart-radial-text" />
+
+## Accessibility
+
+- Recharts' `accessibilityLayer` makes the chart focusable: arrow keys move between rings and the tooltip reads each one out.
+- A legend, labels or the text in the middle names every value, so no ring is told apart by color alone.
+- With reduced motion the rings appear complete and change without animating.
