@@ -32,13 +32,13 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent, useChartMotion } fro
 ```tsx
 function Shapes() {
   const motion = useChartMotion("radar");
-  return <Radar dataKey="desktop" stroke="var(--color-desktop)" strokeWidth={2} fill="var(--color-desktop)" fillOpacity={0.25} {...motion} />;
+  return <Radar dataKey="score" stroke="var(--color-score)" strokeWidth={2} fill="var(--color-score)" fillOpacity={0.25} {...motion} />;
 }
 
 <ChartContainer config={config} className="mx-auto aspect-square h-64">
   <RadarChart accessibilityLayer data={data}>
     <PolarGrid />
-    <PolarAngleAxis dataKey="month" />
+    <PolarAngleAxis dataKey="measure" />
     <ChartTooltip content={<ChartTooltipContent hideLabel />} />
     <Shapes />
   </RadarChart>
@@ -46,6 +46,8 @@ function Shapes() {
 ```
 
 The shape grows from the center the first time the chart is a third in view. See [Motion](/docs/components/chart#motion).
+
+Use a radar chart for one thing's profile across three to eight measures on the same scale, such as a library's scores out of 100, and to compare two or three profiles by their shape. Every spoke needs the same unit and range, or the shape means nothing. For values over time, use a [Line Chart](/docs/components/chart-line) instead.
 
 ## Examples
 

@@ -51,6 +51,8 @@ function Slices() {
 
 Each row names its slice in the config through `nameKey` and takes its color as `fill: "var(--color-chrome)"`. `startAngle={90}` and `endAngle={-270}` start the sweep at 12 o'clock and run it clockwise, the way a clock is read. Recharts starts at 3 o'clock and runs counterclockwise unless you set both. A 2px stroke in the card color parts the slices. The chart fades the slices you aren't pointing at by that fill. `rootTabIndex={-1}` takes the pie out of the tab order, which Recharts puts it in beside the chart itself.
 
+Use a pie chart for how one whole splits into two to five parts, when the share matters more than the exact amount. When slices are close in size or there are more than five, use a [Bar Chart](/docs/components/chart-bar): angles are hard to compare.
+
 ## Examples
 
 ### Labeled

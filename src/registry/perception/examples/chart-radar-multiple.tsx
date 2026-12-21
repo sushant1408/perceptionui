@@ -13,16 +13,16 @@ import {
 } from "@/registry/perception/ui/chart";
 
 const data = [
-  { month: "January", desktop: 186, mobile: 80 },
-  { month: "February", desktop: 305, mobile: 200 },
-  { month: "March", desktop: 237, mobile: 120 },
-  { month: "April", desktop: 273, mobile: 190 },
-  { month: "May", desktop: 209, mobile: 130 },
-  { month: "June", desktop: 214, mobile: 140 },
+  { measure: "Docs", current: 92, previous: 74 },
+  { measure: "Speed", current: 78, previous: 81 },
+  { measure: "Accessibility", current: 88, previous: 66 },
+  { measure: "Motion", current: 95, previous: 72 },
+  { measure: "Theming", current: 70, previous: 58 },
+  { measure: "Size", current: 64, previous: 77 },
 ];
 const config = {
-  desktop: { label: "Desktop", color: "var(--chart-1)" },
-  mobile: { label: "Mobile", color: "var(--chart-2)" },
+  current: { label: "This release", color: "var(--chart-1)" },
+  previous: { label: "Last release", color: "var(--chart-2)" },
 } satisfies ChartConfig;
 /** The shapes, inside the chart so they can read its motion. */
 function Shapes() {
@@ -30,18 +30,18 @@ function Shapes() {
   return (
     <>
       <Radar
-        dataKey="desktop"
-        stroke="var(--color-desktop)"
+        dataKey="current"
+        stroke="var(--color-current)"
         strokeWidth={2}
-        fill="var(--color-desktop)"
+        fill="var(--color-current)"
         fillOpacity={0.25}
         {...motion}
       />
       <Radar
-        dataKey="mobile"
-        stroke="var(--color-mobile)"
+        dataKey="previous"
+        stroke="var(--color-previous)"
         strokeWidth={2}
-        fill="var(--color-mobile)"
+        fill="var(--color-previous)"
         fillOpacity={0.25}
         {...motion}
       />
@@ -53,14 +53,14 @@ export default function ChartRadarMultiple() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle>Desktop and mobile</CardTitle>
+        <CardTitle>This release and the last</CardTitle>
         <CardDescription>Point at a series in the legend to see its shape alone.</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={config} className="mx-auto aspect-square h-64">
           <RadarChart accessibilityLayer data={data} cy="45%" outerRadius="70%">
             <PolarGrid />
-            <PolarAngleAxis dataKey="month" tickFormatter={(month: string) => month.slice(0, 3)} />
+            <PolarAngleAxis dataKey="measure" />
             <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
             <ChartLegend content={<ChartLegendContent />} />
             <Shapes />

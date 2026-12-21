@@ -148,7 +148,10 @@ Start from what the reader should take away, not from the data's shape.
 | How amounts compare across categories | [Bar](#bar) |
 | A trend over time, or several trends side by side | [Line](#line) |
 | A total over time, and what it's made of | [Area](#area) |
+| An amount with its context, such as an average or a target | [Composed](#composed) |
 | How one whole splits into a few parts | [Pie](#pie) |
+| How many people make it through each step of a flow | [Funnel](#funnel) |
+| Whether two measures move together | [Scatter](#scatter) |
 | One thing's profile across several measures | [Radar](#radar) |
 | Progress toward a goal, or a few amounts as rings | [Radial](#radial) |
 
@@ -166,6 +169,18 @@ Use it for a total that changes over time when the size of the total matters, su
 
 Use it to compare amounts: across categories, or across a few periods. Bars always start at zero, so their lengths are honest. Lay them out horizontally when the labels are long, stack them for parts of a whole per category, and let them go below the baseline for gains and losses. Reach for Line when there are more than about 12 points in time. More examples on the [Bar page](/docs/components/chart-bar).
 
+### Composed
+
+<ComponentPreview name="chart-composed-demo" />
+
+Use it when one series gives another its context: each month against the running average, this year against last, a median inside its spread. Keep every series on one axis and in one unit. Reach for two charts side by side when the measures have different units; two scales in one chart make any crossing of the lines meaningless. More examples on the [Composed page](/docs/components/chart-composed).
+
+### Funnel
+
+<ComponentPreview name="chart-funnel-demo" />
+
+Use it for a flow people move through in order, where each step can only lose people: sign-up, checkout, onboarding. Label the numbers, since widths are hard to compare. Reach for Bar when people can skip or repeat steps. More examples on the [Funnel page](/docs/components/chart-funnel).
+
 ### Line
 
 <ComponentPreview name="chart-line-demo" />
@@ -182,13 +197,19 @@ Use it for how one whole splits into parts, with two to five slices, when the sh
 
 <ComponentPreview name="chart-radar-demo" />
 
-Use it for one thing's profile across three to eight measures on the same scale, such as a product's scores, and to compare two or three of those profiles by their shape. Reach for Bar when the measures use different units, or when exact values matter more than the shape. More examples on the [Radar page](/docs/components/chart-radar).
+Use it for one thing's profile across three to eight measures on the same scale, such as a library's scores, and to compare two or three of those profiles by their shape. Reach for Bar when the measures use different units, or when exact values matter more than the shape. More examples on the [Radar page](/docs/components/chart-radar).
 
 ### Radial
 
 <ComponentPreview name="chart-radial-demo" />
 
 Use it for progress toward a goal, a single headline number, or a few amounts shown as rings. Reach for Bar to compare the amounts precisely, since an outer ring looks bigger than an inner ring of the same value. More examples on the [Radial page](/docs/components/chart-radial).
+
+### Scatter
+
+<ComponentPreview name="chart-scatter-demo" />
+
+Use it to show whether two measures move together, such as page weight and load time, and to spot the points that don't follow the rest. Size the points by a third value to make a bubble chart. Reach for a heatmap when there are more than a few hundred points, since they pile up. More examples on the [Scatter page](/docs/components/chart-scatter).
 
 ### Tooltip with dots
 
