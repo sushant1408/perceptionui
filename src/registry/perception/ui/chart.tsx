@@ -1,14 +1,11 @@
 "use client";
 
 import {
-  Children,
-  cloneElement,
   type ComponentProps,
   type ComponentType,
   createContext,
   type CSSProperties,
   isValidElement,
-  type ReactElement,
   type ReactNode,
   useContext,
   useEffect,
@@ -51,13 +48,13 @@ type ChartContextValue = {
   config: ChartConfig;
   /** The visitor asked for reduced motion: charts appear complete and never morph. */
   reduced: boolean;
-  /** The entrance has played, so data changes morph instead. */
+  /** The entrance has played. */
   entered: boolean;
+  /** The data has changed since the entrance, so series morph to it. */
+  morphing: boolean;
   /** The series key a legend item is pointing at. */
   highlight: string | null;
   setHighlight: (key: string | null) => void;
-  /** The category under the pointer, from the chart's tooltip. */
-  activeIndex: number | null;
 };
 
 const ChartContext = createContext<ChartContextValue | null>(null);
@@ -77,10 +74,12 @@ const subscribeReduced = (onChange: () => void) => {
 const useReducedMotion = () =>
   useSyncExternalStore(subscribeReduced, () => window.matchMedia(reducedQuery).matches, () => false);
 
-type ChartHandlers = {
-  onMouseMove?: (state: { activeTooltipIndex?: number | string | null }, event: unknown) => void;
-  onMouseLeave?: (state: unknown, event: unknown) => void;
-};
+const noSubscribe = () => () => {};
+
+/** In view enough for the entrance: 35% of the box, or, for a box too tall for that, 35% of the screen. */
+const inView = (entry: IntersectionObserverEntry) =>
+  entry.isIntersecting &&
+  (entry.intersectionRatio >= 0.35 || (entry.rootBounds != null && entry.intersectionRect.height >= 0.35 * entry.rootBounds.height));
 
 /**
  * Sizes a Recharts chart, themes it from `config` and holds its motion. The chart mounts when 35% of
@@ -95,36 +94,48 @@ function ChartContainer({
   ...props
 }: ComponentProps<"div"> & {
   config: ChartConfig;
-  children: ReactElement;
+  children: ReactNode;
   initialDimension?: { width: number; height: number };
 }) {
   const uniqueId = useId();
   const chartId = `chart-${id ?? uniqueId.replace(/:/g, "")}`;
   const box = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(false);
+  const [inViewOnce, setSeen] = useState(false);
+  // Without IntersectionObserver (jsdom, old browsers) the chart shows at once.
+  const noObserver = useSyncExternalStore(noSubscribe, () => typeof IntersectionObserver === "undefined", () => false);
+  const seen = inViewOnce || noObserver;
   const reduced = useReducedMotion();
   const [entered, setEntered] = useState(false);
   const [highlight, setHighlight] = useState<string | null>(null);
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   useEffect(() => {
+    if (noObserver) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
+        if (entries.some(inView)) {
           setSeen(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.35 },
+      // Steps up to 35%, so a box too tall to reach it still reports its progress.
+      { threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35] },
     );
     if (box.current) observer.observe(box.current);
     return () => observer.disconnect();
-  }, []);
+  }, [noObserver]);
 
-  const chart = Children.only(children);
-  const own = chart.props as ChartHandlers & { data?: unknown[] };
+  const data = isValidElement<{ data?: unknown[] }>(children) ? children.props.data : undefined;
   // The bars' stagger lengthens the entrance by one step per category.
-  const categories = own.data?.length ?? 0;
+  const categories = data?.length ?? 0;
+
+  // Series switch to the morph timing in the render that brings new data, never on their own:
+  // Recharts replays an animation whose timing changes, and starts a fresh one for new data.
+  const [morphing, setMorphing] = useState(false);
+  const [lastData, setLastData] = useState(data);
+  if (data !== lastData) {
+    setLastData(data);
+    if (entered && !morphing) setMorphing(true);
+  }
 
   useEffect(() => {
     if (!seen || entered) return;
@@ -132,23 +143,9 @@ function ChartContainer({
     return () => clearTimeout(timer);
   }, [seen, entered, categories]);
 
-  const tracked = isValidElement(chart)
-    ? cloneElement(chart as ReactElement<ChartHandlers>, {
-        onMouseMove: (state, event) => {
-          const index = state?.activeTooltipIndex;
-          setActiveIndex(index == null || index === "" ? null : Number(index));
-          own.onMouseMove?.(state, event);
-        },
-        onMouseLeave: (state, event) => {
-          setActiveIndex(null);
-          own.onMouseLeave?.(state, event);
-        },
-      })
-    : chart;
-
   const value = useMemo(
-    () => ({ config, reduced, entered: entered || reduced, highlight, setHighlight, activeIndex }),
-    [config, reduced, entered, highlight, activeIndex],
+    () => ({ config, reduced, entered: entered || reduced, morphing, highlight, setHighlight }),
+    [config, reduced, entered, morphing, highlight],
   );
 
   return (
@@ -157,8 +154,13 @@ function ChartContainer({
         ref={box}
         data-slot="chart"
         data-chart={chartId}
+        data-entered={entered || reduced ? "" : undefined}
         className={cn(
-          "flex aspect-video justify-center text-xs",
+          "flex aspect-video justify-center rounded-lg text-xs",
+          // The chart is focusable for keyboard reading: its focus lights the box's edge.
+          "outline-1 -outline-offset-1 outline-transparent transition-[outline-color,box-shadow] duration-150 ease-out has-[.recharts-surface:focus-visible]:outline-ring has-[.recharts-surface:focus-visible]:ring-2 has-[.recharts-surface:focus-visible]:ring-ring/20",
+          // Labels wait for the entrance, so they never float over bars still rising.
+          "[&_.recharts-label-list]:transition-opacity [&_.recharts-label-list]:duration-150 [&:not([data-entered])_.recharts-label-list]:opacity-0",
           "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-axis-tick_text]:tabular-nums [&_.recharts-polar-angle-axis-tick_text]:fill-muted-foreground",
           "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border",
           "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-muted-foreground/50 [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted-foreground/8",
@@ -169,7 +171,7 @@ function ChartContainer({
         {...props}
       >
         <ChartStyle id={chartId} config={config} />
-        {seen ? <RechartsPrimitive.ResponsiveContainer initialDimension={initialDimension}>{tracked}</RechartsPrimitive.ResponsiveContainer> : null}
+        {seen && children ? <RechartsPrimitive.ResponsiveContainer initialDimension={initialDimension}>{children}</RechartsPrimitive.ResponsiveContainer> : null}
       </div>
     </ChartContext.Provider>
   );
@@ -195,7 +197,7 @@ function ChartStyle({ id, config }: { id: string; config: ChartConfig }) {
 
 /** Recharts' Tooltip, gliding between points unless the visitor asked for reduced motion. */
 function ChartTooltip(props: ComponentProps<typeof RechartsPrimitive.Tooltip>) {
-  const { reduced } = useChart();
+  const reduced = useContext(ChartContext)?.reduced ?? false;
   return (
     <RechartsPrimitive.Tooltip
       isAnimationActive={!reduced}
@@ -332,8 +334,8 @@ function ChartLegendContent({
       {payload
         .filter((item) => item.type !== "none")
         .map((item, index) => {
-          const key = `${nameKey ?? item.dataKey ?? "value"}`;
-          const itemConfig = configFor(config, item, key);
+          const key = configKeyFor(config, item, `${nameKey ?? item.dataKey ?? "value"}`);
+          const itemConfig = config[key];
           const name = typeof itemConfig?.label === "string" ? itemConfig.label : undefined;
           return (
             <div
@@ -368,33 +370,48 @@ function useChartMotion(kind: ChartKind): {
   isAnimationActive: boolean;
   animationDuration?: number;
   animationEasing?: ComponentProps<typeof RechartsPrimitive.Line>["animationEasing"];
+  animationBegin?: number;
 } {
-  const { reduced, entered } = useChart();
+  const { reduced, morphing } = useChart();
   if (reduced) return { isAnimationActive: false };
-  if (entered) return { isAnimationActive: true, animationDuration: CHART_MOTION.morph, animationEasing: CHART_MOTION.enter };
+  if (morphing) return { isAnimationActive: true, animationDuration: CHART_MOTION.morph, animationEasing: CHART_MOTION.enter, animationBegin: 0 };
   if (kind === "bar") return { isAnimationActive: false };
   return {
     isAnimationActive: true,
     animationDuration: CHART_MOTION.entrance,
     animationEasing: kind === "line" || kind === "area" ? CHART_MOTION.draw : CHART_MOTION.enter,
+    // Recharts waits 400ms before a pie's sweep; the entrance starts at once.
+    animationBegin: 0,
   };
 }
 
-type ChartBarProps = ComponentProps<typeof RechartsPrimitive.Rectangle> & {
-  /** The category, from Recharts. */
-  index?: number;
-  /** The series' place in a group of bars, so the second rises just after the first. */
+export interface ChartBarOwnProps {
+  /** The series' place in a group of bars, from 0, so the second rises just after the first. */
   series?: number;
-  /** The bar's baseline, from Recharts. */
-  stackedBarStart?: number;
-};
+}
+
+type ChartBarProps = ComponentProps<typeof RechartsPrimitive.Rectangle> &
+  ChartBarOwnProps & {
+    /** The category, from Recharts. */
+    index?: number;
+    /** The bar's baseline, from Recharts. */
+    stackedBarStart?: number;
+    /** The bar's data row, from Recharts. */
+    payload?: unknown;
+    /** The bar's series, from Recharts. */
+    dataKey?: unknown;
+  };
 
 /**
  * A bar for `shape={<ChartBar />}`: rounded on the end away from its baseline, rising once from that
- * baseline in a left-to-right stagger, and fading while another category is under the pointer.
+ * baseline in a left-to-right stagger, and fading while another category or series is pointed at.
  */
-function ChartBar({ index = 0, series = 0, stackedBarStart, ...props }: ChartBarProps) {
-  const { reduced, entered, activeIndex } = useChart();
+function ChartBar({ index = 0, series = 0, stackedBarStart, payload, dataKey, ...props }: ChartBarProps) {
+  const { reduced, entered, highlight } = useChart();
+  // The tooltip's points, whether the pointer, a finger or the arrow keys chose them.
+  const active = RechartsPrimitive.useActiveTooltipDataPoints();
+  const pointed = active != null && active.length > 0 && !active.includes(payload);
+  const other = highlight != null && highlight !== String(dataKey);
   const sideways = RechartsPrimitive.useChartLayout() === "vertical";
   const group = useRef<SVGGElement>(null);
   const rise = useRef(!entered && !reduced);
@@ -407,7 +424,8 @@ function ChartBar({ index = 0, series = 0, stackedBarStart, ...props }: ChartBar
     if (!rise.current) return;
     rise.current = false;
     const axis = sideways ? "scaleX" : "scaleY";
-    group.current?.animate([{ transform: `${axis}(0)` }, { transform: `${axis}(1)` }], {
+    // Not every environment has element.animate (jsdom); the bar then simply appears.
+    group.current?.animate?.([{ transform: `${axis}(0)` }, { transform: `${axis}(1)` }], {
       duration: CHART_MOTION.entrance,
       delay: index * CHART_MOTION.stagger + series * CHART_MOTION.groupOffset,
       easing: CHART_MOTION.enter,
@@ -420,7 +438,8 @@ function ChartBar({ index = 0, series = 0, stackedBarStart, ...props }: ChartBar
       ref={group}
       data-slot="chart-bar"
       data-radius={radius.join(",")}
-      opacity={activeIndex == null || activeIndex === index ? 1 : CHART_MOTION.dim}
+      data-series={String(dataKey)}
+      opacity={pointed || other ? CHART_MOTION.dim : 1}
       className="transition-opacity duration-150 ease-out"
       style={{ transformOrigin: origin }}
     >
@@ -446,9 +465,12 @@ function useChartHighlight() {
   };
 }
 
-/** The config entry for a payload item, following `nameKey` or `labelKey` into the data when they name a field. */
-function configFor(config: ChartConfig, payload: unknown, key: string) {
-  if (typeof payload !== "object" || payload === null) return undefined;
+/**
+ * The config key for a payload item. `key` names a series, or, through `nameKey` or `labelKey`, a field
+ * of the data whose value is the key (a pie's `browser: "chrome"`).
+ */
+function configKeyFor(config: ChartConfig, payload: unknown, key: string) {
+  if (typeof payload !== "object" || payload === null) return key;
   const inner =
     "payload" in payload && typeof payload.payload === "object" && payload.payload !== null ? payload.payload : undefined;
   let label = key;
@@ -457,7 +479,13 @@ function configFor(config: ChartConfig, payload: unknown, key: string) {
   } else if (inner && key in inner && typeof inner[key as keyof typeof inner] === "string") {
     label = inner[key as keyof typeof inner] as string;
   }
-  return label in config ? config[label] : config[key];
+  return label in config ? label : key;
+}
+
+/** The config entry for a payload item. */
+function configFor(config: ChartConfig, payload: unknown, key: string) {
+  if (typeof payload !== "object" || payload === null) return undefined;
+  return config[configKeyFor(config, payload, key)];
 }
 
 export {
