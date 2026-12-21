@@ -12279,6 +12279,570 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "aurora-background-demo",
+      "type": "registry:example",
+      "title": "Aurora Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/aurora-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/aurora-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "aurora-background-calm",
+      "type": "registry:example",
+      "title": "Aurora Background, calm",
+      "description": "Larger, softer shapes that fold less.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/aurora-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/aurora-background-calm.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "aurora-background-card",
+      "type": "registry:example",
+      "title": "Aurora Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/aurora-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/aurora-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-background-demo",
+      "type": "registry:example",
+      "title": "Field Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-background-dense",
+      "type": "registry:example",
+      "title": "Field Background, dense",
+      "description": "A tighter grid of smaller dots.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-background-dense.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-background-card",
+      "type": "registry:example",
+      "title": "Field Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/field-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/field-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "flow-background-demo",
+      "type": "registry:example",
+      "title": "Flow Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/flow-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/flow-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "flow-background-sparse",
+      "type": "registry:example",
+      "title": "Flow Background, sparse",
+      "description": "Fewer, longer streaks.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/flow-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/flow-background-sparse.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "flow-background-card",
+      "type": "registry:example",
+      "title": "Flow Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/flow-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/flow-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "beams-background-demo",
+      "type": "registry:example",
+      "title": "Beams Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/beams-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/beams-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "beams-background-wide",
+      "type": "registry:example",
+      "title": "Beams Background, wide",
+      "description": "A wider grid with fewer, longer beams.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/beams-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/beams-background-wide.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "beams-background-card",
+      "type": "registry:example",
+      "title": "Beams Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/beams-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/beams-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "contours-background-demo",
+      "type": "registry:example",
+      "title": "Contours Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/contours-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/contours-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "contours-background-fine",
+      "type": "registry:example",
+      "title": "Contours Background, fine",
+      "description": "More, thinner lines, with no index lines.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/contours-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/contours-background-fine.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "contours-background-card",
+      "type": "registry:example",
+      "title": "Contours Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/contours-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/contours-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "halftone-background-demo",
+      "type": "registry:example",
+      "title": "Halftone Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/halftone-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/halftone-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "halftone-background-coarse",
+      "type": "registry:example",
+      "title": "Halftone Background, coarse",
+      "description": "Larger cells with smaller dots.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/halftone-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/halftone-background-coarse.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "halftone-background-card",
+      "type": "registry:example",
+      "title": "Halftone Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/halftone-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/halftone-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "waves-background-demo",
+      "type": "registry:example",
+      "title": "Waves Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/waves-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/waves-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "waves-background-fine",
+      "type": "registry:example",
+      "title": "Waves Background, fine",
+      "description": "More lines in shorter, quicker waves.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/waves-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/waves-background-fine.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "waves-background-card",
+      "type": "registry:example",
+      "title": "Waves Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/waves-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/waves-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "rain-background-demo",
+      "type": "registry:example",
+      "title": "Rain Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rain-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rain-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "rain-background-ripples",
+      "type": "registry:example",
+      "title": "Rain Background, ripples",
+      "description": "More, closer rings that spread further.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rain-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rain-background-ripples.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "rain-background-card",
+      "type": "registry:example",
+      "title": "Rain Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/rain-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/rain-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "constellation-background-demo",
+      "type": "registry:example",
+      "title": "Constellation Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/constellation-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/constellation-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "constellation-background-dense",
+      "type": "registry:example",
+      "title": "Constellation Background, dense",
+      "description": "Twice the points, with shorter links.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/constellation-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/constellation-background-dense.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "constellation-background-card",
+      "type": "registry:example",
+      "title": "Constellation Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/constellation-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/constellation-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pixels-background-demo",
+      "type": "registry:example",
+      "title": "Pixels Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pixels-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pixels-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pixels-background-round",
+      "type": "registry:example",
+      "title": "Pixels Background, round",
+      "description": "Larger cells, rounded into dots.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pixels-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pixels-background-round.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pixels-background-card",
+      "type": "registry:example",
+      "title": "Pixels Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pixels-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pixels-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "horizon-background-demo",
+      "type": "registry:example",
+      "title": "Horizon Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/horizon-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/horizon-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "horizon-background-high",
+      "type": "registry:example",
+      "title": "Horizon Background, high",
+      "description": "A higher horizon, seen from higher up, with a curved edge.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/horizon-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/horizon-background-high.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "horizon-background-card",
+      "type": "registry:example",
+      "title": "Horizon Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/horizon-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/horizon-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "glyphs-background-demo",
+      "type": "registry:example",
+      "title": "Glyphs Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/glyphs-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/glyphs-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "glyphs-background-binary",
+      "type": "registry:example",
+      "title": "Glyphs Background, binary",
+      "description": "Only ones and zeros, in larger cells.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/glyphs-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/glyphs-background-binary.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "glyphs-background-card",
+      "type": "registry:example",
+      "title": "Glyphs Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/glyphs-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/glyphs-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,69 @@
+---
+title: Waves Background
+description: Stacked lines rolling in slow waves, parting around the pointer.
+---
+
+<ComponentPreview name="waves-background-demo" controls="waves-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/waves-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="waves-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { WavesBackground } from "@/components/ui/waves-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <WavesBackground accentColor="var(--brand)" />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+Stacked lines roll in slow waves, and lines near the pointer part around it. Every few lines, one runs in the accent color.
+
+Pass your brand color to `accentColor`. It defaults to your theme's `--primary`, which in a black-and-white theme is close to black or white, so the accent barely shows. `color`, for everything else, defaults to `--muted-foreground`.
+
+`speed` multiplies how fast everything moves: `1` is the pace shown here and `0` holds it still. Every prop applies while it runs, without restarting it.
+
+## Examples
+
+### Fine
+
+More lines in shorter, quicker waves.
+
+<ComponentPreview name="waves-background-fine" />
+
+### In a card
+
+The background draws on a transparent canvas, so inside a card it sits on the card&apos;s own surface.
+
+<ComponentPreview name="waves-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/waves-background.tsx" name="WavesBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- With reduced motion on, it shows one still frame and redraws only when its size or the theme changes.
+- It pauses while it is off screen and while the tab is hidden.
+- It follows the pointer only as decoration: nothing it does on hover or click carries meaning. Set `interactive={false}` to turn that off.

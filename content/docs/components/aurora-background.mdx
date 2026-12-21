@@ -1,0 +1,68 @@
+---
+title: Aurora Background
+description: Soft ribbons of colored light drifting along the top edge.
+---
+
+<ComponentPreview name="aurora-background-demo" controls="aurora-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/aurora-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="aurora-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { AuroraBackground } from "@/components/ui/aurora-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <AuroraBackground accentColor="var(--brand)" />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+Soft ribbons of light fold over each other along the top edge and thin out below it, so the content sits on calm ground. The light shifts between `accentColor` and `secondaryColor`.
+
+Pass your brand color to `accentColor`, and to `secondaryColor` for the second color of the light. They default to your theme's `--primary` and `--chart-2`; in a black-and-white theme `--primary` is close to black or white, so the light barely tints.
+
+`speed` multiplies how fast everything moves: `1` is the pace shown here and `0` holds it still. Every prop applies while it runs, without restarting it.
+
+## Examples
+
+### Calm
+
+Larger, softer shapes that fold less.
+
+<ComponentPreview name="aurora-background-calm" />
+
+### In a card
+
+The background draws on a transparent canvas, so inside a card it sits on the card&apos;s own surface.
+
+<ComponentPreview name="aurora-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/aurora-background.tsx" name="AuroraBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- With reduced motion on, it shows one still frame and redraws only when its size or the theme changes.
+- It pauses while it is off screen and while the tab is hidden.

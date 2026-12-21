@@ -1,0 +1,71 @@
+---
+title: Constellation Background
+description: Drifting points that link up when they pass close and reach for the pointer.
+---
+
+<ComponentPreview name="constellation-background-demo" controls="constellation-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/constellation-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="constellation-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { ConstellationBackground } from "@/components/ui/constellation-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <ConstellationBackground accentColor="var(--brand)" />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+Points drift slowly and link up when they pass close. Near the pointer, they lean toward it and link to it in the accent color.
+
+Pass your brand color to `accentColor`. It defaults to your theme's `--primary`, which in a black-and-white theme is close to black or white, so the accent barely shows. `color`, for everything else, defaults to `--muted-foreground`.
+
+`speed` multiplies how fast everything moves: `1` is the pace shown here and `0` holds it still. Every prop applies while it runs, without restarting it.
+
+Every frame draws each of the `points`, so a high count costs frames on slow phones. Keep it near the default behind content people read.
+
+## Examples
+
+### Dense
+
+Twice the points, with shorter links.
+
+<ComponentPreview name="constellation-background-dense" />
+
+### In a card
+
+The background draws on a transparent canvas, so inside a card it sits on the card&apos;s own surface.
+
+<ComponentPreview name="constellation-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/constellation-background.tsx" name="ConstellationBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- With reduced motion on, it shows one still frame and redraws only when its size or the theme changes.
+- It pauses while it is off screen and while the tab is hidden.
+- It follows the pointer only as decoration: nothing it does on hover or click carries meaning. Set `interactive={false}` to turn that off.
