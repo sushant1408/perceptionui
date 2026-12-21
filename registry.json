@@ -10778,26 +10778,6 @@
       ]
     },
     {
-      "name": "chart-demo",
-      "type": "registry:example",
-      "title": "Chart demo",
-      "description": "A bar chart of installs by device, with a year toggle that morphs the bars.",
-      "dependencies": [
-        "recharts@3.11.3"
-      ],
-      "registryDependencies": [
-        "https://perceptionui.dev/r/chart.json",
-        "https://perceptionui.dev/r/card.json",
-        "https://perceptionui.dev/r/toggle-group.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/chart-demo.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
       "name": "chart-funnel-conversion",
       "type": "registry:example",
       "title": "Funnel chart with conversion",
@@ -11250,101 +11230,6 @@
       "files": [
         {
           "path": "src/registry/perception/examples/chart-scatter-bubble.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "chart-tooltip-dot",
-      "type": "registry:example",
-      "title": "Chart tooltip with dots",
-      "description": "The default tooltip, a dot beside each value.",
-      "dependencies": [
-        "recharts@3.11.3"
-      ],
-      "registryDependencies": [
-        "https://perceptionui.dev/r/chart.json",
-        "https://perceptionui.dev/r/card.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/chart-tooltip-dot.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "chart-tooltip-line",
-      "type": "registry:example",
-      "title": "Chart tooltip with lines",
-      "description": "A tooltip with a bar beside each value.",
-      "dependencies": [
-        "recharts@3.11.3"
-      ],
-      "registryDependencies": [
-        "https://perceptionui.dev/r/chart.json",
-        "https://perceptionui.dev/r/card.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/chart-tooltip-line.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "chart-tooltip-dashed",
-      "type": "registry:example",
-      "title": "Chart tooltip with dashes",
-      "description": "A tooltip with a dashed mark beside each value.",
-      "dependencies": [
-        "recharts@3.11.3"
-      ],
-      "registryDependencies": [
-        "https://perceptionui.dev/r/chart.json",
-        "https://perceptionui.dev/r/card.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/chart-tooltip-dashed.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "chart-tooltip-no-label",
-      "type": "registry:example",
-      "title": "Chart tooltip without a label",
-      "description": "A tooltip that shows only the values.",
-      "dependencies": [
-        "recharts@3.11.3"
-      ],
-      "registryDependencies": [
-        "https://perceptionui.dev/r/chart.json",
-        "https://perceptionui.dev/r/card.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/chart-tooltip-no-label.tsx",
-          "type": "registry:example"
-        }
-      ]
-    },
-    {
-      "name": "chart-tooltip-formatter",
-      "type": "registry:example",
-      "title": "Chart tooltip with a formatter",
-      "description": "A tooltip that words each value its own way.",
-      "dependencies": [
-        "recharts@3.11.3"
-      ],
-      "registryDependencies": [
-        "https://perceptionui.dev/r/chart.json",
-        "https://perceptionui.dev/r/card.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/perception/examples/chart-tooltip-formatter.tsx",
           "type": "registry:example"
         }
       ]

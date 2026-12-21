@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CatalogPage } from "@/components/site/catalog-page";
+import { ChartGuide } from "@/components/site/chart-guide";
 import { catalogEntries, slugOf } from "@/lib/catalog";
 import { chartSlugs } from "@/lib/families";
 import { shareMetadata } from "@/lib/share";
@@ -21,7 +22,8 @@ export default function ChartsPage() {
   return (
     <CatalogPage
       title="Charts"
-      intro={`${entries.length} chart pages on Recharts, starting with the guide to which chart fits your data. Each type has its own page, examples and settings.`}
+      intro={`${entries.length} chart types on Recharts. Each one has its own page with examples, the install steps and the API.`}
+      lead={<ChartGuide />}
       entries={entries}
       searchLabel="Search charts"
       favorites

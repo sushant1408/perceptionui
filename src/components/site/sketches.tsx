@@ -190,20 +190,6 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
-  chart: () => (
-    <div className={`${panel} flex w-40 flex-col gap-2 p-3`}>
-      {bar("w-1/2", "bg-(--sk-3)", "h-1")}
-      <div className="flex h-16 items-end gap-1.5 border-b border-(--sk-0) pb-px">
-        {[45, 70, 55, 100, 80].map((height, i) => (
-          <div
-            key={i}
-            style={{ height: `${height}%` }}
-            className={`flex-1 origin-bottom rounded-t-[2px] ${i === 3 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`}
-          />
-        ))}
-      </div>
-    </div>
-  ),
   "chart-area": () => (
     <div className={`${panel} flex w-40 flex-col gap-2 p-3`}>
       {bar("w-1/2", "bg-(--sk-3)", "h-1")}

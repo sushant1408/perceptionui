@@ -5,7 +5,7 @@ import { CatalogGrid } from "./catalog-grid";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
-/** A gallery page: the site header, a title and intro, and the grid of docs pages. */
+/** A gallery page: the site header, a title and intro, anything in `lead`, and the grid of docs pages. */
 export function CatalogPage({
   title,
   intro,
@@ -13,6 +13,7 @@ export function CatalogPage({
   searchLabel,
   favorites,
   groups,
+  lead,
 }: {
   title: string;
   intro: ReactNode;
@@ -20,6 +21,7 @@ export function CatalogPage({
   searchLabel?: string;
   favorites?: boolean;
   groups?: typeof textGroups;
+  lead?: ReactNode;
 }) {
   return (
     <div className="flex flex-1 flex-col">
@@ -29,6 +31,7 @@ export function CatalogPage({
           <h1 className="text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-5xl">{title}</h1>
           <p className="max-w-[65ch] text-lg text-pretty text-muted-foreground">{intro}</p>
         </div>
+        {lead}
         <CatalogGrid entries={entries} groups={groups} searchLabel={searchLabel} favorites={favorites} />
       </main>
       <SiteFooter />
