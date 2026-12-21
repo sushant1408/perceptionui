@@ -1037,6 +1037,156 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       </div>
     </div>
   ),
+  "aurora-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      <div className="absolute -top-6 left-2 h-14 w-24 -rotate-6 rounded-full bg-(--sk-2) blur-md" />
+      <div className={`absolute -top-4 right-0 h-10 w-24 rotate-6 rounded-full bg-(--sk-3) opacity-60 blur-md ${hl}`} />
+      <div className="absolute bottom-4 left-1/2 flex w-20 -translate-x-1/2 flex-col items-center gap-1">
+        {bar("w-16", "bg-(--sk-3)", "h-1")}
+        {bar("w-10", "bg-(--sk-0)", "h-1")}
+      </div>
+    </div>
+  ),
+  "field-background": () => (
+    <div className={`${panel} grid h-24 w-40 grid-cols-9 place-items-center p-2`}>
+      {Array.from({ length: 45 }, (_, i) => (
+        <div key={i} className={[20, 21, 29].includes(i) ? `size-1.5 rounded-full bg-(--sk-3) ${hl}` : "size-1 rounded-full bg-(--sk-2)"} />
+      ))}
+    </div>
+  ),
+  "flow-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[
+        ["left-2 top-3 w-20", "bg-(--sk-2)"],
+        ["left-10 top-8 w-24", `bg-(--sk-3) ${hl}`],
+        ["left-4 top-14 w-16", "bg-(--sk-2)"],
+        ["left-16 top-[4.5rem] w-20", "bg-(--sk-2)"],
+      ].map(([place, tone], i) => (
+        <div key={i} className={`absolute h-3 rounded-[50%] border-t-2 border-(--sk-2) ${place}`} style={{ rotate: `${i % 2 ? -8 : 10}deg` }}>
+          <div className={`absolute -top-0.5 right-1 size-1 rounded-full ${tone}`} />
+        </div>
+      ))}
+    </div>
+  ),
+  "beams-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[1, 2, 3, 4].map((i) => (
+        <div key={`v${i}`} className="absolute inset-y-0 w-px bg-(--sk-0)" style={{ left: `${i * 20}%` }} />
+      ))}
+      {[1, 2].map((i) => (
+        <div key={`h${i}`} className="absolute inset-x-0 h-px bg-(--sk-0)" style={{ top: `${i * 33}%` }} />
+      ))}
+      <div className={`absolute top-[33%] left-[30%] h-0.5 w-12 -translate-y-px rounded-full bg-(--sk-3) ${hl}`} />
+      <div className="absolute top-[20%] left-[60%] h-6 w-0.5 -translate-x-px rounded-full bg-(--sk-2)" />
+    </div>
+  ),
+  "contours-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[88, 64, 42, 22].map((size, i) => (
+        <div
+          key={size}
+          className={`absolute top-1/2 left-[40%] -translate-1/2 rounded-[45%] border ${i === 1 ? `border-(--sk-3) ${hl.replaceAll("bg-primary", "border-primary")}` : "border-(--sk-2)"}`}
+          style={{ width: size * 1.3, height: size * 0.8, rotate: `${i * 8}deg` }}
+        />
+      ))}
+    </div>
+  ),
+  "halftone-background": () => (
+    <div className={`${panel} grid h-24 w-40 grid-cols-10 place-items-center p-2`}>
+      {Array.from({ length: 50 }, (_, i) => {
+        const size = Math.max(0, 1 - Math.hypot((i % 10) - 3, Math.floor(i / 10) - 2) / 4.5);
+        return <div key={i} className={`rounded-full ${i === 23 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`} style={{ width: 2 + size * 6, height: 2 + size * 6 }} />;
+      })}
+    </div>
+  ),
+  "waves-background": () => (
+    <div className={`${panel} flex h-24 w-40 flex-col justify-center gap-1.5 overflow-hidden px-1`}>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <div key={i} className="flex">
+          {[0, 1, 2, 3].map((j) => (
+            <div
+              key={j}
+              className={`h-3 flex-1 rounded-[50%] ${j % 2 ? "border-b-2" : "border-t-2"} ${i === 2 ? "border-(--sk-3)" : "border-(--sk-2)"}`}
+              style={{ translate: `${i * 4}px 0` }}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+  "rain-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[
+        [30, 40, [36, 22, 10]],
+        [105, 55, [44, 28, 12]],
+      ].map(([x, y, rings], i) =>
+        (rings as number[]).map((size, j) => (
+          <div
+            key={`${i}${j}`}
+            className={`absolute -translate-1/2 rounded-full border ${i === 1 && j === 1 ? `border-(--sk-3) ${hl.replaceAll("bg-primary", "border-primary")}` : "border-(--sk-2)"}`}
+            style={{ left: x as number, top: y as number, width: size, height: size, opacity: 1 - j * 0.2 }}
+          />
+        )),
+      )}
+    </div>
+  ),
+  "constellation-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[
+        [20, 30, 40, 14],
+        [60, 44, 34, -38],
+        [90, 22, 32, 56],
+        [108, 50, 30, 28],
+      ].map(([x, y, length, angle], i) => (
+        <div key={`l${i}`} className="absolute h-px origin-left bg-(--sk-2)" style={{ left: x, top: y, width: length, rotate: `${angle}deg` }} />
+      ))}
+      {[
+        [20, 30],
+        [58, 40],
+        [86, 20],
+        [108, 50],
+        [130, 66],
+      ].map(([x, y], i) => (
+        <div key={`p${i}`} className={`absolute size-1.5 -translate-1/2 rounded-full ${i === 2 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-3)"}`} style={{ left: x, top: y }} />
+      ))}
+    </div>
+  ),
+  "pixels-background": () => (
+    <div className={`${panel} grid h-24 w-40 grid-cols-10 gap-0.5 p-2`}>
+      {Array.from({ length: 50 }, (_, i) => (
+        <div key={i} className={`rounded-[1px] ${i === 27 ? `bg-(--sk-3) ${hl}` : [3, 4, 13, 14, 15, 24, 25, 26, 35, 36, 41, 42, 8, 19].includes(i) ? "bg-(--sk-2)" : ""}`} />
+      ))}
+    </div>
+  ),
+  "horizon-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      <div className={`absolute inset-x-0 top-[42%] h-px bg-(--sk-3) ${hl}`} />
+      <div className="absolute inset-x-0 top-[42%] bottom-0 [perspective:80px]">
+        <div
+          className="absolute inset-x-[-50%] top-0 h-[200%] origin-top [transform:rotateX(60deg)]"
+          style={{
+            backgroundImage: "linear-gradient(var(--sk-2) 1px, transparent 1px), linear-gradient(90deg, var(--sk-2) 1px, transparent 1px)",
+            backgroundSize: "16px 16px",
+          }}
+        />
+      </div>
+    </div>
+  ),
+  "glyphs-background": () => (
+    <div className={`${panel} flex h-24 w-40 flex-col justify-center gap-0.5 overflow-hidden px-3 font-mono text-[10px] leading-none text-(--sk-2)`}>
+      {["{ } 0 1 / <", "1 = > [ ] 0", "* 0 { 1 } :", "; < / 1 0 ="].map((line, i) => (
+        <div key={i} className="tracking-[0.2em] whitespace-nowrap">
+          {i === 1 ? (
+            <>
+              1 = <span className={`text-(--sk-3) ${hlText}`}>&gt;</span> [ ] 0
+            </>
+          ) : (
+            line
+          )}
+        </div>
+      ))}
+    </div>
+  ),
   "scroll-fade": () => (
     <div className={`${panel} flex h-24 w-36 flex-col gap-2 overflow-hidden p-3 [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)]`}>
       <Rows n={7}>

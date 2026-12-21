@@ -237,16 +237,20 @@ function ShaderLayer(props: {
   className?: string;
 }) {
   const root = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const latest = useRef(props);
   useEffect(() => {
     latest.current = props;
   });
   const { fragment } = props;
   useEffect(() => {
-    const canvas = canvasRef.current!;
+    // Each mount draws on a canvas of its own. Unmounting loses the old one's context to free it, and
+    // a lost context never comes back, so a remount (Strict Mode, or a hidden section shown again)
+    // can't reuse that canvas.
+    const canvas = document.createElement("canvas");
+    canvas.className = "size-full";
+    root.current!.append(canvas);
     const program = createShader(canvas, fragment);
-    if (!program) return;
+    if (!program) return () => canvas.remove();
     const pointer = trackPointer(canvas);
     let dpr = 1;
     let resolved = { color: [0, 0, 0] as RGB, accent: [0, 0, 0] as RGB, secondary: [0, 0, 0] as RGB };
@@ -281,12 +285,11 @@ function ShaderLayer(props: {
       stop();
       pointer.dispose();
       program.dispose();
+      canvas.remove();
     };
   }, [fragment]);
   return (
-    <div ref={root} aria-hidden="true" data-slot={props.slot} className={cn("pointer-events-none absolute inset-0 overflow-hidden", props.className)}>
-      <canvas ref={canvasRef} className="size-full" />
-    </div>
+    <div ref={root} aria-hidden="true" data-slot={props.slot} className={cn("pointer-events-none absolute inset-0 overflow-hidden", props.className)} />
   );
 }
 
