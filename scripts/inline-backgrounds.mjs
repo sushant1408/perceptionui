@@ -25,6 +25,13 @@ export const BACKGROUNDS = [
   "liquid-background",
   "cubes-background",
   "ripples-background",
+  "starfield-background",
+  "orbits-background",
+  "sphere-background",
+  "compass-background",
+  "strands-background",
+  "flock-background",
+  "resonance-background",
 ];
 
 const SOURCE_DIR = "src/registry/perception/backgrounds";

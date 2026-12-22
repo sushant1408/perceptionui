@@ -12301,6 +12301,111 @@
       ]
     },
     {
+      "name": "starfield-background",
+      "type": "registry:ui",
+      "title": "Starfield Background",
+      "description": "Stars drifting toward the viewer, or streaking past.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/starfield-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "orbits-background",
+      "type": "registry:ui",
+      "title": "Orbits Background",
+      "description": "Tilted rings with small bodies trailing light.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/orbits-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sphere-background",
+      "type": "registry:ui",
+      "title": "Sphere Background",
+      "description": "A turning globe of dots with a band of light sweeping over it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/sphere-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "compass-background",
+      "type": "registry:ui",
+      "title": "Compass Background",
+      "description": "Needles that swing toward a drifting magnet and the pointer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/compass-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "strands-background",
+      "type": "registry:ui",
+      "title": "Strands Background",
+      "description": "A ribbon of fine threads that twists as it crosses.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/strands-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "flock-background",
+      "type": "registry:ui",
+      "title": "Flock Background",
+      "description": "Birds that form shapes together and scatter from the pointer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/flock-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resonance-background",
+      "type": "registry:ui",
+      "title": "Resonance Background",
+      "description": "Sand settling into patterns as a plate rings, then regrouping.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/resonance-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "aurora-background-demo",
       "type": "registry:example",
       "title": "Aurora Background demo",
