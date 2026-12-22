@@ -12166,6 +12166,141 @@
       ]
     },
     {
+      "name": "silk-background",
+      "type": "registry:ui",
+      "title": "Silk Background",
+      "description": "Slow folds of cloth with a thin sheen along the creases.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/silk-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "caustics-background",
+      "type": "registry:ui",
+      "title": "Caustics Background",
+      "description": "Light moving across the floor of a pool, brighter near the pointer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/caustics-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rays-background",
+      "type": "registry:ui",
+      "title": "Rays Background",
+      "description": "Shafts of light from above that lean toward the pointer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/rays-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "moire-background",
+      "type": "registry:ui",
+      "title": "Moire Background",
+      "description": "Fine rings on two drifting centers that make large, sweeping shapes.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/moire-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "weave-background",
+      "type": "registry:ui",
+      "title": "Weave Background",
+      "description": "Curved tiles that turn, with pulses of light running along the lines.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/weave-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fluted-background",
+      "type": "registry:ui",
+      "title": "Fluted Background",
+      "description": "Slow lights behind ribbed glass.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/fluted-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "liquid-background",
+      "type": "registry:ui",
+      "title": "Liquid Background",
+      "description": "Clear drops that merge and split, with one that follows the pointer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/liquid-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cubes-background",
+      "type": "registry:ui",
+      "title": "Cubes Background",
+      "description": "Square columns that rise and sink, lifting near the pointer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/cubes-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ripples-background",
+      "type": "registry:ui",
+      "title": "Ripples Background",
+      "description": "Drops landing on still water, with rings that cross.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/ripples-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "aurora-background-demo",
       "type": "registry:example",
       "title": "Aurora Background demo",

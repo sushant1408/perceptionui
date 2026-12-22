@@ -16,6 +16,15 @@ export const BACKGROUNDS = [
   "rain-background",
   "constellation-background",
   "glyphs-background",
+  "silk-background",
+  "caustics-background",
+  "rays-background",
+  "moire-background",
+  "weave-background",
+  "fluted-background",
+  "liquid-background",
+  "cubes-background",
+  "ripples-background",
 ];
 
 const SOURCE_DIR = "src/registry/perception/backgrounds";
