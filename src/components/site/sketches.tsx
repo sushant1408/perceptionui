@@ -1178,6 +1178,209 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       ))}
     </div>
   ),
+  "silk-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[-6, 22, 50, 78, 106].map((left, i) => (
+        <div key={left} className="absolute -top-6 h-36 w-9 rotate-[24deg] rounded-[45%] bg-linear-to-r from-(--sk-2) to-transparent opacity-70" style={{ left: left + 8, width: 30 + (i % 2) * 10 }} />
+      ))}
+      <div className={`absolute -top-6 left-[5.4rem] h-36 w-0.5 rotate-[24deg] rounded-full bg-(--sk-3) ${hl}`} />
+    </div>
+  ),
+  "caustics-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[
+        [-14, -16, 58, 48],
+        [38, -22, 52, 46],
+        [84, -12, 60, 50],
+        [-20, 28, 54, 54],
+        [30, 22, 60, 44],
+        [84, 34, 50, 40],
+        [128, 26, 50, 56],
+        [28, 62, 64, 48],
+      ].map(([left, top, width, height], i) => (
+        <div key={i} className="absolute rounded-[38%] border border-(--sk-2)" style={{ left, top, width, height, rotate: `${i * 23}deg` }} />
+      ))}
+      <div className={`absolute top-6 left-[5.4rem] size-2 rounded-full bg-(--sk-3) blur-[1px] ${hl}`} />
+    </div>
+  ),
+  "rays-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[-58, -36, -14, 8, 30].map((angle, i) => (
+        <div
+          key={angle}
+          className={`absolute -top-3 left-[6.5rem] h-32 origin-top bg-linear-to-b to-transparent [clip-path:polygon(45%_0,55%_0,100%_100%,0_100%)] ${i === 2 ? "from-(--sk-3)" : "from-(--sk-2)"}`}
+          style={{ width: 22, rotate: `${-angle}deg`, translate: "-50% 0" }}
+        />
+      ))}
+      <div className={`absolute -top-1.5 left-[6.5rem] h-3 w-6 -translate-x-1/2 rounded-full bg-(--sk-3) blur-[2px] ${hl}`} />
+    </div>
+  ),
+  "starfield-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {Array.from({ length: 22 }, (_, i) => {
+        const angle = i * 2.399963;
+        const r = 14 + ((i * 37) % 62);
+        return (
+          <div
+            key={i}
+            className={`absolute top-1/2 left-1/2 h-0.5 rounded-full ${i === 5 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`}
+            style={{ width: 2 + r / 9, transform: `rotate(${angle.toFixed(3)}rad) translateX(${r}px)`, transformOrigin: "0 50%" }}
+          />
+        );
+      })}
+    </div>
+  ),
+  "orbits-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      <div className="absolute top-1/2 left-1/2 -rotate-12">
+        {[34, 70, 108, 150].map((size) => (
+          <div key={size} className="absolute -translate-1/2 rounded-[50%] border border-(--sk-2)" style={{ width: size, height: size * 0.42 }} />
+        ))}
+        {[
+          [14, 4],
+          [-34, 5],
+          [46, -12],
+        ].map(([x, y], i) => (
+          <div key={i} className={`absolute size-1.5 -translate-1/2 rounded-full bg-(--sk-3) ${i === 2 ? hl : ""}`} style={{ left: x, top: y }} />
+        ))}
+      </div>
+    </div>
+  ),
+  "moire-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[0, 1].map((set) =>
+        [16, 32, 48, 64, 80, 96, 112].map((size) => (
+          <div
+            key={`${set}${size}`}
+            className={`absolute top-1/2 -translate-1/2 rounded-full border ${set === 1 && size === 48 ? `border-(--sk-3) ${hl.replaceAll("bg-primary", "border-primary")}` : "border-(--sk-2)"}`}
+            style={{ left: set ? "60%" : "42%", width: size, height: size }}
+          />
+        )),
+      )}
+    </div>
+  ),
+  "weave-background": () => (
+    <div className={`${panel} grid h-24 w-40 grid-cols-6 overflow-hidden`}>
+      {Array.from({ length: 24 }, (_, i) => (
+        <div key={i} className="relative size-[1.66rem] overflow-hidden" style={{ rotate: [0, 3, 4, 7, 9, 10, 14, 17, 18, 20, 23].includes(i) ? "90deg" : undefined }}>
+          <div className={`absolute -top-1/2 -left-1/2 size-full rounded-full border-2 ${i === 9 ? `border-(--sk-3) ${hl.replaceAll("bg-primary", "border-primary")}` : "border-(--sk-2)"}`} />
+          <div className="absolute top-1/2 left-1/2 size-full rounded-full border-2 border-(--sk-2)" />
+        </div>
+      ))}
+    </div>
+  ),
+  "sphere-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {Array.from({ length: 90 }, (_, i) => {
+        const y = 1 - (2 * (i + 0.5)) / 90;
+        const ring = Math.sqrt(1 - y * y);
+        const angle = i * 2.399963;
+        const front = Math.sin(angle) * ring;
+        if (front < -0.1) return null;
+        return (
+          <div
+            key={i}
+            className={`absolute size-[3px] -translate-1/2 rounded-full ${y < -0.35 && y > -0.75 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`}
+            style={{ left: `calc(50% + ${(Math.cos(angle) * ring * 38).toFixed(1)}px)`, top: `calc(50% - ${(y * 38).toFixed(1)}px)` }}
+          />
+        );
+      })}
+    </div>
+  ),
+  "fluted-background": () => (
+    <div className={`${panel} relative flex h-24 w-40 overflow-hidden`}>
+      {[0.25, 0.5, 0.85, 1, 0.7, 0.35, 0.2, 0.45, 0.8, 0.5].map((light, i) => (
+        <div key={i} className={`h-full flex-1 [mask-image:linear-gradient(to_right,transparent,black)] ${i === 3 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`} style={{ opacity: light }} />
+      ))}
+    </div>
+  ),
+  "liquid-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      <div className="absolute top-3 left-4 h-14 w-[4.5rem] rotate-12 rounded-[55%_45%_60%_40%/50%_60%_40%_50%] border-2 border-(--sk-2)" />
+      <div className={`absolute top-10 left-[5.75rem] size-10 rounded-full border-2 border-(--sk-3) ${hl.replaceAll("bg-primary", "border-primary")}`} />
+      <div className="absolute top-3 right-4 size-4 rounded-full border-2 border-(--sk-2)" />
+      <div className="absolute bottom-2 left-12 size-3 rounded-full border-2 border-(--sk-2)" />
+    </div>
+  ),
+  "cubes-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[
+        [80, 26, 10],
+        [56, 38, 6],
+        [104, 38, 16],
+        [32, 50, 12],
+        [80, 50, 22],
+        [128, 50, 8],
+        [56, 62, 14],
+        [104, 62, 6],
+        [80, 74, 10],
+      ].map(([x, y, rise], i) => (
+        <div key={i} className="absolute" style={{ left: x - 24, top: y - rise }}>
+          <div className={`h-6 w-12 [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)] ${i === 4 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`} />
+          <div className="absolute top-3 left-0 h-9 w-6 bg-(--sk-0) [clip-path:polygon(0_0,100%_33%,100%_100%,0_67%)]" />
+          <div className="absolute top-3 left-6 h-9 w-6 bg-(--sk-1) [clip-path:polygon(100%_0,0_33%,0_100%,100%_67%)]" />
+        </div>
+      ))}
+    </div>
+  ),
+  "ripples-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[
+        [46, 34, [84, 64, 44]],
+        [112, 60, [70, 50, 30, 12]],
+      ].map(([x, y, rings], i) =>
+        (rings as number[]).map((size, j) => (
+          <div
+            key={`${i}${j}`}
+            className={`absolute -translate-1/2 rounded-[50%] border-t-2 ${i === 1 && j === 2 ? `border-(--sk-3) ${hl.replaceAll("bg-primary", "border-primary")}` : "border-(--sk-2)"}`}
+            style={{ left: x as number, top: y as number, width: size, height: size * 0.5 }}
+          />
+        )),
+      )}
+    </div>
+  ),
+  "compass-background": () => (
+    <div className={`${panel} grid h-24 w-40 grid-cols-8 place-items-center p-2`}>
+      {Array.from({ length: 40 }, (_, i) => {
+        const angle = Math.atan2(Math.floor(i / 8) - 1.6, (i % 8) - 4.6);
+        return <div key={i} className={`h-0.5 w-3 rounded-full ${[12, 13, 20, 21].includes(i) ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`} style={{ rotate: `${angle.toFixed(3)}rad` }} />;
+      })}
+    </div>
+  ),
+  "strands-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {Array.from({ length: 11 }, (_, i) => (
+        <div key={i} className="absolute top-1/2 left-1/2 h-px w-48 bg-(--sk-2)" style={{ translate: "-50% 0", rotate: `${(i - 5) * 5 - 8}deg` }} />
+      ))}
+      <div className={`absolute top-1/2 left-1/2 h-1 w-8 -translate-1/2 -rotate-[8deg] rounded-full bg-(--sk-3) ${hl}`} />
+    </div>
+  ),
+  "flock-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {Array.from({ length: 34 }, (_, i) => {
+        const along = i / 33;
+        const spread = Math.sin(along * Math.PI) * 26;
+        const x = 18 + along * 122;
+        const y = 58 - Math.sin(along * 3) * 24 + (((i * 29) % 17) / 17 - 0.5) * spread;
+        return (
+          <div
+            key={i}
+            className={`absolute h-1 w-1.5 [clip-path:polygon(100%_50%,0_0,25%_50%,0_100%)] ${i === 20 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`}
+            style={{ left: x.toFixed(1) + "px", top: y.toFixed(1) + "px", rotate: `${(-Math.cos(along * 3) * 30).toFixed(1)}deg` }}
+          />
+        );
+      })}
+    </div>
+  ),
+  "resonance-background": () => (
+    <div className={`${panel} grid h-24 w-40 grid-cols-[repeat(27,minmax(0,1fr))] place-items-center p-1.5`}>
+      {Array.from({ length: 27 * 15 }, (_, i) => {
+        const x = ((i % 27) / 26) * Math.PI * 1.7, y = (Math.floor(i / 27) / 14) * Math.PI;
+        const move = Math.cos(2 * x) * Math.cos(3 * y) - Math.cos(3 * x) * Math.cos(2 * y);
+        return <div key={i} className={Math.abs(move) < 0.24 ? `size-0.5 rounded-full ${i % 27 > 17 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}` : ""} />;
+      })}
+    </div>
+  ),
   "scroll-fade": () => (
     <div className={`${panel} flex h-24 w-36 flex-col gap-2 overflow-hidden p-3 [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)]`}>
       <Rows n={7}>
