@@ -26,7 +26,7 @@ export const families: Family[] = [
   {
     name: "Backgrounds",
     line: "Motion that stays behind the content.",
-    slugs: ["aurora", "field", "flow", "beams", "contours", "halftone", "waves", "rain", "constellation", "pixels", "horizon", "glyphs"].map((name) => `${name}-background`),
+    slugs: ["aurora", "field", "flow", "beams", "contours", "halftone", "waves", "rain", "constellation", "pixels", "horizon", "glyphs", "silk", "caustics", "rays", "starfield", "orbits", "moire", "weave", "sphere", "fluted", "liquid", "cubes", "ripples", "compass", "strands", "flock", "resonance"].map((name) => `${name}-background`),
   },
 ];
 
