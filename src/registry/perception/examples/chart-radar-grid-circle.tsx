@@ -11,15 +11,15 @@ import {
 } from "@/registry/perception/ui/chart";
 
 const data = [
-  { month: "January", desktop: 186 },
-  { month: "February", desktop: 305 },
-  { month: "March", desktop: 237 },
-  { month: "April", desktop: 273 },
-  { month: "May", desktop: 209 },
-  { month: "June", desktop: 214 },
+  { measure: "Docs", score: 92 },
+  { measure: "Speed", score: 78 },
+  { measure: "Accessibility", score: 88 },
+  { measure: "Motion", score: 95 },
+  { measure: "Theming", score: 70 },
+  { measure: "Size", score: 64 },
 ];
 const config = {
-  desktop: { label: "Desktop", color: "var(--chart-1)" },
+  score: { label: "Score", color: "var(--chart-1)" },
 } satisfies ChartConfig;
 /** The shape, inside the chart so it can read its motion. */
 function Shapes() {
@@ -27,10 +27,10 @@ function Shapes() {
   return (
     <>
       <Radar
-        dataKey="desktop"
-        stroke="var(--color-desktop)"
+        dataKey="score"
+        stroke="var(--color-score)"
         strokeWidth={2}
-        fill="var(--color-desktop)"
+        fill="var(--color-score)"
         fillOpacity={0.25}
         {...motion}
       />
@@ -46,10 +46,10 @@ export default function ChartRadarGridCircle() {
         <CardDescription>Rings instead of polygons behind the shape.</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={config} className="mx-auto aspect-square h-64">
+        <ChartContainer config={config} className="aspect-auto h-64 w-full">
           <RadarChart accessibilityLayer data={data}>
             <PolarGrid gridType="circle" />
-            <PolarAngleAxis dataKey="month" tickFormatter={(month: string) => month.slice(0, 3)} />
+            <PolarAngleAxis dataKey="measure" />
             <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
             <Shapes />
           </RadarChart>

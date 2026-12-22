@@ -7,17 +7,51 @@ description: Shapes that grow from the center, for comparing several measures at
 
 ## Installation
 
-A radar chart is a [Chart](/docs/components/chart) with Recharts' `RadarChart` inside, in a [Card](/docs/components/card), so there's no component of its own to install.
+A radar chart is Recharts' `RadarChart` inside the shared Chart component, in a [Card](/docs/components/card), so there's no component of its own to install.
 
 <Tabs items={["CLI", "Manual"]}>
 <Tab value="CLI">
 
 <InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/chart.json https://perceptionui.dev/r/card.json" />
 
+The CLI adds the five chart colors to your CSS only where they're missing: it never replaces variables your project already has. A project started with `shadcn init` already defines `--chart-1` to `--chart-5` in grays, so to use these colors, replace those values with the block under Manual.
+
+It also installs `react-is@^19`, which Recharts needs at your React's version. On React 18, run `npm install react-is@18` afterwards.
+
 </Tab>
 <Tab value="Manual">
 
-Add [Chart](/docs/components/chart#installation) and [Card](/docs/components/card) by following their Manual steps.
+Install Recharts:
+
+<InstallCommand command="npm install recharts@3.11.3 react-is@^19" />
+
+Recharts reads React elements through `react-is`, so it has to match your React. On React 18, use `react-is@18`.
+
+Copy the chart component into your components folder:
+
+<ComponentSource name="chart" />
+
+Add the chart colors to your CSS, next to your other theme variables, replacing any `--chart-*` values already there:
+
+```css
+:root {
+  --chart-1: oklch(0.601 0.151 125);
+  --chart-2: oklch(0.68 0.172 254.9);
+  --chart-3: oklch(0.471 0.2 344.9);
+  --chart-4: oklch(0.681 0.2 38.1);
+  --chart-5: oklch(0.68 0.133 227.9);
+}
+
+.dark {
+  --chart-1: oklch(0.689 0.173 124.9);
+  --chart-2: oklch(0.639 0.197 255.1);
+  --chart-3: oklch(0.52 0.2 344.8);
+  --chart-4: oklch(0.699 0.196 37.9);
+  --chart-5: oklch(0.641 0.124 227.6);
+}
+```
+
+Then add the [Card](/docs/components/card) by following its Manual steps.
 
 </Tab>
 </Tabs>
@@ -32,20 +66,58 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent, useChartMotion } fro
 ```tsx
 function Shapes() {
   const motion = useChartMotion("radar");
-  return <Radar dataKey="desktop" stroke="var(--color-desktop)" strokeWidth={2} fill="var(--color-desktop)" fillOpacity={0.25} {...motion} />;
+  return <Radar dataKey="score" stroke="var(--color-score)" strokeWidth={2} fill="var(--color-score)" fillOpacity={0.25} {...motion} />;
 }
 
-<ChartContainer config={config} className="mx-auto aspect-square h-64">
+<ChartContainer config={config} className="aspect-auto h-64 w-full">
   <RadarChart accessibilityLayer data={data}>
     <PolarGrid />
-    <PolarAngleAxis dataKey="month" />
+    <PolarAngleAxis dataKey="measure" />
     <ChartTooltip content={<ChartTooltipContent hideLabel />} />
     <Shapes />
   </RadarChart>
 </ChartContainer>;
 ```
 
-The shape grows from the center the first time the chart is a third in view. See [Motion](/docs/components/chart#motion).
+The shape grows from the center the first time the chart is a third in view. See [Motion](#motion).
+
+Use a radar chart for one thing's profile across three to eight measures on the same scale, such as a library's scores out of 100, and to compare two or three profiles by their shape. Every spoke needs the same unit and range, or the shape means nothing. For values over time, use a [Line Chart](/docs/components/chart-line) instead.
+
+### Theming
+
+Five colors, `--chart-1` to `--chart-5`, each with its own value per theme. Use them in order. Neighbors step in lightness as well as hue, so they stay apart for people with any kind of color blindness, and each one reads against the card at 3:1 or more.
+
+| Variable | Light | Dark |
+| --- | --- | --- |
+| `--chart-1` | `oklch(0.601 0.151 125)` | `oklch(0.689 0.173 124.9)` |
+| `--chart-2` | `oklch(0.68 0.172 254.9)` | `oklch(0.639 0.197 255.1)` |
+| `--chart-3` | `oklch(0.471 0.2 344.9)` | `oklch(0.52 0.2 344.8)` |
+| `--chart-4` | `oklch(0.681 0.2 38.1)` | `oklch(0.699 0.196 37.9)` |
+| `--chart-5` | `oklch(0.68 0.133 227.9)` | `oklch(0.641 0.124 227.6)` |
+
+A series can also pick a color per theme in the config, with `theme: { light: "...", dark: "..." }` in place of `color`. Labels, values and legends stay in your text colors; only the marks wear series colors.
+
+### Motion
+
+A chart plays its entrance once, when 35% of it scrolls into view. Lines draw from left to right over 1.1s, areas fill behind them, bars rise from their baseline one category after another, pie and radial slices sweep clockwise from 12 o'clock, and radar shapes grow from the center. After that, a change of data moves each shape to its new value over 600ms; nothing redraws from zero.
+
+Pointing at the chart shows a crosshair or a band, the tooltip glides to the new point, and the other bars, slices or series fade back. Pointing at a legend item fades the other series.
+
+With reduced motion, charts appear complete, data changes swap at once and the tooltip moves without gliding. The fading stays, since it isn't movement.
+
+A chart pasted from shadcn works as it is, with these colors, the tooltip and the legend. To give it the motion, make three changes:
+
+1. Spread `useChartMotion(kind)` onto each series, from a component inside the chart: `<Line {...useChartMotion("line")} />`.
+2. Draw bars with `shape={<ChartBar />}`, and `series={1}` for the second bar in a group.
+3. Start pies and radial charts at 12 o'clock with `startAngle={90} endAngle={-270}`.
+
+### Tooltip
+
+`ChartTooltip` is Recharts' `Tooltip`, gliding between points. Pass it `content={<ChartTooltipContent />}`, which labels each value from the config. Its `indicator` is `dot`, `line` or `dashed`; `hideLabel` and `hideIndicator` drop those parts; `labelFormatter` and `formatter` replace the text; `nameKey` and `labelKey` read names from another field of the data.
+
+### Legend
+
+`ChartLegend` is Recharts' `Legend`. Pass it `content={<ChartLegendContent />}`, which lists each series by its config label. Long labels are cut short, with the full label on hover. Pointing at an item fades the other series. Slices, rings and radar shapes fade on their own, matched by their fill, so give each one its series' `var(--color-<key>)`. Bars fade inside `ChartBar`. For lines and areas, read the highlight in your series with `useChartHighlight().opacity(key)`.
 
 ## Examples
 
@@ -66,6 +138,24 @@ A dot on each spoke, ringed in the card color.
 `gridType="circle"` draws rings behind the shape instead of polygons.
 
 <ComponentPreview name="chart-radar-grid-circle" />
+
+## API reference
+
+### ChartContainer
+
+<PropsTable path="src/registry/perception/ui/chart.tsx" name="ChartContainerOwnProps" />
+
+It also accepts every prop of a `div`. Its one child is a Recharts chart.
+
+### ChartTooltipContent
+
+<PropsTable path="src/registry/perception/ui/chart.tsx" name="ChartTooltipContentOwnProps" />
+
+### ChartLegendContent
+
+<PropsTable path="src/registry/perception/ui/chart.tsx" name="ChartLegendContentOwnProps" />
+
+`useChartMotion(kind)` returns the animation props for a series of that kind: `"line"`, `"area"`, `"bar"`, `"pie"`, `"radar"` or `"radial"`. `useChartHighlight()` returns the series a legend item is pointing at and an `opacity(key)` for fading the other lines and areas. `chartDot` is the props for a series' `activeDot`.
 
 ## Accessibility
 

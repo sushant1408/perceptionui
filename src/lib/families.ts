@@ -22,11 +22,19 @@ export const families: Family[] = [
     line: "Structure and media, with nothing jumping as it loads.",
     slugs: ["accordion", "aspect-ratio", "avatar", "card", "carousel", "code-block", "collapsible", "highlight", "image", "item", "marquee", "resizable", "scroll-area", "separator", "table"],
   },
-  { name: "Charts", line: "Data that tells its story as it arrives.", slugs: ["chart", "chart-area", "chart-bar", "chart-line", "chart-pie", "chart-radar", "chart-radial"] },
+  { name: "Charts", line: "Data that tells its story as it arrives.", slugs: ["chart-area", "chart-bar", "chart-composed", "chart-funnel", "chart-line", "chart-pie", "chart-radar", "chart-radial", "chart-scatter"] },
+  {
+    name: "Backgrounds",
+    line: "Motion that stays behind the content.",
+    slugs: ["aurora", "field", "flow", "beams", "contours", "halftone", "waves", "rain", "constellation", "pixels", "horizon", "glyphs", "silk", "caustics", "rays", "starfield", "orbits", "moire", "weave", "sphere", "fluted", "liquid", "cubes", "ripples", "compass", "strands", "flock", "resonance"].map((name) => `${name}-background`),
+  },
 ];
 
-/** The chart pages, in sidebar order: the Chart page, then one per chart type. */
+/** The chart pages, one per chart type, in sidebar order. */
 export const chartSlugs = families.find((family) => family.name === "Charts")!.slugs;
+
+/** The background pages, in sidebar order. */
+export const backgroundSlugs = families.find((family) => family.name === "Backgrounds")!.slugs;
 
 export type TextGroup = { name: "Entrances" | "Loops" | "Word swaps" | "Numbers" | "Pointer" | "Scroll"; line: string; slugs: string[] };
 

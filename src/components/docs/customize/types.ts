@@ -2,12 +2,13 @@ import type { ReactNode } from "react";
 
 /**
  * One control in a Customize panel: a select for a prop with named options, a slider for a number,
- * a switch for a boolean.
+ * a switch for a boolean, a color picker for a color.
  */
 export type Control = (
   | { kind: "select"; prop: string; label: string; options: readonly string[]; default: string }
   | { kind: "slider"; prop: string; label: string; min: number; max: number; step?: number; default: number }
   | { kind: "toggle"; prop: string; label: string; default: boolean }
+  | { kind: "color"; prop: string; label: string; default: string }
 ) & {
   /** How a choice other than the default is written into the example's code on the Code tab. */
   code?: readonly CodeEdit[] | CodeRewrite;
@@ -38,5 +39,10 @@ export type ControlValues = Record<string, ControlValue>;
 
 export type ControlsDef = {
   controls: readonly Control[];
+  /**
+   * Where the panel sits. Beside the preview by default; `"below"` puts it under a full-width
+   * preview with its controls in two columns, for wide demos with many settings.
+   */
+  layout?: "side" | "below";
   render: (values: ControlValues) => ReactNode;
 };

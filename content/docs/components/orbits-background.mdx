@@ -1,0 +1,71 @@
+---
+title: Orbits Background
+description: Tilted rings with small bodies trailing light.
+---
+
+<ComponentPreview name="orbits-background-demo" controls="orbits-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/orbits-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="orbits-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { OrbitsBackground } from "@/components/ui/orbits-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <OrbitsBackground accentColor="var(--brand)" />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+Small bodies circle one center, the outer ones more slowly, each trailing light along its ring. The center sits to one side by default, which leaves room for text; move it with `originX` and `originY`.
+
+Pass your brand color to `accentColor`. It defaults to your theme's `--primary`, which in a black-and-white theme is close to black or white, so the accent barely shows. `color`, for everything else, defaults to `--muted-foreground`.
+
+`speed` multiplies how fast everything moves: `1` is the pace shown here and `0` holds it still. Every prop applies while it runs, without restarting it.
+
+In light mode the neutral ink is darker against the page, so the marks stand out more than in dark mode. Lower `opacity` if they compete with the text on top.
+
+## Examples
+
+### From above
+
+Full circles, with three bodies on each ring.
+
+<ComponentPreview name="orbits-background-flat" />
+
+### In a card
+
+The background draws on a transparent canvas, so inside a card it sits on the card&apos;s own surface.
+
+<ComponentPreview name="orbits-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/orbits-background.tsx" name="OrbitsBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- With reduced motion on, it shows one still frame and redraws only when its size or the theme changes.
+- It pauses while it is off screen and while the tab is hidden.
+- It follows the pointer only as decoration: nothing it does on hover or click carries meaning. Set `interactive={false}` to turn that off.

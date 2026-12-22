@@ -41,7 +41,8 @@ export function revealChange(origin: HTMLElement, event: PointerLike | null, app
 
 const readTheme = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
 
-function subscribe(onChange: () => void) {
+/** Calls back whenever the page switches theme. */
+export function subscribeTheme(onChange: () => void) {
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   return () => observer.disconnect();
@@ -49,7 +50,7 @@ function subscribe(onChange: () => void) {
 
 /** The theme on the page, kept current whichever control changes it. The server assumes dark, the default. */
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, readTheme, () => "dark");
+  return useSyncExternalStore(subscribeTheme, readTheme, () => "dark");
 }
 
 function subscribeChoice(onChange: () => void) {

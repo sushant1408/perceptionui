@@ -381,6 +381,10 @@ html[data-sidebar-tab="text"]
 html[data-sidebar-tab="charts"]
   :is(a:has(> [data-sidebar-section]), div:has(> button > [data-sidebar-section])):not(
     :has(> [data-sidebar-section="charts"], > button > [data-sidebar-section="charts"])
+  ),
+html[data-sidebar-tab="backgrounds"]
+  :is(a:has(> [data-sidebar-section]), div:has(> button > [data-sidebar-section])):not(
+    :has(> [data-sidebar-section="backgrounds"], > button > [data-sidebar-section="backgrounds"])
   ) {
   display: none;
 }

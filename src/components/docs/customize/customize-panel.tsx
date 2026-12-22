@@ -9,13 +9,15 @@ import { Switch } from "@/registry/perception/ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/perception/ui/tooltip";
 import { DocsSelect } from "../docs-select";
 import { PreviewStage } from "../preview-stage";
+import { ColorField } from "./color-field";
 import { loadPanel, warmPanelsOnServer } from "./controls-index";
 import { useSharedChoices } from "./customized-code";
 import { defaults, isShown } from "./defaults";
 import type { Control, ControlsDef, ControlValue, ControlValues } from "./types";
 
 /**
- * A live preview with a panel of controls beside it (under it on narrow screens). The panel's
+ * A live preview with a panel of controls beside it (under it on narrow screens, or always with
+ * `layout: "below"`). The panel's
  * code loads on its own. Like the examples, it has no Suspense boundary, so the server renders it
  * straight into the HTML instead of streaming it in later.
  */
@@ -36,11 +38,15 @@ export function CustomizeStage({ def, replay = false }: { def: ControlsDef; repl
   const dirty = shown.some((control) => values[control.prop] !== control.default);
   const set = (prop: string, value: ControlValue) => setValues((current) => ({ ...current, [prop]: value }));
   const panel = useRef<HTMLDivElement>(null);
+  const below = def.layout === "below";
+  const fields = shown.map((control) => (
+    <ControlField key={control.prop} control={control} value={values[control.prop]} onChange={(v) => set(control.prop, v)} />
+  ));
 
   return (
-    <div className="not-prose md:grid md:grid-cols-[minmax(0,1fr)_17rem]">
+    <div className={cn("not-prose", !below && "md:grid md:grid-cols-[minmax(0,1fr)_17rem]")}>
       <PreviewStage replay={replay}>{def.render(values)}</PreviewStage>
-      <div ref={panel} className="flex flex-col gap-2 border-t border-border p-4 md:border-t-0 md:border-l">
+      <div ref={panel} className={cn("flex flex-col gap-2 border-t border-border p-4", !below && "md:border-t-0 md:border-l")}>
         <div className="mb-1 flex h-6 items-center justify-between">
           <p className="text-[13px] font-medium">Customize</p>
           {/* Always mounted, hidden while nothing has changed, so the header never shifts. */}
@@ -55,7 +61,7 @@ export function CustomizeStage({ def, replay = false }: { def: ControlsDef; repl
                   onClick={() => {
                     setValues(initial);
                     // The button hides once nothing differs, so keep focus in the panel.
-                    panel.current?.querySelector<HTMLElement>("[role=combobox], [role=switch]")?.focus();
+                    panel.current?.querySelector<HTMLElement>("[role=combobox], [role=switch], [data-slot=color-field]")?.focus();
                   }}
                 />
               }
@@ -65,9 +71,7 @@ export function CustomizeStage({ def, replay = false }: { def: ControlsDef; repl
             <TooltipContent>Reset to defaults</TooltipContent>
           </Tooltip>
         </div>
-        {shown.map((control) => (
-          <ControlField key={control.prop} control={control} value={values[control.prop]} onChange={(v) => set(control.prop, v)} />
-        ))}
+        {below ? <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2">{fields}</div> : fields}
       </div>
     </div>
   );
@@ -93,6 +97,10 @@ function ControlField({
         <DocsSelect label={control.label} labelId={id} value={String(value)} options={control.options} onValueChange={onChange} />
       </div>
     );
+  }
+
+  if (control.kind === "color") {
+    return <ColorField label={control.label} value={String(value)} initial={control.default} onChange={onChange} />;
   }
 
   if (control.kind === "slider") {

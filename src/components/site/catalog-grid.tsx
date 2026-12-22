@@ -37,14 +37,17 @@ const sheet = [
   "motion-reduce:[transform:none] motion-reduce:transition-none",
 ].join(" ");
 
-/** One gallery card. `action` is a small button in the top-right corner, above the card's link. */
-export function CatalogCard({ entry, n, action }: { entry: CatalogEntry; n: number; action?: ReactNode }) {
+/**
+ * One gallery card. `action` is a small button in the top-right corner, above the card's link.
+ * `tagged` shows the card's family; a gallery of a single family leaves it off.
+ */
+export function CatalogCard({ entry, n, action, tagged = true }: { entry: CatalogEntry; n: number; action?: ReactNode; tagged?: boolean }) {
   const Sketch = SKETCHES[slugOf(entry)];
   // A text component shows itself, live, and plays again when the card is pointed at or focused;
   // a pointer text instead answers the pointer, which the card hands on to it.
   const Preview = TEXT_PREVIEWS[slugOf(entry)];
   const [replay, setReplay] = useState(0);
-  const family = groupOf(entry);
+  const family = tagged ? groupOf(entry) : undefined;
   const previewSheet = useRef<HTMLDivElement>(null);
   // The link covers the card, so a pointer text can't feel the pointer itself: the card hands a
   // mouse or pen on to it, with the same coordinates. The copies don't bubble, so they can't
@@ -147,9 +150,12 @@ export function CatalogGrid({
 
   // Numbers belong to the component, so they stay put while filtering.
   const numbered = entries.map((entry, i) => ({ entry, n: i + 1, family: groupOf(entry, groups) }));
-  const chips = groups
+  const present = groups
     .map((f) => ({ name: f.name, count: numbered.filter((item) => item.family === f.name).length }))
     .filter((f) => f.count > 0);
+  // A gallery of one family, like Charts or Backgrounds, needs no chips: its title already says it.
+  const single = present.length === 1 && present[0].count === entries.length;
+  const chips = single ? [] : present;
   const shown = numbered.filter(
     (item) => (family === ALL || item.family === family) && (!query.trim() || matches(item.entry, query)),
   );
@@ -221,6 +227,7 @@ export function CatalogGrid({
               key={item.entry.url}
               entry={item.entry}
               n={item.n}
+              tagged={!single}
               action={
                 favorites ? <FavoriteButton slug={slugOf(item.entry)} title={item.entry.title} variant="ghost" size="icon-xs" /> : undefined
               }

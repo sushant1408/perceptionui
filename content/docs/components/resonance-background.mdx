@@ -1,0 +1,73 @@
+---
+title: Resonance Background
+description: Sand settling into patterns as a plate rings, then regrouping.
+---
+
+<ComponentPreview name="resonance-background-demo" controls="resonance-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/resonance-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="resonance-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { ResonanceBackground } from "@/components/ui/resonance-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <ResonanceBackground accentColor="var(--brand)" />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+Grains shake where the plate moves and rest where it does not, so they gather into lines. Every few seconds the tone changes and they scatter, then gather into a new pattern.
+
+Pass your brand color to `accentColor`. It defaults to your theme's `--primary`, which in a black-and-white theme is close to black or white, so the accent barely shows. `color`, for everything else, defaults to `--muted-foreground`.
+
+`speed` multiplies how fast everything moves: `1` is the pace shown here and `0` holds it still. Every prop applies while it runs, without restarting it.
+
+In light mode the neutral ink is darker against the page, so the marks stand out more than in dark mode. Lower `opacity` if they compete with the text on top.
+
+A high count of `grains` costs frames on slower machines. Keep it near the default behind content people read.
+
+## Examples
+
+### Fine
+
+A smaller pattern of finer grains.
+
+<ComponentPreview name="resonance-background-fine" />
+
+### In a card
+
+The background draws on a transparent canvas, so inside a card it sits on the card&apos;s own surface.
+
+<ComponentPreview name="resonance-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/resonance-background.tsx" name="ResonanceBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- With reduced motion on, it shows one still frame and redraws only when its size or the theme changes.
+- It pauses while it is off screen and while the tab is hidden.
+- It follows the pointer only as decoration: nothing it does on hover or click carries meaning. Set `interactive={false}` to turn that off.
