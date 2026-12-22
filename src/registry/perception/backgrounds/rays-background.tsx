@@ -69,7 +69,7 @@ void main(){
   vec2 from = vec2(u_x * aspect, 1.0 + u_y);
   vec2 d = vec2(uv.x * aspect, uv.y) - from;
   float dist = length(d);
-  float lean = u_pointer.x > -9999.0 ? (u_pointer.x / u_res.x - u_x) * u_lean * u_present : 0.0;
+  float lean = (clamp(u_pointer.x / u_res.x, 0.0, 1.0) - u_x) * u_lean * u_present;
   float a = atan(d.x, -d.y) - radians(u_tilt) - lean;
   float n = snoise(vec3(a * u_rays, u_time, 0.0)) * 0.6 + snoise(vec3(a * u_rays * 2.7, -u_time * 1.4, 5.0)) * 0.4;
   float shaft = smoothstep(-u_soft, u_soft + 0.35, n - 0.1);

@@ -61,7 +61,7 @@ void main(){
   float s = min(u_res.x, u_res.y) * u_drift;
   vec2 a = mid + s * vec2(cos(u_time), sin(u_time * 0.83));
   vec2 b = mid - s * vec2(cos(u_time * 0.91 + 0.4), sin(u_time * 1.07));
-  if (u_pointer.x > -9999.0) b = mix(b, u_pointer, u_follow * u_present);
+  if (u_pointer.x > -9999.0) b = mix(b, clamp(u_pointer, vec2(0.0), u_res), u_follow * u_present);
   float gap = u_gap * u_dpr;
   float one = distance(gl_FragCoord.xy, a) / gap;
   float two = distance(gl_FragCoord.xy, b) / (gap * u_ratio);

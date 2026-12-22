@@ -73,11 +73,19 @@ function flockScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, re
   const populate = () => {
     const { width: w, height: h } = size;
     const count = Math.round(read().birds * Math.min(1.5, Math.max(0.2, (w * h) / FULL_AREA)));
+    const flying = birds.length;
     while (birds.length < count) {
       const angle = Math.random() * Math.PI * 2;
       const r = Math.sqrt(Math.random());
       const homeX = Math.cos(angle) * r * 0.5, homeY = Math.sin(angle) * r * 0.5;
-      birds.push({ x: w * (0.5 + homeX * 0.6), y: h * (0.5 + homeY * 0.6), vx: PACE, vy: Math.random() * 20 - 10, tone: Math.random(), size: 0.7 + Math.random() * 0.6, homeX, homeY });
+      const bird: Bird = { x: w * (0.5 + homeX * 0.6), y: h * (0.5 + homeY * 0.6), vx: PACE, vy: Math.random() * 20 - 10, tone: Math.random(), size: 0.7 + Math.random() * 0.6, homeX, homeY };
+      if (flying) {
+        // One that joins later flies in beside another, or the newcomers show as a block.
+        const mate = birds[Math.floor(Math.random() * flying)];
+        const { sight } = read();
+        Object.assign(bird, { x: mate.x + (Math.random() * 2 - 1) * sight, y: mate.y + (Math.random() * 2 - 1) * sight, vx: mate.vx, vy: mate.vy });
+      }
+      birds.push(bird);
     }
     birds.length = count;
   };
@@ -169,19 +177,18 @@ function flockScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, re
       }
       size = next;
     },
-    frame(t, dt, { width: w, height: h }, colors, real) {
+    frame(t, dt, { width: w, height: h }, colors, real, still) {
       if (w <= 1 || h <= 1) return;
       const { birdSize, opacity, accentShare } = read();
       pointer.ease(real, 8);
       const starting = birds.length === 0;
       populate();
-      if (real === 0) {
-        // The first frame, and a still one after a setting changes, show a flock already in flight.
-        const settings = JSON.stringify(read());
-        const steps = starting ? 160 : settings === settledFor ? 0 : 40;
-        settledFor = settings;
-        for (let i = steps; i > 0; i--) fly(MAX_STEP, t - i * MAX_STEP);
-      }
+      // The first frame shows a flock already in flight, and so does a still one after what shapes it changes.
+      const v = read();
+      const shape = [w, h, v.birds, v.sight, v.separation, v.cohesion, v.spread].join();
+      const settle = starting ? 160 : still && shape !== settledFor ? 40 : 0;
+      settledFor = shape;
+      for (let i = settle; i > 0; i--) fly(MAX_STEP, t - i * MAX_STEP);
       const steps = Math.ceil(dt / MAX_STEP);
       for (let i = 0; i < steps; i++) fly(dt / steps, t);
       for (const b of birds) {

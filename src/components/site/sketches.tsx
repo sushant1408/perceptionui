@@ -1373,11 +1373,13 @@ export const SKETCHES: Record<string, () => ReactNode> = {
     </div>
   ),
   "resonance-background": () => (
-    <div className={`${panel} grid h-24 w-40 grid-cols-[repeat(27,minmax(0,1fr))] place-items-center p-1.5`}>
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
       {Array.from({ length: 27 * 15 }, (_, i) => {
-        const x = ((i % 27) / 26) * Math.PI * 1.7, y = (Math.floor(i / 27) / 14) * Math.PI;
+        const column = i % 27, row = Math.floor(i / 27);
+        const x = (column / 26) * Math.PI * 1.7, y = (row / 14) * Math.PI;
         const move = Math.cos(2 * x) * Math.cos(3 * y) - Math.cos(3 * x) * Math.cos(2 * y);
-        return <div key={i} className={Math.abs(move) < 0.24 ? `size-0.5 rounded-full ${i % 27 > 17 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}` : ""} />;
+        if (Math.abs(move) >= 0.24) return null;
+        return <div key={i} className={`absolute size-0.5 rounded-full ${column > 17 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`} style={{ left: 8 + column * 5.5, top: 7 + row * 5.7 }} />;
       })}
     </div>
   ),

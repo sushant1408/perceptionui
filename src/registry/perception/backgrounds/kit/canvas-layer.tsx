@@ -10,8 +10,8 @@ export type SceneColors = { color: RGB; accent: RGB };
 /** What a canvas background does each frame. Made once per mount; it reads the latest props through `read`. */
 export type CanvasScene = {
   resize?(size: CanvasSize): void;
-  /** `t` and `dt` follow `speed`; `real` is the unscaled frame time, for anything that answers the pointer. */
-  frame(t: number, dt: number, size: CanvasSize, colors: SceneColors, real: number): void;
+  /** `t` and `dt` follow `speed`; `real` is the unscaled frame time, for anything that answers the pointer. `still` is true with reduced motion, when no frame follows. */
+  frame(t: number, dt: number, size: CanvasSize, colors: SceneColors, real: number, still: boolean): void;
   dispose?(): void;
 };
 
@@ -56,12 +56,12 @@ export function CanvasLayer<P>(props: {
         scene.resize?.(size);
       },
       theme: resolve,
-      frame(t, dt, real) {
+      frame(t, dt, real, still) {
         const { color, accentColor } = latest.current.colors;
         if (`${color}|${accentColor}` !== resolvedFor) resolve();
         ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
         ctx.clearRect(0, 0, size.width, size.height);
-        scene.frame(t, dt, size, colors, real);
+        scene.frame(t, dt, size, colors, real, still);
       },
     });
     redraw.current = loop.redraw;

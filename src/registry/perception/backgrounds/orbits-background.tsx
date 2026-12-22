@@ -73,13 +73,16 @@ const TRAIL_STEPS = 28;
 // Rings around one center, seen at a tilt, with bodies on each. Outer ones take longer, as in the sky.
 function orbitsScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, read: () => OrbitsSettings): CanvasScene {
   const pointer = trackPointer(canvas);
+  // How far each ring has turned. Adding it up keeps bodies in place when a setting changes their pace.
+  const turned: number[] = [];
   return {
-    frame(t, _dt, { width: w, height: h }, colors, real) {
+    frame(_t, dt, { width: w, height: h }, colors, real) {
       const v = read();
       pointer.ease(real, 3);
       const on = v.interactive ? pointer.p.on : 0;
-      const px = (pointer.p.sx / Math.max(1, w) - 0.5) * on * v.parallax;
-      const py = (pointer.p.sy / Math.max(1, h) - 0.5) * on * v.parallax;
+      const at = pointer.within(w, h);
+      const px = (at.x / Math.max(1, w) - 0.5) * on * v.parallax;
+      const py = (at.y / Math.max(1, h) - 0.5) * on * v.parallax;
       const cx = w * v.originX;
       const cy = h * v.originY;
       const flat = Math.min(1, Math.max(0.05, 1 - v.tilt + py * 0.25));
@@ -97,26 +100,26 @@ function orbitsScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, r
         ctx.stroke();
         // Every third ring runs the other way.
         const way = i % 3 === 1 ? -1 : 1;
-        const pace = 0.5 * Math.pow(v.innerRadius / r, 0.75) * way;
+        turned[i] = (turned[i] ?? 0) + dt * 0.5 * Math.pow(v.innerRadius / r, 0.75) * way;
         for (let b = 0; b < bodies; b++) {
-          const at = i * 2.399963 + (b / bodies) * Math.PI * 2 + t * pace;
+          const place = i * 2.399963 + (b / bodies) * Math.PI * 2 + turned[i];
           const accent = (i * 7 + b * 3) % 10 < v.accentShare * 10;
           const tone = accent ? colors.accent : colors.color;
-          const span = v.trail / r;
+          const span = Math.min(v.trail / r, Math.PI * 1.9);
           ctx.lineWidth = Math.max(v.lineWidth, v.bodySize * 0.7);
           for (let s = 0; s < TRAIL_STEPS && v.trail > 0; s++) {
-            const from = at - way * span * (s / TRAIL_STEPS);
+            const from = place - way * span * (s / TRAIL_STEPS);
             // Steps overlap a little, or hairline gaps show between them.
-            const to = at - way * span * ((s + 1.02) / TRAIL_STEPS);
+            const to = place - way * span * ((s + 1.02) / TRAIL_STEPS);
             ctx.strokeStyle = rgba(tone, Math.min(1, (accent ? 0.7 : v.opacity * 2) * fade * (1 - s / TRAIL_STEPS) ** 2));
             ctx.beginPath();
             ctx.ellipse(cx, cy, r, r * flat, turn, Math.min(from, to), Math.max(from, to));
             ctx.stroke();
           }
-          const ex = Math.cos(at) * r;
-          const ey = Math.sin(at) * r * flat;
+          const ex = Math.cos(place) * r;
+          const ey = Math.sin(place) * r * flat;
           // The near side of a ring, lower on screen, is a little larger.
-          const near = 1 + Math.sin(at) * v.tilt * 0.35;
+          const near = 1 + Math.sin(place) * v.tilt * 0.35;
           ctx.fillStyle = rgba(tone, (accent ? 1 : Math.min(1, v.opacity * 3.4)) * Math.max(0.45, fade));
           ctx.beginPath();
           ctx.arc(cx + ex * Math.cos(turn) - ey * Math.sin(turn), cy + ex * Math.sin(turn) + ey * Math.cos(turn), v.bodySize * near, 0, Math.PI * 2);

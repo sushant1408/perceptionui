@@ -74,10 +74,10 @@ function starfieldScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement
       while (stars.length < count) stars.push(place({} as Star, NEAR + Math.random() * (FAR - NEAR)));
       stars.length = count;
       pointer.ease(real, 2.5);
-      const { sx, sy } = pointer.p;
+      const { x: px, y: py } = pointer.within(w, h);
       const on = interactive ? pointer.p.on : 0;
-      const cx = w * originX + (sx - w * originX) * steer * on;
-      const cy = h * originY + (sy - h * originY) * steer * on;
+      const cx = w * originX + (px - w * originX) * steer * on;
+      const cy = h * originY + (py - h * originY) * steer * on;
       const reach = Math.hypot(w, h) * 0.112;
       ctx.lineCap = "round";
       for (const s of stars) {
@@ -86,12 +86,13 @@ function starfieldScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement
         const x = cx + (s.x * reach) / s.z;
         const y = cy + (s.y * reach) / s.z;
         if (x < -80 || x > w + 80 || y < -80 || y > h + 80) {
-          if (s.z < 0.5) place(s, FAR * (0.8 + Math.random() * 0.2));
+          if (s.z < 0.5) place(s, FAR);
           continue;
         }
         const tail = reach / Math.min(1.2, s.z * (1 + streak * 0.1));
         const near = 1 - s.z;
-        const fade = Math.min(1, (FAR - s.z) * 5);
+        // In from the distance, and out before it would pass the reader.
+        const fade = Math.min(1, (FAR - s.z) * 5, (s.z - NEAR) * 25);
         ctx.strokeStyle = rgba(s.tone < accentShare ? colors.accent : colors.color, Math.min(1, fade * opacity * (0.35 + near * 0.9)));
         ctx.lineWidth = starSize * s.size * (0.5 + near * 1.1);
         ctx.beginPath();

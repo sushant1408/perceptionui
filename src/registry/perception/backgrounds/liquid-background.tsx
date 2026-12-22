@@ -75,7 +75,7 @@ float shape(vec2 p, vec2 span){
   }
   if (u_present > 0.01 && u_pointerSize > 0.0) {
     vec2 m = (u_pointer - 0.5 * u_res) / min(u_res.x, u_res.y);
-    d = join(d, length(p - m) - u_pointerSize * u_dpr / min(u_res.x, u_res.y) * u_present + (1.0 - u_present) * 0.2, u_blend);
+    d = join(d, length(p - m) - u_pointerSize * u_dpr / min(u_res.x, u_res.y) * u_present + (1.0 - u_present) * u_blend, u_blend);
   }
   return d;
 }
@@ -91,7 +91,7 @@ void main(){
   float depth = clamp(1.0 + d / u_thick, 0.0, 1.0);
   float glass = pow(depth, 2.4) * u_opacity;
   float w = u_rim * u_dpr / unit;
-  float rim = 1.0 - smoothstep(w, w + 1.5 * aa, abs(d + w));
+  float rim = (1.0 - smoothstep(w, w + 1.5 * aa, abs(d + w))) * min(1.0, u_rim * 4.0);
   float lit = smoothstep(0.1, 1.0, dot(normalize(n + 1e-5), normalize(vec2(-0.6, 0.8))));
   float back = smoothstep(0.55, 1.0, dot(normalize(n + 1e-5), normalize(vec2(0.6, -0.8)))) * 0.5;
   float hot = clamp((lit + back) * (rim + pow(depth, 5.0) * 0.45) * u_shine, 0.0, 1.0);

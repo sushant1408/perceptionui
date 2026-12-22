@@ -61,6 +61,8 @@ export const STRANDS_BACKGROUND_DEFAULTS = {
 type StrandsSettings = Required<Omit<StrandsBackgroundProps, "className" | "color" | "accentColor" | "speed">>;
 
 const STOPS = 28;
+const MAX_STOPS = 160;
+const MAX_POINTS = 400;
 
 // One ribbon of fine threads that twists as it crosses. Threads never bend on their own: the ribbon turns,
 // and they bunch where it is edge on.
@@ -75,8 +77,14 @@ function strandsScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, 
       const reach = (Math.abs(Math.cos(angle)) * w + Math.abs(Math.sin(angle)) * h) / 2 + 40;
       const span = Math.min(w, h);
       const count = Math.max(1, Math.round(v.strands));
-      const sway = v.interactive ? ((pointer.p.sy - h * v.originY) / h) * pointer.p.on * v.follow * span * 0.35 : 0;
-      const points = Math.max(40, Math.round(reach / 7));
+      // How far the pointer is to one side of the ribbon, whichever way it lies.
+      const at = pointer.within(w, h);
+      const aside = ((at.y - h * v.originY) / h) * Math.cos(angle) - (at.x / w - 0.5) * Math.sin(angle);
+      const sway = v.interactive ? aside * pointer.p.on * v.follow * span * 0.35 : 0;
+      // A long, tight twist needs more samples, or it zigzags and the accent misses the folds.
+      const halfTurns = ((2 * reach) / span) * v.twist;
+      const points = Math.round(Math.min(MAX_POINTS, Math.max(40, reach / 7, halfTurns * 18)));
+      const stops = Math.round(Math.min(MAX_STOPS, Math.max(STOPS, halfTurns * 8)));
       // The ribbon's middle line and how far it has turned, along its length.
       const path = Array.from({ length: points + 1 }, (_, i) => {
         const x = -reach + (2 * reach * i) / points;
@@ -89,8 +97,8 @@ function strandsScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, 
       ctx.translate(w / 2, h * v.originY);
       ctx.rotate(angle);
       const paint = ctx.createLinearGradient(-reach, 0, reach, 0);
-      for (let s = 0; s <= STOPS; s++) {
-        const k = s / STOPS;
+      for (let s = 0; s <= stops; s++) {
+        const k = s / stops;
         // Edge on, the threads pile up, so each goes quieter there and the accent takes over.
         const flat = Math.abs(Math.cos(path[Math.round(k * points)].turn));
         const hot = (1 - flat) ** 2 * v.highlight;

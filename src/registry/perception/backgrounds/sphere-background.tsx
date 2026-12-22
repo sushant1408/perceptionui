@@ -74,9 +74,10 @@ function sphereScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, r
       const R = Math.min(w, h) * v.radius;
       const cx = w * v.originX;
       const cy = h * v.originY;
+      const at = pointer.within(w, h);
       const look = v.interactive ? pointer.p.on * v.follow : 0;
-      const yaw = t * 0.18 + ((pointer.p.sx - cx) / Math.max(1, w)) * look * 1.6;
-      const pitch = (v.tilt * Math.PI) / 180 + ((pointer.p.sy - cy) / Math.max(1, h)) * look * 1.2;
+      const yaw = t * 0.18 + ((at.x - cx) / Math.max(1, w)) * look * 1.6;
+      const pitch = (v.tilt * Math.PI) / 180 + ((at.y - cy) / Math.max(1, h)) * look * 1.2;
       const cosYaw = Math.cos(yaw), sinYaw = Math.sin(yaw), cosPitch = Math.cos(pitch), sinPitch = Math.sin(pitch);
       const count = Math.round(v.points);
       const band = Math.sin(t * 0.45) * 1.25;
@@ -89,8 +90,8 @@ function sphereScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, r
         const z0 = Math.sin(i * GOLDEN) * ring;
         const x = x0 * cosYaw + z0 * sinYaw;
         const z1 = z0 * cosYaw - x0 * sinYaw;
-        const y = y0 * cosPitch - z1 * sinPitch;
-        const z = y0 * sinPitch + z1 * cosPitch;
+        const y = y0 * cosPitch + z1 * sinPitch;
+        const z = z1 * cosPitch - y0 * sinPitch;
         const near = 1 / (1 - z * v.perspective * 0.35);
         const front = (z + 1) / 2;
         const depth = v.backOpacity + (1 - v.backOpacity) * front * front;

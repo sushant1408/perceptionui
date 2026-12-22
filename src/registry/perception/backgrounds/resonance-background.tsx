@@ -115,21 +115,20 @@ function resonanceScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement
   };
 
   return {
-    frame(t, dt, { width: w, height: h }, colors, real) {
+    frame(t, dt, { width: w, height: h }, colors, real, still) {
       if (w <= 1 || h <= 1) return;
       const v = read();
       pointer.ease(real, 8);
       const starting = grains.length === 0;
       const count = Math.max(1, Math.round((v.grains * w * h) / 1e5));
-      while (grains.length < count) grains.push(drop({ tone: Math.random() } as Grain, w, h, starting ? 1 : 0));
+      while (grains.length < count) grains.push(drop({ tone: Math.random() } as Grain, w, h, starting || still ? 1 : 0));
       grains.length = count;
-      if (real === 0) {
-        // The first frame, and a still one after a setting changes, show grains already gathered.
-        const settings = JSON.stringify(v);
-        const steps = starting ? 70 : settings === settledFor ? 0 : 40;
-        settledFor = settings;
-        for (let i = 0; i < steps; i++) shift(MAX_STEP, t, w, h);
-      }
+      // The first frame shows grains already gathered, and so does a still one after what shapes them changes.
+      const shape = [w, h, v.grains, v.plateSize, v.hold, v.pull, v.shake].join();
+      const settle = starting ? 70 : still && shape !== settledFor ? 40 : 0;
+      settledFor = shape;
+      if (settle) for (const g of grains) if (g.x > w || g.y > h) drop(g, w, h, 1);
+      for (let i = 0; i < settle; i++) shift(MAX_STEP, t, w, h);
       const steps = Math.ceil(dt / MAX_STEP);
       for (let i = 0; i < steps; i++) shift(dt / steps, t, w, h);
       for (const accent of [false, true]) {

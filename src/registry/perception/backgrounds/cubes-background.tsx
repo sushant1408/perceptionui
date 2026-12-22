@@ -105,7 +105,7 @@ void main(){
   float line = (1.0 - smoothstep(0.4 * px * u_dpr, 1.6 * px * u_dpr, edge)) * u_edge;
   // Walls sink into shadow toward the ground.
   float fade = face > 2.5 ? 1.0 : exp(-uv.y * 0.9);
-  float hot = smoothstep(1.0 - u_accents, 1.15, level) * (face > 2.5 ? 1.0 : 0.55);
+  float hot = smoothstep(1.0 - u_accents, 1.15, level) * (face > 2.5 ? 1.0 : 0.55) * step(0.001, u_accents);
   float alpha = clamp((u_opacity * shade * (0.35 + 0.65 * level) + line * (0.4 + 0.6 * level)) * fade + hot * 0.28 * fade + grain(), 0.0, 1.0);
   color = vec4(mix(u_ink, u_accent, hot) * alpha, alpha);
 }`;

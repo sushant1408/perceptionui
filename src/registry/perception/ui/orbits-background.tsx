@@ -34,15 +34,16 @@ function resolveColor(el: Element, css: string): RGB {
 }
 
 /**
- * Calls `frame(t, dt, real)` every animation frame while `el` is on screen and the tab is visible. `t` and
+ * Calls `frame(t, dt, real, still)` every animation frame while `el` is on screen and the tab is visible. `t` and
  * `dt` are scaled by `speed()`; `real` is the unscaled frame time, for what answers the pointer, which
  * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump.
  * A resize draws straight away: setting a canvas's size clears it, and the browser paints before the
  * next animation frame. Returns `stop`, and `redraw` for a still frame to show new props. Calls
  * `resize` when the element's box changes and `theme` when the page's theme changes. With reduced
- * motion it draws one still frame, and again only on resize, theme change or `redraw()`.
+ * motion it draws one still frame, and again only on resize, theme change or `redraw()`; `still` marks
+ * those, since no later frame will finish what they start.
  */
-function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number): void }) {
+function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number, still: boolean): void }) {
   let raf = 0;
   let last = 0;
   let t = 0;
@@ -53,7 +54,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     const dt = real * hooks.speed();
     last = now;
     t += dt;
-    hooks.frame(t, dt, real);
+    hooks.frame(t, dt, real, motion.matches);
     raf = !motion.matches && onScreen && !document.hidden ? requestAnimationFrame(tick) : 0;
   };
   const start = () => {
@@ -61,10 +62,10 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     last = performance.now();
     raf = requestAnimationFrame(tick);
   };
-  const redraw = () => (motion.matches ? hooks.frame(t, 0, 0) : start());
+  const redraw = () => (motion.matches ? hooks.frame(t, 0, 0, true) : start());
   const resize = new ResizeObserver(() => {
     hooks.resize();
-    hooks.frame(t, 0, 0);
+    hooks.frame(t, 0, 0, motion.matches);
     if (!motion.matches) start();
   });
   const visibility = new IntersectionObserver(([entry]) => {
@@ -96,7 +97,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     document.removeEventListener("visibilitychange", onTab);
     motion.removeEventListener("change", onMotion);
   };
-  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0) };
+  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0, true) };
 }
 
 type CanvasSize = { width: number; height: number; dpr: number };
@@ -105,8 +106,8 @@ type SceneColors = { color: RGB; accent: RGB };
 /** What a canvas background does each frame. Made once per mount; it reads the latest props through `read`. */
 type CanvasScene = {
   resize?(size: CanvasSize): void;
-  /** `t` and `dt` follow `speed`; `real` is the unscaled frame time, for anything that answers the pointer. */
-  frame(t: number, dt: number, size: CanvasSize, colors: SceneColors, real: number): void;
+  /** `t` and `dt` follow `speed`; `real` is the unscaled frame time, for anything that answers the pointer. `still` is true with reduced motion, when no frame follows. */
+  frame(t: number, dt: number, size: CanvasSize, colors: SceneColors, real: number, still: boolean): void;
   dispose?(): void;
 };
 
@@ -151,12 +152,12 @@ function CanvasLayer<P>(props: {
         scene.resize?.(size);
       },
       theme: resolve,
-      frame(t, dt, real) {
+      frame(t, dt, real, still) {
         const { color, accentColor } = latest.current.colors;
         if (`${color}|${accentColor}` !== resolvedFor) resolve();
         ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
         ctx.clearRect(0, 0, size.width, size.height);
-        scene.frame(t, dt, size, colors, real);
+        scene.frame(t, dt, size, colors, real, still);
       },
     });
     redraw.current = loop.redraw;
@@ -201,6 +202,10 @@ function trackPointer(el: Element) {
         p.sx += (p.x - p.sx) * k;
         p.sy += (p.y - p.sy) * k;
       }
+    },
+    /** The smoothed position kept inside a box this size, for what leans toward the pointer: it listens to the whole window. */
+    within(width: number, height: number) {
+      return { x: Math.min(width, Math.max(0, p.sx)), y: Math.min(height, Math.max(0, p.sy)) };
     },
     dispose() {
       window.removeEventListener("pointermove", move);
@@ -281,13 +286,16 @@ const TRAIL_STEPS = 28;
 // Rings around one center, seen at a tilt, with bodies on each. Outer ones take longer, as in the sky.
 function orbitsScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, read: () => OrbitsSettings): CanvasScene {
   const pointer = trackPointer(canvas);
+  // How far each ring has turned. Adding it up keeps bodies in place when a setting changes their pace.
+  const turned: number[] = [];
   return {
-    frame(t, _dt, { width: w, height: h }, colors, real) {
+    frame(_t, dt, { width: w, height: h }, colors, real) {
       const v = read();
       pointer.ease(real, 3);
       const on = v.interactive ? pointer.p.on : 0;
-      const px = (pointer.p.sx / Math.max(1, w) - 0.5) * on * v.parallax;
-      const py = (pointer.p.sy / Math.max(1, h) - 0.5) * on * v.parallax;
+      const at = pointer.within(w, h);
+      const px = (at.x / Math.max(1, w) - 0.5) * on * v.parallax;
+      const py = (at.y / Math.max(1, h) - 0.5) * on * v.parallax;
       const cx = w * v.originX;
       const cy = h * v.originY;
       const flat = Math.min(1, Math.max(0.05, 1 - v.tilt + py * 0.25));
@@ -305,26 +313,26 @@ function orbitsScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, r
         ctx.stroke();
         // Every third ring runs the other way.
         const way = i % 3 === 1 ? -1 : 1;
-        const pace = 0.5 * Math.pow(v.innerRadius / r, 0.75) * way;
+        turned[i] = (turned[i] ?? 0) + dt * 0.5 * Math.pow(v.innerRadius / r, 0.75) * way;
         for (let b = 0; b < bodies; b++) {
-          const at = i * 2.399963 + (b / bodies) * Math.PI * 2 + t * pace;
+          const place = i * 2.399963 + (b / bodies) * Math.PI * 2 + turned[i];
           const accent = (i * 7 + b * 3) % 10 < v.accentShare * 10;
           const tone = accent ? colors.accent : colors.color;
-          const span = v.trail / r;
+          const span = Math.min(v.trail / r, Math.PI * 1.9);
           ctx.lineWidth = Math.max(v.lineWidth, v.bodySize * 0.7);
           for (let s = 0; s < TRAIL_STEPS && v.trail > 0; s++) {
-            const from = at - way * span * (s / TRAIL_STEPS);
+            const from = place - way * span * (s / TRAIL_STEPS);
             // Steps overlap a little, or hairline gaps show between them.
-            const to = at - way * span * ((s + 1.02) / TRAIL_STEPS);
+            const to = place - way * span * ((s + 1.02) / TRAIL_STEPS);
             ctx.strokeStyle = rgba(tone, Math.min(1, (accent ? 0.7 : v.opacity * 2) * fade * (1 - s / TRAIL_STEPS) ** 2));
             ctx.beginPath();
             ctx.ellipse(cx, cy, r, r * flat, turn, Math.min(from, to), Math.max(from, to));
             ctx.stroke();
           }
-          const ex = Math.cos(at) * r;
-          const ey = Math.sin(at) * r * flat;
+          const ex = Math.cos(place) * r;
+          const ey = Math.sin(place) * r * flat;
           // The near side of a ring, lower on screen, is a little larger.
-          const near = 1 + Math.sin(at) * v.tilt * 0.35;
+          const near = 1 + Math.sin(place) * v.tilt * 0.35;
           ctx.fillStyle = rgba(tone, (accent ? 1 : Math.min(1, v.opacity * 3.4)) * Math.max(0.45, fade));
           ctx.beginPath();
           ctx.arc(cx + ex * Math.cos(turn) - ey * Math.sin(turn), cy + ex * Math.sin(turn) + ey * Math.cos(turn), v.bodySize * near, 0, Math.PI * 2);

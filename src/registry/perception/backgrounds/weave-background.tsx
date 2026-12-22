@@ -78,7 +78,8 @@ void main(){
   float phase = fract(along - u_time * u_flow + 2.5 * snoise(vec3(at * 0.06, 4.0)));
   float head = smoothstep(1.0 - u_pulse, 1.0, phase) * (1.0 - smoothstep(0.97, 1.0, phase));
   float where = smoothstep(1.0 - u_patch * 1.4, 1.25 - u_patch * 1.4, snoise(vec3(at * 0.11, u_time * 0.09)) * 0.5 + 0.5);
-  float still = 1.0 - smoothstep(0.0, 0.25, move);
+  // Pulses fade out as a tile starts to turn, and back in after.
+  float still = u_turns > 0.0 ? (1.0 - smoothstep(0.0, 0.25, move)) * smoothstep(0.0, 0.06, fract(clock)) : 1.0;
   float hot = head * where * still * u_glow;
   float alpha = line * max(u_opacity, hot);
   color = vec4(mix(u_ink, u_accent, clamp(hot * 1.6, 0.0, 1.0)) * alpha, alpha);

@@ -63,15 +63,16 @@ function resolveColor(el: Element, css: string): RGB {
 }
 
 /**
- * Calls `frame(t, dt, real)` every animation frame while `el` is on screen and the tab is visible. `t` and
+ * Calls `frame(t, dt, real, still)` every animation frame while `el` is on screen and the tab is visible. `t` and
  * `dt` are scaled by `speed()`; `real` is the unscaled frame time, for what answers the pointer, which
  * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump.
  * A resize draws straight away: setting a canvas's size clears it, and the browser paints before the
  * next animation frame. Returns `stop`, and `redraw` for a still frame to show new props. Calls
  * `resize` when the element's box changes and `theme` when the page's theme changes. With reduced
- * motion it draws one still frame, and again only on resize, theme change or `redraw()`.
+ * motion it draws one still frame, and again only on resize, theme change or `redraw()`; `still` marks
+ * those, since no later frame will finish what they start.
  */
-function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number): void }) {
+function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number, still: boolean): void }) {
   let raf = 0;
   let last = 0;
   let t = 0;
@@ -82,7 +83,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     const dt = real * hooks.speed();
     last = now;
     t += dt;
-    hooks.frame(t, dt, real);
+    hooks.frame(t, dt, real, motion.matches);
     raf = !motion.matches && onScreen && !document.hidden ? requestAnimationFrame(tick) : 0;
   };
   const start = () => {
@@ -90,10 +91,10 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     last = performance.now();
     raf = requestAnimationFrame(tick);
   };
-  const redraw = () => (motion.matches ? hooks.frame(t, 0, 0) : start());
+  const redraw = () => (motion.matches ? hooks.frame(t, 0, 0, true) : start());
   const resize = new ResizeObserver(() => {
     hooks.resize();
-    hooks.frame(t, 0, 0);
+    hooks.frame(t, 0, 0, motion.matches);
     if (!motion.matches) start();
   });
   const visibility = new IntersectionObserver(([entry]) => {
@@ -125,7 +126,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     document.removeEventListener("visibilitychange", onTab);
     motion.removeEventListener("change", onMotion);
   };
-  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0) };
+  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0, true) };
 }
 
 /** The pointer over an element, in its coordinates, eased toward where it is, with a presence that fades when it leaves the window. */
@@ -156,6 +157,10 @@ function trackPointer(el: Element) {
         p.sx += (p.x - p.sx) * k;
         p.sy += (p.y - p.sy) * k;
       }
+    },
+    /** The smoothed position kept inside a box this size, for what leans toward the pointer: it listens to the whole window. */
+    within(width: number, height: number) {
+      return { x: Math.min(width, Math.max(0, p.sx)), y: Math.min(height, Math.max(0, p.sy)) };
     },
     dispose() {
       window.removeEventListener("pointermove", move);
@@ -362,7 +367,7 @@ void main(){
   float s = min(u_res.x, u_res.y) * u_drift;
   vec2 a = mid + s * vec2(cos(u_time), sin(u_time * 0.83));
   vec2 b = mid - s * vec2(cos(u_time * 0.91 + 0.4), sin(u_time * 1.07));
-  if (u_pointer.x > -9999.0) b = mix(b, u_pointer, u_follow * u_present);
+  if (u_pointer.x > -9999.0) b = mix(b, clamp(u_pointer, vec2(0.0), u_res), u_follow * u_present);
   float gap = u_gap * u_dpr;
   float one = distance(gl_FragCoord.xy, a) / gap;
   float two = distance(gl_FragCoord.xy, b) / (gap * u_ratio);

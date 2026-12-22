@@ -34,15 +34,16 @@ function resolveColor(el: Element, css: string): RGB {
 }
 
 /**
- * Calls `frame(t, dt, real)` every animation frame while `el` is on screen and the tab is visible. `t` and
+ * Calls `frame(t, dt, real, still)` every animation frame while `el` is on screen and the tab is visible. `t` and
  * `dt` are scaled by `speed()`; `real` is the unscaled frame time, for what answers the pointer, which
  * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump.
  * A resize draws straight away: setting a canvas's size clears it, and the browser paints before the
  * next animation frame. Returns `stop`, and `redraw` for a still frame to show new props. Calls
  * `resize` when the element's box changes and `theme` when the page's theme changes. With reduced
- * motion it draws one still frame, and again only on resize, theme change or `redraw()`.
+ * motion it draws one still frame, and again only on resize, theme change or `redraw()`; `still` marks
+ * those, since no later frame will finish what they start.
  */
-function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number): void }) {
+function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number, still: boolean): void }) {
   let raf = 0;
   let last = 0;
   let t = 0;
@@ -53,7 +54,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     const dt = real * hooks.speed();
     last = now;
     t += dt;
-    hooks.frame(t, dt, real);
+    hooks.frame(t, dt, real, motion.matches);
     raf = !motion.matches && onScreen && !document.hidden ? requestAnimationFrame(tick) : 0;
   };
   const start = () => {
@@ -61,10 +62,10 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     last = performance.now();
     raf = requestAnimationFrame(tick);
   };
-  const redraw = () => (motion.matches ? hooks.frame(t, 0, 0) : start());
+  const redraw = () => (motion.matches ? hooks.frame(t, 0, 0, true) : start());
   const resize = new ResizeObserver(() => {
     hooks.resize();
-    hooks.frame(t, 0, 0);
+    hooks.frame(t, 0, 0, motion.matches);
     if (!motion.matches) start();
   });
   const visibility = new IntersectionObserver(([entry]) => {
@@ -96,7 +97,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     document.removeEventListener("visibilitychange", onTab);
     motion.removeEventListener("change", onMotion);
   };
-  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0) };
+  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0, true) };
 }
 
 type CanvasSize = { width: number; height: number; dpr: number };
@@ -105,8 +106,8 @@ type SceneColors = { color: RGB; accent: RGB };
 /** What a canvas background does each frame. Made once per mount; it reads the latest props through `read`. */
 type CanvasScene = {
   resize?(size: CanvasSize): void;
-  /** `t` and `dt` follow `speed`; `real` is the unscaled frame time, for anything that answers the pointer. */
-  frame(t: number, dt: number, size: CanvasSize, colors: SceneColors, real: number): void;
+  /** `t` and `dt` follow `speed`; `real` is the unscaled frame time, for anything that answers the pointer. `still` is true with reduced motion, when no frame follows. */
+  frame(t: number, dt: number, size: CanvasSize, colors: SceneColors, real: number, still: boolean): void;
   dispose?(): void;
 };
 
@@ -151,12 +152,12 @@ function CanvasLayer<P>(props: {
         scene.resize?.(size);
       },
       theme: resolve,
-      frame(t, dt, real) {
+      frame(t, dt, real, still) {
         const { color, accentColor } = latest.current.colors;
         if (`${color}|${accentColor}` !== resolvedFor) resolve();
         ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
         ctx.clearRect(0, 0, size.width, size.height);
-        scene.frame(t, dt, size, colors, real);
+        scene.frame(t, dt, size, colors, real, still);
       },
     });
     redraw.current = loop.redraw;
@@ -201,6 +202,10 @@ function trackPointer(el: Element) {
         p.sx += (p.x - p.sx) * k;
         p.sy += (p.y - p.sy) * k;
       }
+    },
+    /** The smoothed position kept inside a box this size, for what leans toward the pointer: it listens to the whole window. */
+    within(width: number, height: number) {
+      return { x: Math.min(width, Math.max(0, p.sx)), y: Math.min(height, Math.max(0, p.sy)) };
     },
     dispose() {
       window.removeEventListener("pointermove", move);
@@ -282,9 +287,10 @@ function sphereScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, r
       const R = Math.min(w, h) * v.radius;
       const cx = w * v.originX;
       const cy = h * v.originY;
+      const at = pointer.within(w, h);
       const look = v.interactive ? pointer.p.on * v.follow : 0;
-      const yaw = t * 0.18 + ((pointer.p.sx - cx) / Math.max(1, w)) * look * 1.6;
-      const pitch = (v.tilt * Math.PI) / 180 + ((pointer.p.sy - cy) / Math.max(1, h)) * look * 1.2;
+      const yaw = t * 0.18 + ((at.x - cx) / Math.max(1, w)) * look * 1.6;
+      const pitch = (v.tilt * Math.PI) / 180 + ((at.y - cy) / Math.max(1, h)) * look * 1.2;
       const cosYaw = Math.cos(yaw), sinYaw = Math.sin(yaw), cosPitch = Math.cos(pitch), sinPitch = Math.sin(pitch);
       const count = Math.round(v.points);
       const band = Math.sin(t * 0.45) * 1.25;
@@ -297,8 +303,8 @@ function sphereScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, r
         const z0 = Math.sin(i * GOLDEN) * ring;
         const x = x0 * cosYaw + z0 * sinYaw;
         const z1 = z0 * cosYaw - x0 * sinYaw;
-        const y = y0 * cosPitch - z1 * sinPitch;
-        const z = y0 * sinPitch + z1 * cosPitch;
+        const y = y0 * cosPitch + z1 * sinPitch;
+        const z = z1 * cosPitch - y0 * sinPitch;
         const near = 1 / (1 - z * v.perspective * 0.35);
         const front = (z + 1) / 2;
         const depth = v.backOpacity + (1 - v.backOpacity) * front * front;

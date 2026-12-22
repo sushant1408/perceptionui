@@ -34,15 +34,16 @@ function resolveColor(el: Element, css: string): RGB {
 }
 
 /**
- * Calls `frame(t, dt, real)` every animation frame while `el` is on screen and the tab is visible. `t` and
+ * Calls `frame(t, dt, real, still)` every animation frame while `el` is on screen and the tab is visible. `t` and
  * `dt` are scaled by `speed()`; `real` is the unscaled frame time, for what answers the pointer, which
  * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump.
  * A resize draws straight away: setting a canvas's size clears it, and the browser paints before the
  * next animation frame. Returns `stop`, and `redraw` for a still frame to show new props. Calls
  * `resize` when the element's box changes and `theme` when the page's theme changes. With reduced
- * motion it draws one still frame, and again only on resize, theme change or `redraw()`.
+ * motion it draws one still frame, and again only on resize, theme change or `redraw()`; `still` marks
+ * those, since no later frame will finish what they start.
  */
-function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number): void }) {
+function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number, still: boolean): void }) {
   let raf = 0;
   let last = 0;
   let t = 0;
@@ -53,7 +54,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     const dt = real * hooks.speed();
     last = now;
     t += dt;
-    hooks.frame(t, dt, real);
+    hooks.frame(t, dt, real, motion.matches);
     raf = !motion.matches && onScreen && !document.hidden ? requestAnimationFrame(tick) : 0;
   };
   const start = () => {
@@ -61,10 +62,10 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     last = performance.now();
     raf = requestAnimationFrame(tick);
   };
-  const redraw = () => (motion.matches ? hooks.frame(t, 0, 0) : start());
+  const redraw = () => (motion.matches ? hooks.frame(t, 0, 0, true) : start());
   const resize = new ResizeObserver(() => {
     hooks.resize();
-    hooks.frame(t, 0, 0);
+    hooks.frame(t, 0, 0, motion.matches);
     if (!motion.matches) start();
   });
   const visibility = new IntersectionObserver(([entry]) => {
@@ -96,7 +97,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     document.removeEventListener("visibilitychange", onTab);
     motion.removeEventListener("change", onMotion);
   };
-  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0) };
+  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0, true) };
 }
 
 type CanvasSize = { width: number; height: number; dpr: number };
@@ -105,8 +106,8 @@ type SceneColors = { color: RGB; accent: RGB };
 /** What a canvas background does each frame. Made once per mount; it reads the latest props through `read`. */
 type CanvasScene = {
   resize?(size: CanvasSize): void;
-  /** `t` and `dt` follow `speed`; `real` is the unscaled frame time, for anything that answers the pointer. */
-  frame(t: number, dt: number, size: CanvasSize, colors: SceneColors, real: number): void;
+  /** `t` and `dt` follow `speed`; `real` is the unscaled frame time, for anything that answers the pointer. `still` is true with reduced motion, when no frame follows. */
+  frame(t: number, dt: number, size: CanvasSize, colors: SceneColors, real: number, still: boolean): void;
   dispose?(): void;
 };
 
@@ -151,12 +152,12 @@ function CanvasLayer<P>(props: {
         scene.resize?.(size);
       },
       theme: resolve,
-      frame(t, dt, real) {
+      frame(t, dt, real, still) {
         const { color, accentColor } = latest.current.colors;
         if (`${color}|${accentColor}` !== resolvedFor) resolve();
         ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
         ctx.clearRect(0, 0, size.width, size.height);
-        scene.frame(t, dt, size, colors, real);
+        scene.frame(t, dt, size, colors, real, still);
       },
     });
     redraw.current = loop.redraw;
@@ -201,6 +202,10 @@ function trackPointer(el: Element) {
         p.sx += (p.x - p.sx) * k;
         p.sy += (p.y - p.sy) * k;
       }
+    },
+    /** The smoothed position kept inside a box this size, for what leans toward the pointer: it listens to the whole window. */
+    within(width: number, height: number) {
+      return { x: Math.min(width, Math.max(0, p.sx)), y: Math.min(height, Math.max(0, p.sy)) };
     },
     dispose() {
       window.removeEventListener("pointermove", move);
@@ -268,6 +273,8 @@ export const STRANDS_BACKGROUND_DEFAULTS = {
 type StrandsSettings = Required<Omit<StrandsBackgroundProps, "className" | "color" | "accentColor" | "speed">>;
 
 const STOPS = 28;
+const MAX_STOPS = 160;
+const MAX_POINTS = 400;
 
 // One ribbon of fine threads that twists as it crosses. Threads never bend on their own: the ribbon turns,
 // and they bunch where it is edge on.
@@ -282,8 +289,14 @@ function strandsScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, 
       const reach = (Math.abs(Math.cos(angle)) * w + Math.abs(Math.sin(angle)) * h) / 2 + 40;
       const span = Math.min(w, h);
       const count = Math.max(1, Math.round(v.strands));
-      const sway = v.interactive ? ((pointer.p.sy - h * v.originY) / h) * pointer.p.on * v.follow * span * 0.35 : 0;
-      const points = Math.max(40, Math.round(reach / 7));
+      // How far the pointer is to one side of the ribbon, whichever way it lies.
+      const at = pointer.within(w, h);
+      const aside = ((at.y - h * v.originY) / h) * Math.cos(angle) - (at.x / w - 0.5) * Math.sin(angle);
+      const sway = v.interactive ? aside * pointer.p.on * v.follow * span * 0.35 : 0;
+      // A long, tight twist needs more samples, or it zigzags and the accent misses the folds.
+      const halfTurns = ((2 * reach) / span) * v.twist;
+      const points = Math.round(Math.min(MAX_POINTS, Math.max(40, reach / 7, halfTurns * 18)));
+      const stops = Math.round(Math.min(MAX_STOPS, Math.max(STOPS, halfTurns * 8)));
       // The ribbon's middle line and how far it has turned, along its length.
       const path = Array.from({ length: points + 1 }, (_, i) => {
         const x = -reach + (2 * reach * i) / points;
@@ -296,8 +309,8 @@ function strandsScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, 
       ctx.translate(w / 2, h * v.originY);
       ctx.rotate(angle);
       const paint = ctx.createLinearGradient(-reach, 0, reach, 0);
-      for (let s = 0; s <= STOPS; s++) {
-        const k = s / STOPS;
+      for (let s = 0; s <= stops; s++) {
+        const k = s / stops;
         // Edge on, the threads pile up, so each goes quieter there and the accent takes over.
         const flat = Math.abs(Math.cos(path[Math.round(k * points)].turn));
         const hot = (1 - flat) ** 2 * v.highlight;

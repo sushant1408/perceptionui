@@ -27,6 +27,10 @@ export function trackPointer(el: Element) {
         p.sy += (p.y - p.sy) * k;
       }
     },
+    /** The smoothed position kept inside a box this size, for what leans toward the pointer: it listens to the whole window. */
+    within(width: number, height: number) {
+      return { x: Math.min(width, Math.max(0, p.sx)), y: Math.min(height, Math.max(0, p.sy)) };
+    },
     dispose() {
       window.removeEventListener("pointermove", move);
       document.removeEventListener("pointerleave", leave);

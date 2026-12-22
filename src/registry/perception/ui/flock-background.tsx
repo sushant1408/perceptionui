@@ -34,15 +34,16 @@ function resolveColor(el: Element, css: string): RGB {
 }
 
 /**
- * Calls `frame(t, dt, real)` every animation frame while `el` is on screen and the tab is visible. `t` and
+ * Calls `frame(t, dt, real, still)` every animation frame while `el` is on screen and the tab is visible. `t` and
  * `dt` are scaled by `speed()`; `real` is the unscaled frame time, for what answers the pointer, which
  * shouldn't slow down with the animation. A frame never advances more than 50ms, so a long pause doesn't jump.
  * A resize draws straight away: setting a canvas's size clears it, and the browser paints before the
  * next animation frame. Returns `stop`, and `redraw` for a still frame to show new props. Calls
  * `resize` when the element's box changes and `theme` when the page's theme changes. With reduced
- * motion it draws one still frame, and again only on resize, theme change or `redraw()`.
+ * motion it draws one still frame, and again only on resize, theme change or `redraw()`; `still` marks
+ * those, since no later frame will finish what they start.
  */
-function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number): void }) {
+function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; theme(): void; frame(t: number, dt: number, real: number, still: boolean): void }) {
   let raf = 0;
   let last = 0;
   let t = 0;
@@ -53,7 +54,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     const dt = real * hooks.speed();
     last = now;
     t += dt;
-    hooks.frame(t, dt, real);
+    hooks.frame(t, dt, real, motion.matches);
     raf = !motion.matches && onScreen && !document.hidden ? requestAnimationFrame(tick) : 0;
   };
   const start = () => {
@@ -61,10 +62,10 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     last = performance.now();
     raf = requestAnimationFrame(tick);
   };
-  const redraw = () => (motion.matches ? hooks.frame(t, 0, 0) : start());
+  const redraw = () => (motion.matches ? hooks.frame(t, 0, 0, true) : start());
   const resize = new ResizeObserver(() => {
     hooks.resize();
-    hooks.frame(t, 0, 0);
+    hooks.frame(t, 0, 0, motion.matches);
     if (!motion.matches) start();
   });
   const visibility = new IntersectionObserver(([entry]) => {
@@ -96,7 +97,7 @@ function runLoop(el: HTMLElement, hooks: { speed: () => number; resize(): void; 
     document.removeEventListener("visibilitychange", onTab);
     motion.removeEventListener("change", onMotion);
   };
-  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0) };
+  return { stop, redraw: () => motion.matches && hooks.frame(t, 0, 0, true) };
 }
 
 type CanvasSize = { width: number; height: number; dpr: number };
@@ -105,8 +106,8 @@ type SceneColors = { color: RGB; accent: RGB };
 /** What a canvas background does each frame. Made once per mount; it reads the latest props through `read`. */
 type CanvasScene = {
   resize?(size: CanvasSize): void;
-  /** `t` and `dt` follow `speed`; `real` is the unscaled frame time, for anything that answers the pointer. */
-  frame(t: number, dt: number, size: CanvasSize, colors: SceneColors, real: number): void;
+  /** `t` and `dt` follow `speed`; `real` is the unscaled frame time, for anything that answers the pointer. `still` is true with reduced motion, when no frame follows. */
+  frame(t: number, dt: number, size: CanvasSize, colors: SceneColors, real: number, still: boolean): void;
   dispose?(): void;
 };
 
@@ -151,12 +152,12 @@ function CanvasLayer<P>(props: {
         scene.resize?.(size);
       },
       theme: resolve,
-      frame(t, dt, real) {
+      frame(t, dt, real, still) {
         const { color, accentColor } = latest.current.colors;
         if (`${color}|${accentColor}` !== resolvedFor) resolve();
         ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
         ctx.clearRect(0, 0, size.width, size.height);
-        scene.frame(t, dt, size, colors, real);
+        scene.frame(t, dt, size, colors, real, still);
       },
     });
     redraw.current = loop.redraw;
@@ -201,6 +202,10 @@ function trackPointer(el: Element) {
         p.sx += (p.x - p.sx) * k;
         p.sy += (p.y - p.sy) * k;
       }
+    },
+    /** The smoothed position kept inside a box this size, for what leans toward the pointer: it listens to the whole window. */
+    within(width: number, height: number) {
+      return { x: Math.min(width, Math.max(0, p.sx)), y: Math.min(height, Math.max(0, p.sy)) };
     },
     dispose() {
       window.removeEventListener("pointermove", move);
@@ -296,11 +301,19 @@ function flockScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, re
   const populate = () => {
     const { width: w, height: h } = size;
     const count = Math.round(read().birds * Math.min(1.5, Math.max(0.2, (w * h) / FULL_AREA)));
+    const flying = birds.length;
     while (birds.length < count) {
       const angle = Math.random() * Math.PI * 2;
       const r = Math.sqrt(Math.random());
       const homeX = Math.cos(angle) * r * 0.5, homeY = Math.sin(angle) * r * 0.5;
-      birds.push({ x: w * (0.5 + homeX * 0.6), y: h * (0.5 + homeY * 0.6), vx: PACE, vy: Math.random() * 20 - 10, tone: Math.random(), size: 0.7 + Math.random() * 0.6, homeX, homeY });
+      const bird: Bird = { x: w * (0.5 + homeX * 0.6), y: h * (0.5 + homeY * 0.6), vx: PACE, vy: Math.random() * 20 - 10, tone: Math.random(), size: 0.7 + Math.random() * 0.6, homeX, homeY };
+      if (flying) {
+        // One that joins later flies in beside another, or the newcomers show as a block.
+        const mate = birds[Math.floor(Math.random() * flying)];
+        const { sight } = read();
+        Object.assign(bird, { x: mate.x + (Math.random() * 2 - 1) * sight, y: mate.y + (Math.random() * 2 - 1) * sight, vx: mate.vx, vy: mate.vy });
+      }
+      birds.push(bird);
     }
     birds.length = count;
   };
@@ -392,19 +405,18 @@ function flockScene(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, re
       }
       size = next;
     },
-    frame(t, dt, { width: w, height: h }, colors, real) {
+    frame(t, dt, { width: w, height: h }, colors, real, still) {
       if (w <= 1 || h <= 1) return;
       const { birdSize, opacity, accentShare } = read();
       pointer.ease(real, 8);
       const starting = birds.length === 0;
       populate();
-      if (real === 0) {
-        // The first frame, and a still one after a setting changes, show a flock already in flight.
-        const settings = JSON.stringify(read());
-        const steps = starting ? 160 : settings === settledFor ? 0 : 40;
-        settledFor = settings;
-        for (let i = steps; i > 0; i--) fly(MAX_STEP, t - i * MAX_STEP);
-      }
+      // The first frame shows a flock already in flight, and so does a still one after what shapes it changes.
+      const v = read();
+      const shape = [w, h, v.birds, v.sight, v.separation, v.cohesion, v.spread].join();
+      const settle = starting ? 160 : still && shape !== settledFor ? 40 : 0;
+      settledFor = shape;
+      for (let i = settle; i > 0; i--) fly(MAX_STEP, t - i * MAX_STEP);
       const steps = Math.ceil(dt / MAX_STEP);
       for (let i = 0; i < steps; i++) fly(dt / steps, t);
       for (const b of birds) {
