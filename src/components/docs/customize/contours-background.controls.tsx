@@ -6,6 +6,8 @@ import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "ContoursBackground" }];
 const controls: Control[] = [
+  { kind: "color", prop: "color", label: "Color", default: CONTOURS_BACKGROUND_DEFAULTS.color, code },
+  { kind: "color", prop: "accentColor", label: "Accent color", default: "var(--brand)", code },
   { kind: "slider", prop: "speed", label: "Speed", min: 0, max: 3, step: 0.05, default: CONTOURS_BACKGROUND_DEFAULTS.speed, code },
   { kind: "slider", prop: "scale", label: "Scale", min: 0.4, max: 5, step: 0.1, default: CONTOURS_BACKGROUND_DEFAULTS.scale, code },
   { kind: "slider", prop: "lines", label: "Lines", min: 4, max: 40, step: 1, default: CONTOURS_BACKGROUND_DEFAULTS.lines, code },
@@ -13,7 +15,6 @@ const controls: Control[] = [
   { kind: "slider", prop: "strength", label: "Strength", min: 0.2, max: 2, step: 0.1, default: CONTOURS_BACKGROUND_DEFAULTS.strength, code },
   { kind: "slider", prop: "indexEvery", label: "Index every", min: 1, max: 10, step: 1, default: CONTOURS_BACKGROUND_DEFAULTS.indexEvery, code },
   { kind: "slider", prop: "indexWidth", label: "Index width", min: 1, max: 4, step: 0.1, default: CONTOURS_BACKGROUND_DEFAULTS.indexWidth, code },
-  { kind: "select", prop: "accentColor", label: "Accent", options: ["var(--brand)", "var(--chart-2)", "var(--foreground)"], default: "var(--brand)", code },
 ];
 
 /** The demo with the panel's settings. At defaults it renders exactly `contours-background-demo.tsx`. */

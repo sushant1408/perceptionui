@@ -6,6 +6,8 @@ import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "GlyphsBackground" }];
 const controls: Control[] = [
+  { kind: "color", prop: "color", label: "Color", default: GLYPHS_BACKGROUND_DEFAULTS.color, code },
+  { kind: "color", prop: "accentColor", label: "Accent color", default: "var(--brand)", code },
   { kind: "slider", prop: "speed", label: "Speed", min: 0, max: 3, step: 0.05, default: GLYPHS_BACKGROUND_DEFAULTS.speed, code },
   { kind: "toggle", prop: "interactive", label: "Follow the pointer", default: GLYPHS_BACKGROUND_DEFAULTS.interactive, code },
   { kind: "slider", prop: "cellSize", label: "Cell size", min: 10, max: 40, step: 1, default: GLYPHS_BACKGROUND_DEFAULTS.cellSize, code },
@@ -16,7 +18,6 @@ const controls: Control[] = [
   { kind: "slider", prop: "pointerRadius", label: "Pointer radius", min: 0, max: 400, step: 10, default: GLYPHS_BACKGROUND_DEFAULTS.pointerRadius, code },
   { kind: "slider", prop: "glow", label: "Glow", min: 0, max: 1, step: 0.05, default: GLYPHS_BACKGROUND_DEFAULTS.glow, code },
   { kind: "select", prop: "characters", label: "Characters", options: [GLYPHS_BACKGROUND_DEFAULTS.characters, "01", "+-*/"], default: GLYPHS_BACKGROUND_DEFAULTS.characters, code },
-  { kind: "select", prop: "accentColor", label: "Accent", options: ["var(--brand)", "var(--chart-2)", "var(--foreground)"], default: "var(--brand)", code },
 ];
 
 /** The demo with the panel's settings. At defaults it renders exactly `glyphs-background-demo.tsx`. */

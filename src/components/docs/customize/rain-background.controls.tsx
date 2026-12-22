@@ -6,6 +6,8 @@ import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "RainBackground" }];
 const controls: Control[] = [
+  { kind: "color", prop: "color", label: "Color", default: RAIN_BACKGROUND_DEFAULTS.color, code },
+  { kind: "color", prop: "accentColor", label: "Accent color", default: "var(--brand)", code },
   { kind: "slider", prop: "speed", label: "Speed", min: 0, max: 3, step: 0.05, default: RAIN_BACKGROUND_DEFAULTS.speed, code },
   { kind: "slider", prop: "dropsPerSecond", label: "Drops per second", min: 0.1, max: 8, step: 0.1, default: RAIN_BACKGROUND_DEFAULTS.dropsPerSecond, code },
   { kind: "slider", prop: "reach", label: "Reach", min: 40, max: 600, step: 10, default: RAIN_BACKGROUND_DEFAULTS.reach, code },
@@ -14,7 +16,6 @@ const controls: Control[] = [
   { kind: "slider", prop: "lineWidth", label: "Line width", min: 0.5, max: 3, step: 0.25, default: RAIN_BACKGROUND_DEFAULTS.lineWidth, code },
   { kind: "slider", prop: "opacity", label: "Opacity", min: 0.05, max: 1, step: 0.01, default: RAIN_BACKGROUND_DEFAULTS.opacity, code },
   { kind: "slider", prop: "accentShare", label: "Accent share", min: 0, max: 1, step: 0.05, default: RAIN_BACKGROUND_DEFAULTS.accentShare, code },
-  { kind: "select", prop: "accentColor", label: "Accent", options: ["var(--brand)", "var(--chart-2)", "var(--foreground)"], default: "var(--brand)", code },
 ];
 
 /** The demo with the panel's settings. At defaults it renders exactly `rain-background-demo.tsx`. */

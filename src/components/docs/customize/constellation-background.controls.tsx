@@ -6,6 +6,8 @@ import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "ConstellationBackground" }];
 const controls: Control[] = [
+  { kind: "color", prop: "color", label: "Color", default: CONSTELLATION_BACKGROUND_DEFAULTS.color, code },
+  { kind: "color", prop: "accentColor", label: "Accent color", default: "var(--brand)", code },
   { kind: "slider", prop: "speed", label: "Speed", min: 0, max: 3, step: 0.05, default: CONSTELLATION_BACKGROUND_DEFAULTS.speed, code },
   { kind: "toggle", prop: "interactive", label: "Follow the pointer", default: CONSTELLATION_BACKGROUND_DEFAULTS.interactive, code },
   { kind: "slider", prop: "points", label: "Points", min: 10, max: 300, step: 5, default: CONSTELLATION_BACKGROUND_DEFAULTS.points, code },
@@ -15,7 +17,6 @@ const controls: Control[] = [
   { kind: "slider", prop: "opacity", label: "Opacity", min: 0.03, max: 0.6, step: 0.01, default: CONSTELLATION_BACKGROUND_DEFAULTS.opacity, code },
   { kind: "slider", prop: "pointerRadius", label: "Pointer radius", min: 0, max: 500, step: 10, default: CONSTELLATION_BACKGROUND_DEFAULTS.pointerRadius, code },
   { kind: "slider", prop: "pull", label: "Pull", min: 0, max: 3, step: 0.05, default: CONSTELLATION_BACKGROUND_DEFAULTS.pull, code },
-  { kind: "select", prop: "accentColor", label: "Accent", options: ["var(--brand)", "var(--chart-2)", "var(--foreground)"], default: "var(--brand)", code },
 ];
 
 /** The demo with the panel's settings. At defaults it renders exactly `constellation-background-demo.tsx`. */

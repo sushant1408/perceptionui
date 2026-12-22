@@ -6,6 +6,8 @@ import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "AuroraBackground" }];
 const controls: Control[] = [
+  { kind: "color", prop: "accentColor", label: "Accent color", default: "var(--brand)", code },
+  { kind: "color", prop: "secondaryColor", label: "Secondary color", default: AURORA_BACKGROUND_DEFAULTS.secondaryColor, code },
   { kind: "slider", prop: "speed", label: "Speed", min: 0, max: 3, step: 0.05, default: AURORA_BACKGROUND_DEFAULTS.speed, code },
   { kind: "slider", prop: "scale", label: "Scale", min: 0.5, max: 4, step: 0.05, default: AURORA_BACKGROUND_DEFAULTS.scale, code },
   { kind: "slider", prop: "warp", label: "Warp", min: 0, max: 4, step: 0.1, default: AURORA_BACKGROUND_DEFAULTS.warp, code },
@@ -14,7 +16,6 @@ const controls: Control[] = [
   { kind: "slider", prop: "softness", label: "Softness", min: 0.05, max: 1, step: 0.05, default: AURORA_BACKGROUND_DEFAULTS.softness, code },
   { kind: "slider", prop: "stretch", label: "Stretch", min: 0.5, max: 4, step: 0.1, default: AURORA_BACKGROUND_DEFAULTS.stretch, code },
   { kind: "slider", prop: "balance", label: "Balance", min: -1, max: 1, step: 0.05, default: AURORA_BACKGROUND_DEFAULTS.balance, code },
-  { kind: "select", prop: "accentColor", label: "Accent", options: ["var(--brand)", "var(--chart-2)", "var(--foreground)"], default: "var(--brand)", code },
 ];
 
 /** The demo with the panel's settings. At defaults it renders exactly `aurora-background-demo.tsx`. */

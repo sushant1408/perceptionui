@@ -6,6 +6,8 @@ import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "WavesBackground" }];
 const controls: Control[] = [
+  { kind: "color", prop: "color", label: "Color", default: WAVES_BACKGROUND_DEFAULTS.color, code },
+  { kind: "color", prop: "accentColor", label: "Accent color", default: "var(--brand)", code },
   { kind: "slider", prop: "speed", label: "Speed", min: 0, max: 3, step: 0.05, default: WAVES_BACKGROUND_DEFAULTS.speed, code },
   { kind: "toggle", prop: "interactive", label: "Follow the pointer", default: WAVES_BACKGROUND_DEFAULTS.interactive, code },
   { kind: "slider", prop: "lines", label: "Lines", min: 6, max: 80, step: 1, default: WAVES_BACKGROUND_DEFAULTS.lines, code },
@@ -16,7 +18,6 @@ const controls: Control[] = [
   { kind: "slider", prop: "accentEvery", label: "Accent every", min: 0, max: 20, step: 1, default: WAVES_BACKGROUND_DEFAULTS.accentEvery, code },
   { kind: "slider", prop: "pointerRadius", label: "Pointer radius", min: 0, max: 400, step: 10, default: WAVES_BACKGROUND_DEFAULTS.pointerRadius, code },
   { kind: "slider", prop: "part", label: "Part", min: 0, max: 120, step: 2, default: WAVES_BACKGROUND_DEFAULTS.part, code },
-  { kind: "select", prop: "accentColor", label: "Accent", options: ["var(--brand)", "var(--chart-2)", "var(--foreground)"], default: "var(--brand)", code },
 ];
 
 /** The demo with the panel's settings. At defaults it renders exactly `waves-background-demo.tsx`. */

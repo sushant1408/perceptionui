@@ -9,6 +9,7 @@ import { Switch } from "@/registry/perception/ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/perception/ui/tooltip";
 import { DocsSelect } from "../docs-select";
 import { PreviewStage } from "../preview-stage";
+import { ColorField } from "./color-field";
 import { loadPanel, warmPanelsOnServer } from "./controls-index";
 import { useSharedChoices } from "./customized-code";
 import { defaults, isShown } from "./defaults";
@@ -60,7 +61,7 @@ export function CustomizeStage({ def, replay = false }: { def: ControlsDef; repl
                   onClick={() => {
                     setValues(initial);
                     // The button hides once nothing differs, so keep focus in the panel.
-                    panel.current?.querySelector<HTMLElement>("[role=combobox], [role=switch]")?.focus();
+                    panel.current?.querySelector<HTMLElement>("[role=combobox], [role=switch], [data-slot=color-field]")?.focus();
                   }}
                 />
               }
@@ -96,6 +97,10 @@ function ControlField({
         <DocsSelect label={control.label} labelId={id} value={String(value)} options={control.options} onValueChange={onChange} />
       </div>
     );
+  }
+
+  if (control.kind === "color") {
+    return <ColorField label={control.label} value={String(value)} initial={control.default} onChange={onChange} />;
   }
 
   if (control.kind === "slider") {
