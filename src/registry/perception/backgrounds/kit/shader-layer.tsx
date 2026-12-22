@@ -11,7 +11,8 @@ type ShaderColors = { color: string; accentColor: string; secondaryColor?: strin
 /**
  * One fragment shader filling its parent behind content. Sets `u_res`, `u_time` (scaled by `speed`
  * and `rate`), `u_dpr` and `u_pointer` (the eased pointer in canvas pixels, far off-canvas when absent
- * or when `pointer` is off), plus whatever `uniforms` returns. Props are read every frame, so changing
+ * or when `pointer` is off) and `u_present` (0 to 1, how present it is, so effects fade instead of
+ * popping when it enters or leaves), plus whatever `uniforms` returns. Props are read every frame, so changing
  * one never restarts the canvas.
  */
 export function ShaderLayer(props: {
@@ -68,6 +69,7 @@ export function ShaderLayer(props: {
         program.set("u_time", t * rate);
         program.set("u_dpr", dpr);
         program.set("u_pointer", here ? [sx * dpr, canvas.height - sy * dpr] : [-99999, -99999]);
+        program.set("u_present", here ? on : 0);
         for (const [name, value] of Object.entries(uniforms(resolved))) program.set(name, value);
         program.draw();
       },

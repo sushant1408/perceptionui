@@ -227,7 +227,8 @@ type ShaderColors = { color: string; accentColor: string; secondaryColor?: strin
 /**
  * One fragment shader filling its parent behind content. Sets `u_res`, `u_time` (scaled by `speed`
  * and `rate`), `u_dpr` and `u_pointer` (the eased pointer in canvas pixels, far off-canvas when absent
- * or when `pointer` is off), plus whatever `uniforms` returns. Props are read every frame, so changing
+ * or when `pointer` is off) and `u_present` (0 to 1, how present it is, so effects fade instead of
+ * popping when it enters or leaves), plus whatever `uniforms` returns. Props are read every frame, so changing
  * one never restarts the canvas.
  */
 function ShaderLayer(props: {
@@ -284,6 +285,7 @@ function ShaderLayer(props: {
         program.set("u_time", t * rate);
         program.set("u_dpr", dpr);
         program.set("u_pointer", here ? [sx * dpr, canvas.height - sy * dpr] : [-99999, -99999]);
+        program.set("u_present", here ? on : 0);
         for (const [name, value] of Object.entries(uniforms(resolved))) program.set(name, value);
         program.draw();
       },
@@ -352,7 +354,7 @@ export const HALFTONE_BACKGROUND_DEFAULTS = {
 // A print halftone: one dot per cell, sized by drifting noise, swelling and lighting up under the pointer.
 const HALFTONE_FRAGMENT = `#version 300 es
 precision highp float;
-uniform vec2 u_res; uniform float u_time; uniform float u_dpr; uniform vec2 u_pointer;
+uniform vec2 u_res; uniform float u_time; uniform float u_dpr; uniform vec2 u_pointer; uniform float u_present;
 uniform vec3 u_ink; uniform vec3 u_accent;
 uniform float u_cell; uniform float u_scale; uniform float u_contrast; uniform float u_lens;
 uniform float u_size; uniform float u_threshold; uniform float u_swell; uniform float u_opacity; uniform float u_glow;
@@ -365,7 +367,7 @@ void main(){
   vec2 p = center / u_res.y * u_scale;
   float v = fbm(vec3(p, u_time)) * 0.5 + 0.5;
   v = clamp((v - 0.5) * u_contrast + 0.5, 0.0, 1.0);
-  float lens = u_lens > 0.0 ? exp(-pow(distance(center, u_pointer) / (u_lens * u_dpr), 2.0)) : 0.0;
+  float lens = u_lens > 0.0 ? u_present * exp(-pow(distance(center, u_pointer) / (u_lens * u_dpr), 2.0)) : 0.0;
   v = clamp(v + lens * u_swell, 0.0, 1.0);
   // Dots grow out of nothing, so quiet regions stay empty, and never past u_size of the cell, so there
   // is always a gap between neighbors: the field never closes into a sheet behind text.

@@ -53,7 +53,7 @@ export const PIXELS_BACKGROUND_DEFAULTS = {
 // Square cells switching on and off as slow noise passes over them, like a display dissolving.
 const PIXELS_FRAGMENT = `#version 300 es
 precision highp float;
-uniform vec2 u_res; uniform float u_time; uniform float u_dpr; uniform vec2 u_pointer;
+uniform vec2 u_res; uniform float u_time; uniform float u_dpr; uniform vec2 u_pointer; uniform float u_present;
 uniform vec3 u_ink; uniform vec3 u_accent;
 uniform float u_cell; uniform float u_gap; uniform float u_round; uniform float u_density;
 uniform float u_scale; uniform float u_opacity; uniform float u_lens; uniform float u_glow; uniform float u_share;
@@ -69,7 +69,7 @@ void main(){
   // Each cell gets its own threshold, so a region's edge frays into single pixels instead of a clean line.
   float jitter = hash(id) * 0.18;
   float on = step(1.0 - u_density, n - jitter + 0.09);
-  float lens = u_lens > 0.0 ? exp(-pow(distance(center, u_pointer) / (u_lens * u_dpr), 2.0)) : 0.0;
+  float lens = u_lens > 0.0 ? u_present * exp(-pow(distance(center, u_pointer) / (u_lens * u_dpr), 2.0)) : 0.0;
   // Under the pointer only some cells light, picked by hash, so it reads as a sparkle, never a solid patch.
   float lit = step(0.5, lens) * step(0.55, hash(id + 7.0));
   float accent = on * step(1.0 - u_share, hash(id + 31.0));
