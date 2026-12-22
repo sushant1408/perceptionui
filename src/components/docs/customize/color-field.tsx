@@ -2,12 +2,13 @@
 
 import { lazy, Suspense, useId } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/perception/ui/popover";
+import { useThemeHex } from "./theme-hex";
 
 // The picker brings a color library, so it loads when someone reaches for it, not with every page.
 const loadColorPanel = () => import("./color-panel");
 const ColorPanel = lazy(loadColorPanel);
 
-/** A color setting: a button with a swatch and the value, opening the color picker. */
+/** A color setting: a button with a swatch and its hex, opening the color picker. */
 export function ColorField({
   label,
   value,
@@ -20,6 +21,7 @@ export function ColorField({
   onChange: (value: string) => void;
 }) {
   const id = useId();
+  const hex = useThemeHex(value);
   return (
     <div className="flex flex-col gap-2">
       <span id={`${id}-label`} className="text-[13px] text-muted-foreground">
@@ -39,13 +41,13 @@ export function ColorField({
             style={{ background: value }}
           />
           <span id={`${id}-value`} className="truncate font-mono text-[0.92em]">
-            {value}
+            {hex}
           </span>
         </PopoverTrigger>
         <PopoverContent aria-label={label} align="start" className="w-auto p-3">
           {/* Holds the picker's size while it loads, so the popup never jumps. */}
           <Suspense fallback={<div className="h-71 w-66" />}>
-            <ColorPanel value={value} initial={initial} onChange={onChange} />
+            {hex ? <ColorPanel hex={hex} untouched={value === initial} onChange={onChange} onReset={() => onChange(initial)} /> : null}
           </Suspense>
         </PopoverContent>
       </Popover>
