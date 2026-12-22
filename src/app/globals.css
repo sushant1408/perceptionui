@@ -364,6 +364,15 @@ html:has([data-slot="site-header"]) {
 }
 
 /*
+ * Fumadocs puts 24px above every sidebar group heading, to part it from the group before. A heading
+ * that opens a folder has no group before it. The class names the folder's panel, in the sidebar and
+ * the mobile drawer.
+ */
+[class*="collapsible-panel-height"] > p:first-child {
+  margin-top: 0.375rem;
+}
+
+/*
  * Sidebar tabs (components/docs/sidebar-tabs.tsx): with a tab chosen, the docs sidebar keeps only
  * the top-level section marked for it. Links carry their marker as a child, folders inside their
  * trigger button; nested pages carry none, so they follow their folder.
