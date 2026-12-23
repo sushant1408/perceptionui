@@ -1,0 +1,98 @@
+---
+title: Pearl Orb
+description: A glossy droplet that swells and ripples with a voice.
+---
+
+<ComponentPreview name="pearl-orb-demo" controls="pearl-orb" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/pearl-orb.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="pearl-orb" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { PearlOrb } from "@/components/ui/pearl-orb";
+```
+
+```tsx
+<PearlOrb className="size-48" />
+```
+
+A soft, glossy droplet changes shape slowly on its own, and its light leans toward the pointer. A voice makes it swell and ripple: low sounds roll through it, high ones shiver across it.
+
+`accentColor` is the body and `color` the light side. Keep `color` pale: the two blend into each other, and two strong colors blend through brown.
+
+The box is the size of the orb at rest: set it with `className`, such as `size-10` for an avatar. It swells up to a fifth past the box on each side, so leave a little room and don&apos;t clip its parent.
+
+`speed` multiplies how fast it moves: `1` is the pace shown here and `0` holds it still. Every prop applies while it runs, without restarting it.
+
+### React to voice
+
+`voice` is off until you turn it on. Pass `true` for the microphone, which asks for permission, and turn it off to let go of it:
+
+```tsx
+const [listening, setListening] = useState(false);
+
+<PearlOrb voice={listening} />
+<Switch checked={listening} onCheckedChange={setListening} />
+```
+
+To react to a sound you already have, such as your assistant&apos;s own voice, pass its `MediaStream`. The orb listens to it and never stops it:
+
+```tsx
+<PearlOrb voice={stream} />
+```
+
+`onVoiceChange` tells you what happened, so you can say so and turn your switch back:
+
+| State | Meaning |
+| --- | --- |
+| `"off"` | It was switched off. |
+| `"starting"` | It is waiting for permission, or for a first click or key press on the page. |
+| `"on"` | It is listening. |
+| `"blocked"` | The microphone was refused. |
+| `"missing"` | There is no microphone, it was unplugged or couldn&apos;t be opened, or the stream has no live sound. A track added to the stream later isn&apos;t picked up, so pass the stream once it has sound. |
+| `"unsupported"` | This page can&apos;t offer a microphone. |
+
+Browsers only offer a microphone over HTTPS or on `localhost`. The sound is measured in the page and never leaves the browser: nothing is recorded, played back or sent.
+
+It adapts to quiet and loud voices on its own. `sensitivity` sets how strongly it reacts, `attack` how quickly it rises to a sound and `release` how slowly it settles.
+
+## Examples
+
+### Glassy
+
+Rounder and shinier, with less of the light side.
+
+<ComponentPreview name="pearl-orb-glassy" />
+
+### As an avatar
+
+At `size-10`, beside an assistant&apos;s reply.
+
+<ComponentPreview name="pearl-orb-avatar" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/pearl-orb.tsx" name="PearlOrbProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks. Say what your assistant is doing in text too, as the demo does.
+- It never asks for the microphone by itself. Tie `voice` to a button or switch people can find and turn off.
+- With reduced motion on, it is one still image. With `voice` on it only grows a little as the sound gets louder.
+- It pauses while it is off screen and while the tab is hidden.

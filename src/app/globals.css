@@ -385,6 +385,10 @@ html[data-sidebar-tab="charts"]
 html[data-sidebar-tab="backgrounds"]
   :is(a:has(> [data-sidebar-section]), div:has(> button > [data-sidebar-section])):not(
     :has(> [data-sidebar-section="backgrounds"], > button > [data-sidebar-section="backgrounds"])
+  ),
+html[data-sidebar-tab="orbs"]
+  :is(a:has(> [data-sidebar-section]), div:has(> button > [data-sidebar-section])):not(
+    :has(> [data-sidebar-section="orbs"], > button > [data-sidebar-section="orbs"])
   ) {
   display: none;
 }
