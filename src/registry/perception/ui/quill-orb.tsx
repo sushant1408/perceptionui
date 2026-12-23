@@ -145,8 +145,8 @@ type Sound = { level: number; bands: Float32Array };
 
 /**
  * What the orb's hearing is doing. `blocked`: the microphone was refused. `missing`: there is no
- * microphone, it was unplugged, or the stream has no live sound. `unsupported`: this browser or
- * page can't offer one, for example without HTTPS.
+ * microphone, it was unplugged or couldn't be opened, or the stream has no live sound.
+ * `unsupported`: this browser or page can't offer one, for example without HTTPS.
  */
 type OrbVoiceState = "off" | "starting" | "on" | "blocked" | "missing" | "unsupported";
 
@@ -164,6 +164,8 @@ function createVoice(onState: (state: OrbVoiceState) => void) {
   const sound: Sound = { level: 0, bands: new Float32Array(BANDS) };
   let analyser: AnalyserNode | null = null;
   let release: (() => void) | null = null;
+  // Browsers send no event when an app stops a track itself, so each read looks.
+  let checkLive: (() => void) | null = null;
   let turn = 0;
   let wave = new Float32Array(0);
   let spectrum = new Float32Array(0);
@@ -199,53 +201,73 @@ function createVoice(onState: (state: OrbVoiceState) => void) {
       // Switched off while the browser was still asking: let the microphone go straight away.
       if (mine !== turn) return stream.getTracks().forEach((track) => track.stop());
     }
+    // From here the microphone is open, so whatever goes wrong next has to let go of it. A stream
+    // passed in belongs to the app and is never stopped.
+    const letGo = () => mic && stream.getTracks().forEach((track) => track.stop());
     const live = stream.getAudioTracks().filter((track) => track.readyState === "live");
-    if (!live.length) return onState("missing");
+    if (!live.length) {
+      letGo();
+      end();
+      return onState("missing");
+    }
     if (!mic) onState("starting");
 
-    const audio = new AudioContext();
-    const listening = audio.createAnalyser();
-    listening.fftSize = 2048;
-    listening.smoothingTimeConstant = 0.5;
-    wave = new Float32Array(listening.fftSize);
-    spectrum = new Float32Array(listening.frequencyBinCount);
-    const node = audio.createMediaStreamSource(stream);
-    node.connect(listening);
+    let audio: AudioContext | null = null;
+    // Closing a context that is still waiting to start rejects that wait, which is no news to anyone.
+    const quiet = () => {};
+    release = () => {
+      letGo();
+      audio?.close().catch(quiet);
+    };
+    try {
+      const context = new AudioContext();
+      audio = context;
+      const listening = context.createAnalyser();
+      listening.fftSize = 2048;
+      listening.smoothingTimeConstant = 0.5;
+      wave = new Float32Array(listening.fftSize);
+      spectrum = new Float32Array(listening.frequencyBinCount);
+      const node = context.createMediaStreamSource(stream);
+      node.connect(listening);
 
-    let on = false;
-    const running = () => {
-      if (on || audio.state !== "running") return;
-      on = true;
-      analyser = listening;
-      onState("on");
-    };
-    // Without a click or key press first, browsers hold audio back until there is one.
-    const wake = () => {
-      if (audio.state !== "running") void audio.resume();
-    };
-    const ended = new Set<EventTarget>();
-    const onEnded = (event: Event) => {
-      ended.add(event.currentTarget!);
-      if (ended.size < live.length) return;
+      let on = false;
+      const running = () => {
+        if (on || context.state !== "running") return;
+        on = true;
+        analyser = listening;
+        onState("on");
+      };
+      // Without a click or key press first, browsers hold audio back until there is one.
+      const wake = () => {
+        if (context.state !== "running") context.resume().catch(quiet);
+      };
+      const check = () => {
+        if (live.some((track) => track.readyState === "live")) return;
+        end();
+        onState("missing");
+      };
+      const gestures = ["click", "keydown"] as const;
+      const letGoOfAudio = release;
+      release = () => {
+        context.removeEventListener("statechange", running);
+        for (const gesture of gestures) document.removeEventListener(gesture, wake, true);
+        for (const track of live) track.removeEventListener("ended", check);
+        checkLive = null;
+        node.disconnect();
+        letGoOfAudio();
+      };
+      context.addEventListener("statechange", running);
+      // Captured, so a handler that stops the event on its way up doesn't hide it.
+      for (const gesture of gestures) document.addEventListener(gesture, wake, true);
+      for (const track of live) track.addEventListener("ended", check);
+      checkLive = check;
+      wake();
+      running();
+    } catch {
+      // Some browsers refuse a stream at another sample rate, or one context too many.
       end();
       onState("missing");
-    };
-    audio.addEventListener("statechange", running);
-    document.addEventListener("click", wake);
-    document.addEventListener("keydown", wake);
-    for (const track of live) track.addEventListener("ended", onEnded);
-    release = () => {
-      audio.removeEventListener("statechange", running);
-      document.removeEventListener("click", wake);
-      document.removeEventListener("keydown", wake);
-      for (const track of live) track.removeEventListener("ended", onEnded);
-      node.disconnect();
-      // A stream passed in belongs to the app; only our own microphone is ours to stop.
-      if (mic) stream.getTracks().forEach((track) => track.stop());
-      void audio.close();
-    };
-    wake();
-    running();
+    }
   };
 
   const stop = () => {
@@ -256,6 +278,7 @@ function createVoice(onState: (state: OrbVoiceState) => void) {
   };
 
   const read = (dt: number, { sensitivity, attack, release: fall }: Hearing) => {
+    checkLive?.();
     let level = 0;
     const toward = new Float32Array(BANDS);
     if (analyser) {
@@ -388,22 +411,29 @@ function OrbLayer<P>(props: OrbLayerProps<P> & { setup: (canvas: HTMLCanvasEleme
     });
     redraw.current = loop.redraw;
     // With reduced motion the loop draws single frames, so a voice has to ask for the ones it needs.
-    // `redraw` does nothing while the loop is running.
+    // `redraw` does nothing while the loop is running. Off screen it waits, as the loop does.
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     let pulse = 0;
+    let seen = true;
     const beat = () => {
       loop.redraw();
-      pulse = calm.matches && !hearing.resting() ? requestAnimationFrame(beat) : 0;
+      pulse = calm.matches && seen && !hearing.resting() ? requestAnimationFrame(beat) : 0;
     };
     hearOn = () => {
       if (!pulse && calm.matches) pulse = requestAnimationFrame(beat);
     };
     const onCalm = () => hearOn();
     calm.addEventListener("change", onCalm);
+    const eye = new IntersectionObserver(([entry]) => {
+      seen = entry?.isIntersecting ?? true;
+      if (seen) hearOn();
+    });
+    eye.observe(host);
     return () => {
       redraw.current = null;
       hearOn = () => {};
       calm.removeEventListener("change", onCalm);
+      eye.disconnect();
       cancelAnimationFrame(pulse);
       loop.stop();
       hearing.dispose();
@@ -451,6 +481,12 @@ const REACH = 1.36;
 
 /** Eases `x` toward `limit` instead of past it. */
 const within = (x: number, limit: number) => (limit <= 0 ? 0 : limit * Math.tanh(x / limit));
+
+/** Props over their defaults. One passed as `undefined` counts as left out, as it does for a default in React. */
+function withDefaults<D extends object, P extends object>(defaults: D, props: P) {
+  const given = Object.fromEntries(Object.entries(props).filter(([, value]) => value !== undefined));
+  return { ...defaults, ...given } as Omit<P, keyof D> & Required<Pick<P, keyof P & keyof D>>;
+}
 
 export type { OrbVoiceState };
 
@@ -587,6 +623,6 @@ function quill(read: () => Required<Omit<QuillOrbProps, keyof OrbProps | "color"
 
 /** A ball of round-headed pins. It turns slowly at rest, and a voice raises the pins that match its pitch. */
 export function QuillOrb(props: QuillOrbProps) {
-  const { className, onVoiceChange, color, accentColor, speed, voice, sensitivity, attack, release, ...own } = { ...QUILL_ORB_DEFAULTS, ...props };
+  const { className, onVoiceChange, color, accentColor, speed, voice, sensitivity, attack, release, ...own } = withDefaults(QUILL_ORB_DEFAULTS, props);
   return <CanvasOrb slot="quill-orb" {...{ className, onVoiceChange, speed, voice, sensitivity, attack, release }} colors={[color, accentColor]} props={own} create={quill} />;
 }

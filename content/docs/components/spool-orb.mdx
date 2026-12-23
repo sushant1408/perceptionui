@@ -65,7 +65,7 @@ To react to a sound you already have, such as your assistant&apos;s own voice, p
 | `"starting"` | It is waiting for permission, or for a first click or key press on the page. |
 | `"on"` | It is listening. |
 | `"blocked"` | The microphone was refused. |
-| `"missing"` | There is no microphone, it was unplugged, or the stream has no live sound. |
+| `"missing"` | There is no microphone, it was unplugged or couldn&apos;t be opened, or the stream has no live sound. A track added to the stream later isn&apos;t picked up, so pass the stream once it has sound. |
 | `"unsupported"` | This page can&apos;t offer a microphone. |
 
 Browsers only offer a microphone over HTTPS or on `localhost`. The sound is measured in the page and never leaves the browser: nothing is recorded, played back or sent.

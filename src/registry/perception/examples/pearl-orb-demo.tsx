@@ -10,7 +10,7 @@ const messages: Record<OrbVoiceState, string> = {
   starting: "Waiting for the microphone.",
   on: "Listening. Say something.",
   blocked: "The microphone is blocked. Allow it in your browser's site settings.",
-  missing: "No microphone was found.",
+  missing: "No microphone could be used. Check that one is connected and free.",
   unsupported: "This page can't use a microphone.",
 };
 

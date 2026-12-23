@@ -4,6 +4,7 @@ import { trackPointer } from "../backgrounds/kit/pointer";
 import type { OrbProps } from "./kit/orb-layer";
 import { ShaderOrb } from "./kit/orb-shader";
 import type { OrbVoiceState } from "./kit/voice";
+import { withDefaults } from "./kit/with-defaults";
 
 export type { OrbVoiceState };
 
@@ -62,7 +63,9 @@ float bump(vec3 p){
   float w=1.1*low*sin(p.x*2.2+t*1.6)*sin(p.y*2.5-t*1.3)+0.9*mid*sin(p.y*3.6+p.z*2.0-t*2.2)*sin(p.x*3.3+t*1.9)+0.45*high*sin(p.x*5.6+p.y*2.0+t*2.8)*sin(p.y*5.2-p.z*3.0-t*2.4);
   return slow+w*u_ripple;
 }
-float map(vec3 p){ return length(p)-1.0-u_swell*u_level-bump(p); }
+// Past a point it grows less and less, so it never reaches the canvas's edge and gets cut flat.
+float reach(float x){ return x<0.22?x:0.22+0.12*tanh((x-0.22)/0.12); }
+float map(vec3 p){ return length(p)-1.0-reach(u_swell*u_level+bump(p)); }
 void main(){
   vec2 p=at();
   if(dot(p,p)>1.95){ o=vec4(0.0); return; }
@@ -95,7 +98,7 @@ void main(){
 
 /** A glossy droplet, lit from above. It flows slowly at rest, and swells and ripples with a voice. */
 export function PearlOrb(props: PearlOrbProps) {
-  const { className, onVoiceChange, color, accentColor, speed, voice, sensitivity, attack, release, ...own } = { ...PEARL_ORB_DEFAULTS, ...props };
+  const { className, onVoiceChange, color, accentColor, speed, voice, sensitivity, attack, release, ...own } = withDefaults(PEARL_ORB_DEFAULTS, props);
   return (
     <ShaderOrb
       slot="pearl-orb"

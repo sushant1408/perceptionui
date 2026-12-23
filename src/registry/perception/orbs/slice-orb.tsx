@@ -6,6 +6,7 @@ import { CanvasOrb } from "./kit/orb-canvas";
 import type { OrbFrame, OrbProps } from "./kit/orb-layer";
 import { REACH, within } from "./kit/reach";
 import type { OrbVoiceState } from "./kit/voice";
+import { withDefaults } from "./kit/with-defaults";
 
 export type { OrbVoiceState };
 
@@ -73,10 +74,9 @@ function slice(read: () => Required<Omit<SliceOrbProps, keyof OrbProps | "color"
       const pitch = bars > 1 ? Math.abs(i / (bars - 1) - 0.5) * 2 : 0;
       const calm = Math.sin(phase + i * p.lag) * p.drift;
       const loud = bandAt(sound.bands, pitch * 0.9) * p.slide * Math.sin(i * 2.4 + phase * 0.5) * 1.25;
-      // The room this bar has to slide before its far corner would leave the canvas.
+      // The room this bar has to slide before it would leave the canvas. It is tightest where the bar is widest.
       const inner = top < 0 && bottom > 0 ? 0 : Math.min(Math.abs(top), Math.abs(bottom));
-      const outer = Math.max(Math.abs(top), Math.abs(bottom));
-      const room = Math.sqrt(Math.max(0, (REACH * r) ** 2 - outer ** 2)) - Math.sqrt(Math.max(0, R * R - inner ** 2));
+      const room = Math.sqrt((REACH * r) ** 2 - inner ** 2) - Math.sqrt(R * R - inner ** 2);
       return { from: Math.asin(Math.max(-1, top / R)), to: Math.asin(Math.min(1, bottom / R)), offset: (calm + loud) * R, room };
     });
     for (const [color, side, opacity] of [[behind, -p.echo, p.echoOpacity], [front, 1, 1]] as const) {
@@ -97,6 +97,6 @@ function slice(read: () => Required<Omit<SliceOrbProps, keyof OrbProps | "color"
 
 /** A flat disc cut into bars over a second layer. The bars drift at rest, and a voice slides them apart. */
 export function SliceOrb(props: SliceOrbProps) {
-  const { className, onVoiceChange, color, accentColor, speed, voice, sensitivity, attack, release, ...own } = { ...SLICE_ORB_DEFAULTS, ...props };
+  const { className, onVoiceChange, color, accentColor, speed, voice, sensitivity, attack, release, ...own } = withDefaults(SLICE_ORB_DEFAULTS, props);
   return <CanvasOrb slot="slice-orb" {...{ className, onVoiceChange, speed, voice, sensitivity, attack, release }} colors={[color, accentColor]} props={own} create={slice} />;
 }

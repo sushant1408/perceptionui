@@ -4,6 +4,7 @@ import { GLSL_NOISE } from "../backgrounds/kit/glsl-noise";
 import type { OrbProps } from "./kit/orb-layer";
 import { ShaderOrb } from "./kit/orb-shader";
 import type { OrbVoiceState } from "./kit/voice";
+import { withDefaults } from "./kit/with-defaults";
 
 export type { OrbVoiceState };
 
@@ -101,7 +102,7 @@ void main(){
 
 /** Two inks hanging in a glass ball. They drift at rest, and a voice stirs them. */
 export function InkOrb(props: InkOrbProps) {
-  const { className, onVoiceChange, color, accentColor, glassColor, speed, voice, sensitivity, attack, release, ...own } = { ...INK_ORB_DEFAULTS, ...props };
+  const { className, onVoiceChange, color, accentColor, glassColor, speed, voice, sensitivity, attack, release, ...own } = withDefaults(INK_ORB_DEFAULTS, props);
   return (
     <ShaderOrb
       slot="ink-orb"

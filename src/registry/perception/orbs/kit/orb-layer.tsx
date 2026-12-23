@@ -97,22 +97,29 @@ export function OrbLayer<P>(props: OrbLayerProps<P> & { setup: (canvas: HTMLCanv
     });
     redraw.current = loop.redraw;
     // With reduced motion the loop draws single frames, so a voice has to ask for the ones it needs.
-    // `redraw` does nothing while the loop is running.
+    // `redraw` does nothing while the loop is running. Off screen it waits, as the loop does.
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     let pulse = 0;
+    let seen = true;
     const beat = () => {
       loop.redraw();
-      pulse = calm.matches && !hearing.resting() ? requestAnimationFrame(beat) : 0;
+      pulse = calm.matches && seen && !hearing.resting() ? requestAnimationFrame(beat) : 0;
     };
     hearOn = () => {
       if (!pulse && calm.matches) pulse = requestAnimationFrame(beat);
     };
     const onCalm = () => hearOn();
     calm.addEventListener("change", onCalm);
+    const eye = new IntersectionObserver(([entry]) => {
+      seen = entry?.isIntersecting ?? true;
+      if (seen) hearOn();
+    });
+    eye.observe(host);
     return () => {
       redraw.current = null;
       hearOn = () => {};
       calm.removeEventListener("change", onCalm);
+      eye.disconnect();
       cancelAnimationFrame(pulse);
       loop.stop();
       hearing.dispose();

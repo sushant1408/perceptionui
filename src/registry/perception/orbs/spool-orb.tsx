@@ -7,6 +7,7 @@ import { CanvasOrb } from "./kit/orb-canvas";
 import type { OrbFrame, OrbProps } from "./kit/orb-layer";
 import { REACH, within } from "./kit/reach";
 import type { OrbVoiceState } from "./kit/voice";
+import { withDefaults } from "./kit/with-defaults";
 
 export type { OrbVoiceState };
 
@@ -128,6 +129,6 @@ function spool(read: () => Required<Omit<SpoolOrbProps, keyof OrbProps | "color"
 
 /** A globe of fine thread. It sways at rest, and a voice shakes each thread at its own pitch. */
 export function SpoolOrb(props: SpoolOrbProps) {
-  const { className, onVoiceChange, color, accentColor, speed, voice, sensitivity, attack, release, ...own } = { ...SPOOL_ORB_DEFAULTS, ...props };
+  const { className, onVoiceChange, color, accentColor, speed, voice, sensitivity, attack, release, ...own } = withDefaults(SPOOL_ORB_DEFAULTS, props);
   return <CanvasOrb slot="spool-orb" {...{ className, onVoiceChange, speed, voice, sensitivity, attack, release }} colors={[color, accentColor]} props={own} create={spool} />;
 }

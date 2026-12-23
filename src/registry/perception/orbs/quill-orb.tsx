@@ -8,6 +8,7 @@ import { CanvasOrb } from "./kit/orb-canvas";
 import type { OrbFrame, OrbProps } from "./kit/orb-layer";
 import { REACH, within } from "./kit/reach";
 import type { OrbVoiceState } from "./kit/voice";
+import { withDefaults } from "./kit/with-defaults";
 
 export type { OrbVoiceState };
 
@@ -144,6 +145,6 @@ function quill(read: () => Required<Omit<QuillOrbProps, keyof OrbProps | "color"
 
 /** A ball of round-headed pins. It turns slowly at rest, and a voice raises the pins that match its pitch. */
 export function QuillOrb(props: QuillOrbProps) {
-  const { className, onVoiceChange, color, accentColor, speed, voice, sensitivity, attack, release, ...own } = { ...QUILL_ORB_DEFAULTS, ...props };
+  const { className, onVoiceChange, color, accentColor, speed, voice, sensitivity, attack, release, ...own } = withDefaults(QUILL_ORB_DEFAULTS, props);
   return <CanvasOrb slot="quill-orb" {...{ className, onVoiceChange, speed, voice, sensitivity, attack, release }} colors={[color, accentColor]} props={own} create={quill} />;
 }
