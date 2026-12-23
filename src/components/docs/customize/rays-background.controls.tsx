@@ -1,7 +1,7 @@
 "use client";
 
 import { RAYS_BACKGROUND_DEFAULTS, RaysBackground } from "@/registry/perception/ui/rays-background";
-import { BackgroundStage } from "./background-stage";
+import { BackgroundStage, contentControl } from "./background-stage";
 import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "RaysBackground" }];
@@ -24,12 +24,12 @@ const controls: Control[] = [
 
 /** The demo with the panel's settings. At defaults it renders exactly `rays-background-demo.tsx`. */
 export const raysBackgroundControls: ControlsDef = {
-  controls,
+  controls: [contentControl, ...controls],
   layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (
-      <BackgroundStage>
+      <BackgroundStage content={values.content as boolean}>
         <RaysBackground accentColor={values.accentColor as string} {...changed} />
       </BackgroundStage>
     );

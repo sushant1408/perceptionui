@@ -1,7 +1,7 @@
 "use client";
 
 import { CONTOURS_BACKGROUND_DEFAULTS, ContoursBackground } from "@/registry/perception/ui/contours-background";
-import { BackgroundStage } from "./background-stage";
+import { BackgroundStage, contentControl } from "./background-stage";
 import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "ContoursBackground" }];
@@ -19,12 +19,12 @@ const controls: Control[] = [
 
 /** The demo with the panel's settings. At defaults it renders exactly `contours-background-demo.tsx`. */
 export const contoursBackgroundControls: ControlsDef = {
-  controls,
+  controls: [contentControl, ...controls],
   layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (
-      <BackgroundStage>
+      <BackgroundStage content={values.content as boolean}>
         <ContoursBackground accentColor={values.accentColor as string} {...changed} />
       </BackgroundStage>
     );

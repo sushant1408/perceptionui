@@ -1,7 +1,7 @@
 "use client";
 
 import { AURORA_BACKGROUND_DEFAULTS, AuroraBackground } from "@/registry/perception/ui/aurora-background";
-import { BackgroundStage } from "./background-stage";
+import { BackgroundStage, contentControl } from "./background-stage";
 import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "AuroraBackground" }];
@@ -20,12 +20,12 @@ const controls: Control[] = [
 
 /** The demo with the panel's settings. At defaults it renders exactly `aurora-background-demo.tsx`. */
 export const auroraBackgroundControls: ControlsDef = {
-  controls,
+  controls: [contentControl, ...controls],
   layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (
-      <BackgroundStage>
+      <BackgroundStage content={values.content as boolean}>
         <AuroraBackground accentColor={values.accentColor as string} {...changed} />
       </BackgroundStage>
     );

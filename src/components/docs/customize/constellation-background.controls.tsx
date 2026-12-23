@@ -1,7 +1,7 @@
 "use client";
 
 import { CONSTELLATION_BACKGROUND_DEFAULTS, ConstellationBackground } from "@/registry/perception/ui/constellation-background";
-import { BackgroundStage } from "./background-stage";
+import { BackgroundStage, contentControl } from "./background-stage";
 import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "ConstellationBackground" }];
@@ -21,12 +21,12 @@ const controls: Control[] = [
 
 /** The demo with the panel's settings. At defaults it renders exactly `constellation-background-demo.tsx`. */
 export const constellationBackgroundControls: ControlsDef = {
-  controls,
+  controls: [contentControl, ...controls],
   layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (
-      <BackgroundStage>
+      <BackgroundStage content={values.content as boolean}>
         <ConstellationBackground accentColor={values.accentColor as string} {...changed} />
       </BackgroundStage>
     );

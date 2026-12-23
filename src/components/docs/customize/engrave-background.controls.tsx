@@ -1,7 +1,7 @@
 "use client";
 
 import { ENGRAVE_BACKGROUND_DEFAULTS, EngraveBackground } from "@/registry/perception/ui/engrave-background";
-import { BackgroundStage } from "./background-stage";
+import { BackgroundStage, contentControl } from "./background-stage";
 import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "EngraveBackground" }];
@@ -26,12 +26,12 @@ const controls: Control[] = [
 
 /** The demo with the panel's settings. At defaults it renders exactly `engrave-background-demo.tsx`. */
 export const engraveBackgroundControls: ControlsDef = {
-  controls,
+  controls: [contentControl, ...controls],
   layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (
-      <BackgroundStage>
+      <BackgroundStage content={values.content as boolean}>
         <EngraveBackground accentColor={values.accentColor as string} {...changed} />
       </BackgroundStage>
     );

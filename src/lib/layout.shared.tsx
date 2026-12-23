@@ -15,7 +15,8 @@ export function baseOptions(): BaseLayoutProps {
       url: "/",
       children: (
         <div className="flex justify-end">
-          <SiteThemeSwitcher variant="cycle" />
+          {/* Fumadocs sizes the buttons beside it: 34px on phones, 30px and muted on desktop, 18px icons. */}
+          <SiteThemeSwitcher variant="cycle" className="size-8.5 md:size-7.5 md:text-muted-foreground [&_:is(span,svg)]:size-4.5" />
         </div>
       ),
     },

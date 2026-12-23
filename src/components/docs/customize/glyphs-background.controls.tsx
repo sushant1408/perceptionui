@@ -1,7 +1,7 @@
 "use client";
 
 import { GLYPHS_BACKGROUND_DEFAULTS, GlyphsBackground } from "@/registry/perception/ui/glyphs-background";
-import { BackgroundStage } from "./background-stage";
+import { BackgroundStage, contentControl } from "./background-stage";
 import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "GlyphsBackground" }];
@@ -22,12 +22,12 @@ const controls: Control[] = [
 
 /** The demo with the panel's settings. At defaults it renders exactly `glyphs-background-demo.tsx`. */
 export const glyphsBackgroundControls: ControlsDef = {
-  controls,
+  controls: [contentControl, ...controls],
   layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (
-      <BackgroundStage>
+      <BackgroundStage content={values.content as boolean}>
         <GlyphsBackground accentColor={values.accentColor as string} {...changed} />
       </BackgroundStage>
     );

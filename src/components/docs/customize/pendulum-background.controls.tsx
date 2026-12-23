@@ -1,7 +1,7 @@
 "use client";
 
 import { PENDULUM_BACKGROUND_DEFAULTS, PendulumBackground } from "@/registry/perception/ui/pendulum-background";
-import { BackgroundStage } from "./background-stage";
+import { BackgroundStage, contentControl } from "./background-stage";
 import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "PendulumBackground" }];
@@ -24,12 +24,12 @@ const controls: Control[] = [
 
 /** The demo with the panel's settings. At defaults it renders exactly `pendulum-background-demo.tsx`. */
 export const pendulumBackgroundControls: ControlsDef = {
-  controls,
+  controls: [contentControl, ...controls],
   layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (
-      <BackgroundStage>
+      <BackgroundStage content={values.content as boolean}>
         <PendulumBackground accentColor={values.accentColor as string} {...changed} />
       </BackgroundStage>
     );

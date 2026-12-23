@@ -1,7 +1,7 @@
 "use client";
 
 import { ORBITS_BACKGROUND_DEFAULTS, OrbitsBackground } from "@/registry/perception/ui/orbits-background";
-import { BackgroundStage } from "./background-stage";
+import { BackgroundStage, contentControl } from "./background-stage";
 import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "OrbitsBackground" }];
@@ -28,12 +28,12 @@ const controls: Control[] = [
 
 /** The demo with the panel's settings. At defaults it renders exactly `orbits-background-demo.tsx`. */
 export const orbitsBackgroundControls: ControlsDef = {
-  controls,
+  controls: [contentControl, ...controls],
   layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (
-      <BackgroundStage>
+      <BackgroundStage content={values.content as boolean}>
         <OrbitsBackground accentColor={values.accentColor as string} {...changed} />
       </BackgroundStage>
     );
