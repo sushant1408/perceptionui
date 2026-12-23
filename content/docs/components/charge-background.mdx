@@ -1,0 +1,73 @@
+---
+title: Charge Background
+description: Curved lines of force between charges that pull on each other.
+---
+
+<ComponentPreview name="charge-background-demo" controls="charge-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/charge-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="charge-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { ChargeBackground } from "@/components/ui/charge-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <ChargeBackground accentColor="var(--brand)" />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+Lines run from each positive charge to the negative ones, following the field between them, and redraw as the charges drift. The pointer is one more charge: set `pointerCharge` below 0 to make it a negative one.
+
+Pass your brand color to `accentColor`. It defaults to your theme's `--primary`, which in a black-and-white theme is close to black or white, so the accent barely shows. `color`, for everything else, defaults to `--muted-foreground`.
+
+`speed` multiplies how fast everything moves: `1` is the pace shown here and `0` holds it still. Every prop applies while it runs, without restarting it.
+
+In light mode the neutral ink is darker against the page, so the marks stand out more than in dark mode. Lower `opacity` if they compete with the text on top.
+
+`pairs` and `lines` multiply each other, so high values of both cost frames on slower machines.
+
+## Examples
+
+### Pair
+
+One pair with many lines.
+
+<ComponentPreview name="charge-background-pair" />
+
+### In a card
+
+The background draws on a transparent canvas, so inside a card it sits on the card&apos;s own surface.
+
+<ComponentPreview name="charge-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/charge-background.tsx" name="ChargeBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- With reduced motion on, it shows one still frame and redraws only when its size or the theme changes.
+- It pauses while it is off screen and while the tab is hidden.
+- It answers the pointer only as decoration: nothing it does on hover or click carries meaning. Set `interactive={false}` to turn that off.

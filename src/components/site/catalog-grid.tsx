@@ -5,7 +5,7 @@ import Link from "next/link";
 import { type PointerEvent as ReactPointerEvent, type ReactNode, useRef, useState } from "react";
 import { FavoriteButton } from "@/components/favorites/favorite-button";
 import { type CatalogEntry, slugOf } from "@/lib/catalog";
-import { families, textGroups } from "@/lib/families";
+import { backgroundGroups, families, textGroups } from "@/lib/families";
 import { Button } from "@/registry/perception/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/registry/perception/ui/empty";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/registry/perception/ui/input-group";
@@ -16,7 +16,7 @@ import { TEXT_PREVIEWS } from "./text-previews";
 
 const ALL = "all";
 type Group = { name: string; slugs: string[] };
-const groupOf = (entry: CatalogEntry, groups: Group[] = [...families, ...textGroups]) => groups.find((group) => group.slugs.includes(slugOf(entry)))?.name;
+const groupOf = (entry: CatalogEntry, groups: Group[] = [...backgroundGroups, ...families, ...textGroups]) => groups.find((group) => group.slugs.includes(slugOf(entry)))?.name;
 
 const pointerSlugs = textGroups.find((group) => group.name === "Pointer")!.slugs;
 
@@ -153,7 +153,7 @@ export function CatalogGrid({
   const present = groups
     .map((f) => ({ name: f.name, count: numbered.filter((item) => item.family === f.name).length }))
     .filter((f) => f.count > 0);
-  // A gallery of one family, like Charts or Backgrounds, needs no chips: its title already says it.
+  // A gallery of one family, like Charts or Orbs, needs no chips: its title already says it.
   const single = present.length === 1 && present[0].count === entries.length;
   const chips = single ? [] : present;
   const shown = numbered.filter(

@@ -1,0 +1,71 @@
+---
+title: Pendulum Background
+description: A row of pendulums that drift into waves and back into line.
+---
+
+<ComponentPreview name="pendulum-background-demo" controls="pendulum-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/pendulum-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="pendulum-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { PendulumBackground } from "@/components/ui/pendulum-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <PendulumBackground accentColor="var(--brand)" />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+Every pendulum swings a whole number of times in one `cycle`, each one more than the last. They start to drift apart, pass through waves, and all line up again when the cycle ends.
+
+Pass your brand color to `accentColor`. It defaults to your theme's `--primary`, which in a black-and-white theme is close to black or white, so the accent barely shows. `color`, for everything else, defaults to `--muted-foreground`.
+
+`speed` multiplies how fast everything moves: `1` is the pace shown here and `0` holds it still. Every prop applies while it runs, without restarting it.
+
+In light mode the neutral ink is darker against the page, so the marks stand out more than in dark mode. Lower `opacity` if they compete with the text on top.
+
+## Examples
+
+### Few
+
+A dozen large ones that line up every minute.
+
+<ComponentPreview name="pendulum-background-few" />
+
+### In a card
+
+The background draws on a transparent canvas, so inside a card it sits on the card&apos;s own surface.
+
+<ComponentPreview name="pendulum-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/pendulum-background.tsx" name="PendulumBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- With reduced motion on, it shows one still frame and redraws only when its size or the theme changes.
+- It pauses while it is off screen and while the tab is hidden.
+- It answers the pointer only as decoration: nothing it does on hover or click carries meaning. Set `interactive={false}` to turn that off.

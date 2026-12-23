@@ -1383,6 +1383,91 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       })}
     </div>
   ),
+  "tiles-background": () => (
+    <div className={`${panel} grid h-24 w-40 grid-cols-10 gap-0.5 p-1`}>
+      {Array.from({ length: 60 }, (_, i) => {
+        const column = i % 10, row = Math.floor(i / 10);
+        const off = Math.abs(row - (3.6 - Math.sin(column * 0.55) * 2.1));
+        const turned = off < 1;
+        const turning = !turned && off < 1.7;
+        return <div key={i} className={`${turned ? ((i * 7) % 3 ? "bg-(--sk-2)" : `bg-(--sk-3) ${hl}`) : "bg-(--sk-0) opacity-60"} ${turning ? "scale-x-[0.35] bg-(--sk-2)! opacity-100!" : ""}`} />;
+      })}
+    </div>
+  ),
+  "grain-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {Array.from({ length: 330 }, (_, i) => {
+        const x = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, y = Math.abs(Math.sin(i * 78.233) * 24634.6345) % 1;
+        const near = 1 - Math.hypot(x - 0.74, (y - 0.4) * 0.7) * 1.7;
+        if (near < Math.abs(Math.sin(i * 3.7) * 9631.7) % 1) return null;
+        return <div key={i} className={`absolute size-[3px] rounded-full ${x < 0.66 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`} style={{ left: `${(x * 98).toFixed(1)}%`, top: `${(y * 97).toFixed(1)}%` }} />;
+      })}
+    </div>
+  ),
+  "dither-background": () => (
+    <div className={`${panel} grid h-24 w-40 grid-cols-20 overflow-hidden`}>
+      {Array.from({ length: 240 }, (_, i) => {
+        const column = i % 20, row = Math.floor(i / 20);
+        const light = column / 20 + (1 - row / 12) * 0.35 - 0.2;
+        const step = [0, 0.5, 0.75, 0.25][(row % 2) * 2 + (column % 2)];
+        return <div key={i} className={light > step + 0.06 ? (light > 0.9 && step < 0.6 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)") : ""} />;
+      })}
+    </div>
+  ),
+  "matrix-background": () => (
+    <div className={`${panel} grid h-24 w-40 grid-cols-14 place-items-center p-1.5`}>
+      {Array.from({ length: 112 }, (_, i) => {
+        const wave = 0.5 + 0.5 * Math.cos(Math.hypot((i % 14) - 5, Math.floor(i / 14) - 3.5) * 1.45);
+        return <div key={i} className={`size-1.5 rounded-full ${wave > 0.8 ? `bg-(--sk-3) ${hl}` : wave > 0.4 ? "bg-(--sk-2)" : "bg-(--sk-0)"}`} />;
+      })}
+    </div>
+  ),
+  "engrave-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {Array.from({ length: 15 * 32 }, (_, i) => {
+        const column = i % 32, row = Math.floor(i / 32);
+        const hill = Math.exp(-(((column - 19) / 6) ** 2) - ((row - 8) / 4.5) ** 2);
+        const shade = Math.max(0, (column - 19) / 6) * hill;
+        return (
+          <div
+            key={i}
+            className={`absolute w-[5.5px] ${hill > 0.45 && column < 19 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`}
+            style={{ left: column * 5, top: Number((row * 7 + 3 - hill * 11).toFixed(1)), height: Number((1 + shade * 6).toFixed(1)) }}
+          />
+        );
+      })}
+    </div>
+  ),
+  "pendulum-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+        <div key={i} className="absolute top-0 w-px origin-top bg-(--sk-0)" style={{ left: 14 + i * 16.5, height: 30 + i * 6, rotate: `${(Math.sin(i * 0.8 + 0.4) * 13).toFixed(1)}deg` }}>
+          <div className={`absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rounded-full ${i % 4 === 2 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`} />
+        </div>
+      ))}
+    </div>
+  ),
+  "charge-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[8, 26, 48, 74, 106].map((height) => (
+        <div key={height} className="absolute left-11 w-[72px] rounded-[50%] border border-(--sk-2)" style={{ top: 48 - height / 2, height }} />
+      ))}
+      <div className="absolute top-12 left-11 h-px w-[72px] bg-(--sk-2)" />
+      <div className={`absolute top-[43px] left-[39px] size-2.5 rounded-full bg-(--sk-3) ${hl}`} />
+      <div className="absolute top-[43px] left-[111px] size-2.5 rounded-full border-2 border-(--sk-3) bg-(--sk-1)" />
+    </div>
+  ),
+  "harp-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => {
+        const swing = i === 5 ? 9 : i === 4 ? 5 : 0;
+        if (!swing) return <div key={i} className="absolute inset-y-0 w-px bg-(--sk-2)" style={{ left: 12 + i * 15 }} />;
+        return Array.from({ length: 24 }, (_, j) => (
+          <div key={`${i}-${j}`} className={`absolute h-[4.5px] w-0.5 bg-(--sk-3) ${hl}`} style={{ left: Number((12 + i * 15 + Math.sin(((j + 0.5) / 24) * Math.PI) * swing).toFixed(1)), top: j * 4 }} />
+        ));
+      })}
+    </div>
+  ),
   "pearl-orb": () => (
     <div className="relative size-24 overflow-hidden rounded-[52%_48%_46%_54%/48%_54%_46%_52%] bg-(--sk-2)">
       <div className="absolute -right-3 -bottom-4 size-16 rounded-full bg-(--sk-0) blur-md" />

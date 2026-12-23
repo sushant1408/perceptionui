@@ -1,5 +1,17 @@
 export type Family = { name: string; line: string; slugs: string[] };
 
+export type Group = { name: string; line: string; slugs: string[] };
+
+/** Every background, by what it does, in sidebar order. */
+export const backgroundGroups: Group[] = [
+  { name: "Light", line: "Color and light, moving slowly.", slugs: ["aurora", "silk", "caustics", "rays", "fluted", "beams", "liquid"] },
+  { name: "Patterns", line: "A repeating mark that ripples, turns or grows.", slugs: ["field", "contours", "halftone", "waves", "pixels", "glyphs", "moire", "weave", "cubes", "strands", "compass"] },
+  { name: "Scenes", line: "A small world going about its business.", slugs: ["flow", "rain", "constellation", "horizon", "starfield", "orbits", "sphere", "ripples", "flock", "resonance"] },
+  { name: "Cursor trails", line: "Something the pointer leaves behind it.", slugs: ["tiles"] },
+  { name: "Textures", line: "A surface with a grain to it.", slugs: ["grain", "dither", "matrix", "engrave"] },
+  { name: "Physics", line: "Things that swing, fall and push back.", slugs: ["pendulum", "charge", "harp"] },
+].map((group) => ({ ...group, slugs: group.slugs.map((name) => `${name}-background`) }));
+
 /** Every component, by family. A test checks this covers the docs exactly, so a new component can't go missing. */
 export const families: Family[] = [
   {
@@ -24,7 +36,7 @@ export const families: Family[] = [
   {
     name: "Backgrounds",
     line: "Motion that stays behind the content.",
-    slugs: ["aurora", "field", "flow", "beams", "contours", "halftone", "waves", "rain", "constellation", "pixels", "horizon", "glyphs", "silk", "caustics", "rays", "starfield", "orbits", "moire", "weave", "sphere", "fluted", "liquid", "cubes", "ripples", "compass", "strands", "flock", "resonance"].map((name) => `${name}-background`),
+    slugs: backgroundGroups.flatMap((group) => group.slugs),
   },
   { name: "Orbs", line: "Something to talk to, that shows it's listening.", slugs: ["pearl-orb", "ink-orb", "spool-orb", "quill-orb", "slice-orb"] },
 ];

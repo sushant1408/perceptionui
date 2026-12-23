@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { CatalogEntry } from "@/lib/catalog";
-import type { textGroups } from "@/lib/families";
+import type { Group } from "@/lib/families";
 import { CatalogGrid } from "./catalog-grid";
 import { Explore } from "./explore";
 import { SiteFooter } from "./site-footer";
@@ -24,7 +24,7 @@ export function CatalogPage({
   entries: CatalogEntry[];
   searchLabel?: string;
   favorites?: boolean;
-  groups?: typeof textGroups;
+  groups?: Group[];
   lead?: ReactNode;
 }) {
   return (
