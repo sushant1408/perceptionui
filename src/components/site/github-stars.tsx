@@ -1,46 +1,11 @@
+"use client";
+
 import { Star } from "lucide-react";
-import { cacheLife } from "next/cache";
+import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
-import { REPOSITORY, REPOSITORY_URL } from "@/lib/repository";
+import { formatStars } from "@/lib/github-stars-format";
+import { REPOSITORY_URL } from "@/lib/repository";
 import { cn } from "@/registry/perception/lib/utils";
-
-
-/** A star count as GitHub shows it: 999, 1.2k, 12.3k, 1.3m. */
-export function formatStars(stars: number): string {
-  const short = (n: number, unit: string) => `${n.toFixed(1).replace(/\.0$/, "")}${unit}`;
-  if (stars < 1000) return String(stars);
-  if (stars < 1_000_000) return short(stars / 1000, "k");
-  return short(stars / 1_000_000, "m");
-}
-
-/** The repository's star count, or null when GitHub refuses or can't be reached. */
-async function readStars(): Promise<number | null> {
-  // Logged in, the token gets its own 5,000 requests an hour; without it, the build and server machines share 60 an hour per address.
-  const token = process.env.GITHUB_TOKEN;
-  try {
-    const response = await fetch(`https://api.github.com/repos/${REPOSITORY}`, {
-      headers: {
-        Accept: "application/vnd.github+json",
-        "User-Agent": "perceptionui.dev",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-    });
-    if (!response.ok) return null;
-    const { stargazers_count: stars } = (await response.json()) as { stargazers_count?: unknown };
-    return typeof stars === "number" ? stars : null;
-  } catch {
-    return null;
-  }
-}
-
-/** The star count, kept for an hour. A miss is kept only for minutes, so the count returns soon after GitHub answers again. */
-async function fetchStars(): Promise<number | null> {
-  "use cache";
-  const stars = await readStars();
-  if (stars === null) cacheLife("minutes");
-  else cacheLife("hours");
-  return stars;
-}
 
 export function GitHubStarsLink({ stars, className }: { stars: number | null; className?: string }) {
   const count = stars === null ? null : formatStars(stars);
@@ -68,7 +33,26 @@ export function GitHubStarsLink({ stars, className }: { stars: number | null; cl
   );
 }
 
-/** The repository link with its live star count, refreshed hourly. */
-export async function GitHubStars({ className }: { className?: string }) {
-  return <GitHubStarsLink stars={await fetchStars()} className={className} />;
+let fresh: Promise<number | null> | null = null;
+
+/** Asks once per visit, however many pages or headers show the count. */
+const freshStars = () =>
+  (fresh ??= fetch("/api/stars")
+    .then((response) => response.json())
+    .then(({ stars }: { stars: number | null }) => stars)
+    .catch(() => null));
+
+/** The repository link, with the count from the build until the fresh one arrives. */
+export function LiveGitHubStars({ built }: { built: number | null }) {
+  const [stars, setStars] = useState(built);
+  useEffect(() => {
+    let gone = false;
+    freshStars().then((count) => {
+      if (count !== null && !gone) setStars(count);
+    });
+    return () => {
+      gone = true;
+    };
+  }, []);
+  return <GitHubStarsLink stars={stars} />;
 }

@@ -23,6 +23,9 @@ import { source } from "@/lib/source";
  */
 export const instant = false;
 
+/** Nothing here waits for a request, so an address that isn't a page is a real 404, not a 200 that says so. */
+export const ensureStatic = "navigation";
+
 export default async function Page({ params }: PageProps<"/docs/[[...slug]]">) {
   const { slug } = await params;
   const page = source.getPage(slug);
