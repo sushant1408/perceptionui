@@ -1,7 +1,7 @@
 "use client";
 
 import { MATRIX_BACKGROUND_DEFAULTS, MatrixBackground } from "@/registry/perception/ui/matrix-background";
-import { BackgroundStage } from "./background-stage";
+import { BackgroundStage, contentControl } from "./background-stage";
 import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "MatrixBackground" }];
@@ -24,12 +24,12 @@ const controls: Control[] = [
 
 /** The demo with the panel's settings. At defaults it renders exactly `matrix-background-demo.tsx`. */
 export const matrixBackgroundControls: ControlsDef = {
-  controls,
+  controls: [contentControl, ...controls],
   layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (
-      <BackgroundStage>
+      <BackgroundStage content={values.content as boolean}>
         <MatrixBackground accentColor={values.accentColor as string} {...changed} />
       </BackgroundStage>
     );

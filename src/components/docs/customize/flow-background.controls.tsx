@@ -1,7 +1,7 @@
 "use client";
 
 import { FLOW_BACKGROUND_DEFAULTS, FlowBackground } from "@/registry/perception/ui/flow-background";
-import { BackgroundStage } from "./background-stage";
+import { BackgroundStage, contentControl } from "./background-stage";
 import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "FlowBackground" }];
@@ -19,12 +19,12 @@ const controls: Control[] = [
 
 /** The demo with the panel's settings. At defaults it renders exactly `flow-background-demo.tsx`. */
 export const flowBackgroundControls: ControlsDef = {
-  controls,
+  controls: [contentControl, ...controls],
   layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (
-      <BackgroundStage>
+      <BackgroundStage content={values.content as boolean}>
         <FlowBackground accentColor={values.accentColor as string} {...changed} />
       </BackgroundStage>
     );

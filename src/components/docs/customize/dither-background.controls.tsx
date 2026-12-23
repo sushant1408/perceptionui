@@ -1,7 +1,7 @@
 "use client";
 
 import { DITHER_BACKGROUND_DEFAULTS, DitherBackground } from "@/registry/perception/ui/dither-background";
-import { BackgroundStage } from "./background-stage";
+import { BackgroundStage, contentControl } from "./background-stage";
 import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "DitherBackground" }];
@@ -23,12 +23,12 @@ const controls: Control[] = [
 
 /** The demo with the panel's settings. At defaults it renders exactly `dither-background-demo.tsx`. */
 export const ditherBackgroundControls: ControlsDef = {
-  controls,
+  controls: [contentControl, ...controls],
   layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (
-      <BackgroundStage>
+      <BackgroundStage content={values.content as boolean}>
         <DitherBackground accentColor={values.accentColor as string} {...changed} />
       </BackgroundStage>
     );

@@ -1,7 +1,7 @@
 "use client";
 
 import { SPHERE_BACKGROUND_DEFAULTS, SphereBackground } from "@/registry/perception/ui/sphere-background";
-import { BackgroundStage } from "./background-stage";
+import { BackgroundStage, contentControl } from "./background-stage";
 import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "SphereBackground" }];
@@ -26,12 +26,12 @@ const controls: Control[] = [
 
 /** The demo with the panel's settings. At defaults it renders exactly `sphere-background-demo.tsx`. */
 export const sphereBackgroundControls: ControlsDef = {
-  controls,
+  controls: [contentControl, ...controls],
   layout: "below",
   render: (values) => {
     const changed = Object.fromEntries(controls.filter((control) => values[control.prop] !== control.default).map((control) => [control.prop, values[control.prop]]));
     return (
-      <BackgroundStage>
+      <BackgroundStage content={values.content as boolean}>
         <SphereBackground accentColor={values.accentColor as string} {...changed} />
       </BackgroundStage>
     );

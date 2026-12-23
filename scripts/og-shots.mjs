@@ -2,6 +2,7 @@
 //
 //   pnpm og:shots                 every component
 //   pnpm og:shots dialog toast    only these
+//   pnpm og:shots --light         the home page wall's light versions, into src/components/og/shots-light
 //
 // Needs the dev server running (pnpm dev), or BASE_URL pointing at a build. Drives your installed
 // Chrome through playwright-core, so nothing is downloaded. Commit the PNGs it writes.
@@ -9,7 +10,8 @@ import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
-const OUT = "src/components/og/shots";
+const theme = process.argv.includes("--light") ? "light" : "dark";
+const OUT = theme === "light" ? "src/components/og/shots-light" : "src/components/og/shots";
 
 // What to do before the screenshot, so an overlay shows open instead of its trigger. `popupOnly`
 // crops to what opened, leaving out a trigger the overlay covers or sits far from; `viewport`
@@ -120,26 +122,28 @@ const CAPTURE_CSS = `
 const pages = readdirSync("content/docs/components")
   .filter((file) => file.endsWith(".mdx"))
   .map((file) => file.replace(/\.mdx$/, ""));
-const wanted = process.argv.slice(2);
+const wanted = process.argv.slice(2).filter((arg) => arg !== "--light");
 const unknown = wanted.filter((name) => !pages.includes(name));
 if (unknown.length) {
   console.error(`No component page for: ${unknown.join(", ")}`);
   process.exit(1);
 }
-const names = wanted.length ? wanted : pages;
+// Share images are always dark; only the home page's wall needs a light version of its screenshots.
+const onTheWall = [...readFileSync("src/components/home/wall-shots.ts", "utf8").matchAll(/shots-light\/([\w-]+)\.png/g)].map((match) => match[1]);
+const names = wanted.length ? wanted : theme === "light" ? onTheWall : pages;
 
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 const context = await browser.newContext({
   viewport: STAGE,
   deviceScaleFactor: 2,
-  colorScheme: "dark",
+  colorScheme: theme,
   reducedMotion: "reduce",
 });
-await context.addInitScript(() => localStorage.setItem("theme", "dark"));
+await context.addInitScript((choice) => localStorage.setItem("theme", choice), theme);
 const page = await context.newPage();
-const moving = await browser.newContext({ viewport: STAGE, deviceScaleFactor: 2, colorScheme: "dark", reducedMotion: "reduce" });
-await moving.addInitScript(() => localStorage.setItem("theme", "dark"));
+const moving = await browser.newContext({ viewport: STAGE, deviceScaleFactor: 2, colorScheme: theme, reducedMotion: "reduce" });
+await moving.addInitScript((choice) => localStorage.setItem("theme", choice), theme);
 const textPage = await moving.newPage();
 
 /**
