@@ -28,6 +28,7 @@ export const families: Family[] = [
     line: "Motion that stays behind the content.",
     slugs: ["aurora", "field", "flow", "beams", "contours", "halftone", "waves", "rain", "constellation", "pixels", "horizon", "glyphs", "silk", "caustics", "rays", "starfield", "orbits", "moire", "weave", "sphere", "fluted", "liquid", "cubes", "ripples", "compass", "strands", "flock", "resonance"].map((name) => `${name}-background`),
   },
+  { name: "Orbs", line: "Something to talk to, that shows it's listening.", slugs: ["pearl-orb", "ink-orb", "spool-orb", "quill-orb", "slice-orb"] },
 ];
 
 /** The chart pages, one per chart type, in sidebar order. */
@@ -35,6 +36,9 @@ export const chartSlugs = families.find((family) => family.name === "Charts")!.s
 
 /** The background pages, in sidebar order. */
 export const backgroundSlugs = families.find((family) => family.name === "Backgrounds")!.slugs;
+
+/** The orb pages, in sidebar order. */
+export const orbSlugs = families.find((family) => family.name === "Orbs")!.slugs;
 
 export type TextGroup = { name: "Entrances" | "Loops" | "Word swaps" | "Numbers" | "Pointer" | "Scroll"; line: string; slugs: string[] };
 

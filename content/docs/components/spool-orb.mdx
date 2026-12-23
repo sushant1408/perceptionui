@@ -1,0 +1,98 @@
+---
+title: Spool Orb
+description: A globe of fine thread, each strand shaking at its own pitch.
+---
+
+<ComponentPreview name="spool-orb-demo" controls="spool-orb" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/spool-orb.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="spool-orb" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { SpoolOrb } from "@/components/ui/spool-orb";
+```
+
+```tsx
+<SpoolOrb className="size-48" accentColor="var(--brand)" />
+```
+
+Threads wind around a globe and sway. Each is tuned to one pitch, low around the middle and high toward the poles, so a voice shakes the threads it matches and they take the accent color.
+
+The threads are thin, so give `accentColor` a color with good contrast against the page. Below 64px it draws fewer threads.
+
+The box is the size of the orb at rest: set it with `className`, such as `size-10` for an avatar. It swells up to a fifth past the box on each side, so leave a little room and don&apos;t clip its parent.
+
+`speed` multiplies how fast it moves: `1` is the pace shown here and `0` holds it still. Every prop applies while it runs, without restarting it.
+
+### React to voice
+
+`voice` is off until you turn it on. Pass `true` for the microphone, which asks for permission, and turn it off to let go of it:
+
+```tsx
+const [listening, setListening] = useState(false);
+
+<SpoolOrb voice={listening} />
+<Switch checked={listening} onCheckedChange={setListening} />
+```
+
+To react to a sound you already have, such as your assistant&apos;s own voice, pass its `MediaStream`. The orb listens to it and never stops it:
+
+```tsx
+<SpoolOrb voice={stream} />
+```
+
+`onVoiceChange` tells you what happened, so you can say so and turn your switch back:
+
+| State | Meaning |
+| --- | --- |
+| `"off"` | It was switched off. |
+| `"starting"` | It is waiting for permission, or for a first click or key press on the page. |
+| `"on"` | It is listening. |
+| `"blocked"` | The microphone was refused. |
+| `"missing"` | There is no microphone, it was unplugged, or the stream has no live sound. |
+| `"unsupported"` | This page can&apos;t offer a microphone. |
+
+Browsers only offer a microphone over HTTPS or on `localhost`. The sound is measured in the page and never leaves the browser: nothing is recorded, played back or sent.
+
+It adapts to quiet and loud voices on its own. `sensitivity` sets how strongly it reacts, `attack` how quickly it rises to a sound and `release` how slowly it settles.
+
+## Examples
+
+### Fine
+
+Twice the threads at a thinner weight.
+
+<ComponentPreview name="spool-orb-fine" />
+
+### As an avatar
+
+At `size-10`, beside an assistant&apos;s reply.
+
+<ComponentPreview name="spool-orb-avatar" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/spool-orb.tsx" name="SpoolOrbProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks. Say what your assistant is doing in text too, as the demo does.
+- It never asks for the microphone by itself. Tie `voice` to a button or switch people can find and turn off.
+- With reduced motion on, it is one still image. With `voice` on it only grows a little as the sound gets louder.
+- It pauses while it is off screen and while the tab is hidden.

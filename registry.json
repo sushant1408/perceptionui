@@ -13795,6 +13795,236 @@
           "type": "registry:example"
         }
       ]
+    },
+    {
+      "name": "pearl-orb-demo",
+      "type": "registry:example",
+      "title": "Pearl Orb demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pearl-orb.json",
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pearl-orb-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pearl-orb-glassy",
+      "type": "registry:example",
+      "title": "Pearl Orb, glassy",
+      "description": "Rounder and shinier, with less of the light side.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pearl-orb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pearl-orb-glassy.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pearl-orb-avatar",
+      "type": "registry:example",
+      "title": "Pearl Orb as an avatar",
+      "description": "The orb beside an assistant's reply.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pearl-orb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pearl-orb-avatar.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ink-orb-demo",
+      "type": "registry:example",
+      "title": "Ink Orb demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/ink-orb.json",
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/ink-orb-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ink-orb-dense",
+      "type": "registry:example",
+      "title": "Ink Orb, dense",
+      "description": "Thicker ink in broader folds.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/ink-orb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/ink-orb-dense.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "ink-orb-avatar",
+      "type": "registry:example",
+      "title": "Ink Orb as an avatar",
+      "description": "The orb beside an assistant's reply.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/ink-orb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/ink-orb-avatar.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spool-orb-demo",
+      "type": "registry:example",
+      "title": "Spool Orb demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spool-orb.json",
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spool-orb-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spool-orb-fine",
+      "type": "registry:example",
+      "title": "Spool Orb, fine",
+      "description": "Twice the threads at a thinner weight.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spool-orb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spool-orb-fine.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spool-orb-avatar",
+      "type": "registry:example",
+      "title": "Spool Orb as an avatar",
+      "description": "The orb beside an assistant's reply.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/spool-orb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/spool-orb-avatar.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "quill-orb-demo",
+      "type": "registry:example",
+      "title": "Quill Orb demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/quill-orb.json",
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/quill-orb-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "quill-orb-urchin",
+      "type": "registry:example",
+      "title": "Quill Orb, urchin",
+      "description": "Fewer, longer pins with large heads.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/quill-orb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/quill-orb-urchin.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "quill-orb-avatar",
+      "type": "registry:example",
+      "title": "Quill Orb as an avatar",
+      "description": "The orb beside an assistant's reply.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/quill-orb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/quill-orb-avatar.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slice-orb-demo",
+      "type": "registry:example",
+      "title": "Slice Orb demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slice-orb.json",
+        "https://perceptionui.dev/r/label.json",
+        "https://perceptionui.dev/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slice-orb-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slice-orb-split",
+      "type": "registry:example",
+      "title": "Slice Orb, split",
+      "description": "Five level bars with wider gaps.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slice-orb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slice-orb-split.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slice-orb-avatar",
+      "type": "registry:example",
+      "title": "Slice Orb as an avatar",
+      "description": "The orb beside an assistant's reply.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slice-orb.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slice-orb-avatar.tsx",
+          "type": "registry:example"
+        }
+      ]
     }
   ]
 }

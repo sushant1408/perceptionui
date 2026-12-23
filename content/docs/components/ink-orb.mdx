@@ -1,0 +1,98 @@
+---
+title: Ink Orb
+description: Two inks in a glass ball that a voice stirs.
+---
+
+<ComponentPreview name="ink-orb-demo" controls="ink-orb" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/ink-orb.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="ink-orb" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { InkOrb } from "@/components/ui/ink-orb";
+```
+
+```tsx
+<InkOrb className="size-48" />
+```
+
+Two inks hang in a glass ball and drift through each other. A voice stirs them faster and releases a little more in the middle, so it is the quietest of the orbs when it listens.
+
+`color` and `accentColor` are the two inks, and `glassColor` tints the ball. Raise `stir` and `plume` if the reaction is too quiet for your screen.
+
+The box is the size of the orb at rest: set it with `className`, such as `size-10` for an avatar. It swells up to a fifth past the box on each side, so leave a little room and don&apos;t clip its parent.
+
+`speed` multiplies how fast it moves: `1` is the pace shown here and `0` holds it still. Every prop applies while it runs, without restarting it.
+
+### React to voice
+
+`voice` is off until you turn it on. Pass `true` for the microphone, which asks for permission, and turn it off to let go of it:
+
+```tsx
+const [listening, setListening] = useState(false);
+
+<InkOrb voice={listening} />
+<Switch checked={listening} onCheckedChange={setListening} />
+```
+
+To react to a sound you already have, such as your assistant&apos;s own voice, pass its `MediaStream`. The orb listens to it and never stops it:
+
+```tsx
+<InkOrb voice={stream} />
+```
+
+`onVoiceChange` tells you what happened, so you can say so and turn your switch back:
+
+| State | Meaning |
+| --- | --- |
+| `"off"` | It was switched off. |
+| `"starting"` | It is waiting for permission, or for a first click or key press on the page. |
+| `"on"` | It is listening. |
+| `"blocked"` | The microphone was refused. |
+| `"missing"` | There is no microphone, it was unplugged, or the stream has no live sound. |
+| `"unsupported"` | This page can&apos;t offer a microphone. |
+
+Browsers only offer a microphone over HTTPS or on `localhost`. The sound is measured in the page and never leaves the browser: nothing is recorded, played back or sent.
+
+It adapts to quiet and loud voices on its own. `sensitivity` sets how strongly it reacts, `attack` how quickly it rises to a sound and `release` how slowly it settles.
+
+## Examples
+
+### Dense
+
+Thicker ink in broader folds.
+
+<ComponentPreview name="ink-orb-dense" />
+
+### As an avatar
+
+At `size-10`, beside an assistant&apos;s reply.
+
+<ComponentPreview name="ink-orb-avatar" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/ink-orb.tsx" name="InkOrbProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks. Say what your assistant is doing in text too, as the demo does.
+- It never asks for the microphone by itself. Tie `voice` to a button or switch people can find and turn off.
+- With reduced motion on, it is one still image. With `voice` on it only grows a little as the sound gets louder.
+- It pauses while it is off screen and while the tab is hidden.
