@@ -143,13 +143,13 @@ export function createVoice(onState: (state: OrbVoiceState) => void) {
     return sound;
   };
 
-  return { start, stop, read, /** Not listening, and settled. */ resting: () => !release && sound.level < 0.004 };
-}
-
-/** How loud the pitch at `x` is, from 0 (low) to 1 (high), eased between bands. */
-export function bandAt(bands: Float32Array, x: number) {
-  const at = Math.min(1, Math.max(0, x)) * (BANDS - 1);
-  const i = Math.floor(at);
-  const k = at - i;
-  return bands[i] + ((bands[i + 1] ?? bands[i]) - bands[i]) * k * k * (3 - 2 * k);
+  return {
+    start,
+    stop,
+    read,
+    /** Lets go of everything without reporting it, for an orb that is going away. */
+    dispose: end,
+    /** Not listening, and settled. */
+    resting: () => !release && sound.level < 0.004,
+  };
 }

@@ -12406,6 +12406,36 @@
       ]
     },
     {
+      "name": "pearl-orb",
+      "type": "registry:ui",
+      "title": "Pearl Orb",
+      "description": "A glossy droplet that swells and ripples with a voice.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/pearl-orb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ink-orb",
+      "type": "registry:ui",
+      "title": "Ink Orb",
+      "description": "Two inks in a glass ball that a voice stirs.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/ink-orb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "aurora-background-demo",
       "type": "registry:example",
       "title": "Aurora Background demo",
