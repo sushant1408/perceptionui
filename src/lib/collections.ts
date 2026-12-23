@@ -4,14 +4,13 @@ import { backgroundSlugs, chartSlugs, orbSlugs, textSlugs } from "./families";
 /** A gallery page and what's in it. `sketch` names the drawing its card shows; "text" draws letters. */
 export type Collection = { title: string; href: string; line: string; sketch: string };
 
-/** Every gallery, in the order they're offered. A new collection joins Explore and the home page from here. */
+/** The galleries on offer, in order. Utilities has a page too, but it's left to the docs. A new collection joins Explore and the home page from here. */
 export const COLLECTIONS: Collection[] = [
   { title: "Components", href: "/components", line: "Inputs, overlays, navigation and more.", sketch: "dialog" },
   { title: "Text animations", href: "/text-animations", line: "Text that arrives, loops and swaps.", sketch: "text" },
   { title: "Charts", href: "/charts", line: "Data that tells its story as it arrives.", sketch: "chart-bar" },
   { title: "Backgrounds", href: "/backgrounds", line: "Motion that stays behind the content.", sketch: "waves-background" },
   { title: "Orbs", href: "/orbs", line: "Something to talk to that shows it's listening.", sketch: "pearl-orb" },
-  { title: "Utilities", href: "/utilities", line: "The motion and CSS for your own elements.", sketch: "scroll-fade" },
 ];
 
 type Pages = Parameters<typeof catalogEntries>[0];

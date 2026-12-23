@@ -353,6 +353,13 @@ html:has([data-slot="site-header"]) {
   --sk-3: oklch(0.68 0.004 106);
 }
 
+/* The home page's walls of screenshots: each column holds two copies, so half its height is a full turn. */
+@keyframes wall-drift {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
 /* The favorite heart's pop when it's saved: a quick overshoot back to full size. */
 @keyframes heart-pop {
   from {
