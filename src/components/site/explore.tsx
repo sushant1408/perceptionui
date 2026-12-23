@@ -1,10 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import type { collectionsOf } from "@/lib/collections";
+import { type Collection, COLLECTIONS } from "@/lib/collections";
 import { cn } from "@/registry/perception/lib/utils";
 import { SKETCHES } from "./sketches";
-
-type Collections = ReturnType<typeof collectionsOf>;
 
 // Each card is a stack of sheets: they lie nearly flush at rest and fan out while the card is
 // pointed at or focused. 420ms out, 300ms back, like the gallery cards; reduced motion keeps them still.
@@ -24,10 +22,10 @@ const Letters = () => (
 );
 
 /** One card per collection, each a link to its gallery. The rows stretch to fill the width, whatever the number. */
-export function CollectionCards({ collections }: { collections: Collections }) {
+export function CollectionCards({ collections = COLLECTIONS }: { collections?: Collection[] }) {
   return (
     <ul className="flex flex-wrap gap-4">
-      {collections.map(({ title, href, line, sketch, count }) => {
+      {collections.map(({ title, href, line, sketch }) => {
         const Sketch = sketch === "text" ? Letters : SKETCHES[sketch];
         return (
           <li
@@ -50,14 +48,12 @@ export function CollectionCards({ collections }: { collections: Collections }) {
               </div>
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-1 py-3 pe-4 sm:px-4 sm:pt-3 sm:pb-4">
-              {/* The link covers the whole card; its name is the title and the count. */}
+              {/* The link covers the whole card; its name is the title. */}
               <Link
                 href={href}
-                className="flex items-center gap-2 font-medium outline-none after:absolute after:inset-0 after:rounded-[inherit] after:outline-1 after:-outline-offset-1 after:outline-transparent after:transition-[outline-color,box-shadow] after:duration-150 focus-visible:after:outline-ring focus-visible:after:ring-2 focus-visible:after:ring-ring/20"
+                className="font-medium outline-none after:absolute after:inset-0 after:rounded-[inherit] after:outline-1 after:-outline-offset-1 after:outline-transparent after:transition-[outline-color,box-shadow] after:duration-150 focus-visible:after:outline-ring focus-visible:after:ring-2 focus-visible:after:ring-ring/20"
               >
-                <span className="whitespace-nowrap">{title}</span>
-                <span className="font-mono text-xs font-normal text-muted-foreground tabular-nums">{count}</span>
-                {/* In the corner, so its place beside the title isn't held while it's hidden. */}
+                {title}
                 <ArrowRight
                   aria-hidden
                   className="absolute end-4 top-4 size-4 text-muted-foreground opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover/card:translate-x-0.5 group-hover/card:opacity-100 group-has-[:focus-visible]/card:opacity-100 motion-reduce:transition-none"
@@ -73,13 +69,13 @@ export function CollectionCards({ collections }: { collections: Collections }) {
 }
 
 /** The end of a gallery page: a way on to every other collection. */
-export function Explore({ collections, current }: { collections: Collections; current: string }) {
+export function Explore({ current }: { current: string }) {
   return (
     <section aria-labelledby="explore-title" className="flex flex-col gap-6 border-t border-border pt-12">
       <h2 id="explore-title" className="text-2xl font-semibold tracking-[-0.03em]">
         Explore more
       </h2>
-      <CollectionCards collections={collections.filter(({ href }) => href !== current)} />
+      <CollectionCards collections={COLLECTIONS.filter(({ href }) => href !== current)} />
     </section>
   );
 }

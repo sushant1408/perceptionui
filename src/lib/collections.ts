@@ -14,28 +14,10 @@ export const COLLECTIONS: Collection[] = [
   { title: "Utilities", href: "/utilities", line: "The motion and CSS for your own elements.", sketch: "scroll-fade" },
 ];
 
-const claimed: Record<string, string[]> = {
-  "/text-animations": textSlugs,
-  "/charts": chartSlugs,
-  "/backgrounds": backgroundSlugs,
-  "/orbs": orbSlugs,
-};
-
 type Pages = Parameters<typeof catalogEntries>[0];
 
 /** The component pages no other collection claims. */
 export function componentEntries(pages: Pages) {
-  const elsewhere = new Set(Object.values(claimed).flat());
+  const elsewhere = new Set([...textSlugs, ...chartSlugs, ...backgroundSlugs, ...orbSlugs]);
   return catalogEntries(pages, "components").filter((entry) => !elsewhere.has(slugOf(entry)));
-}
-
-/** Every collection with how many pages it has. */
-export function collectionsOf(pages: Pages): (Collection & { count: number })[] {
-  const slugs = new Set(catalogEntries(pages, "components").map(slugOf));
-  const countOf = (href: string) => {
-    if (href === "/components") return componentEntries(pages).length;
-    if (href === "/utilities") return catalogEntries(pages, "utilities").length;
-    return claimed[href].filter((slug) => slugs.has(slug)).length;
-  };
-  return COLLECTIONS.map((collection) => ({ ...collection, count: countOf(collection.href) }));
 }

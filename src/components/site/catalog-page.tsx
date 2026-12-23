@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 import type { CatalogEntry } from "@/lib/catalog";
 import type { textGroups } from "@/lib/families";
-import { collectionsOf } from "@/lib/collections";
-import { source } from "@/lib/source";
 import { CatalogGrid } from "./catalog-grid";
 import { Explore } from "./explore";
 import { SiteFooter } from "./site-footer";
@@ -39,7 +37,7 @@ export function CatalogPage({
         </div>
         {lead}
         <CatalogGrid entries={entries} groups={groups} searchLabel={searchLabel} favorites={favorites} />
-        <Explore collections={collectionsOf(source.getPages())} current={path} />
+        <Explore current={path} />
       </main>
       <SiteFooter />
     </div>
