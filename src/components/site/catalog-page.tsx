@@ -1,12 +1,16 @@
 import type { ReactNode } from "react";
 import type { CatalogEntry } from "@/lib/catalog";
 import type { textGroups } from "@/lib/families";
+import { collectionsOf } from "@/lib/collections";
+import { source } from "@/lib/source";
 import { CatalogGrid } from "./catalog-grid";
+import { Explore } from "./explore";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
-/** A gallery page: the site header, a title and intro, anything in `lead`, and the grid of docs pages. */
+/** A gallery page: the site header, a title and intro, anything in `lead`, the grid of docs pages, and a way on to the other galleries. */
 export function CatalogPage({
+  path,
   title,
   intro,
   entries,
@@ -15,6 +19,8 @@ export function CatalogPage({
   groups,
   lead,
 }: {
+  /** The page's own address, which Explore leaves out. */
+  path: string;
   title: string;
   intro: ReactNode;
   entries: CatalogEntry[];
@@ -33,6 +39,7 @@ export function CatalogPage({
         </div>
         {lead}
         <CatalogGrid entries={entries} groups={groups} searchLabel={searchLabel} favorites={favorites} />
+        <Explore collections={collectionsOf(source.getPages())} current={path} />
       </main>
       <SiteFooter />
     </div>
