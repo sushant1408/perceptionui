@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CatalogPage } from "@/components/site/catalog-page";
 import { catalogEntries, slugOf } from "@/lib/catalog";
-import { backgroundSlugs } from "@/lib/families";
+import { backgroundGroups, backgroundSlugs } from "@/lib/families";
 import { shareMetadata } from "@/lib/share";
 import { source } from "@/lib/source";
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function BackgroundsPage() {
-  // In sidebar order, so the gallery reads like the docs section.
+  // In group order, so the numbers on the cards follow the chips.
   const bySlug = new Map(catalogEntries(source.getPages(), "components").map((entry) => [slugOf(entry), entry]));
   const entries = backgroundSlugs.flatMap((slug) => bySlug.get(slug) ?? []);
   return (
@@ -24,6 +24,7 @@ export default function BackgroundsPage() {
       title="Backgrounds"
       intro={`${entries.length} animated backgrounds that sit behind your content. Each one installs as a single file with no dependencies, and every setting is a prop.`}
       entries={entries}
+      groups={backgroundGroups}
       searchLabel="Search backgrounds"
       favorites
     />

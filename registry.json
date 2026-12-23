@@ -12406,6 +12406,126 @@
       ]
     },
     {
+      "name": "tiles-background",
+      "type": "registry:ui",
+      "title": "Tiles Background",
+      "description": "Small squares that turn over where the pointer passes, then turn back.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/tiles-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "grain-background",
+      "type": "registry:ui",
+      "title": "Grain Background",
+      "description": "A grainy gradient of three colors that drift into each other.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/grain-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-background",
+      "type": "registry:ui",
+      "title": "Dither Background",
+      "description": "Soft light broken into chunky pixels, like an old screen.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/dither-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "matrix-background",
+      "type": "registry:ui",
+      "title": "Matrix Background",
+      "description": "A dot matrix of lamps that plays one pattern after another.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/matrix-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "engrave-background",
+      "type": "registry:ui",
+      "title": "Engrave Background",
+      "description": "Rolling hills drawn in fine lines, the way a banknote is.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/engrave-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pendulum-background",
+      "type": "registry:ui",
+      "title": "Pendulum Background",
+      "description": "A row of pendulums that drift into waves and back into line.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/pendulum-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "charge-background",
+      "type": "registry:ui",
+      "title": "Charge Background",
+      "description": "Curved lines of force between charges that pull on each other.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/charge-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "harp-background",
+      "type": "registry:ui",
+      "title": "Harp Background",
+      "description": "Taut strings that ring when the pointer crosses them.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/harp-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pearl-orb",
       "type": "registry:ui",
       "title": "Pearl Orb",
@@ -13792,6 +13912,382 @@
       "files": [
         {
           "path": "src/registry/perception/examples/resonance-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tiles-background-demo",
+      "type": "registry:example",
+      "title": "Tiles Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tiles-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tiles-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tiles-background-large",
+      "type": "registry:example",
+      "title": "Tiles Background, large",
+      "description": "Big squares, close together.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tiles-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tiles-background-large.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tiles-background-card",
+      "type": "registry:example",
+      "title": "Tiles Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/tiles-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/tiles-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "grain-background-demo",
+      "type": "registry:example",
+      "title": "Grain Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/grain-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/grain-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "grain-background-coarse",
+      "type": "registry:example",
+      "title": "Grain Background, coarse",
+      "description": "Large, flickering grain.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/grain-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/grain-background-coarse.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "grain-background-card",
+      "type": "registry:example",
+      "title": "Grain Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/grain-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/grain-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dither-background-demo",
+      "type": "registry:example",
+      "title": "Dither Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dither-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dither-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dither-background-chunky",
+      "type": "registry:example",
+      "title": "Dither Background, chunky",
+      "description": "Large pixels in two tones.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dither-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dither-background-chunky.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dither-background-card",
+      "type": "registry:example",
+      "title": "Dither Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dither-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dither-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "matrix-background-demo",
+      "type": "registry:example",
+      "title": "Matrix Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/matrix-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/matrix-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "matrix-background-large",
+      "type": "registry:example",
+      "title": "Matrix Background, large",
+      "description": "Big lamps with three levels of brightness.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/matrix-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/matrix-background-large.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "matrix-background-card",
+      "type": "registry:example",
+      "title": "Matrix Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/matrix-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/matrix-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "engrave-background-demo",
+      "type": "registry:example",
+      "title": "Engrave Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/engrave-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/engrave-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "engrave-background-bold",
+      "type": "registry:example",
+      "title": "Engrave Background, bold",
+      "description": "Wide lines at a steep angle.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/engrave-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/engrave-background-bold.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "engrave-background-card",
+      "type": "registry:example",
+      "title": "Engrave Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/engrave-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/engrave-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pendulum-background-demo",
+      "type": "registry:example",
+      "title": "Pendulum Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pendulum-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pendulum-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pendulum-background-few",
+      "type": "registry:example",
+      "title": "Pendulum Background, few",
+      "description": "A dozen large ones that line up every minute.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pendulum-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pendulum-background-few.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pendulum-background-card",
+      "type": "registry:example",
+      "title": "Pendulum Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pendulum-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pendulum-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "charge-background-demo",
+      "type": "registry:example",
+      "title": "Charge Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/charge-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/charge-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "charge-background-pair",
+      "type": "registry:example",
+      "title": "Charge Background, pair",
+      "description": "One pair with many lines.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/charge-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/charge-background-pair.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "charge-background-card",
+      "type": "registry:example",
+      "title": "Charge Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/charge-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/charge-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "harp-background-demo",
+      "type": "registry:example",
+      "title": "Harp Background demo",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/harp-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/harp-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "harp-background-wide",
+      "type": "registry:example",
+      "title": "Harp Background, wide",
+      "description": "Fewer, thicker strings that ring for longer.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/harp-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/harp-background-wide.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "harp-background-card",
+      "type": "registry:example",
+      "title": "Harp Background in a card",
+      "description": "The background behind a card header.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/harp-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/harp-background-card.tsx",
           "type": "registry:example"
         }
       ]

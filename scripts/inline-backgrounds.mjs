@@ -32,6 +32,14 @@ export const BACKGROUNDS = [
   "strands-background",
   "flock-background",
   "resonance-background",
+  "tiles-background",
+  "grain-background",
+  "dither-background",
+  "matrix-background",
+  "engrave-background",
+  "pendulum-background",
+  "charge-background",
+  "harp-background",
 ];
 
 export const ORBS = ["pearl-orb", "ink-orb", "spool-orb", "quill-orb", "slice-orb"];

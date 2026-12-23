@@ -21,10 +21,10 @@ const columns = [
   {
     title: "Start with",
     links: [
-      { href: "/docs/components/dialog", label: "Dialog" },
-      { href: "/docs/components/color-picker", label: "Color Picker" },
-      { href: "/docs/components/date-picker", label: "Date Picker" },
       { href: "/docs/components/sidebar", label: "Sidebar" },
+      { href: "/docs/components/color-picker", label: "Color Picker" },
+      { href: "/docs/components/silk-background", label: "Silk Background" },
+      { href: "/docs/components/scramble-text", label: "Scramble Text" },
     ],
   },
   {

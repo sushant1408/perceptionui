@@ -1,0 +1,75 @@
+---
+title: Engrave Background
+description: Rolling hills drawn in fine lines, the way a banknote is.
+---
+
+<ComponentPreview name="engrave-background-demo" controls="engrave-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/engrave-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="engrave-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { EngraveBackground } from "@/components/ui/engrave-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <EngraveBackground accentColor="var(--brand)" />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+The ground rises and falls slowly, and only lines describe it: thin in the light, thick in the shade, crossed where it is darkest. The pointer raises a hill of its own.
+
+It covers the whole area, so keep `opacity` low behind small text.
+
+It draws with WebGL2, which every current browser has. Without it, or on a device that can&apos;t draw into float textures, the area stays empty and your content is unaffected.
+
+Pass your brand color to `accentColor`. It defaults to your theme's `--primary`, which in a black-and-white theme is close to black or white, so the accent barely shows. `color`, for everything else, defaults to `--muted-foreground`.
+
+`speed` multiplies how fast everything moves: `1` is the pace shown here and `0` holds it still. Every prop applies while it runs, without restarting it.
+
+In light mode the neutral ink is darker against the page, so the marks stand out more than in dark mode. Lower `opacity` if they compete with the text on top.
+
+## Examples
+
+### Bold
+
+Wide lines at a steep angle.
+
+<ComponentPreview name="engrave-background-bold" />
+
+### In a card
+
+The background draws on a transparent canvas, so inside a card it sits on the card&apos;s own surface.
+
+<ComponentPreview name="engrave-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/engrave-background.tsx" name="EngraveBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- With reduced motion on, it shows one still frame and redraws only when its size or the theme changes.
+- It pauses while it is off screen and while the tab is hidden.
+- It answers the pointer only as decoration: nothing it does on hover or click carries meaning. Set `interactive={false}` to turn that off.

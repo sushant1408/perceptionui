@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AccentProvider } from "@/components/home/accent";
 import { Chapter } from "@/components/home/chapter";
+import { CollectionWall } from "@/components/home/collection-wall";
 import { ColorLab } from "@/components/home/color-lab";
 import { DetailPlates } from "@/components/home/detail-plates";
 import { Faq } from "@/components/home/faq";
@@ -12,12 +13,9 @@ import { InstallSteps } from "@/components/home/install-steps";
 import { KeyboardLab } from "@/components/home/keyboard-lab";
 import { MotionLab } from "@/components/home/motion-lab";
 import { Showcase } from "@/components/home/showcase";
-import { CollectionCards } from "@/components/site/explore";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { catalogEntries } from "@/lib/catalog";
-import { collectionsOf } from "@/lib/collections";
-import { source } from "@/lib/source";
+import { COLLECTIONS } from "@/lib/collections";
 import { shareMetadata, SITE } from "@/lib/share";
 import { buttonVariants } from "@/registry/perception/ui/button";
 
@@ -37,7 +35,6 @@ const structuredData = {
 };
 
 export default function Home() {
-  const components = catalogEntries(source.getPages(), "components");
   return (
     <AccentProvider>
       <script
@@ -99,11 +96,12 @@ export default function Home() {
           </Chapter>
           <Chapter
             id="collection"
+            wide
             n="07"
-            title={`Explore all ${components.length}.`}
+            title="Explore everything."
             lead="Pick a collection. Every component in it has its own page with live examples, every prop and the code to copy."
           >
-            <CollectionCards collections={collectionsOf(source.getPages())} />
+            <CollectionWall collections={COLLECTIONS} />
           </Chapter>
           <Chapter
             id="faq"

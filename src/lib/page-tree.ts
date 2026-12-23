@@ -1,7 +1,7 @@
 import { findNeighbour } from "fumadocs-core/page-tree";
 import type * as PageTree from "fumadocs-core/page-tree";
 import { createElement } from "react";
-import { backgroundSlugs, chartSlugs, orbSlugs, textGroups, textSlugs } from "@/lib/families";
+import { backgroundGroups, backgroundSlugs, chartSlugs, type Group, orbSlugs, textGroups, textSlugs } from "@/lib/families";
 
 /**
  * Clears the docs tree's own name. Fumadocs names the root "Docs" and search shows that
@@ -38,10 +38,10 @@ const isLifted = (node: PageTree.Node) => isTextPage(node) || isChartPage(node) 
 const ordered = (pages: PageTree.Node[], slugs: string[]): PageTree.Node[] =>
   slugs.flatMap((slug) => pages.filter((page) => slugOfPage(page) === slug));
 
-/** The text pages under a heading per group, in group order. A group with no pages gets no heading. */
-const grouped = (pages: PageTree.Node[]): PageTree.Node[] =>
-  textGroups.flatMap((group) => {
-    const own = group.slugs.flatMap((slug) => pages.filter((page) => slugOfPage(page) === slug));
+/** The pages under a heading per group, in group order. A group with no pages gets no heading. */
+const grouped = (pages: PageTree.Node[], groups: Group[]): PageTree.Node[] =>
+  groups.flatMap((group) => {
+    const own = ordered(pages, group.slugs);
     return own.length ? [{ type: "separator" as const, name: group.name }, ...own] : [];
   });
 
@@ -60,9 +60,9 @@ export const sidebarSections = {
   root: (node: PageTree.Root): PageTree.Root => {
     const children = node.children.flatMap((child): PageTree.Node[] => {
       if (child.type !== "folder" || !child.children.some(isLifted)) return [mark(child, "general")];
-      const text: PageTree.Folder = { type: "folder", $id: "text-animations", name: "Text animations", children: grouped(child.children.filter(isTextPage)) };
+      const text: PageTree.Folder = { type: "folder", $id: "text-animations", name: "Text animations", children: grouped(child.children.filter(isTextPage), textGroups) };
       const charts: PageTree.Folder = { type: "folder", $id: "charts", name: "Charts", children: ordered(child.children.filter(isChartPage), chartSlugs) };
-      const backgrounds: PageTree.Folder = { type: "folder", $id: "backgrounds", name: "Backgrounds", children: ordered(child.children.filter(isBackgroundPage), backgroundSlugs) };
+      const backgrounds: PageTree.Folder = { type: "folder", $id: "backgrounds", name: "Backgrounds", children: grouped(child.children.filter(isBackgroundPage), backgroundGroups) };
       const orbs: PageTree.Folder = { type: "folder", $id: "orbs", name: "Orbs", children: ordered(child.children.filter(isOrbPage), orbSlugs) };
       const components = child.children.filter((page) => !isLifted(page));
       const sections: [PageTree.Folder, SidebarSection][] = [
