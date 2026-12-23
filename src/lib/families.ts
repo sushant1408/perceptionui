@@ -1,5 +1,3 @@
-import type { CatalogEntry } from "./catalog";
-
 export type Family = { name: string; line: string; slugs: string[] };
 
 /** Every component, by family. A test checks this covers the docs exactly, so a new component can't go missing. */
@@ -53,16 +51,3 @@ export const textGroups: TextGroup[] = [
 ];
 
 export const textSlugs = textGroups.flatMap((group) => group.slugs);
-
-const slugOf = (entry: CatalogEntry) => entry.url.split("/").pop() ?? "";
-
-/** The entries grouped by family, in family order. Families with none of the entries are left out. */
-export function groupEntries(entries: CatalogEntry[]) {
-  const bySlug = new Map(entries.map((entry) => [slugOf(entry), entry]));
-  return families
-    .map((family) => ({
-      ...family,
-      entries: family.slugs.map((slug) => bySlug.get(slug)).filter((entry): entry is CatalogEntry => Boolean(entry)),
-    }))
-    .filter((family) => family.entries.length > 0);
-}

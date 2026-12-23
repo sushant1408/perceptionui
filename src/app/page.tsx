@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AccentProvider } from "@/components/home/accent";
 import { Chapter } from "@/components/home/chapter";
-import { CollectionIndex } from "@/components/home/collection-index";
 import { ColorLab } from "@/components/home/color-lab";
 import { DetailPlates } from "@/components/home/detail-plates";
 import { Faq } from "@/components/home/faq";
@@ -13,9 +12,11 @@ import { InstallSteps } from "@/components/home/install-steps";
 import { KeyboardLab } from "@/components/home/keyboard-lab";
 import { MotionLab } from "@/components/home/motion-lab";
 import { Showcase } from "@/components/home/showcase";
+import { CollectionCards } from "@/components/site/explore";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { catalogEntries } from "@/lib/catalog";
+import { collectionsOf } from "@/lib/collections";
 import { source } from "@/lib/source";
 import { shareMetadata, SITE } from "@/lib/share";
 import { buttonVariants } from "@/registry/perception/ui/button";
@@ -99,10 +100,10 @@ export default function Home() {
           <Chapter
             id="collection"
             n="07"
-            title={`All ${components.length}, at a glance.`}
-            lead="Every component has its own page with live examples, every prop and the code to copy."
+            title={`Explore all ${components.length}.`}
+            lead="Pick a collection. Every component in it has its own page with live examples, every prop and the code to copy."
           >
-            <CollectionIndex entries={components} />
+            <CollectionCards collections={collectionsOf(source.getPages())} />
           </Chapter>
           <Chapter
             id="faq"

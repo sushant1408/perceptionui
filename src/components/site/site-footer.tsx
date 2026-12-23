@@ -14,11 +14,6 @@ const columns = [
     title: "Product",
     links: [
       { href: "/components", label: "Components" },
-      { href: "/text-animations", label: "Text animations" },
-      { href: "/charts", label: "Charts" },
-      { href: "/backgrounds", label: "Backgrounds" },
-      { href: "/orbs", label: "Orbs" },
-      { href: "/utilities", label: "Utilities" },
       { href: "/docs", label: "Docs" },
       { href: "/docs/installation", label: "Installation" },
     ],
@@ -42,7 +37,7 @@ const columns = [
   },
 ];
 
-/** The site's footer: every section, a few components to start with, and the project, then the name set huge. `children` adds controls under the blurb. */
+/** The site's footer: the components, the docs, a few components to start with, and the project, then the name set huge. `children` adds controls under the blurb. */
 export function SiteFooter({ children }: { children?: ReactNode }) {
   return (
     <footer className="overflow-hidden border-t border-border">

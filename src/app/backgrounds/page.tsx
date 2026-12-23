@@ -20,6 +20,7 @@ export default function BackgroundsPage() {
   const entries = backgroundSlugs.flatMap((slug) => bySlug.get(slug) ?? []);
   return (
     <CatalogPage
+      path="/backgrounds"
       title="Backgrounds"
       intro={`${entries.length} animated backgrounds that sit behind your content. Each one installs as a single file with no dependencies, and every setting is a prop.`}
       entries={entries}

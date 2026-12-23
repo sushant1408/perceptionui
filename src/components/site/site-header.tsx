@@ -3,11 +3,16 @@ import { Suspense } from "react";
 import { Logo } from "@/components/brand/logo";
 import { SiteThemeSwitcher } from "@/components/site/site-theme-switcher";
 import { cn } from "@/registry/perception/lib/utils";
-import { GitHubStars, GitHubStarsLink } from "./github-stars";
+import { builtStars } from "@/lib/github-stars";
+import { GitHubStarsLink, LiveGitHubStars } from "./github-stars";
 import { SearchButton } from "./search-button";
 
 const linkLook =
   "inline-flex h-10 items-center rounded-md px-3 text-sm font-medium text-muted-foreground outline-1 -outline-offset-1 outline-transparent transition-[color,outline-color,box-shadow] duration-150 ease-out hover:text-foreground focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/20";
+
+async function HeaderStars() {
+  return <LiveGitHubStars built={await builtStars()} />;
+}
 
 /** The site's top bar, kept in view as the page scrolls: logo, the docs link, the GitHub link with its stars, and the theme toggle. */
 export function SiteHeader() {
@@ -28,9 +33,8 @@ export function SiteHeader() {
             Docs
           </Link>
         </nav>
-        {/* The count is cached for an hour; until it's read, the plain link holds its place. */}
         <Suspense fallback={<GitHubStarsLink stars={null} />}>
-          <GitHubStars />
+          <HeaderStars />
         </Suspense>
         <SiteThemeSwitcher variant="menu" />
       </div>

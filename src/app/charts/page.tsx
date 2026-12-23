@@ -21,6 +21,7 @@ export default function ChartsPage() {
   const entries = chartSlugs.flatMap((slug) => bySlug.get(slug) ?? []);
   return (
     <CatalogPage
+      path="/charts"
       title="Charts"
       intro={`${entries.length} chart types on Recharts. Each one has its own page with examples, the install steps and the API.`}
       lead={<ChartGuide />}

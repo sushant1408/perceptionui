@@ -20,6 +20,7 @@ export default function OrbsPage() {
   const entries = orbSlugs.flatMap((slug) => bySlug.get(slug) ?? []);
   return (
     <CatalogPage
+      path="/orbs"
       title="Orbs"
       intro={`${entries.length} animated orbs for assistants and voice interfaces. Turn on one prop and an orb reacts to the microphone or to your assistant's own voice.`}
       entries={entries}
