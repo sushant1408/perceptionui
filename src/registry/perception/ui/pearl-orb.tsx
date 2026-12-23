@@ -317,8 +317,8 @@ interface OrbProps {
 type OrbLayerProps<P> = Required<Pick<OrbProps, "speed" | "voice" | "sensitivity" | "attack" | "release">> &
   Pick<OrbProps, "className" | "onVoiceChange"> & { slot: string; colors: string[]; props: P };
 
-/** `dt` follows `speed` and is 0 with reduced motion. `real` is the unscaled frame time. Sizes are in CSS pixels. */
-type OrbFrame = { dt: number; real: number; still: boolean; sound: Sound; colors: RGB[]; width: number; height: number; dpr: number };
+/** `dt` follows `speed` and is 0 with reduced motion. `real` is the unscaled frame time. `grow` scales the whole orb. Sizes are in CSS pixels. */
+type OrbFrame = { dt: number; grow: number; real: number; still: boolean; sound: Sound; colors: RGB[]; width: number; height: number; dpr: number };
 type OrbScene = { frame(frame: OrbFrame): void; dispose?(): void };
 
 /** The orb at rest, as a share of its canvas. The rest is room to swell. */
@@ -382,7 +382,8 @@ function OrbLayer<P>(props: OrbLayerProps<P> & { setup: (canvas: HTMLCanvasEleme
         const heard = hearing.read(real, latest.current);
         // With reduced motion a voice only makes it swell, and gently.
         const sound = still ? { level: heard.level * 0.35, bands: SILENT } : heard;
-        scene.frame({ dt, real, still, sound, colors, ...size });
+        const grow = still ? 1 + sound.level * 0.2 : 1;
+        scene.frame({ dt, grow, real, still, sound, colors, ...size });
       },
     });
     redraw.current = loop.redraw;
@@ -486,10 +487,10 @@ const HEAD = `#version 300 es
 precision highp float;
 out vec4 o;
 uniform vec2 u_res;
-uniform float u_level;
+uniform float u_level, u_grow;
 uniform vec4 u_b0, u_b1, u_b2, u_b3;
 uniform vec3 u_c0, u_c1, u_c2;
-#define R (min(u_res.x,u_res.y)*${RADIUS.toFixed(3)})
+#define R (min(u_res.x,u_res.y)*${RADIUS.toFixed(3)}*u_grow)
 #define px (1.0/R)
 vec2 at(){ return (gl_FragCoord.xy-0.5*u_res)/R; }
 `;
@@ -511,6 +512,7 @@ function ShaderOrb<P>({ fragment, create, ...props }: OrbLayerProps<P> & {
             const { bands, level } = frame.sound;
             program.set("u_res", [canvas.width, canvas.height]);
             program.set("u_level", level);
+            program.set("u_grow", frame.grow);
             for (let i = 0; i < 4; i++) program.set(`u_b${i}`, [...bands.subarray(i * 4, i * 4 + 4)]);
             frame.colors.forEach((color, i) => program.set(`u_c${i}`, color));
             for (const [name, value] of Object.entries(scene.uniforms(frame))) program.set(name, value);

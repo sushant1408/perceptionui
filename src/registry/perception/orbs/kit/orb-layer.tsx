@@ -26,8 +26,8 @@ export interface OrbProps {
 export type OrbLayerProps<P> = Required<Pick<OrbProps, "speed" | "voice" | "sensitivity" | "attack" | "release">> &
   Pick<OrbProps, "className" | "onVoiceChange"> & { slot: string; colors: string[]; props: P };
 
-/** `dt` follows `speed` and is 0 with reduced motion. `real` is the unscaled frame time. Sizes are in CSS pixels. */
-export type OrbFrame = { dt: number; real: number; still: boolean; sound: Sound; colors: RGB[]; width: number; height: number; dpr: number };
+/** `dt` follows `speed` and is 0 with reduced motion. `real` is the unscaled frame time. `grow` scales the whole orb. Sizes are in CSS pixels. */
+export type OrbFrame = { dt: number; grow: number; real: number; still: boolean; sound: Sound; colors: RGB[]; width: number; height: number; dpr: number };
 export type OrbScene = { frame(frame: OrbFrame): void; dispose?(): void };
 
 /** The orb at rest, as a share of its canvas. The rest is room to swell. */
@@ -91,7 +91,8 @@ export function OrbLayer<P>(props: OrbLayerProps<P> & { setup: (canvas: HTMLCanv
         const heard = hearing.read(real, latest.current);
         // With reduced motion a voice only makes it swell, and gently.
         const sound = still ? { level: heard.level * 0.35, bands: SILENT } : heard;
-        scene.frame({ dt, real, still, sound, colors, ...size });
+        const grow = still ? 1 + sound.level * 0.2 : 1;
+        scene.frame({ dt, grow, real, still, sound, colors, ...size });
       },
     });
     redraw.current = loop.redraw;

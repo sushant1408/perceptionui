@@ -12436,6 +12436,51 @@
       ]
     },
     {
+      "name": "spool-orb",
+      "type": "registry:ui",
+      "title": "Spool Orb",
+      "description": "A globe of fine thread, each strand shaking at its own pitch.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/spool-orb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "quill-orb",
+      "type": "registry:ui",
+      "title": "Quill Orb",
+      "description": "A turning ball of pins that rise with a voice.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/quill-orb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slice-orb",
+      "type": "registry:ui",
+      "title": "Slice Orb",
+      "description": "A flat disc cut into bars that a voice slides apart.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/slice-orb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "aurora-background-demo",
       "type": "registry:example",
       "title": "Aurora Background demo",
