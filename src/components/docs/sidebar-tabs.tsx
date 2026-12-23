@@ -1,13 +1,13 @@
 "use client";
 
-import { CaseSensitive, ChartArea, ImageIcon, LayoutGrid, Puzzle } from "lucide-react";
+import { AudioLines, CaseSensitive, ChartArea, ImageIcon, LayoutGrid, Puzzle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
-import { backgroundSlugs as backgroundSlugList, chartSlugs as chartSlugList, textSlugs as textSlugList } from "@/lib/families";
+import { backgroundSlugs as backgroundSlugList, chartSlugs as chartSlugList, orbSlugs as orbSlugList, textSlugs as textSlugList } from "@/lib/families";
 import { ToggleGroup, ToggleGroupItem } from "@/registry/perception/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/perception/ui/tooltip";
 
-type SidebarTab = "all" | "components" | "text" | "charts" | "backgrounds";
+type SidebarTab = "all" | "components" | "text" | "charts" | "backgrounds" | "orbs";
 
 // One choice shared by the desktop sidebar and the mobile drawer, which each render the tabs. It
 // lives as long as the docs layout, so it holds across pages and starts over at All on reload.
@@ -35,6 +35,7 @@ const subscribe = (listener: () => void) => {
 const textSlugs = new Set(textSlugList);
 const chartSlugs = new Set(chartSlugList);
 const backgroundSlugs = new Set(backgroundSlugList);
+const orbSlugs = new Set(orbSlugList);
 
 /** The tab whose section holds this page. */
 function tabFor(pathname: string): SidebarTab | null {
@@ -42,6 +43,7 @@ function tabFor(pathname: string): SidebarTab | null {
   if (!slug) return null;
   if (textSlugs.has(slug)) return "text";
   if (chartSlugs.has(slug)) return "charts";
+  if (orbSlugs.has(slug)) return "orbs";
   return backgroundSlugs.has(slug) ? "backgrounds" : "components";
 }
 
@@ -51,6 +53,7 @@ const tabs = [
   { value: "text", label: "Text animations", icon: CaseSensitive },
   { value: "charts", label: "Charts", icon: ChartArea },
   { value: "backgrounds", label: "Backgrounds", icon: ImageIcon },
+  { value: "orbs", label: "Orbs", icon: AudioLines },
 ] as const;
 
 /** Icon tabs above the docs sidebar that narrow it to one section. Each names itself in a tooltip. */

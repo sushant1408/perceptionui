@@ -17,6 +17,7 @@ const columns = [
       { href: "/text-animations", label: "Text animations" },
       { href: "/charts", label: "Charts" },
       { href: "/backgrounds", label: "Backgrounds" },
+      { href: "/orbs", label: "Orbs" },
       { href: "/utilities", label: "Utilities" },
       { href: "/docs", label: "Docs" },
       { href: "/docs/installation", label: "Installation" },

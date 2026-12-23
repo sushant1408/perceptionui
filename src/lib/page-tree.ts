@@ -1,7 +1,7 @@
 import { findNeighbour } from "fumadocs-core/page-tree";
 import type * as PageTree from "fumadocs-core/page-tree";
 import { createElement } from "react";
-import { backgroundSlugs, chartSlugs, textGroups, textSlugs } from "@/lib/families";
+import { backgroundSlugs, chartSlugs, orbSlugs, textGroups, textSlugs } from "@/lib/families";
 
 /**
  * Clears the docs tree's own name. Fumadocs names the root "Docs" and search shows that
@@ -31,7 +31,8 @@ const slugOfPage = (node: PageTree.Node) => (node.type === "page" ? node.url.rep
 const isTextPage = (node: PageTree.Node) => textSlugs.includes(slugOfPage(node));
 const isChartPage = (node: PageTree.Node) => chartSlugs.includes(slugOfPage(node));
 const isBackgroundPage = (node: PageTree.Node) => backgroundSlugs.includes(slugOfPage(node));
-const isLifted = (node: PageTree.Node) => isTextPage(node) || isChartPage(node) || isBackgroundPage(node);
+const isOrbPage = (node: PageTree.Node) => orbSlugs.includes(slugOfPage(node));
+const isLifted = (node: PageTree.Node) => isTextPage(node) || isChartPage(node) || isBackgroundPage(node) || isOrbPage(node);
 
 /** The pages in the order of `slugs`. */
 const ordered = (pages: PageTree.Node[], slugs: string[]): PageTree.Node[] =>
@@ -45,14 +46,14 @@ const grouped = (pages: PageTree.Node[]): PageTree.Node[] =>
   });
 
 /** The sidebar section a top-level node belongs to, for the sidebar tabs. */
-export type SidebarSection = "general" | "components" | "text" | "charts" | "backgrounds";
+export type SidebarSection = "general" | "components" | "text" | "charts" | "backgrounds" | "orbs";
 
 /** An invisible marker, put where the sidebar shows the node's icon, that the tabs' CSS reads. */
 const mark = (node: PageTree.Node, section: SidebarSection): PageTree.Node =>
   node.type === "separator" ? node : { ...node, icon: createElement("span", { hidden: true, "data-sidebar-section": section }) };
 
 /**
- * Lifts the text animations, the charts and the backgrounds out of Components into sections of their
+ * Lifts the text animations, the charts, the backgrounds and the orbs out of Components into sections of their
  * own, right after it, and marks every top-level node with its section. Their URLs stay under /docs/components.
  */
 export const sidebarSections = {
@@ -62,11 +63,13 @@ export const sidebarSections = {
       const text: PageTree.Folder = { type: "folder", $id: "text-animations", name: "Text animations", children: grouped(child.children.filter(isTextPage)) };
       const charts: PageTree.Folder = { type: "folder", $id: "charts", name: "Charts", children: ordered(child.children.filter(isChartPage), chartSlugs) };
       const backgrounds: PageTree.Folder = { type: "folder", $id: "backgrounds", name: "Backgrounds", children: ordered(child.children.filter(isBackgroundPage), backgroundSlugs) };
+      const orbs: PageTree.Folder = { type: "folder", $id: "orbs", name: "Orbs", children: ordered(child.children.filter(isOrbPage), orbSlugs) };
       const components = child.children.filter((page) => !isLifted(page));
       const sections: [PageTree.Folder, SidebarSection][] = [
         [text, "text"],
         [charts, "charts"],
         [backgrounds, "backgrounds"],
+        [orbs, "orbs"],
       ];
       const lifted = sections.filter(([folder]) => folder.children.length).map(([folder, section]) => mark(folder, section));
       return [mark({ ...child, children: components }, "components"), ...lifted];

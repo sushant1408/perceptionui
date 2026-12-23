@@ -6,6 +6,7 @@ const GALLERIES: Record<string, string> = {
   "Text animations": "/text-animations",
   Charts: "/charts",
   Backgrounds: "/backgrounds",
+  Orbs: "/orbs",
   Utilities: "/utilities",
 };
 
