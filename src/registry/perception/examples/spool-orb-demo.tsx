@@ -34,7 +34,7 @@ export default function SpoolOrbDemo() {
           <Switch checked={listening} onCheckedChange={setListening} />
           React to voice
         </Label>
-        <p role="status" className="min-h-10 max-w-xs text-center text-sm text-pretty text-muted-foreground">
+        <p role="status" className="min-h-5 max-w-sm text-center text-sm text-pretty text-muted-foreground">
           {messages[state]}
         </p>
       </div>

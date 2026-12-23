@@ -1383,6 +1383,57 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       })}
     </div>
   ),
+  "pearl-orb": () => (
+    <div className="relative size-24 overflow-hidden rounded-[52%_48%_46%_54%/48%_54%_46%_52%] bg-(--sk-2)">
+      <div className="absolute -right-3 -bottom-4 size-16 rounded-full bg-(--sk-0) blur-md" />
+      <div className={`absolute top-6 left-6 h-2 w-6 -rotate-[32deg] rounded-full bg-(--sk-3) ${hl}`} />
+    </div>
+  ),
+  "ink-orb": () => (
+    <div className="relative size-24 overflow-hidden rounded-full border-2 border-(--sk-2) bg-(--sk-1)">
+      <div className="absolute top-8 left-3 h-9 w-11 rotate-12 rounded-[60%_40%_55%_45%/45%_60%_40%_55%] bg-(--sk-2)" />
+      <div className={`absolute top-4 right-4 h-10 w-7 rotate-[24deg] rounded-[45%_55%_40%_60%/60%_45%_55%_40%] bg-(--sk-3) ${hl}`} />
+    </div>
+  ),
+  "spool-orb": () => (
+    <div className="relative size-24 -rotate-[14deg]">
+      {[-40, -30, -20, -10, 0, 10, 20, 30, 40].map((y) => {
+        const width = 2 * Math.sqrt(48 ** 2 - y ** 2);
+        return (
+          <div
+            key={y}
+            className={`absolute left-1/2 h-0.5 -translate-1/2 rounded-full ${y === 10 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`}
+            style={{ width: `${width.toFixed(1)}px`, top: 48 + y }}
+          />
+        );
+      })}
+    </div>
+  ),
+  "quill-orb": () => (
+    <div className="relative size-24">
+      {Array.from({ length: 28 }, (_, i) => {
+        const long = [46, 38, 43, 34][i % 4];
+        return (
+          <div key={i} className="absolute top-1/2 left-1/2 h-px origin-left bg-(--sk-2)" style={{ width: long, rotate: `${((i * 360) / 28).toFixed(2)}deg` }}>
+            <div className={`absolute top-1/2 right-0 size-1.5 -translate-y-1/2 rounded-full ${[1, 2, 3, 15, 16, 17].includes(i) ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`} />
+          </div>
+        );
+      })}
+    </div>
+  ),
+  "slice-orb": () => (
+    <div className="relative size-24 -rotate-[14deg]">
+      {[0, 7, -5, 9, -8, 4].map((slide, i) => {
+        const top = i * 16;
+        const nearest = Math.max(0, Math.abs(top + 7 - 48) - 7);
+        const width = 2 * Math.sqrt(48 ** 2 - nearest ** 2) * 0.94;
+        return [
+          <div key={`back${i}`} className={`absolute left-1/2 h-3.5 -translate-x-1/2 rounded-sm bg-(--sk-3) ${hl}`} style={{ width: `${width.toFixed(1)}px`, top, marginLeft: -slide }} />,
+          <div key={`front${i}`} className="absolute left-1/2 h-3.5 -translate-x-1/2 rounded-sm bg-(--sk-2)" style={{ width: `${width.toFixed(1)}px`, top, marginLeft: slide }} />,
+        ];
+      })}
+    </div>
+  ),
   "scroll-fade": () => (
     <div className={`${panel} flex h-24 w-36 flex-col gap-2 overflow-hidden p-3 [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)]`}>
       <Rows n={7}>

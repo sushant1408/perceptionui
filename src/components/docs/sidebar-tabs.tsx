@@ -81,7 +81,7 @@ export function SidebarTabs() {
           // Choosing the current tab again keeps it, so one is always chosen.
           if (value[0]) choose(value[0] as SidebarTab);
         }}
-        className="w-full rounded-xl border bg-fd-card p-1 [&>*]:flex-1"
+        className="w-full rounded-xl border bg-fd-card p-1 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:px-0"
       >
         {tabs.map(({ value, label, icon: Icon }) => (
           <Tooltip key={value}>

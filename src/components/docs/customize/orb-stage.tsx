@@ -48,7 +48,7 @@ export function OrbStage({ children }: { children: (hearing: { voice: boolean | 
           <Switch checked={Boolean(voice)} onCheckedChange={(on) => listenTo(on ? "microphone" : "nothing")} />
           React to voice
         </Label>
-        <p role="status" className="min-h-10 max-w-xs text-center text-sm text-pretty text-muted-foreground">
+        <p role="status" className="min-h-5 max-w-sm text-center text-sm text-pretty text-muted-foreground">
           {sampling && state === "on" ? "Playing a silent sample voice." : messages[state]}
           {failed || (voice && state === "on") ? (
             <>
