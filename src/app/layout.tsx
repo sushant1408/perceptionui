@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/registry/perception/ui/tooltip";
 import { themeScript } from "@/brand/theme";
 import { ThemeFollow } from "@/components/site/theme-follow";
 import { installScript } from "@/components/docs/install-tabs";
+import { sidebarScript } from "@/components/docs/sidebar-script";
 import { favoritesScript } from "@/lib/favorites-script";
 import { searchEntries } from "@/lib/search-entries";
 import { SiteSearch } from "@/components/search/site-search";
@@ -40,13 +41,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       data-theme="dark"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`dark ${geistSans.variable} ${geistMono.variable} h-full`}
+      className={`dark ${geistSans.variable} ${geistMono.variable} h-full data-[docs-sidebar=slim]:[--docs-sidebar:64px]`}
     >
       <head>
         {/* Sets data-theme before first paint so a light-mode visitor never sees a dark flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Marks <html> when the visitor last picked Manual install, so that tab shows on first paint. */}
         <script dangerouslySetInnerHTML={{ __html: installScript }} />
+        {/* Keeps the docs sidebar closed for a visitor who closed it, from the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: sidebarScript }} />
         {/* Fills saved hearts before first paint, so they don't pop in. */}
         <script dangerouslySetInnerHTML={{ __html: favoritesScript }} />
       </head>
