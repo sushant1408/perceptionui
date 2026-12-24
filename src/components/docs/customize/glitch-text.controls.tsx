@@ -5,6 +5,8 @@ import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "GlitchText" }];
 const controls: Control[] = [
+  { kind: "color", prop: "color", label: "Color", default: GLITCH_TEXT_DEFAULTS.color, code },
+  { kind: "color", prop: "secondaryColor", label: "Secondary color", default: GLITCH_TEXT_DEFAULTS.secondaryColor, code },
   { kind: "slider", prop: "every", label: "Burst every", min: 2000, max: 8000, step: 100, default: GLITCH_TEXT_DEFAULTS.every, code },
   { kind: "slider", prop: "offset", label: "Offset", min: 1, max: 12, step: 1, default: GLITCH_TEXT_DEFAULTS.offset, code },
 ];

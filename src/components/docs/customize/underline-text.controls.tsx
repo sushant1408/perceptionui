@@ -6,6 +6,7 @@ import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "UnderlineText" }];
 const controls: Control[] = [
+  { kind: "color", prop: "color", label: "Color", default: "var(--brand)", code },
   { kind: "slider", prop: "duration", label: "Duration", min: 50, max: 1200, step: 10, default: UNDERLINE_TEXT_DEFAULTS.duration, code },
   { kind: "slider", prop: "thickness", label: "Thickness", min: 1, max: 10, step: 1, default: UNDERLINE_TEXT_DEFAULTS.thickness, code },
   { kind: "select", prop: "easing", label: "Easing", options: GSAP_EASES, default: UNDERLINE_TEXT_DEFAULTS.easing, code },

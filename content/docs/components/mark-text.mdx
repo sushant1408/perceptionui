@@ -48,7 +48,7 @@ import { MarkText } from "@/components/ui/mark-text";
 </MarkText>
 ```
 
-Put the words to mark in a `<mark>`; with none, the last word is marked. Neighboring marked words share one mark. The colors follow your theme's `primary`.
+Put the words to mark in a `<mark>`; with none, the last word is marked. Neighboring marked words share one mark. The mark takes your theme's `primary`, and a strike the text's own color. Set `color` to change it: highlighted words turn black or white, whichever reads better.
 
 By default it waits until half of it is on screen, then plays once. Set `trigger="mount"` for a headline at the top of the page, so it plays as soon as the page paints. To play it again, change its React `key`.
 

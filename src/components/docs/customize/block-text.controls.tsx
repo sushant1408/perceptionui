@@ -5,6 +5,7 @@ import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "BlockText" }];
 const controls: Control[] = [
+  { kind: "color", prop: "color", label: "Color", default: "var(--brand)", code },
   { kind: "slider", prop: "duration", label: "Duration", min: 50, max: 2000, step: 10, default: BLOCK_TEXT_DEFAULTS.duration, code },
   { kind: "slider", prop: "stagger", label: "Stagger", min: 0, max: 400, step: 1, default: BLOCK_TEXT_DEFAULTS.stagger, code },
 ];

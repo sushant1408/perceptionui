@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, isValidElement, type ComponentProps, type ElementType, type ReactNode } from "react";
+import { Children, isValidElement, type ComponentProps, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { TextEntrance } from "@/registry/perception/lib/text-entrance";
 import { gsap, textEasing, toEase, type Trigger } from "@/registry/perception/lib/text-motion";
 import { cn } from "@/registry/perception/lib/utils";
@@ -31,6 +31,11 @@ export interface MarkTextOwnProps {
    * @defaultValue "highlight"
    */
   markStyle?: MarkStyle;
+  /**
+   * The mark's color: any CSS color. Highlighted words turn black or white, whichever reads better
+   * on it. Without one, the mark takes your theme's `primary`, and a strike the text's own color.
+   */
+  color?: string;
   /**
    * A GSAP ease name, like `"expo.out"`, or a CSS `cubic-bezier()`. `textEasing` from
    * `text-motion` has the named curves.
@@ -83,8 +88,11 @@ const markBar = {
   strike: "inset-x-[-0.04em] top-[52%] h-[0.08em] bg-current",
 };
 
+/** Black or white, whichever has more contrast on a color. CSS works it out, so it follows a theme switch. */
+const inkOn = (color: string) => `oklch(from ${color} clamp(0, (0.57 - l) * 1000, 1) 0 0)`;
+
 /** Words, with each run of neighboring marked words wrapped in one span that holds one bar. */
-function Marked({ text, marked, markStyle }: { text: string; marked: Set<number>; markStyle: MarkStyle }) {
+function Marked({ text, marked, markStyle, color }: { text: string; marked: Set<number>; markStyle: MarkStyle; color?: string }) {
   const pieces: { words: string[]; marked: boolean }[] = [];
   text
     .split(/\s+/)
@@ -109,9 +117,10 @@ function Marked({ text, marked, markStyle }: { text: string; marked: Set<number>
         {gap}
         <span
           data-text-marked=""
-          className={cn("relative isolate inline-block", markStyle === "highlight" && "text-[color-mix(in_oklch,var(--primary-foreground)_calc(var(--text-ink,1)*100%),currentColor)]")}
+          className={cn("relative isolate inline-block", markStyle === "highlight" && "text-[color-mix(in_oklch,var(--text-mark-ink,var(--primary-foreground))_calc(var(--text-ink,1)*100%),currentColor)]")}
+          style={color && markStyle === "highlight" ? ({ "--text-mark-ink": inkOn(color) } as CSSProperties) : undefined}
         >
-          <span data-text-bar="" className={cn("absolute -z-10 origin-left", markBar[markStyle])} />
+          <span data-text-bar="" className={cn("absolute -z-10 origin-left", markBar[markStyle])} style={color ? { background: color } : undefined} />
           {words}
         </span>
       </span>
@@ -119,17 +128,18 @@ function Marked({ text, marked, markStyle }: { text: string; marked: Set<number>
   });
 }
 
-type MarkTextProps = MarkTextOwnProps & Omit<ComponentProps<"span">, "children">;
+type MarkTextProps = MarkTextOwnProps & Omit<ComponentProps<"span">, "children" | "color">;
 
 /**
  * Text that marks some of its words with a highlight, an underline or a strike, drawn across after
- * it arrives. The colors follow your theme's `primary`. Under reduced motion it fades in.
+ * it arrives, in your theme's `primary` or a `color`. Under reduced motion it fades in.
  */
 export function MarkText({
   delay = MARK_TEXT_DEFAULTS.delay,
   duration = MARK_TEXT_DEFAULTS.duration,
   markStyle = MARK_TEXT_DEFAULTS.markStyle,
   easing = MARK_TEXT_DEFAULTS.easing,
+  color,
   children,
   ...props
 }: MarkTextProps) {
@@ -154,7 +164,7 @@ export function MarkText({
       }}
       {...props}
     >
-      <Marked text={text} marked={markedWords(text, ranges)} markStyle={markStyle} />
+      <Marked text={text} marked={markedWords(text, ranges)} markStyle={markStyle} color={color} />
     </TextEntrance>
   );
 }

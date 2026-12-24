@@ -5,6 +5,7 @@ import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "AuroraText" }];
 const controls: Control[] = [
+  { kind: "color", prop: "color", label: "Color", default: "var(--brand)", code },
   { kind: "slider", prop: "period", label: "Period", min: 2000, max: 20000, step: 500, default: AURORA_TEXT_DEFAULTS.period, code },
   { kind: "slider", prop: "angle", label: "Angle", min: 0, max: 180, step: 5, default: AURORA_TEXT_DEFAULTS.angle, code },
 ];

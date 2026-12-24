@@ -2,7 +2,7 @@ export type Family = { name: string; line: string; slugs: string[] };
 
 export type Group = { name: string; line: string; slugs: string[] };
 
-/** Every background, by what it does, in sidebar order. */
+/** Every background, by what it does, in gallery order. */
 export const backgroundGroups: Group[] = [
   { name: "Light", line: "Color and light, moving slowly.", slugs: ["aurora", "silk", "caustics", "rays", "fluted", "beams", "liquid"] },
   { name: "Patterns", line: "A repeating mark that ripples, turns or grows.", slugs: ["field", "contours", "halftone", "waves", "pixels", "glyphs", "moire", "weave", "cubes", "strands", "compass"] },
@@ -41,13 +41,13 @@ export const families: Family[] = [
   { name: "Orbs", line: "Something to talk to, that shows it's listening.", slugs: ["pearl-orb", "ink-orb", "spool-orb", "quill-orb", "slice-orb"] },
 ];
 
-/** The chart pages, one per chart type, in sidebar order. */
+/** The chart pages, one per chart type, in gallery order. */
 export const chartSlugs = families.find((family) => family.name === "Charts")!.slugs;
 
-/** The background pages, in sidebar order. */
+/** The background pages, in gallery order. */
 export const backgroundSlugs = families.find((family) => family.name === "Backgrounds")!.slugs;
 
-/** The orb pages, in sidebar order. */
+/** The orb pages, in gallery order. */
 export const orbSlugs = families.find((family) => family.name === "Orbs")!.slugs;
 
 export type TextGroup = { name: "Entrances" | "Loops" | "Word swaps" | "Numbers" | "Pointer" | "Scroll"; line: string; slugs: string[] };
