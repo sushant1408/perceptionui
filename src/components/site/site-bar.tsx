@@ -6,6 +6,7 @@ import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/logo";
 import { cn } from "@/registry/perception/lib/utils";
+import { goToSpot, isSpot, useThemeUnderBar } from "@/site/spots";
 import { SearchButton } from "./search-button";
 import { SiteThemeSwitcher } from "./site-theme-switcher";
 
@@ -86,14 +87,25 @@ function useScrolled() {
  */
 export function SiteBar({ docs, items, links, extra }: { docs: string; items: MenuItem[]; links: MenuLink[]; extra?: ReactNode }) {
   const scrolled = useScrolled();
+  const under = useThemeUnderBar();
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(0);
   const closer = useRef<HTMLButtonElement>(null);
+  const spot = useRef("");
   // Next keeps a page's state for when the visitor comes back to it, so a link that leaves closes the menu first.
   const leave = () => setOpen(false);
 
   return (
-    <header data-slot="site-header" className="pointer-events-none fixed inset-x-0 top-4 z-40 flex justify-between px-4 text-foreground sm:px-6">
+    <header
+      data-slot="site-header"
+      data-theme={under}
+      className={cn(
+        "pointer-events-none fixed inset-x-0 top-4 z-40 flex justify-between px-4 text-foreground sm:px-6",
+        // The logo's colors are worked out at the root, so another theme under the bar has to ask for them again.
+        under && "[--color-logo-back:var(--logo-back)] [--color-logo-front:var(--logo-front)]",
+        under === "dark" && "dark",
+      )}
+    >
       <Link href="/" className={cn(corner, "px-4", narrow, ring, scrolled && lifted)}>
         <Logo />
       </Link>
@@ -108,7 +120,15 @@ export function SiteBar({ docs, items, links, extra }: { docs: string; items: Me
           </Link>
         </nav>
         {extra}
-        <Dialog.Root open={open} onOpenChange={setOpen}>
+        <Dialog.Root
+          open={open}
+          onOpenChange={setOpen}
+          // The page can't scroll while the menu holds it, so a place on it waits until the menu is gone.
+          onOpenChangeComplete={(isOpen) => {
+            if (!isOpen && spot.current) goToSpot(spot.current);
+            spot.current = "";
+          }}
+        >
           <Dialog.Trigger aria-label="Menu" className={cn(toggle, "hover:bg-accent", ring)}>
             <Face />
           </Dialog.Trigger>
@@ -156,7 +176,13 @@ export function SiteBar({ docs, items, links, extra }: { docs: string; items: Me
                     >
                       <Link
                         href={href}
-                        onClick={leave}
+                        onClick={(event) => {
+                          leave();
+                          if (isSpot(href) && !event.metaKey && !event.ctrlKey) {
+                            event.preventDefault();
+                            spot.current = href;
+                          }
+                        }}
                         className={cn(
                           "flex w-max max-w-full items-start gap-3 rounded-lg py-1 text-[clamp(2.1rem,min(6.4vw,11.5vh),7rem)] leading-[1.02] font-semibold tracking-[-0.035em] transition-colors duration-150 ease-out sm:text-[clamp(2.4rem,min(6.4vw,11.5vh),7rem)]",
                           ring,

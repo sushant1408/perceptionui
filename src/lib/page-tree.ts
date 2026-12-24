@@ -50,7 +50,7 @@ export const sidebarSections = {
       const orbs: PageTree.Folder = { type: "folder", $id: "orbs", name: "Orbs", children: sorted(child.children.filter(isOrbPage)) };
       const components = sorted(child.children.filter((page) => !isLifted(page)));
       const lifted = [text, charts, backgrounds, orbs].filter((folder) => folder.children.length);
-      return [{ ...child, children: components }, ...lifted];
+      return components.length ? [{ ...child, children: components }, ...lifted] : lifted;
     });
     return { ...node, children };
   },
