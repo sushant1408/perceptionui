@@ -1,6 +1,4 @@
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AccentProvider } from "@/components/home/accent";
 import { Chapter } from "@/components/home/chapter";
 import { CollectionWall } from "@/components/home/collection-wall";
@@ -13,11 +11,11 @@ import { InstallSteps } from "@/components/home/install-steps";
 import { KeyboardLab } from "@/components/home/keyboard-lab";
 import { MotionLab } from "@/components/home/motion-lab";
 import { Showcase } from "@/components/home/showcase";
+import { StartLinks } from "@/components/home/start-links";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { COLLECTIONS } from "@/lib/collections";
 import { shareMetadata, SITE } from "@/lib/share";
-import { buttonVariants } from "@/registry/perception/ui/button";
 
 export const metadata: Metadata = shareMetadata({
   path: "/",
@@ -50,7 +48,7 @@ export default function Home() {
             id="detail"
             n="01"
             title="Detail is the product."
-            lead="Nobody sees a 44px target or a nested radius. Everybody feels them. Four details, under the glass."
+            lead="Nobody sees a 44px target or a nested radius. Everybody feels them. Here are some, under the glass."
           >
             <DetailPlates />
           </Chapter>
@@ -90,7 +88,7 @@ export default function Home() {
             id="showcase"
             n="06"
             title="See them move."
-            lead="Six components at their liveliest. Some answer your hands; the rest wait until you point at them or press Play."
+            lead="Components at their liveliest. Some answer your hands; the rest wait until you point at them or press Play."
           >
             <Showcase />
           </Chapter>
@@ -113,18 +111,7 @@ export default function Home() {
           <section aria-labelledby="closing-title" className="border-t border-border">
             <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-6 py-28 sm:py-36">
               <RefuseLine />
-              <div className="flex flex-wrap items-center gap-3">
-                <Link href="/docs/installation" className={buttonVariants({ size: "lg" })}>
-                  Get started
-                  <ArrowRight data-icon="inline-end" aria-hidden />
-                </Link>
-                <Link href="/components" className={buttonVariants({ size: "lg", variant: "outline" })}>
-                  Browse components
-                </Link>
-                <Link href="/text-animations" className={buttonVariants({ size: "lg", variant: "outline" })}>
-                  Browse text animations
-                </Link>
-              </div>
+              <StartLinks />
             </div>
           </section>
         </main>

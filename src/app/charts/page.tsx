@@ -22,7 +22,7 @@ export default function ChartsPage() {
     <CatalogPage
       path="/charts"
       title="Charts"
-      intro={`${entries.length} chart types on Recharts. Each one has its own page with examples, the install steps and the API.`}
+      intro="Charts on Recharts. Each one has its own page with examples, the install steps and the API."
       lead={<ChartGuide />}
       entries={entries}
       searchLabel="Search charts"

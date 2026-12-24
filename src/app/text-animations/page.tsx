@@ -15,14 +15,14 @@ export const metadata: Metadata = {
 };
 
 export default function TextAnimationsPage() {
-  // In group order, so the numbers on the cards follow the chips.
+  // In group order, so the cards follow the filters.
   const bySlug = new Map(catalogEntries(source.getPages(), "components").map((entry) => [slugOf(entry), entry]));
   const entries = textSlugs.flatMap((slug) => bySlug.get(slug) ?? []);
   return (
     <CatalogPage
       path="/text-animations"
       title="Text animations"
-      intro={`${entries.length} text animations on GSAP. Each one installs on its own, with its own page and settings.`}
+      intro="Text animations on GSAP. Each one installs on its own, with its own page and settings."
       entries={entries}
       groups={textGroups}
       searchLabel="Search text animations"

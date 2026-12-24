@@ -1,7 +1,7 @@
 import type { CatalogEntry } from "@/lib/catalog";
 
 /** A component page as /favorites lists it: its gallery number and the URLs its install adds. */
-export type FavoriteEntry = CatalogEntry & { slug: string; n: number; installUrls: string[] };
+export type FavoriteEntry = CatalogEntry & { slug: string; installUrls: string[] };
 
 const REGISTRY_URL = /https:\/\/perceptionui\.dev\/r\/[a-z0-9-]+\.json/g;
 

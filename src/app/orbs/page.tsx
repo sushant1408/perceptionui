@@ -21,7 +21,7 @@ export default function OrbsPage() {
     <CatalogPage
       path="/orbs"
       title="Orbs"
-      intro={`${entries.length} animated orbs for assistants and voice interfaces. Turn on one prop and an orb reacts to the microphone or to your assistant's own voice.`}
+      intro="Animated orbs for assistants and voice interfaces. Turn on one prop and an orb reacts to the microphone or to your assistant's own voice."
       entries={entries}
       searchLabel="Search orbs"
       favorites

@@ -1,10 +1,8 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { buttonVariants } from "@/registry/perception/ui/button";
 import { DepthGrid } from "./depth-grid";
+import { StartLinks } from "./start-links";
 
 export const CHAPTERS = [
   { id: "detail", n: "01", name: "Detail" },
@@ -60,21 +58,10 @@ export function Hero() {
         <div className="mt-14">
           <div className="flex flex-col gap-6">
             <p className="max-w-[48ch] text-lg leading-relaxed text-pretty text-muted-foreground">
-              Copy-paste React components built on Base UI and Tailwind CSS. Seven chapters on what that means, each one
+              Copy-paste React components built on Base UI and Tailwind CSS. Everything below is
               something you can touch.
             </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link href="/components" className={buttonVariants({ size: "lg" })}>
-                Browse components
-                <ArrowRight data-icon="inline-end" aria-hidden />
-              </Link>
-              <Link href="/text-animations" className={buttonVariants({ size: "lg", variant: "outline" })}>
-                Browse text animations
-              </Link>
-              <Link href="/docs/installation" className={buttonVariants({ size: "lg", variant: "outline" })}>
-                Get started
-              </Link>
-            </div>
+            <StartLinks />
           </div>
         </div>
         </div>

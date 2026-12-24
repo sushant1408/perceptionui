@@ -16,17 +16,17 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-/** Every component page with its gallery number and install URLs, read once at build time. */
+/** Every component page with its install URLs, read once at build time. */
 async function favoriteEntries(): Promise<FavoriteEntry[]> {
   "use cache";
   cacheLife("max");
   const pages = source.getPages();
   return Promise.all(
-    catalogEntries(pages, "components").map(async (entry, i) => {
+    catalogEntries(pages, "components").map(async (entry) => {
       // Every entry was made from one of these pages.
       const page = pages.find((p) => p.url === entry.url)!;
       const command = primaryInstallCommand(await page.data.getText("raw"));
-      return { ...entry, slug: slugOf(entry), n: i + 1, installUrls: installUrlsOf(command) };
+      return { ...entry, slug: slugOf(entry), installUrls: installUrlsOf(command) };
     }),
   );
 }

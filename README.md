@@ -1,6 +1,6 @@
 # PerceptionUI
 
-Components for people who notice. 66 React components built on [Base UI](https://base-ui.com) and [Tailwind CSS v4](https://tailwindcss.com). Every animation can be interrupted midway and has a reduced-motion version. Every color is an OKLCH token, checked for contrast in light and dark.
+Components for people who notice. React components built on [Base UI](https://base-ui.com) and [Tailwind CSS v4](https://tailwindcss.com). Every animation can be interrupted midway and has a reduced-motion version. Every color is an OKLCH token, checked for contrast in light and dark.
 
 **[perceptionui.dev](https://perceptionui.dev)** · [Docs](https://perceptionui.dev/docs) · [Components](https://perceptionui.dev/components)
 

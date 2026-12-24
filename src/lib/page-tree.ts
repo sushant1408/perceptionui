@@ -1,6 +1,6 @@
 import { findNeighbour } from "fumadocs-core/page-tree";
 import type * as PageTree from "fumadocs-core/page-tree";
-import { backgroundSlugs, chartSlugs, orbSlugs, textSlugs } from "@/lib/families";
+import { SHELVES, type ShelfGroup } from "@/lib/shelves";
 
 /**
  * Clears the docs tree's own name. Fumadocs names the root "Docs" and search shows that
@@ -27,31 +27,37 @@ export function docsNeighbours(tree: PageTree.Root, url: string) {
 }
 
 const slugOfPage = (node: PageTree.Node) => (node.type === "page" ? node.url.replace("/docs/components/", "") : "");
-const isTextPage = (node: PageTree.Node) => textSlugs.includes(slugOfPage(node));
-const isChartPage = (node: PageTree.Node) => chartSlugs.includes(slugOfPage(node));
-const isBackgroundPage = (node: PageTree.Node) => backgroundSlugs.includes(slugOfPage(node));
-const isOrbPage = (node: PageTree.Node) => orbSlugs.includes(slugOfPage(node));
-const isLifted = (node: PageTree.Node) => isTextPage(node) || isChartPage(node) || isBackgroundPage(node) || isOrbPage(node);
 
-/** The pages from A to Z, by the names the sidebar shows. */
-const sorted = (pages: PageTree.Node[]): PageTree.Node[] => pages.toSorted((a, b) => String(a.name).localeCompare(String(b.name)));
+/** The longest list that reads at a glance. Past it, a group that has parts is shown in them. */
+const GLANCE = 16;
+
+/** The pages with these slugs, from A to Z by the names the sidebar shows. */
+const pick = (pages: PageTree.Node[], slugs: string[]) => pages.filter((page) => slugs.includes(slugOfPage(page))).toSorted((a, b) => String(a.name).localeCompare(String(b.name)));
+
+function groupPages(pages: PageTree.Node[], { slugs, parts }: ShelfGroup): PageTree.Node[] {
+  const own = pick(pages, slugs);
+  if (!parts || own.length <= GLANCE) return own;
+  return parts.flatMap((part) => {
+    const inPart = pick(own, part.slugs);
+    return inPart.length ? [{ type: "separator" as const, name: part.name }, ...inPart] : [];
+  });
+}
 
 /**
- * Lifts the text animations, the charts, the backgrounds and the orbs out of Components into sections of their
- * own, right after it, each from A to Z. Their URLs stay under /docs/components.
+ * Puts the component pages on their shelves, each group a folder, after the guides. Their URLs stay
+ * under /docs/components.
  */
-export const sidebarSections = {
+export const shelvedTree = {
   root: (node: PageTree.Root): PageTree.Root => {
-    const children = node.children.flatMap((child): PageTree.Node[] => {
-      if (child.type !== "folder" || !child.children.some(isLifted)) return [child];
-      const text: PageTree.Folder = { type: "folder", $id: "text-animations", name: "Text animations", children: sorted(child.children.filter(isTextPage)) };
-      const charts: PageTree.Folder = { type: "folder", $id: "charts", name: "Charts", children: sorted(child.children.filter(isChartPage)) };
-      const backgrounds: PageTree.Folder = { type: "folder", $id: "backgrounds", name: "Backgrounds", children: sorted(child.children.filter(isBackgroundPage)) };
-      const orbs: PageTree.Folder = { type: "folder", $id: "orbs", name: "Orbs", children: sorted(child.children.filter(isOrbPage)) };
-      const components = sorted(child.children.filter((page) => !isLifted(page)));
-      const lifted = [text, charts, backgrounds, orbs].filter((folder) => folder.children.length);
-      return components.length ? [{ ...child, children: components }, ...lifted] : lifted;
-    });
-    return { ...node, children };
+    const isComponents = (child: PageTree.Node) => child.type === "folder" && child.name === "Components";
+    const pages = node.children.flatMap((child) => (isComponents(child) ? (child as PageTree.Folder).children : []));
+    const shelves = SHELVES.map((shelf): PageTree.Folder => ({
+      type: "folder",
+      name: shelf.name,
+      children: shelf.groups
+        .map((group): PageTree.Folder => ({ type: "folder", name: group.name, children: groupPages(pages, group) }))
+        .filter((group) => group.children.length),
+    }));
+    return { ...node, children: [...node.children.filter((child) => !isComponents(child)), ...shelves.filter((shelf) => shelf.children.length)] };
   },
 };

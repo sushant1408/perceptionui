@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  // The docs ruler runs down the left edge, where the development badge would sit on its last ticks.
+  // The docs sidebar fills the left edge, where the development badge would sit on its last shelf.
   devIndicators: { position: "bottom-right" },
   // The root layout reads the docs by path for the site search, which Next's file trace can't see.
   // Vercel's server gets only traced files, so without these even its 404 pages fail to render.

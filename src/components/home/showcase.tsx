@@ -99,7 +99,7 @@ const loops = ["Every detail matters", "Motion with purpose", "Accessible by def
 
 const spinners = ["ring", "arc", "ticks", "dots", "bars", "pulse", "grid", "loader"] as const;
 
-/** Six components at their liveliest: three you play, three that wait for you. */
+/** Components at their liveliest: some you play, some that wait for you. */
 export function Showcase() {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -168,8 +168,8 @@ export function Showcase() {
         </Marquee>
       </ShowcaseTile>
 
-      <ShowcaseTile name="Spinner" href="/docs/components/spinner" caption="Thirteen ways to wait." ambient>
-        <div role="img" aria-label="Eight spinner styles" className="grid grid-cols-4 gap-6 text-muted-foreground">
+      <ShowcaseTile name="Spinner" href="/docs/components/spinner" caption="Many ways to wait." ambient>
+        <div role="img" aria-label="Spinner styles" className="grid grid-cols-4 gap-6 text-muted-foreground">
           {spinners.map((variant) => (
             <Spinner key={variant} variant={variant} aria-hidden className="size-6" />
           ))}

@@ -41,7 +41,7 @@ const sheet = [
  * One gallery card. `action` is a small button in the top-right corner, above the card's link.
  * `tagged` shows the card's family; a gallery of a single family leaves it off.
  */
-export function CatalogCard({ entry, n, action, tagged = true }: { entry: CatalogEntry; n: number; action?: ReactNode; tagged?: boolean }) {
+export function CatalogCard({ entry, action, tagged = true }: { entry: CatalogEntry; action?: ReactNode; tagged?: boolean }) {
   const Sketch = SKETCHES[slugOf(entry)];
   // A text component shows itself, live, and plays again when the card is pointed at or focused;
   // a pointer text instead answers the pointer, which the card hands on to it.
@@ -70,10 +70,7 @@ export function CatalogCard({ entry, n, action, tagged = true }: { entry: Catalo
         aria-hidden="true"
         className="pointer-events-none relative flex h-54 items-center justify-center bg-[radial-gradient(circle_at_center,var(--sk-dot)_1px,transparent_1.2px)] bg-size-[16px_16px] bg-center select-none [perspective:900px]"
       >
-        <div className="absolute inset-x-4 top-3.5 flex items-center justify-between">
-          <span data-slot="card-number" className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground/70 tabular-nums">
-            {String(n).padStart(2, "0")}
-          </span>
+        <div className="absolute inset-x-4 top-3.5 flex items-center justify-end">
           {family ? (
             <span
               data-slot="family-chip"
@@ -148,15 +145,12 @@ export function CatalogGrid({
   const [family, setFamily] = useState(ALL);
   const field = useRef<HTMLInputElement>(null);
 
-  // Numbers belong to the component, so they stay put while filtering.
-  const numbered = entries.map((entry, i) => ({ entry, n: i + 1, family: groupOf(entry, groups) }));
-  const present = groups
-    .map((f) => ({ name: f.name, count: numbered.filter((item) => item.family === f.name).length }))
-    .filter((f) => f.count > 0);
+  const items = entries.map((entry) => ({ entry, family: groupOf(entry, groups) }));
+  const present = groups.map((group) => group.name).filter((name) => items.some((item) => item.family === name));
   // A gallery of one family, like Charts or Orbs, needs no chips: its title already says it.
-  const single = present.length === 1 && present[0].count === entries.length;
+  const single = present.length === 1 && items.every((item) => item.family === present[0]);
   const chips = single ? [] : present;
-  const shown = numbered.filter(
+  const shown = items.filter(
     (item) => (family === ALL || item.family === family) && (!query.trim() || matches(item.entry, query)),
   );
   const filtered = shown.length !== entries.length;
@@ -196,7 +190,8 @@ export function CatalogGrid({
                   </InputGroupAddon>
                 ) : null}
               </InputGroup>
-              <p aria-live="polite" className="shrink-0 text-sm text-muted-foreground tabular-nums">
+              {/* Seen, the grid says it; heard, nothing else would. */}
+              <p aria-live="polite" className="sr-only">
                 {filtered ? `${shown.length} of ${entries.length}` : null}
               </p>
             </div>
@@ -210,10 +205,9 @@ export function CatalogGrid({
               onValueChange={(next: string[]) => setFamily(next[0] ?? ALL)}
               className="flex flex-wrap gap-2"
             >
-              {[{ name: "All", value: ALL, count: entries.length }, ...chips.map((c) => ({ ...c, value: c.name }))].map((c) => (
-                <ToggleGroupItem key={c.value} value={c.value} className="rounded-full px-3">
-                  {c.name}
-                  <span className="text-xs text-muted-foreground tabular-nums">{c.count}</span>
+              {[ALL, ...chips].map((name) => (
+                <ToggleGroupItem key={name} value={name} className="rounded-full px-3">
+                  {name === ALL ? "All" : name}
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
@@ -226,7 +220,6 @@ export function CatalogGrid({
             <CatalogCard
               key={item.entry.url}
               entry={item.entry}
-              n={item.n}
               tagged={!single}
               action={
                 favorites ? <FavoriteButton slug={slugOf(item.entry)} title={item.entry.title} variant="ghost" size="icon-xs" /> : undefined
