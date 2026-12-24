@@ -5,6 +5,7 @@ import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "TiltText" }];
 const controls: Control[] = [
+  { kind: "color", prop: "color", label: "Color", default: "var(--brand)", code },
   { kind: "slider", prop: "tilt", label: "Tilt", min: 2, max: 30, step: 1, default: TILT_TEXT_DEFAULTS.tilt, code },
   { kind: "slider", prop: "depth", label: "Depth", min: 0, max: 120, step: 2, default: TILT_TEXT_DEFAULTS.depth, code },
 ];

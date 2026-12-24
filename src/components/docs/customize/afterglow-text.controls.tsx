@@ -6,6 +6,7 @@ import type { Control, ControlsDef } from "./types";
 
 const code = [{ tag: "AfterglowText" }];
 const controls: Control[] = [
+  { kind: "color", prop: "color", label: "Color", default: "var(--brand)", code },
   { kind: "slider", prop: "duration", label: "Duration", min: 50, max: 3000, step: 10, default: AFTERGLOW_TEXT_DEFAULTS.duration, code },
   { kind: "slider", prop: "stagger", label: "Stagger", min: 0, max: 120, step: 1, default: AFTERGLOW_TEXT_DEFAULTS.stagger, code },
   { kind: "slider", prop: "glow", label: "Glow", min: 0, max: 40, step: 1, default: AFTERGLOW_TEXT_DEFAULTS.glow, code },
