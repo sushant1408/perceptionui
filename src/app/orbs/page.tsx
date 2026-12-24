@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 };
 
 export default function OrbsPage() {
-  // In sidebar order, so the gallery reads like the docs section.
   const bySlug = new Map(catalogEntries(source.getPages(), "components").map((entry) => [slugOf(entry), entry]));
   const entries = orbSlugs.flatMap((slug) => bySlug.get(slug) ?? []);
   return (

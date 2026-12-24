@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 };
 
 export default function ChartsPage() {
-  // In sidebar order, so the gallery reads like the docs section.
   const bySlug = new Map(catalogEntries(source.getPages(), "components").map((entry) => [slugOf(entry), entry]));
   const entries = chartSlugs.flatMap((slug) => bySlug.get(slug) ?? []);
   return (

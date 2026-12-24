@@ -329,7 +329,7 @@ html[data-reveal]::view-transition-new(root) {
   animation-play-state: paused;
 }
 
-/* Pages with the sticky site header: anchors and keyboard focus land clear of it. */
+/* Pages with the site header, which floats over them: anchors and keyboard focus land clear of it. */
 html:has([data-slot="site-header"]) {
   scroll-padding-top: 5rem;
 }
@@ -368,34 +368,4 @@ html:has([data-slot="site-header"]) {
   to {
     scale: 1;
   }
-}
-
-/*
- * Sidebar tabs (components/docs/sidebar-tabs.tsx): with a tab chosen, the docs sidebar keeps only
- * the top-level section marked for it. Links carry their marker as a child, folders inside their
- * trigger button; nested pages carry none, so they follow their folder.
- */
-html[data-sidebar-tab="components"]
-  :is(a:has(> [data-sidebar-section]), div:has(> button > [data-sidebar-section])):not(
-    :has(> [data-sidebar-section="components"], > button > [data-sidebar-section="components"])
-  ),
-html[data-sidebar-tab="text"]
-  :is(a:has(> [data-sidebar-section]), div:has(> button > [data-sidebar-section])):not(
-    :has(> [data-sidebar-section="text"], > button > [data-sidebar-section="text"])
-  ) {
-  display: none;
-}
-html[data-sidebar-tab="charts"]
-  :is(a:has(> [data-sidebar-section]), div:has(> button > [data-sidebar-section])):not(
-    :has(> [data-sidebar-section="charts"], > button > [data-sidebar-section="charts"])
-  ),
-html[data-sidebar-tab="backgrounds"]
-  :is(a:has(> [data-sidebar-section]), div:has(> button > [data-sidebar-section])):not(
-    :has(> [data-sidebar-section="backgrounds"], > button > [data-sidebar-section="backgrounds"])
-  ),
-html[data-sidebar-tab="orbs"]
-  :is(a:has(> [data-sidebar-section]), div:has(> button > [data-sidebar-section])):not(
-    :has(> [data-sidebar-section="orbs"], > button > [data-sidebar-section="orbs"])
-  ) {
-  display: none;
 }

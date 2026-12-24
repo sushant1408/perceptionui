@@ -203,6 +203,8 @@ for (const name of names) {
     if (action === "hover") await trigger.hover();
     if (action) await page.waitForTimeout(900);
     await page.addStyleTag({ content: CAPTURE_CSS });
+    // An orb is the picture; the switch under it that turns on the microphone isn't.
+    if (name.endsWith("-orb")) await page.addStyleTag({ content: "[data-capture] > div > * > :has([role=switch]) { display: none; }" });
     // The trigger an overlay covers would show through its edges; only what opened is kept.
     if (popupOnly) await page.addStyleTag({ content: "[data-capture] > div { visibility: hidden; }" });
 
