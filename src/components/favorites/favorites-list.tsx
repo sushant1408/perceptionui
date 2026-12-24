@@ -109,7 +109,7 @@ export function FavoritesList({ entries }: { entries: FavoriteEntry[] }) {
       ) : null}
       <ul className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {saved.map((entry) => (
-          <CatalogCard key={entry.slug} entry={entry} n={entry.n} action={<RemoveButton entry={entry} onRemove={moveFocus} />} />
+          <CatalogCard key={entry.slug} entry={entry} action={<RemoveButton entry={entry} onRemove={moveFocus} />} />
         ))}
       </ul>
     </div>

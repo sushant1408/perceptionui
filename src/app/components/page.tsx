@@ -19,7 +19,7 @@ export default function ComponentsPage() {
     <CatalogPage
       path="/components"
       title="Components"
-      intro={`${entries.length} components built on Base UI and Tailwind CSS. Each one installs with the shadcn CLI or copies in by hand, and every page has live examples you can try.`}
+      intro="Components built on Base UI and Tailwind CSS. Each one installs with the shadcn CLI or copies in by hand, and every page has live examples you can try."
       entries={entries}
       searchLabel="Search components"
       favorites

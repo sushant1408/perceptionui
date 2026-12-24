@@ -15,14 +15,14 @@ export const metadata: Metadata = {
 };
 
 export default function BackgroundsPage() {
-  // In group order, so the numbers on the cards follow the chips.
+  // In group order, so the cards follow the filters.
   const bySlug = new Map(catalogEntries(source.getPages(), "components").map((entry) => [slugOf(entry), entry]));
   const entries = backgroundSlugs.flatMap((slug) => bySlug.get(slug) ?? []);
   return (
     <CatalogPage
       path="/backgrounds"
       title="Backgrounds"
-      intro={`${entries.length} animated backgrounds that sit behind your content. Each one installs as a single file with no dependencies, and every setting is a prop.`}
+      intro="Animated backgrounds that sit behind your content. Each one installs as a single file with no dependencies, and every setting is a prop."
       entries={entries}
       groups={backgroundGroups}
       searchLabel="Search backgrounds"

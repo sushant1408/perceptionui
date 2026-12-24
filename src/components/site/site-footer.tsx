@@ -16,6 +16,7 @@ const columns = [
       { href: "/components", label: "Components" },
       { href: "/docs", label: "Docs" },
       { href: "/docs/installation", label: "Installation" },
+      { href: "https://pro.perceptionui.dev", label: "PerceptionUI Pro" },
     ],
   },
   {
@@ -37,7 +38,7 @@ const columns = [
   },
 ];
 
-/** The site's footer: the components, the docs, a few components to start with, and the project, then the name set huge. `children` adds controls under the blurb. */
+/** The site's footer: the components, the docs, Pro, a few components to start with, and the project, then the name set huge. `children` adds controls under the blurb. */
 export function SiteFooter({ children }: { children?: ReactNode }) {
   return (
     <footer className="overflow-hidden border-t border-border">
