@@ -1,6 +1,7 @@
 import { loader } from "fumadocs-core/source";
 import { defineDocs } from "fumadocs-mdx/macro";
-import { shelvedTree, unnamedRoot } from "@/lib/page-tree";
+import { shelved, unnamedRoot } from "@/lib/page-tree";
+import { SHELVES } from "@/site/shelves";
 
 const docs = defineDocs({
   dir: "content/docs",
@@ -12,5 +13,5 @@ const docs = defineDocs({
 export const source = loader({
   baseUrl: "/docs",
   source: docs.toFumadocsSource(),
-  pageTree: { transformers: [unnamedRoot, shelvedTree] },
+  pageTree: { transformers: [unnamedRoot, shelved(SHELVES)] },
 });
