@@ -3,7 +3,7 @@ import { SHELVES } from "@/lib/shelves";
 
 /** `name` is the title without the word its group already says: "Silk" under Backgrounds. */
 export type DocsPage = { name: string; url: string; slug: string };
-/** A group's pages. A long group comes in named parts, a short one in a single part without a name. */
+/** A group's pages. A long group comes in named parts, a short one in a single part without a name. A group with no name has no heading. */
 export type DocsGroup = { name: string; parts: { name: string; pages: DocsPage[] }[] };
 export type DocsShelf = { name: string; groups: DocsGroup[] };
 
@@ -26,10 +26,9 @@ const folderGroup = ({ name, index, children }: PageTree.Folder) => toGroup(Stri
 export function docsShelves(tree: PageTree.Root, soon: string[] = []): DocsShelf[] {
   const folders = tree.children.filter((node) => node.type === "folder");
   const isShelf = ({ name }: PageTree.Folder) => SHELVES.some((shelf) => shelf.name === name);
-  const guides: DocsShelf = {
-    name: "Guides",
-    groups: [toGroup("Get Started", tree.children.filter((node) => node.type === "page")), ...folders.filter((folder) => !isShelf(folder)).map(folderGroup)],
-  };
+  const more = folders.filter((folder) => !isShelf(folder)).map(folderGroup);
+  // By themselves the first pages need no name: Guides already says what they are.
+  const guides: DocsShelf = { name: "Guides", groups: [toGroup(more.length ? "Get Started" : "", tree.children.filter((node) => node.type === "page")), ...more] };
   const shelves = SHELVES.flatMap(({ name }): DocsShelf[] => {
     const folder = folders.find((one) => one.name === name);
     if (folder) return [{ name, groups: folder.children.filter((node) => node.type === "folder").map(folderGroup) }];
