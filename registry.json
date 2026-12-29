@@ -799,6 +799,7 @@
       "name": "mask-text-demo",
       "type": "registry:example",
       "title": "Mask Text demo",
+      "description": "A headline whose words slide up from behind their own line.",
       "registryDependencies": [
         "https://perceptionui.dev/r/mask-text.json"
       ],
@@ -834,6 +835,7 @@
       "name": "blur-text-demo",
       "type": "registry:example",
       "title": "Blur Text demo",
+      "description": "A headline whose words rise into focus.",
       "registryDependencies": [
         "https://perceptionui.dev/r/blur-text.json"
       ],
@@ -869,6 +871,7 @@
       "name": "wipe-text-demo",
       "type": "registry:example",
       "title": "Wipe Text demo",
+      "description": "A headline swept in by a soft edge.",
       "registryDependencies": [
         "https://perceptionui.dev/r/wipe-text.json"
       ],
@@ -904,6 +907,7 @@
       "name": "pop-text-demo",
       "type": "registry:example",
       "title": "Pop Text demo",
+      "description": "A headline whose letters spring up from small and overshoot a little.",
       "registryDependencies": [
         "https://perceptionui.dev/r/pop-text.json"
       ],
@@ -939,6 +943,7 @@
       "name": "converge-text-demo",
       "type": "registry:example",
       "title": "Converge Text demo",
+      "description": "A headline whose spread-out letters close in on the center.",
       "registryDependencies": [
         "https://perceptionui.dev/r/converge-text.json"
       ],
@@ -974,6 +979,7 @@
       "name": "flip-text-demo",
       "type": "registry:example",
       "title": "Flip Text demo",
+      "description": "A headline whose letters tip up into place in 3D.",
       "registryDependencies": [
         "https://perceptionui.dev/r/flip-text.json"
       ],
@@ -1009,6 +1015,7 @@
       "name": "random-text-demo",
       "type": "registry:example",
       "title": "Random Text demo",
+      "description": "A headline whose letters arrive in a scattered order.",
       "registryDependencies": [
         "https://perceptionui.dev/r/random-text.json"
       ],
@@ -1044,6 +1051,7 @@
       "name": "halves-text-demo",
       "type": "registry:example",
       "title": "Halves Text demo",
+      "description": "A headline whose top and bottom halves slide in from opposite sides.",
       "registryDependencies": [
         "https://perceptionui.dev/r/halves-text.json"
       ],
@@ -1079,6 +1087,7 @@
       "name": "typewriter-text-demo",
       "type": "registry:example",
       "title": "Typewriter Text demo",
+      "description": "A headline typed out behind a caret, a little unevenly.",
       "registryDependencies": [
         "https://perceptionui.dev/r/typewriter-text.json"
       ],
@@ -1129,6 +1138,7 @@
       "name": "scramble-text-demo",
       "type": "registry:example",
       "title": "Scramble Text demo",
+      "description": "A headline where random glyphs settle into the real letters.",
       "registryDependencies": [
         "https://perceptionui.dev/r/scramble-text.json"
       ],
@@ -1179,6 +1189,7 @@
       "name": "mark-text-demo",
       "type": "registry:example",
       "title": "Mark Text demo",
+      "description": "A headline whose last words get a highlight drawn behind them.",
       "registryDependencies": [
         "https://perceptionui.dev/r/mark-text.json"
       ],
@@ -1244,6 +1255,7 @@
       "name": "lines-text-demo",
       "type": "registry:example",
       "title": "Lines Text demo",
+      "description": "A headline whose lines rise into place from behind their own edge.",
       "registryDependencies": [
         "https://perceptionui.dev/r/lines-text.json"
       ],
@@ -1279,6 +1291,7 @@
       "name": "shear-text-demo",
       "type": "registry:example",
       "title": "Shear Text demo",
+      "description": "A headline whose words straighten up from a slant as they arrive.",
       "registryDependencies": [
         "https://perceptionui.dev/r/shear-text.json"
       ],
@@ -1314,6 +1327,7 @@
       "name": "depth-text-demo",
       "type": "registry:example",
       "title": "Depth Text demo",
+      "description": "A headline whose words travel in from far away and come into focus.",
       "registryDependencies": [
         "https://perceptionui.dev/r/depth-text.json"
       ],
@@ -1349,6 +1363,7 @@
       "name": "streak-text-demo",
       "type": "registry:example",
       "title": "Streak Text demo",
+      "description": "A headline whose words slide in fast, trailing a blur that clears.",
       "registryDependencies": [
         "https://perceptionui.dev/r/streak-text.json"
       ],
@@ -1384,6 +1399,7 @@
       "name": "stack-text-demo",
       "type": "registry:example",
       "title": "Stack Text demo",
+      "description": "A headline whose lines start piled on the first and spread apart.",
       "registryDependencies": [
         "https://perceptionui.dev/r/stack-text.json"
       ],
@@ -1434,6 +1450,7 @@
       "name": "focus-text-demo",
       "type": "registry:example",
       "title": "Focus Text demo",
+      "description": "A headline that comes into focus from the center outward.",
       "registryDependencies": [
         "https://perceptionui.dev/r/focus-text.json"
       ],
@@ -1469,6 +1486,7 @@
       "name": "embolden-text-demo",
       "type": "registry:example",
       "title": "Embolden Text demo",
+      "description": "A headline whose letters grow from a hairline to their full weight.",
       "registryDependencies": [
         "https://perceptionui.dev/r/embolden-text.json"
       ],
@@ -1504,6 +1522,7 @@
       "name": "grow-text-demo",
       "type": "registry:example",
       "title": "Grow Text demo",
+      "description": "A headline whose letters grow up out of the baseline.",
       "registryDependencies": [
         "https://perceptionui.dev/r/grow-text.json"
       ],
@@ -1539,6 +1558,7 @@
       "name": "diagonal-text-demo",
       "type": "registry:example",
       "title": "Diagonal Text demo",
+      "description": "A headline revealed in one sweep, corner to corner.",
       "registryDependencies": [
         "https://perceptionui.dev/r/diagonal-text.json"
       ],
@@ -1589,6 +1609,7 @@
       "name": "afterglow-text-demo",
       "type": "registry:example",
       "title": "Afterglow Text demo",
+      "description": "A headline whose letters land glowing in an accent color and cool to the text color.",
       "registryDependencies": [
         "https://perceptionui.dev/r/afterglow-text.json"
       ],
@@ -1624,6 +1645,7 @@
       "name": "ink-text-demo",
       "type": "registry:example",
       "title": "Ink Text demo",
+      "description": "A headline drawn as an outline that fills with ink from the bottom up.",
       "registryDependencies": [
         "https://perceptionui.dev/r/ink-text.json"
       ],
@@ -1659,6 +1681,7 @@
       "name": "iris-text-demo",
       "type": "registry:example",
       "title": "Iris Text demo",
+      "description": "A headline that opens up through a growing circle.",
       "registryDependencies": [
         "https://perceptionui.dev/r/iris-text.json"
       ],
@@ -1709,6 +1732,7 @@
       "name": "blinds-text-demo",
       "type": "registry:example",
       "title": "Blinds Text demo",
+      "description": "A headline that shows through thin slats as they open.",
       "registryDependencies": [
         "https://perceptionui.dev/r/blinds-text.json"
       ],
@@ -1744,6 +1768,7 @@
       "name": "block-text-demo",
       "type": "registry:example",
       "title": "Block Text demo",
+      "description": "A headline revealed by an accent-colored bar sweeping across each line.",
       "registryDependencies": [
         "https://perceptionui.dev/r/block-text.json"
       ],
@@ -1794,6 +1819,7 @@
       "name": "read-along-text-demo",
       "type": "registry:example",
       "title": "Read Along Text demo",
+      "description": "A paragraph whose words light up one at a time, at reading pace.",
       "registryDependencies": [
         "https://perceptionui.dev/r/read-along-text.json"
       ],
@@ -1830,6 +1856,7 @@
       "name": "dust-text-demo",
       "type": "registry:example",
       "title": "Dust Text demo",
+      "description": "A headline that gathers out of fine drifting particles.",
       "registryDependencies": [
         "https://perceptionui.dev/r/dust-text.json"
       ],
@@ -1866,6 +1893,7 @@
       "name": "mosaic-text-demo",
       "type": "registry:example",
       "title": "Mosaic Text demo",
+      "description": "A headline that resolves out of coarse pixels, step by step.",
       "registryDependencies": [
         "https://perceptionui.dev/r/mosaic-text.json"
       ],
@@ -1902,6 +1930,7 @@
       "name": "halftone-text-demo",
       "type": "registry:example",
       "title": "Halftone Text demo",
+      "description": "A headline that prints in as dots swell into solid letters.",
       "registryDependencies": [
         "https://perceptionui.dev/r/halftone-text.json"
       ],
@@ -1937,6 +1966,7 @@
       "name": "grain-text-demo",
       "type": "registry:example",
       "title": "Grain Text demo",
+      "description": "A headline that materializes out of film grain.",
       "registryDependencies": [
         "https://perceptionui.dev/r/grain-text.json"
       ],
@@ -1972,6 +2002,7 @@
       "name": "liquid-text-demo",
       "type": "registry:example",
       "title": "Liquid Text demo",
+      "description": "A headline that arrives warped by a ripple, then settles flat.",
       "registryDependencies": [
         "https://perceptionui.dev/r/liquid-text.json"
       ],
@@ -2007,6 +2038,7 @@
       "name": "shine-text-demo",
       "type": "registry:example",
       "title": "Shine Text demo",
+      "description": "A headline that a band of light passes over, then leaves at rest.",
       "registryDependencies": [
         "https://perceptionui.dev/r/shine-text.json"
       ],
@@ -2042,6 +2074,7 @@
       "name": "wave-text-demo",
       "type": "registry:example",
       "title": "Wave Text demo",
+      "description": "A headline whose letters bob in a wave traveling along the line.",
       "registryDependencies": [
         "https://perceptionui.dev/r/wave-text.json"
       ],
@@ -2077,6 +2110,7 @@
       "name": "glitch-text-demo",
       "type": "registry:example",
       "title": "Glitch Text demo",
+      "description": "A headline that flashes short bursts of sliced, offset copies.",
       "registryDependencies": [
         "https://perceptionui.dev/r/glitch-text.json"
       ],
@@ -2112,6 +2146,7 @@
       "name": "circle-text-demo",
       "type": "registry:example",
       "title": "Circle Text demo",
+      "description": "The library's name set around a slowly turning ring.",
       "registryDependencies": [
         "https://perceptionui.dev/r/circle-text.json"
       ],
@@ -2165,6 +2200,7 @@
       "name": "aurora-text-demo",
       "type": "registry:example",
       "title": "Aurora Text demo",
+      "description": "A headline with an accent color drifting slowly through it.",
       "registryDependencies": [
         "https://perceptionui.dev/r/aurora-text.json"
       ],
@@ -2200,6 +2236,7 @@
       "name": "drift-text-demo",
       "type": "registry:example",
       "title": "Drift Text demo",
+      "description": "A headline whose letters each float on their own slow current.",
       "registryDependencies": [
         "https://perceptionui.dev/r/drift-text.json"
       ],
@@ -2250,6 +2287,7 @@
       "name": "slot-swap-demo",
       "type": "registry:example",
       "title": "Slot Swap demo",
+      "description": "A headline whose last word rolls up to the next one.",
       "registryDependencies": [
         "https://perceptionui.dev/r/slot-swap.json"
       ],
@@ -2285,6 +2323,7 @@
       "name": "cube-swap-demo",
       "type": "registry:example",
       "title": "Cube Swap demo",
+      "description": "A headline whose last word turns over to the next, like the face of a cube.",
       "registryDependencies": [
         "https://perceptionui.dev/r/cube-swap.json"
       ],
@@ -2320,6 +2359,7 @@
       "name": "blur-swap-demo",
       "type": "registry:example",
       "title": "Blur Swap demo",
+      "description": "A headline whose last word blurs out as the next sharpens in.",
       "registryDependencies": [
         "https://perceptionui.dev/r/blur-swap.json"
       ],
@@ -2355,6 +2395,7 @@
       "name": "morph-swap-demo",
       "type": "registry:example",
       "title": "Morph Swap demo",
+      "description": "A headline whose last word melts into the next.",
       "registryDependencies": [
         "https://perceptionui.dev/r/morph-swap.json"
       ],
@@ -2390,6 +2431,7 @@
       "name": "cascade-swap-demo",
       "type": "registry:example",
       "title": "Cascade Swap demo",
+      "description": "A headline whose last word gives way as the next rolls in letter by letter.",
       "registryDependencies": [
         "https://perceptionui.dev/r/cascade-swap.json"
       ],
@@ -2425,6 +2467,7 @@
       "name": "flap-swap-demo",
       "type": "registry:example",
       "title": "Flap Swap demo",
+      "description": "A headline whose last word flips over letter by letter, like a departures board.",
       "registryDependencies": [
         "https://perceptionui.dev/r/flap-swap.json"
       ],
@@ -2460,6 +2503,7 @@
       "name": "anagram-swap-demo",
       "type": "registry:example",
       "title": "Anagram Swap demo",
+      "description": "A headline whose last word changes as its shared letters glide into the next.",
       "registryDependencies": [
         "https://perceptionui.dev/r/anagram-swap.json"
       ],
@@ -2599,6 +2643,7 @@
       "name": "weight-text-demo",
       "type": "registry:example",
       "title": "Weight Text demo",
+      "description": "A headline whose letters thin out near the mouse.",
       "registryDependencies": [
         "https://perceptionui.dev/r/weight-text.json"
       ],
@@ -2634,6 +2679,7 @@
       "name": "repel-text-demo",
       "type": "registry:example",
       "title": "Repel Text demo",
+      "description": "A headline whose letters are pushed aside by the mouse and spring back.",
       "registryDependencies": [
         "https://perceptionui.dev/r/repel-text.json"
       ],
@@ -2669,6 +2715,7 @@
       "name": "lens-text-demo",
       "type": "registry:example",
       "title": "Lens Text demo",
+      "description": "A headline whose letters swell near the pointer, like a magnifier passing over.",
       "registryDependencies": [
         "https://perceptionui.dev/r/lens-text.json"
       ],
@@ -2703,6 +2750,7 @@
       "name": "tilt-text-demo",
       "type": "registry:example",
       "title": "Tilt Text demo",
+      "description": "A headline that tilts toward the pointer, with an accent-colored layer behind it.",
       "registryDependencies": [
         "https://perceptionui.dev/r/tilt-text.json"
       ],
@@ -2737,6 +2785,7 @@
       "name": "roll-text-demo",
       "type": "registry:example",
       "title": "Roll Text demo",
+      "description": "A headline whose letters roll over to a twin when the pointer arrives.",
       "registryDependencies": [
         "https://perceptionui.dev/r/roll-text.json"
       ],
@@ -2771,6 +2820,7 @@
       "name": "cast-text-demo",
       "type": "registry:example",
       "title": "Cast Text demo",
+      "description": "A headline that casts a soft shadow away from the pointer.",
       "registryDependencies": [
         "https://perceptionui.dev/r/cast-text.json"
       ],
@@ -2805,6 +2855,7 @@
       "name": "underline-text-demo",
       "type": "registry:example",
       "title": "Underline Text demo",
+      "description": "A headline whose accent-colored underline draws in from the side the pointer enters.",
       "registryDependencies": [
         "https://perceptionui.dev/r/underline-text.json"
       ],
@@ -2854,6 +2905,7 @@
       "name": "flashlight-text-demo",
       "type": "registry:example",
       "title": "Flashlight Text demo",
+      "description": "A dim headline, lit wherever the pointer shines.",
       "registryDependencies": [
         "https://perceptionui.dev/r/flashlight-text.json"
       ],
@@ -2904,6 +2956,7 @@
       "name": "rise-text-demo",
       "type": "registry:example",
       "title": "Rise Text demo",
+      "description": "A headline whose letters rise into place, one after another.",
       "registryDependencies": [
         "https://perceptionui.dev/r/rise-text.json"
       ],
@@ -2988,6 +3041,7 @@
       "name": "velocity-text-demo",
       "type": "registry:example",
       "title": "Velocity Text demo",
+      "description": "A headline that leans with how fast the page scrolls.",
       "registryDependencies": [
         "https://perceptionui.dev/r/velocity-text.json"
       ],
@@ -3022,6 +3076,7 @@
       "name": "assemble-text-demo",
       "type": "registry:example",
       "title": "Assemble Text demo",
+      "description": "A headline whose scattered letters drift into place as it scrolls up the page.",
       "registryDependencies": [
         "https://perceptionui.dev/r/assemble-text.json"
       ],
@@ -12604,6 +12659,7 @@
       "name": "aurora-background-demo",
       "type": "registry:example",
       "title": "Aurora Background demo",
+      "description": "A hero with ribbons of colored light drifting behind its heading and button.",
       "registryDependencies": [
         "https://perceptionui.dev/r/aurora-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -12651,6 +12707,7 @@
       "name": "field-background-demo",
       "type": "registry:example",
       "title": "Field Background demo",
+      "description": "A hero over a breathing dot grid that lifts toward the pointer.",
       "registryDependencies": [
         "https://perceptionui.dev/r/field-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -12698,6 +12755,7 @@
       "name": "flow-background-demo",
       "type": "registry:example",
       "title": "Flow Background demo",
+      "description": "A hero with streaks drifting along slow currents behind it.",
       "registryDependencies": [
         "https://perceptionui.dev/r/flow-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -12745,6 +12803,7 @@
       "name": "beams-background-demo",
       "type": "registry:example",
       "title": "Beams Background demo",
+      "description": "A hero over a faint grid with pulses of light running along its lines.",
       "registryDependencies": [
         "https://perceptionui.dev/r/beams-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -12792,6 +12851,7 @@
       "name": "contours-background-demo",
       "type": "registry:example",
       "title": "Contours Background demo",
+      "description": "A hero over topographic lines that slowly reshape.",
       "registryDependencies": [
         "https://perceptionui.dev/r/contours-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -12839,6 +12899,7 @@
       "name": "halftone-background-demo",
       "type": "registry:example",
       "title": "Halftone Background demo",
+      "description": "A hero over print-style dots that light up under the pointer.",
       "registryDependencies": [
         "https://perceptionui.dev/r/halftone-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -12886,6 +12947,7 @@
       "name": "waves-background-demo",
       "type": "registry:example",
       "title": "Waves Background demo",
+      "description": "A hero over stacked lines rolling in slow waves.",
       "registryDependencies": [
         "https://perceptionui.dev/r/waves-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -12933,6 +12995,7 @@
       "name": "rain-background-demo",
       "type": "registry:example",
       "title": "Rain Background demo",
+      "description": "A hero with rings spreading behind it, like drops on still water.",
       "registryDependencies": [
         "https://perceptionui.dev/r/rain-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -12980,6 +13043,7 @@
       "name": "constellation-background-demo",
       "type": "registry:example",
       "title": "Constellation Background demo",
+      "description": "A hero over drifting points that link up as they pass close.",
       "registryDependencies": [
         "https://perceptionui.dev/r/constellation-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13027,6 +13091,7 @@
       "name": "pixels-background-demo",
       "type": "registry:example",
       "title": "Pixels Background demo",
+      "description": "A hero over square cells that sparkle under the pointer.",
       "registryDependencies": [
         "https://perceptionui.dev/r/pixels-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13074,6 +13139,7 @@
       "name": "horizon-background-demo",
       "type": "registry:example",
       "title": "Horizon Background demo",
+      "description": "A hero over a grid floor gliding toward a lit horizon.",
       "registryDependencies": [
         "https://perceptionui.dev/r/horizon-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13121,6 +13187,7 @@
       "name": "glyphs-background-demo",
       "type": "registry:example",
       "title": "Glyphs Background demo",
+      "description": "A hero over waves of monospace characters that scramble under the pointer.",
       "registryDependencies": [
         "https://perceptionui.dev/r/glyphs-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13168,6 +13235,7 @@
       "name": "silk-background-demo",
       "type": "registry:example",
       "title": "Silk Background demo",
+      "description": "A hero over slow folds of cloth with a sheen along the creases.",
       "registryDependencies": [
         "https://perceptionui.dev/r/silk-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13215,6 +13283,7 @@
       "name": "caustics-background-demo",
       "type": "registry:example",
       "title": "Caustics Background demo",
+      "description": "A hero over light moving across the floor of a pool.",
       "registryDependencies": [
         "https://perceptionui.dev/r/caustics-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13262,6 +13331,7 @@
       "name": "rays-background-demo",
       "type": "registry:example",
       "title": "Rays Background demo",
+      "description": "A hero under shafts of light that lean toward the pointer.",
       "registryDependencies": [
         "https://perceptionui.dev/r/rays-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13309,6 +13379,7 @@
       "name": "starfield-background-demo",
       "type": "registry:example",
       "title": "Starfield Background demo",
+      "description": "A hero with stars drifting toward the viewer behind it.",
       "registryDependencies": [
         "https://perceptionui.dev/r/starfield-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13356,6 +13427,7 @@
       "name": "orbits-background-demo",
       "type": "registry:example",
       "title": "Orbits Background demo",
+      "description": "A hero over tilted rings with small bodies trailing light.",
       "registryDependencies": [
         "https://perceptionui.dev/r/orbits-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13403,6 +13475,7 @@
       "name": "moire-background-demo",
       "type": "registry:example",
       "title": "Moire Background demo",
+      "description": "A hero over fine rings that make large, sweeping shapes.",
       "registryDependencies": [
         "https://perceptionui.dev/r/moire-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13450,6 +13523,7 @@
       "name": "weave-background-demo",
       "type": "registry:example",
       "title": "Weave Background demo",
+      "description": "A hero over curved tiles that turn, with light running along their lines.",
       "registryDependencies": [
         "https://perceptionui.dev/r/weave-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13497,6 +13571,7 @@
       "name": "sphere-background-demo",
       "type": "registry:example",
       "title": "Sphere Background demo",
+      "description": "A hero in front of a turning globe of dots.",
       "registryDependencies": [
         "https://perceptionui.dev/r/sphere-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13544,6 +13619,7 @@
       "name": "fluted-background-demo",
       "type": "registry:example",
       "title": "Fluted Background demo",
+      "description": "A hero in front of slow lights behind ribbed glass.",
       "registryDependencies": [
         "https://perceptionui.dev/r/fluted-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13591,6 +13667,7 @@
       "name": "liquid-background-demo",
       "type": "registry:example",
       "title": "Liquid Background demo",
+      "description": "A hero over clear drops that merge and split, one following the pointer.",
       "registryDependencies": [
         "https://perceptionui.dev/r/liquid-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13638,6 +13715,7 @@
       "name": "cubes-background-demo",
       "type": "registry:example",
       "title": "Cubes Background demo",
+      "description": "A hero over square columns that lift near the pointer.",
       "registryDependencies": [
         "https://perceptionui.dev/r/cubes-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13685,6 +13763,7 @@
       "name": "ripples-background-demo",
       "type": "registry:example",
       "title": "Ripples Background demo",
+      "description": "A hero over drops landing on still water, their rings crossing.",
       "registryDependencies": [
         "https://perceptionui.dev/r/ripples-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13732,6 +13811,7 @@
       "name": "compass-background-demo",
       "type": "registry:example",
       "title": "Compass Background demo",
+      "description": "A hero over needles that swing toward the pointer.",
       "registryDependencies": [
         "https://perceptionui.dev/r/compass-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13779,6 +13859,7 @@
       "name": "strands-background-demo",
       "type": "registry:example",
       "title": "Strands Background demo",
+      "description": "A hero over a twisting ribbon of fine threads.",
       "registryDependencies": [
         "https://perceptionui.dev/r/strands-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13826,6 +13907,7 @@
       "name": "flock-background-demo",
       "type": "registry:example",
       "title": "Flock Background demo",
+      "description": "A hero with birds behind it that scatter from the pointer.",
       "registryDependencies": [
         "https://perceptionui.dev/r/flock-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13873,6 +13955,7 @@
       "name": "resonance-background-demo",
       "type": "registry:example",
       "title": "Resonance Background demo",
+      "description": "A hero over sand that settles into patterns as a plate rings.",
       "registryDependencies": [
         "https://perceptionui.dev/r/resonance-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13920,6 +14003,7 @@
       "name": "tiles-background-demo",
       "type": "registry:example",
       "title": "Tiles Background demo",
+      "description": "A hero over small squares that turn over where the pointer passes.",
       "registryDependencies": [
         "https://perceptionui.dev/r/tiles-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -13967,6 +14051,7 @@
       "name": "grain-background-demo",
       "type": "registry:example",
       "title": "Grain Background demo",
+      "description": "A hero over a grainy gradient of colors drifting into each other.",
       "registryDependencies": [
         "https://perceptionui.dev/r/grain-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -14014,6 +14099,7 @@
       "name": "dither-background-demo",
       "type": "registry:example",
       "title": "Dither Background demo",
+      "description": "A hero over soft light broken into chunky pixels, like an old screen.",
       "registryDependencies": [
         "https://perceptionui.dev/r/dither-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -14061,6 +14147,7 @@
       "name": "matrix-background-demo",
       "type": "registry:example",
       "title": "Matrix Background demo",
+      "description": "A hero over a dot matrix of lamps playing one pattern after another.",
       "registryDependencies": [
         "https://perceptionui.dev/r/matrix-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -14108,6 +14195,7 @@
       "name": "engrave-background-demo",
       "type": "registry:example",
       "title": "Engrave Background demo",
+      "description": "A hero over rolling hills drawn in fine lines, like a banknote.",
       "registryDependencies": [
         "https://perceptionui.dev/r/engrave-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -14155,6 +14243,7 @@
       "name": "pendulum-background-demo",
       "type": "registry:example",
       "title": "Pendulum Background demo",
+      "description": "A hero over a row of pendulums drifting into waves and back into line.",
       "registryDependencies": [
         "https://perceptionui.dev/r/pendulum-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -14202,6 +14291,7 @@
       "name": "charge-background-demo",
       "type": "registry:example",
       "title": "Charge Background demo",
+      "description": "A hero over curved lines of force between charges.",
       "registryDependencies": [
         "https://perceptionui.dev/r/charge-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -14249,6 +14339,7 @@
       "name": "harp-background-demo",
       "type": "registry:example",
       "title": "Harp Background demo",
+      "description": "A hero over taut strings that ring when the pointer crosses them.",
       "registryDependencies": [
         "https://perceptionui.dev/r/harp-background.json",
         "https://perceptionui.dev/r/button.json"
@@ -14296,6 +14387,7 @@
       "name": "pearl-orb-demo",
       "type": "registry:example",
       "title": "Pearl Orb demo",
+      "description": "A glossy droplet with a switch that lets it react to your voice.",
       "registryDependencies": [
         "https://perceptionui.dev/r/pearl-orb.json",
         "https://perceptionui.dev/r/label.json",
@@ -14342,6 +14434,7 @@
       "name": "ink-orb-demo",
       "type": "registry:example",
       "title": "Ink Orb demo",
+      "description": "Two inks in a glass ball, with a switch that lets your voice stir them.",
       "registryDependencies": [
         "https://perceptionui.dev/r/ink-orb.json",
         "https://perceptionui.dev/r/label.json",
@@ -14388,6 +14481,7 @@
       "name": "spool-orb-demo",
       "type": "registry:example",
       "title": "Spool Orb demo",
+      "description": "A globe of fine thread, with a switch that lets it shake to your voice.",
       "registryDependencies": [
         "https://perceptionui.dev/r/spool-orb.json",
         "https://perceptionui.dev/r/label.json",
@@ -14434,6 +14528,7 @@
       "name": "quill-orb-demo",
       "type": "registry:example",
       "title": "Quill Orb demo",
+      "description": "A turning ball of pins, with a switch that lets them rise with your voice.",
       "registryDependencies": [
         "https://perceptionui.dev/r/quill-orb.json",
         "https://perceptionui.dev/r/label.json",
@@ -14480,6 +14575,7 @@
       "name": "slice-orb-demo",
       "type": "registry:example",
       "title": "Slice Orb demo",
+      "description": "A disc cut into bars, with a switch that lets your voice slide them apart.",
       "registryDependencies": [
         "https://perceptionui.dev/r/slice-orb.json",
         "https://perceptionui.dev/r/label.json",
