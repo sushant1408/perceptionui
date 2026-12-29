@@ -1,0 +1,70 @@
+---
+title: Brushed Background
+description: Brushed metal with bands of light across it.
+---
+
+<ComponentPreview name="brushed-background-demo" controls="brushed-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/brushed-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="brushed-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { BrushedBackground } from "@/components/ui/brushed-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <BrushedBackground />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+Fine marks run across the sheet, and light catches it in slanted bands. `shine` sets how bright they are, `angle` how they lean, and `originX` where the brightest one falls, so you can keep it off your text.
+
+`color` is the metal itself. The default is a step off your theme&apos;s background.
+
+It starts smooth. Raise `grain` to cover it in film grain.
+
+It never moves, and it is drawn in CSS and SVG alone, so it works in a server component and sends no JavaScript to the browser.
+
+## Examples
+
+### Copper
+
+A warm metal under a warm light.
+
+<ComponentPreview name="brushed-background-copper" />
+
+### In a card
+
+Mix the metal from the card&apos;s color.
+
+<ComponentPreview name="brushed-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/brushed-background.tsx" name="BrushedBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- It never moves, so there is nothing to turn off for people who ask for less motion.
+- Check your text against the part it sits on. The strongest colors are not a safe place for words.

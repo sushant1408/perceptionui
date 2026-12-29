@@ -1,0 +1,74 @@
+---
+title: Scales Background
+description: Overlapping waves, after a Japanese pattern called seigaiha.
+---
+
+<ComponentPreview name="scales-background-demo" controls="scales-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/scales-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="scales-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { ScalesBackground } from "@/components/ui/scales-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <ScalesBackground />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+Each wave is a set of bands, and every row covers the bottom of the one behind it. `scaleSize` sets how wide a wave is, `rings` how many bands it has, and `lineWidth` how much of each band is filled.
+
+They fade out by `height`, so keep your text above that. `flipY` hangs them from the top instead.
+
+Pass your brand color to `accentColor`. It defaults to your theme&apos;s `--primary`, which in a black-and-white theme is close to black or white.
+
+It paints `backgroundColor` behind the drawing, which defaults to your theme&apos;s `--background`. On another surface, pass that surface&apos;s color.
+
+It starts smooth. Raise `grain` to cover it in film grain.
+
+It never moves, and it is drawn in CSS and SVG alone, so it works in a server component and sends no JavaScript to the browser.
+
+## Examples
+
+### Large
+
+Bigger waves drawn in thin lines.
+
+<ComponentPreview name="scales-background-large" />
+
+### In a card
+
+Pass the card&apos;s color to `backgroundColor`, so the drawing fades into the card.
+
+<ComponentPreview name="scales-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/scales-background.tsx" name="ScalesBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- It never moves, so there is nothing to turn off for people who ask for less motion.
+- Check your text against the part it sits on. The strongest colors are not a safe place for words.

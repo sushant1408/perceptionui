@@ -10,7 +10,7 @@ export const backgroundGroups: Group[] = [
   { name: "Cursor trails", line: "Something the pointer leaves behind it.", slugs: ["tiles"] },
   { name: "Textures", line: "A surface with a grain to it.", slugs: ["grain", "dither", "matrix", "engrave"] },
   { name: "Physics", line: "Things that swing, fall and push back.", slugs: ["pendulum", "charge", "harp"] },
-  { name: "Still", line: "Set once, with nothing moving.", slugs: ["dawn", "eclipse", "sweep", "slats", "arcs", "blueprint", "pinholes", "margins", "quilt", "paper"] },
+  { name: "Still", line: "Set once, with nothing moving.", slugs: ["dawn", "eclipse", "sweep", "slats", "arcs", "blueprint", "pinholes", "margins", "quilt", "paper", "mesh", "window", "ridges", "gels", "terrazzo", "scales", "loops", "brushed", "rosette", "wash"] },
 ].map((group) => ({ ...group, slugs: group.slugs.map((name) => `${name}-background`) }));
 
 /** Every component, by family. A test checks this covers the docs exactly, so a new component can't go missing. */

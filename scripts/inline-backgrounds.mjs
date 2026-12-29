@@ -50,6 +50,16 @@ export const BACKGROUNDS = [
   "margins-background",
   "quilt-background",
   "paper-background",
+  "mesh-background",
+  "window-background",
+  "ridges-background",
+  "gels-background",
+  "terrazzo-background",
+  "scales-background",
+  "loops-background",
+  "brushed-background",
+  "rosette-background",
+  "wash-background",
 ];
 
 export const ORBS = ["pearl-orb", "ink-orb", "spool-orb", "quill-orb", "slice-orb"];
