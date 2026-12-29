@@ -1468,6 +1468,95 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       })}
     </div>
   ),
+  "dawn-background": () => (
+    <div className={`${panel} flex h-24 w-40 flex-col justify-end overflow-hidden`}>
+      <div className="h-3 bg-(--sk-0)" />
+      <div className="h-3.5 bg-(--sk-2) opacity-60" />
+      <div className="h-4 bg-(--sk-2)" />
+      <div className={`h-5 bg-(--sk-3) ${hl}`} />
+    </div>
+  ),
+  "eclipse-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      <div className="absolute top-10 left-1/2 size-64 -translate-x-1/2 rounded-full bg-(--sk-0)" />
+      <div className={`absolute top-13 left-1/2 size-64 -translate-x-1/2 rounded-full bg-(--sk-3) ${hl}`} />
+      <div className="absolute top-14 left-1/2 size-64 -translate-x-1/2 rounded-full bg-(--sk-1)" />
+    </div>
+  ),
+  "sweep-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      <div className="absolute inset-0 bg-(--sk-0) [clip-path:polygon(62%_100%,20%_0,56%_0)]" />
+      <div className="absolute inset-0 bg-(--sk-2) [clip-path:polygon(62%_100%,56%_0,78%_0)]" />
+      <div className={`absolute inset-0 bg-(--sk-3) [clip-path:polygon(62%_100%,78%_0,94%_0)] ${hl}`} />
+    </div>
+  ),
+  "slats-background": () => (
+    <div className={`${panel} flex h-24 w-40 items-end gap-px overflow-hidden`}>
+      {[84, 62, 44, 30, 22, 22, 30, 44, 62, 84].map((height, i) => (
+        <div key={i} className="flex flex-1 flex-col justify-end bg-(--sk-0)" style={{ height: `${height}%` }}>
+          <div className={`h-2/5 bg-(--sk-2) ${i % 9 === 0 ? `!bg-(--sk-3) ${hl}` : ""}`} />
+        </div>
+      ))}
+    </div>
+  ),
+  "arcs-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      <div className="absolute -right-21 -bottom-21 size-42 rounded-full bg-(--sk-0)" />
+      <div className="absolute -right-16 -bottom-16 size-32 rounded-full bg-(--sk-2)" />
+      <div className={`absolute -right-11 -bottom-11 size-22 rounded-full bg-(--sk-3) ${hl}`} />
+      <div className="absolute -right-6 -bottom-6 size-12 rounded-full bg-(--sk-1)" />
+    </div>
+  ),
+  "blueprint-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      <div
+        className="absolute inset-0"
+        style={{ backgroundImage: "linear-gradient(var(--sk-0) 1px, transparent 1px), linear-gradient(90deg, var(--sk-0) 1px, transparent 1px)", backgroundSize: "8px 8px" }}
+      />
+      {[16, 56, 96, 136].flatMap((left) =>
+        [24, 64].map((top) => (
+          <div key={`${left}-${top}`}>
+            <div className={`absolute h-px w-2.25 -translate-x-1 bg-(--sk-3) ${hl}`} style={{ left, top }} />
+            <div className={`absolute h-2.25 w-px -translate-y-1 bg-(--sk-3) ${hl}`} style={{ left, top }} />
+          </div>
+        )),
+      )}
+    </div>
+  ),
+  "pinholes-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      {Array.from({ length: 180 }, (_, i) => {
+        const row = Math.floor(i / 18), x = (i % 18) * 9 + (row % 2) * 4.5 + 2, y = row * 9.5 + 3;
+        const away = Math.hypot((x - 80) / 80, (y - 48) / 48);
+        if (away < 0.62) return null;
+        return <div key={i} className={`absolute size-0.75 rounded-full ${x < 60 && y > 44 && away > 0.9 ? `bg-(--sk-3) ${hl}` : "bg-(--sk-2)"}`} style={{ left: x, top: y }} />;
+      })}
+    </div>
+  ),
+  "margins-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      <div className="absolute inset-0 bg-[repeating-linear-gradient(-45deg,var(--sk-2)_0_1px,transparent_1px_5px)]" />
+      <div className="absolute inset-x-6 inset-y-4 border border-(--sk-2) bg-(--sk-1)" />
+      {["top-3.5 left-5.5", "top-3.5 right-5.5", "bottom-3.5 left-5.5", "right-5.5 bottom-3.5"].map((corner) => (
+        <div key={corner} className={`absolute size-1.5 bg-(--sk-3) ${corner} ${hl}`} />
+      ))}
+    </div>
+  ),
+  "quilt-background": () => (
+    <div className={`${panel} grid h-24 w-40 grid-cols-5 grid-rows-3 overflow-hidden`}>
+      {[null, null, null, null, "rounded-tl-full bg-(--sk-2)", null, null, null, `bg-(--sk-3) [clip-path:polygon(100%_0,100%_100%,0_100%)] ${hl}`, "rounded-br-full bg-(--sk-0)", null, null, "rounded-tr-full bg-(--sk-2)", "scale-75 rounded-full bg-(--sk-0)", `rounded-bl-full bg-(--sk-3) ${hl}`].map((shape, i) => (
+        <div key={i} className={shape ?? ""} />
+      ))}
+    </div>
+  ),
+  "paper-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      <div className="absolute inset-0 bg-(--sk-0) [clip-path:polygon(0_0,46%_0,30%_58%,0_40%)]" />
+      <div className="absolute inset-0 bg-(--sk-2) opacity-50 [clip-path:polygon(46%_0,100%_0,100%_30%,30%_58%)]" />
+      <div className="absolute inset-0 bg-(--sk-0) [clip-path:polygon(30%_58%,100%_30%,100%_100%,52%_100%)]" />
+      <div className={`absolute top-1/2 left-1/3 h-0.5 w-16 -rotate-14 rounded-full bg-(--sk-3) ${hl}`} />
+    </div>
+  ),
   "pearl-orb": () => (
     <div className="relative size-24 overflow-hidden rounded-[52%_48%_46%_54%/48%_54%_46%_52%] bg-(--sk-2)">
       <div className="absolute -right-3 -bottom-4 size-16 rounded-full bg-(--sk-0) blur-md" />

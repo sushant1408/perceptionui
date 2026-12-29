@@ -12169,6 +12169,156 @@
       ]
     },
     {
+      "name": "dawn-background",
+      "type": "registry:ui",
+      "title": "Dawn Background",
+      "description": "A grainy sunrise, from orange at the horizon up to deep blue.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/dawn-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "eclipse-background",
+      "type": "registry:ui",
+      "title": "Eclipse Background",
+      "description": "A thin edge of light around something too large to see.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/eclipse-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sweep-background",
+      "type": "registry:ui",
+      "title": "Sweep Background",
+      "description": "Light that turns around a point and stops at a hard crease.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/sweep-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slats-background",
+      "type": "registry:ui",
+      "title": "Slats Background",
+      "description": "Upright slats of light, low in the middle and tall at the sides.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/slats-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "arcs-background",
+      "type": "registry:ui",
+      "title": "Arcs Background",
+      "description": "Flat rings of color around a corner, like a printed record sleeve.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/arcs-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "blueprint-background",
+      "type": "registry:ui",
+      "title": "Blueprint Background",
+      "description": "Drafting paper, with a mark where the heavy lines cross.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/blueprint-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pinholes-background",
+      "type": "registry:ui",
+      "title": "Pinholes Background",
+      "description": "Fine dots with colored light behind them, clear in the middle.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/pinholes-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "margins-background",
+      "type": "registry:ui",
+      "title": "Margins Background",
+      "description": "Hatched margins and ruled edges around an empty middle.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/margins-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "quilt-background",
+      "type": "registry:ui",
+      "title": "Quilt Background",
+      "description": "Cut-paper shapes in square patches, spreading from one corner.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/quilt-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "paper-background",
+      "type": "registry:ui",
+      "title": "Paper Background",
+      "description": "A handled sheet of paper, with soft creases and a fine tooth.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/paper-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pearl-orb",
       "type": "registry:ui",
       "title": "Pearl Orb",
@@ -13967,6 +14117,486 @@
       "files": [
         {
           "path": "src/registry/perception/examples/harp-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dawn-background-demo",
+      "type": "registry:example",
+      "title": "Dawn Background demo",
+      "description": "A hero in the dark of the sky, with the sunrise below it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dawn-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dawn-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dawn-background-smooth",
+      "type": "registry:example",
+      "title": "Dawn Background, smooth",
+      "description": "No grain, on a slant.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dawn-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dawn-background-smooth.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dawn-background-card",
+      "type": "registry:example",
+      "title": "Dawn Background in a card",
+      "description": "The background behind a card header, in the card's own color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/dawn-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/dawn-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "eclipse-background-demo",
+      "type": "registry:example",
+      "title": "Eclipse Background demo",
+      "description": "A hero above a curved horizon that glows in the brand color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/eclipse-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/eclipse-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "eclipse-background-tilted",
+      "type": "registry:example",
+      "title": "Eclipse Background, tilted",
+      "description": "The edge turned toward a corner, with a tighter glow.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/eclipse-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/eclipse-background-tilted.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "eclipse-background-card",
+      "type": "registry:example",
+      "title": "Eclipse Background in a card",
+      "description": "The background behind a card header, in the card's own color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/eclipse-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/eclipse-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "sweep-background-demo",
+      "type": "registry:example",
+      "title": "Sweep Background demo",
+      "description": "A hero beside a sheet of orange light with one crisp edge.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sweep-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sweep-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "sweep-background-blue",
+      "type": "registry:example",
+      "title": "Sweep Background, blue",
+      "description": "Another color, mirrored and without grain.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sweep-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sweep-background-blue.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "sweep-background-card",
+      "type": "registry:example",
+      "title": "Sweep Background in a card",
+      "description": "The background behind a card header, in the card's own color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/sweep-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/sweep-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slats-background-demo",
+      "type": "registry:example",
+      "title": "Slats Background demo",
+      "description": "A hero in the dip between two banks of green slats.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slats-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slats-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slats-background-wide",
+      "type": "registry:example",
+      "title": "Slats Background, wide",
+      "description": "Fewer, wider slats that climb to one side.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slats-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slats-background-wide.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slats-background-card",
+      "type": "registry:example",
+      "title": "Slats Background in a card",
+      "description": "The background behind a card header, in the card's own color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/slats-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/slats-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "arcs-background-demo",
+      "type": "registry:example",
+      "title": "Arcs Background demo",
+      "description": "A hero beside six rings of color, from cream to dark teal.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/arcs-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/arcs-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "arcs-background-rainbow",
+      "type": "registry:example",
+      "title": "Arcs Background, as a rainbow",
+      "description": "Thinner rings, rising from the middle of the bottom edge.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/arcs-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/arcs-background-rainbow.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "arcs-background-card",
+      "type": "registry:example",
+      "title": "Arcs Background in a card",
+      "description": "The background behind a card header, in the card's own color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/arcs-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/arcs-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "blueprint-background-demo",
+      "type": "registry:example",
+      "title": "Blueprint Background demo",
+      "description": "A hero on a fine grid that quiets down behind the words.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/blueprint-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/blueprint-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "blueprint-background-turned",
+      "type": "registry:example",
+      "title": "Blueprint Background, turned",
+      "description": "The grid at an angle, with larger squares.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/blueprint-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/blueprint-background-turned.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "blueprint-background-card",
+      "type": "registry:example",
+      "title": "Blueprint Background in a card",
+      "description": "The background behind a card header, in the card's own color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/blueprint-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/blueprint-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pinholes-background-demo",
+      "type": "registry:example",
+      "title": "Pinholes Background demo",
+      "description": "A hero in a clearing, with green, blue and orange showing through the dots around it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pinholes-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pinholes-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pinholes-background-bold",
+      "type": "registry:example",
+      "title": "Pinholes Background, bold",
+      "description": "Larger dots, further apart, with a smaller clearing.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pinholes-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pinholes-background-bold.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pinholes-background-card",
+      "type": "registry:example",
+      "title": "Pinholes Background in a card",
+      "description": "The background behind a card header, in the card's own color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/pinholes-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/pinholes-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "margins-background-demo",
+      "type": "registry:example",
+      "title": "Margins Background demo",
+      "description": "A hero in a clear frame, with diagonal lines in the margins around it.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/margins-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/margins-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "margins-background-wide",
+      "type": "registry:example",
+      "title": "Margins Background, wide",
+      "description": "Stronger lines set further apart, with more of them above and below.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/margins-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/margins-background-wide.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "margins-background-card",
+      "type": "registry:example",
+      "title": "Margins Background in a card",
+      "description": "The background behind a card header, in the card's own color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/margins-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/margins-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "quilt-background-demo",
+      "type": "registry:example",
+      "title": "Quilt Background demo",
+      "description": "A hero beside a stack of colorful patches climbing the right edge.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/quilt-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/quilt-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "quilt-background-small",
+      "type": "registry:example",
+      "title": "Quilt Background, small",
+      "description": "Another arrangement in smaller patches, from the other corner.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/quilt-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/quilt-background-small.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "quilt-background-card",
+      "type": "registry:example",
+      "title": "Quilt Background in a card",
+      "description": "The background behind a card header, in the card's own color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/quilt-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/quilt-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "paper-background-demo",
+      "type": "registry:example",
+      "title": "Paper Background demo",
+      "description": "A hero printed on dark, creased paper.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/paper-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/paper-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "paper-background-tinted",
+      "type": "registry:example",
+      "title": "Paper Background, tinted",
+      "description": "Colored stock, lit from the right.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/paper-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/paper-background-tinted.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "paper-background-card",
+      "type": "registry:example",
+      "title": "Paper Background in a card",
+      "description": "The background behind a card header, in the card's own color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/paper-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/paper-background-card.tsx",
           "type": "registry:example"
         }
       ]

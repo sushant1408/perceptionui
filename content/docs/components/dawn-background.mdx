@@ -1,0 +1,74 @@
+---
+title: Dawn Background
+description: A grainy sunrise, from orange at the horizon up to deep blue.
+---
+
+<ComponentPreview name="dawn-background-demo" controls="dawn-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/dawn-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="dawn-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { DawnBackground } from "@/components/ui/dawn-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <DawnBackground />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+The gradient is linear. It passes through pale yellow and teal on its way from orange to blue, so the middle never turns to mud. `height` sets how far up the color reaches: keep your text above it, where the background is plain.
+
+`angle` tilts it, and `flipY` turns it upside down, for a section whose text sits at the bottom.
+
+The colors are its own, so it looks the same in any theme. Each one is a prop, and takes any CSS color.
+
+It paints `backgroundColor` behind the drawing, which defaults to your theme&apos;s `--background`. On another surface, pass that surface&apos;s color.
+
+`grain` covers it in film grain, and `0` turns that off. A little also hides the faint bands a smooth gradient can show.
+
+It never moves, and it is drawn in CSS and SVG alone, so it works in a server component and sends no JavaScript to the browser.
+
+## Examples
+
+### Smooth
+
+No grain, on a slant.
+
+<ComponentPreview name="dawn-background-smooth" />
+
+### In a card
+
+Pass the card&apos;s color to `backgroundColor`, so the drawing fades into the card.
+
+<ComponentPreview name="dawn-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/dawn-background.tsx" name="DawnBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- It never moves, so there is nothing to turn off for people who ask for less motion.
+- Check your text against the part it sits on. The strongest colors are not a safe place for words.

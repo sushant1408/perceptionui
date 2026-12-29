@@ -1,0 +1,70 @@
+---
+title: Paper Background
+description: A handled sheet of paper, with soft creases and a fine tooth.
+---
+
+<ComponentPreview name="paper-background-demo" controls="paper-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/paper-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="paper-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { PaperBackground } from "@/components/ui/paper-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <PaperBackground />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+The creases are real relief: noise gives the sheet its height, and a light finds the slopes. `lightAngle` moves that light, `relief` sets how deep the creases look, and `tooth` how rough the surface is.
+
+`color` is the paper itself. The default is a step off your theme&apos;s background.
+
+It starts smooth. Raise `grain` to cover it in film grain.
+
+It never moves, and it is drawn in CSS and SVG alone, so it works in a server component and sends no JavaScript to the browser.
+
+## Examples
+
+### Tinted
+
+Colored stock, lit from the right.
+
+<ComponentPreview name="paper-background-tinted" />
+
+### In a card
+
+The paper takes a color close to the card&apos;s own.
+
+<ComponentPreview name="paper-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/paper-background.tsx" name="PaperBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- It never moves, so there is nothing to turn off for people who ask for less motion.
+- Check your text against the part it sits on. The strongest colors are not a safe place for words.

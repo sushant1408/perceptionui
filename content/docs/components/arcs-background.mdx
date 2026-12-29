@@ -1,0 +1,74 @@
+---
+title: Arcs Background
+description: Flat rings of color around a corner, like a printed record sleeve.
+---
+
+<ComponentPreview name="arcs-background-demo" controls="arcs-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/arcs-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="arcs-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { ArcsBackground } from "@/components/ui/arcs-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <ArcsBackground />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+The rings are solid, with no blending between them. Six colors run from the center out, `ringWidth` sets how wide each one is, and `hollow` leaves the center empty.
+
+`originX` and `originY` place the center. Sizes follow the shorter side of the area, so the rings keep their shape in a hero and a card.
+
+The colors are its own, so it looks the same in any theme. Each one is a prop, and takes any CSS color.
+
+It paints `backgroundColor` behind the drawing, which defaults to your theme&apos;s `--background`. On another surface, pass that surface&apos;s color.
+
+It starts smooth. Raise `grain` to cover it in film grain.
+
+It never moves, and it is drawn in CSS and SVG alone, so it works in a server component and sends no JavaScript to the browser.
+
+## Examples
+
+### Rainbow
+
+Thinner rings, rising from the middle of the bottom edge.
+
+<ComponentPreview name="arcs-background-rainbow" />
+
+### In a card
+
+Pass the card&apos;s color to `backgroundColor`, so the drawing fades into the card.
+
+<ComponentPreview name="arcs-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/arcs-background.tsx" name="ArcsBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- It never moves, so there is nothing to turn off for people who ask for less motion.
+- Check your text against the part it sits on. The strongest colors are not a safe place for words.

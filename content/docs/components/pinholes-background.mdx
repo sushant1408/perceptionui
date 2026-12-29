@@ -1,0 +1,74 @@
+---
+title: Pinholes Background
+description: Fine dots with colored light behind them, clear in the middle.
+---
+
+<ComponentPreview name="pinholes-background-demo" controls="pinholes-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/pinholes-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="pinholes-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { PinholesBackground } from "@/components/ui/pinholes-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <PinholesBackground />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+The dots are holes: light in three colors sits behind them, and the surface between them stays plain. `opacity` sets how visible the dots are where no light reaches.
+
+`clearing` sizes the empty space for your text, and `originX` and `originY` place it.
+
+Pass your brand color to `accentColor`. It defaults to your theme&apos;s `--primary`, which in a black-and-white theme is close to black or white.
+
+It paints `backgroundColor` behind the drawing, which defaults to your theme&apos;s `--background`. On another surface, pass that surface&apos;s color.
+
+It starts smooth. Raise `grain` to cover it in film grain.
+
+It never moves, and it is drawn in CSS and SVG alone, so it works in a server component and sends no JavaScript to the browser.
+
+## Examples
+
+### Bold
+
+Larger dots, further apart, with a smaller clearing.
+
+<ComponentPreview name="pinholes-background-bold" />
+
+### In a card
+
+Pass the card&apos;s color to `backgroundColor`, so the drawing fades into the card.
+
+<ComponentPreview name="pinholes-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/pinholes-background.tsx" name="PinholesBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- It never moves, so there is nothing to turn off for people who ask for less motion.
+- Check your text against the part it sits on. The strongest colors are not a safe place for words.
