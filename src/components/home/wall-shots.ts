@@ -5,12 +5,16 @@ import auroraTextLight from "@/components/og/shots-light/aurora-text.png";
 import auroraTextDark from "@/components/og/shots/aurora-text.png";
 import avatarLight from "@/components/og/shots-light/avatar.png";
 import avatarDark from "@/components/og/shots/avatar.png";
+import blindsTextLight from "@/components/og/shots-light/blinds-text.png";
+import blindsTextDark from "@/components/og/shots/blinds-text.png";
 import calendarLight from "@/components/og/shots-light/calendar.png";
 import calendarDark from "@/components/og/shots/calendar.png";
 import cardLight from "@/components/og/shots-light/card.png";
 import cardDark from "@/components/og/shots/card.png";
 import carouselLight from "@/components/og/shots-light/carousel.png";
 import carouselDark from "@/components/og/shots/carousel.png";
+import cascadeSwapLight from "@/components/og/shots-light/cascade-swap.png";
+import cascadeSwapDark from "@/components/og/shots/cascade-swap.png";
 import chartAreaLight from "@/components/og/shots-light/chart-area.png";
 import chartAreaDark from "@/components/og/shots/chart-area.png";
 import chartBarLight from "@/components/og/shots-light/chart-bar.png";
@@ -37,14 +41,10 @@ import dialogLight from "@/components/og/shots-light/dialog.png";
 import dialogDark from "@/components/og/shots/dialog.png";
 import dropdownMenuLight from "@/components/og/shots-light/dropdown-menu.png";
 import dropdownMenuDark from "@/components/og/shots/dropdown-menu.png";
-import flapSwapLight from "@/components/og/shots-light/flap-swap.png";
-import flapSwapDark from "@/components/og/shots/flap-swap.png";
 import glitchTextLight from "@/components/og/shots-light/glitch-text.png";
 import glitchTextDark from "@/components/og/shots/glitch-text.png";
 import halftoneBackgroundLight from "@/components/og/shots-light/halftone-background.png";
 import halftoneBackgroundDark from "@/components/og/shots/halftone-background.png";
-import halftoneTextLight from "@/components/og/shots-light/halftone-text.png";
-import halftoneTextDark from "@/components/og/shots/halftone-text.png";
 import inkOrbLight from "@/components/og/shots-light/ink-orb.png";
 import inkOrbDark from "@/components/og/shots/ink-orb.png";
 import markTextLight from "@/components/og/shots-light/mark-text.png";
@@ -96,9 +96,11 @@ export type Shot = { dark: Picture; light: Picture };
 const auroraBackground: Shot = { dark: auroraBackgroundDark, light: auroraBackgroundLight };
 const auroraText: Shot = { dark: auroraTextDark, light: auroraTextLight };
 const avatar: Shot = { dark: avatarDark, light: avatarLight };
+const blindsText: Shot = { dark: blindsTextDark, light: blindsTextLight };
 const calendar: Shot = { dark: calendarDark, light: calendarLight };
 const card: Shot = { dark: cardDark, light: cardLight };
 const carousel: Shot = { dark: carouselDark, light: carouselLight };
+const cascadeSwap: Shot = { dark: cascadeSwapDark, light: cascadeSwapLight };
 const chartArea: Shot = { dark: chartAreaDark, light: chartAreaLight };
 const chartBar: Shot = { dark: chartBarDark, light: chartBarLight };
 const chartLine: Shot = { dark: chartLineDark, light: chartLineLight };
@@ -112,10 +114,8 @@ const cubesBackground: Shot = { dark: cubesBackgroundDark, light: cubesBackgroun
 const datePicker: Shot = { dark: datePickerDark, light: datePickerLight };
 const dialog: Shot = { dark: dialogDark, light: dialogLight };
 const dropdownMenu: Shot = { dark: dropdownMenuDark, light: dropdownMenuLight };
-const flapSwap: Shot = { dark: flapSwapDark, light: flapSwapLight };
 const glitchText: Shot = { dark: glitchTextDark, light: glitchTextLight };
 const halftoneBackground: Shot = { dark: halftoneBackgroundDark, light: halftoneBackgroundLight };
-const halftoneText: Shot = { dark: halftoneTextDark, light: halftoneTextLight };
 const inkOrb: Shot = { dark: inkOrbDark, light: inkOrbLight };
 const markText: Shot = { dark: markTextDark, light: markTextLight };
 const odometer: Shot = { dark: odometerDark, light: odometerLight };
@@ -145,7 +145,7 @@ const weaveBackground: Shot = { dark: weaveBackgroundDark, light: weaveBackgroun
  */
 export const WALLS: Record<string, Shot[]> = {
   "/components": [calendar, dialog, colorPicker, command, sidebar, datePicker, card, dropdownMenu, treeView, slider, carousel, select, toast, avatar, table],
-  "/text-animations": [riseText, markText, glitchText, auroraText, flapSwap, odometer, stackText, halftoneText, scrambleText],
+  "/text-animations": [riseText, markText, glitchText, auroraText, cascadeSwap, odometer, stackText, blindsText, scrambleText],
   "/charts": [chartArea, chartBar, chartPie, chartLine, chartRadar, chartRadial],
   "/backgrounds": [silkBackground, halftoneBackground, sphereBackground, contoursBackground, wavesBackground, starfieldBackground, weaveBackground, auroraBackground, orbitsBackground, cubesBackground],
   "/orbs": [pearlOrb, inkOrb, spoolOrb, quillOrb, sliceOrb],
