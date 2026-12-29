@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SITE } from "@/lib/share";
 import { Geist, Geist_Mono } from "next/font/google";
 import { RootProvider } from "fumadocs-ui/provider/next";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { DocsLink } from "@/components/docs/docs-link";
 import { DrawerIndent, DrawerIndentBackground, DrawerProvider } from "@/registry/perception/ui/drawer";
 import { TooltipProvider } from "@/registry/perception/ui/tooltip";
@@ -10,6 +11,7 @@ import { ThemeFollow } from "@/components/site/theme-follow";
 import { installScript } from "@/components/docs/install-tabs";
 import { sidebarScript } from "@/components/docs/sidebar-script";
 import { favoritesScript } from "@/lib/favorites-script";
+import { filterScript } from "@/lib/filter-script";
 import { searchEntries } from "@/lib/search-entries";
 import { SiteSearch } from "@/components/search/site-search";
 import { SearchEntriesProvider } from "@/components/search/search-entries-provider";
@@ -52,6 +54,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: sidebarScript }} />
         {/* Fills saved hearts before first paint, so they don't pop in. */}
         <script dangerouslySetInnerHTML={{ __html: favoritesScript }} />
+        {/* Keeps a gallery opened with a filter in its address from showing every card first. */}
+        <script dangerouslySetInnerHTML={{ __html: filterScript }} />
       </head>
       <body className="min-h-full flex flex-col">
         <SearchEntriesProvider entries={await searchEntries()}>
@@ -66,7 +70,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <DrawerProvider>
               <DrawerIndentBackground />
               <DrawerIndent className="flex flex-1 flex-col">
-                <TooltipProvider>{children}</TooltipProvider>
+                <TooltipProvider>
+                  <NuqsAdapter>{children}</NuqsAdapter>
+                </TooltipProvider>
               </DrawerIndent>
             </DrawerProvider>
           </RootProvider>

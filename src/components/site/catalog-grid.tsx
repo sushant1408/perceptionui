@@ -2,7 +2,8 @@
 
 import { ArrowRight, Search, SearchX, X } from "lucide-react";
 import Link from "next/link";
-import { type PointerEvent as ReactPointerEvent, type ReactNode, useRef, useState } from "react";
+import { parseAsString, useQueryStates } from "nuqs";
+import { type PointerEvent as ReactPointerEvent, type ReactNode, Suspense, useRef, useState } from "react";
 import { FavoriteButton } from "@/components/favorites/favorite-button";
 import { type CatalogEntry, slugOf } from "@/lib/catalog";
 import { backgroundGroups, families, textGroups } from "@/lib/families";
@@ -125,24 +126,55 @@ export function CatalogCard({ entry, action, tagged = true }: { entry: CatalogEn
   );
 }
 
-/**
- * A grid of docs pages, each a card with a sketch, its name and description. With `searchLabel`, a
- * field filters it; when the pages belong to `groups` (families by default), chips filter by group too.
- */
-export function CatalogGrid({
-  entries,
-  groups = families,
-  searchLabel,
-  favorites = false,
-}: {
+type GridProps = {
   entries: CatalogEntry[];
   groups?: Group[];
   searchLabel?: string;
   /** Puts a heart on each card that saves it to favorites. */
   favorites?: boolean;
-}) {
-  const [query, setQuery] = useState("");
-  const [family, setFamily] = useState(ALL);
+};
+
+/** What a gallery's address holds: `?q=glass&category=cursor-trails`. Each is left out while it's empty. */
+const filterParsers = { q: parseAsString.withDefault(""), category: parseAsString.withDefault("") };
+type Filter = { q: string; category: string };
+
+/** A group's name as the address spells it. */
+const categoryOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/**
+ * A grid of docs pages, each a card with a sketch, its name and description. With `searchLabel`, a
+ * field filters it; when the pages belong to `groups` (families by default), chips filter by group too.
+ * Both live in the address, so a filtered gallery can be linked to and survives a reload.
+ */
+export function CatalogGrid(props: GridProps) {
+  return (
+    // The address is unknown while the page is built, so the HTML holds every card. When the address
+    // has a filter, filterScript keeps them unseen until the filtered grid takes their place.
+    <Suspense
+      fallback={
+        <div className="in-data-gallery-filtered:invisible">
+          <FilteredGrid {...props} filter={{ q: "", category: "" }} onFilter={() => {}} />
+        </div>
+      }
+    >
+      <AddressedGrid {...props} />
+    </Suspense>
+  );
+}
+
+function AddressedGrid(props: GridProps) {
+  const [filter, setFilter] = useQueryStates(filterParsers);
+  return <FilteredGrid {...props} filter={filter} onFilter={setFilter} />;
+}
+
+function FilteredGrid({
+  entries,
+  groups = families,
+  searchLabel,
+  favorites = false,
+  filter,
+  onFilter,
+}: GridProps & { filter: Filter; onFilter: (change: Partial<Filter>) => void }) {
   const field = useRef<HTMLInputElement>(null);
 
   const items = entries.map((entry) => ({ entry, family: groupOf(entry, groups) }));
@@ -150,6 +182,10 @@ export function CatalogGrid({
   // A gallery of one family, like Charts or Orbs, needs no chips: its title already says it.
   const single = present.length === 1 && items.every((item) => item.family === present[0]);
   const chips = single ? [] : present;
+  // An address can ask for anything. What this gallery has no control for is ignored, so nothing is
+  // ever filtered without a way to undo it.
+  const query = searchLabel ? filter.q : "";
+  const family = chips.find((name) => categoryOf(name) === filter.category) ?? ALL;
   const shown = items.filter(
     (item) => (family === ALL || item.family === family) && (!query.trim() || matches(item.entry, query)),
   );
@@ -171,7 +207,7 @@ export function CatalogGrid({
                   aria-label={searchLabel}
                   placeholder={searchLabel}
                   value={query}
-                  onChange={(event) => setQuery(event.target.value)}
+                  onChange={(event) => onFilter({ q: event.target.value })}
                   spellCheck={false}
                   autoComplete="off"
                 />
@@ -181,7 +217,7 @@ export function CatalogGrid({
                       size="icon-xs"
                       aria-label="Clear search"
                       onClick={() => {
-                        setQuery("");
+                        onFilter({ q: "" });
                         field.current?.focus();
                       }}
                     >
@@ -202,7 +238,7 @@ export function CatalogGrid({
               variant="outline"
               size="sm"
               value={[family]}
-              onValueChange={(next: string[]) => setFamily(next[0] ?? ALL)}
+              onValueChange={([next = ALL]: string[]) => onFilter({ category: next === ALL ? "" : categoryOf(next) })}
               className="flex flex-wrap gap-2"
             >
               {[ALL, ...chips].map((name) => (
@@ -240,8 +276,7 @@ export function CatalogGrid({
             <Button
               variant="outline"
               onClick={() => {
-                setQuery("");
-                setFamily(ALL);
+                onFilter({ q: "", category: "" });
                 field.current?.focus();
               }}
             >
