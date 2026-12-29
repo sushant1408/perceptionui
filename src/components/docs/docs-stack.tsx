@@ -137,11 +137,10 @@ export function DocsStack({ shelves, looks = true, showing = true }: { shelves: 
             >
               {groups.map((group) => {
                 const key = id(name, group.name);
-                const alone = groups.length === 1;
-                const shown = alone || !folded.includes(key);
+                const shown = !group.name || !folded.includes(key);
                 return (
                   <section key={group.name}>
-                    {!alone && (
+                    {group.name && (
                       <h3 className="sticky top-0 z-10 bg-background">
                         <button
                           type="button"

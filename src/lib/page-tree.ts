@@ -1,6 +1,6 @@
 import { findNeighbour } from "fumadocs-core/page-tree";
 import type * as PageTree from "fumadocs-core/page-tree";
-import { SHELVES, type ShelfGroup } from "@/lib/shelves";
+import type { Shelf, ShelfGroup } from "@/lib/shelves";
 
 /**
  * Clears the docs tree's own name. Fumadocs names the root "Docs" and search shows that
@@ -44,14 +44,14 @@ function groupPages(pages: PageTree.Node[], { slugs, parts }: ShelfGroup): PageT
 }
 
 /**
- * Puts the component pages on their shelves, each group a folder, after the guides. Their URLs stay
+ * Puts the component pages on a site's shelves, each group a folder, after the guides. Their URLs stay
  * under /docs/components.
  */
-export const shelvedTree = {
+export const shelved = (library: Shelf[]) => ({
   root: (node: PageTree.Root): PageTree.Root => {
     const isComponents = (child: PageTree.Node) => child.type === "folder" && child.name === "Components";
     const pages = node.children.flatMap((child) => (isComponents(child) ? (child as PageTree.Folder).children : []));
-    const shelves = SHELVES.map((shelf): PageTree.Folder => ({
+    const shelves = library.map((shelf): PageTree.Folder => ({
       type: "folder",
       name: shelf.name,
       children: shelf.groups
@@ -60,4 +60,4 @@ export const shelvedTree = {
     }));
     return { ...node, children: [...node.children.filter((child) => !isComponents(child)), ...shelves.filter((shelf) => shelf.children.length)] };
   },
-};
+});

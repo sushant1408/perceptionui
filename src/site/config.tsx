@@ -24,3 +24,9 @@ export const header: ComponentProps<typeof SiteBar> = {
     </span>
   ),
 };
+
+/** Where the 404 page sends a visitor, main button first. It always offers the home page after these. */
+export const waysBack = [
+  { label: "Browse components", href: "/components" },
+  { label: "Read the docs", href: "/docs" },
+];

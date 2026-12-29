@@ -11,7 +11,7 @@ import { LogoMark } from "@/components/brand/logo";
 import { SiteThemeSwitcher } from "@/components/site/site-theme-switcher";
 import { cn } from "@/registry/perception/lib/utils";
 import { DialogTrigger } from "@/registry/perception/ui/dialog";
-import { SOON } from "@/site/shelves";
+import { SHELVES, SOON } from "@/site/shelves";
 import { docsShelves } from "./docs-shelves";
 import { DocsStack } from "./docs-stack";
 import { toggleSlim, useSlim } from "./sidebar-slim";
@@ -27,7 +27,7 @@ export function DocsSidebar() {
   const { menuItems } = useDocsLayout();
   const { open, setOpen } = useSidebar();
   const { dialogHandle } = useSearchContext();
-  const shelves = useMemo(() => docsShelves(full, SOON), [full]);
+  const shelves = useMemo(() => docsShelves(full, SHELVES, SOON), [full]);
   const links = menuItems.flatMap((item) => ("url" in item && item.url && "text" in item ? [{ name: item.text, url: item.url, icon: item.icon }] : []));
   const slim = useSlim();
   const closer = useRef<HTMLButtonElement>(null);
