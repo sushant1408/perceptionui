@@ -37,3 +37,23 @@ export function logoSvg(colors: { front: string; back: string }, px = 100): stri
     `</svg>`
   );
 }
+
+/**
+ * The mark in one color, for places that draw every logo in their own text color, such as the shadcn
+ * registry directory. It follows the host page's `--foreground`: the front layer is solid and the back
+ * layer is soft, seen through the window. Cropped to the mark, with single-quoted attributes so the
+ * string drops into JSON as it is.
+ */
+export function oneColorLogoSvg(): string {
+  const { size, radius, back, front } = LOGO;
+  // The crop is the smallest square around both layers, plus a margin.
+  const margin = 2;
+  const origin = Math.min(back.x, back.y, front.x, front.y) - margin;
+  const side = Math.max(back.x, back.y, front.x, front.y) + size + margin - origin;
+  return (
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${origin} ${origin} ${side} ${side}' fill='var(--foreground)'>` +
+    `<rect x='${back.x}' y='${back.y}' width='${size}' height='${size}' rx='${radius}' fill-opacity='.42'/>` +
+    `<path fill-rule='evenodd' d='${frontLayerPath()}'/>` +
+    `</svg>`
+  );
+}
