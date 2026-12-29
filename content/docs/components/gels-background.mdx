@@ -1,0 +1,74 @@
+---
+title: Gels Background
+description: See-through color sheets, fanned out from a pin.
+---
+
+<ComponentPreview name="gels-background-demo" controls="gels-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/gels-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="gels-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { GelsBackground } from "@/components/ui/gels-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <GelsBackground />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+Every sheet lets the ones behind it show, so new colors appear where they overlap. You choose three colors, and the sheets between are mixed from them.
+
+`originX` and `originY` place the pin, `angle` aims the fan, and `spread` opens it: at `360` it goes all the way around.
+
+The colors are its own, so it looks the same in any theme. Each one is a prop, and takes any CSS color.
+
+It paints `backgroundColor` behind the drawing, which defaults to your theme&apos;s `--background`. On another surface, pass that surface&apos;s color.
+
+It starts smooth. Raise `grain` to cover it in film grain.
+
+It never moves, and it is drawn in CSS and SVG alone, so it works in a server component and sends no JavaScript to the browser.
+
+## Examples
+
+### Half circle
+
+Narrow sheets, opened flat along the bottom edge.
+
+<ComponentPreview name="gels-background-half" />
+
+### In a card
+
+Pass the card&apos;s color to `backgroundColor`, so the drawing fades into the card.
+
+<ComponentPreview name="gels-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/gels-background.tsx" name="GelsBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- It never moves, so there is nothing to turn off for people who ask for less motion.
+- Check your text against the part it sits on. The strongest colors are not a safe place for words.

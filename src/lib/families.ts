@@ -10,6 +10,7 @@ export const backgroundGroups: Group[] = [
   { name: "Cursor trails", line: "Something the pointer leaves behind it.", slugs: ["tiles"] },
   { name: "Textures", line: "A surface with a grain to it.", slugs: ["grain", "dither", "matrix", "engrave"] },
   { name: "Physics", line: "Things that swing, fall and push back.", slugs: ["pendulum", "charge", "harp"] },
+  { name: "Still", line: "Set once, with nothing moving.", slugs: ["dawn", "eclipse", "sweep", "slats", "arcs", "blueprint", "pinholes", "margins", "quilt", "paper", "mesh", "window", "ridges", "gels", "terrazzo", "scales", "loops", "brushed", "rosette", "wash"] },
 ].map((group) => ({ ...group, slugs: group.slugs.map((name) => `${name}-background`) }));
 
 /** Every component, by family. A test checks this covers the docs exactly, so a new component can't go missing. */
@@ -35,7 +36,7 @@ export const families: Family[] = [
   { name: "Charts", line: "Data that tells its story as it arrives.", slugs: ["chart-area", "chart-bar", "chart-composed", "chart-funnel", "chart-line", "chart-pie", "chart-radar", "chart-radial", "chart-scatter"] },
   {
     name: "Backgrounds",
-    line: "Motion that stays behind the content.",
+    line: "Light, pattern and motion that stay behind the content.",
     slugs: backgroundGroups.flatMap((group) => group.slugs),
   },
   { name: "Orbs", line: "Something to talk to, that shows it's listening.", slugs: ["pearl-orb", "ink-orb", "spool-orb", "quill-orb", "slice-orb"] },

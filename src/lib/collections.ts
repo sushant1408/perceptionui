@@ -9,7 +9,7 @@ export const COLLECTIONS: Collection[] = [
   { title: "Components", href: "/components", line: "Inputs, overlays, navigation and more.", sketch: "dialog" },
   { title: "Text animations", href: "/text-animations", line: "Text that arrives, loops and swaps.", sketch: "text" },
   { title: "Charts", href: "/charts", line: "Data that tells its story as it arrives.", sketch: "chart-bar" },
-  { title: "Backgrounds", href: "/backgrounds", line: "Motion that stays behind the content.", sketch: "waves-background" },
+  { title: "Backgrounds", href: "/backgrounds", line: "Light, pattern and motion that stay behind the content.", sketch: "waves-background" },
   { title: "Orbs", href: "/orbs", line: "Something to talk to that shows it's listening.", sketch: "pearl-orb" },
 ];
 

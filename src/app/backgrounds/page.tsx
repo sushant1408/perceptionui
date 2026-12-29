@@ -6,7 +6,7 @@ import { shareMetadata } from "@/lib/share";
 import { source } from "@/lib/source";
 
 const title = "Backgrounds";
-const description = "Every PerceptionUI animated background: shaders and canvas scenes that sit behind content, each one file with no dependencies.";
+const description = "Every PerceptionUI background: moving scenes, and still gradients, grids and textures that sit behind content, each one file with no dependencies.";
 
 export const metadata: Metadata = {
   title,
@@ -22,7 +22,7 @@ export default function BackgroundsPage() {
     <CatalogPage
       path="/backgrounds"
       title="Backgrounds"
-      intro="Animated backgrounds that sit behind your content. Each one installs as a single file with no dependencies, and every setting is a prop."
+      intro="Backgrounds that sit behind your content, moving or still. Each one installs as a single file with no dependencies, and every setting is a prop."
       entries={entries}
       groups={backgroundGroups}
       searchLabel="Search backgrounds"

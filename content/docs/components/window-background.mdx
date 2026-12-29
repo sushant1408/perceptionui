@@ -1,0 +1,74 @@
+---
+title: Window Background
+description: Late sunlight through a window, resting on a warm wall.
+---
+
+<ComponentPreview name="window-background-demo" controls="window-background" />
+
+## Installation
+
+<Tabs items={["CLI", "Manual"]}>
+<Tab value="CLI">
+
+<InstallCommand command="npx shadcn@latest add https://perceptionui.dev/r/window-background.json" />
+
+</Tab>
+<Tab value="Manual">
+
+It is one file with no dependencies beyond React and the `cn` helper. Copy it into your components folder:
+
+<ComponentSource name="window-background" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+import { WindowBackground } from "@/components/ui/window-background";
+```
+
+```tsx
+<section className="relative overflow-hidden">
+  <WindowBackground />
+  <div className="relative">Your content</div>
+</section>
+```
+
+The background fills its nearest positioned parent, so give that parent `relative`, and put your content after it with `relative` so it sits on top. It never takes a click.
+
+The light is sharp near the glass and softens the further it travels, as real sunlight does. `columns` and `rows` set the panes, `angle` how steeply the light falls, and `blur` how soft it is.
+
+`originX` moves the light across the wall. Keep your text on the wall beside it.
+
+The colors are its own, so it looks the same in any theme. Each one is a prop, and takes any CSS color.
+
+`backgroundColor` is the wall. The default warms your theme&apos;s background a little.
+
+`grain` covers it in film grain, and `0` turns that off. A little also hides the faint bands a smooth gradient can show.
+
+It never moves, and it is drawn in CSS and SVG alone, so it works in a server component and sends no JavaScript to the browser.
+
+## Examples
+
+### Moonlight
+
+A smaller window in cold light, leaning the other way.
+
+<ComponentPreview name="window-background-moonlight" />
+
+### In a card
+
+Mix the wall from the card&apos;s color.
+
+<ComponentPreview name="window-background-card" />
+
+## API reference
+
+<PropsTable path="src/registry/perception/ui/window-background.tsx" name="WindowBackgroundProps" />
+
+## Accessibility
+
+- It is decorative: it is hidden from screen readers and takes no focus or clicks.
+- It never moves, so there is nothing to turn off for people who ask for less motion.
+- Check your text against the part it sits on. The strongest colors are not a safe place for words.
