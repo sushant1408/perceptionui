@@ -185,7 +185,7 @@ function FilteredGrid({
   // An address can ask for anything. What this gallery has no control for is ignored, so nothing is
   // ever filtered without a way to undo it.
   const query = searchLabel ? filter.q : "";
-  const family = chips.find((name) => categoryOf(name) === filter.category) ?? ALL;
+  const family = chips.find((name) => categoryOf(name) === categoryOf(filter.category)) ?? ALL;
   const shown = items.filter(
     (item) => (family === ALL || item.family === family) && (!query.trim() || matches(item.entry, query)),
   );
