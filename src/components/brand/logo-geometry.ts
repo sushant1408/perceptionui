@@ -46,6 +46,7 @@ export function logoSvg(colors: { front: string; back: string }, px = 100): stri
  */
 export function oneColorLogoSvg(): string {
   const { size, radius, back, front } = LOGO;
+  // The crop is the smallest square around both layers, plus a margin.
   const margin = 2;
   const origin = Math.min(back.x, back.y, front.x, front.y) - margin;
   const side = Math.max(back.x, back.y, front.x, front.y) + size + margin - origin;

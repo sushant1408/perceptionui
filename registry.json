@@ -2038,7 +2038,7 @@
       "name": "shine-text-demo",
       "type": "registry:example",
       "title": "Shine Text demo",
-      "description": "A headline that a band of light passes over, then leaves at rest.",
+      "description": "A dimmed headline that a band of light crosses, with a pause between passes.",
       "registryDependencies": [
         "https://perceptionui.dev/r/shine-text.json"
       ],
@@ -2146,7 +2146,7 @@
       "name": "circle-text-demo",
       "type": "registry:example",
       "title": "Circle Text demo",
-      "description": "The library's name set around a slowly turning ring.",
+      "description": "The words PerceptionUI and Components set around a slowly turning ring.",
       "registryDependencies": [
         "https://perceptionui.dev/r/circle-text.json"
       ],
@@ -2503,7 +2503,7 @@
       "name": "anagram-swap-demo",
       "type": "registry:example",
       "title": "Anagram Swap demo",
-      "description": "A headline whose last word changes as its shared letters glide into the next.",
+      "description": "A headline whose last word becomes the next as the letters they share glide across.",
       "registryDependencies": [
         "https://perceptionui.dev/r/anagram-swap.json"
       ],
@@ -13379,7 +13379,7 @@
       "name": "starfield-background-demo",
       "type": "registry:example",
       "title": "Starfield Background demo",
-      "description": "A hero with stars drifting toward the viewer behind it.",
+      "description": "A hero in front of stars drifting toward the viewer.",
       "registryDependencies": [
         "https://perceptionui.dev/r/starfield-background.json",
         "https://perceptionui.dev/r/button.json"
