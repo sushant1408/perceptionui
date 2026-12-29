@@ -8,7 +8,7 @@ export const contentType = "image/png";
 export default function Image() {
   return renderCard({
     title: "Backgrounds",
-    description: "Shaders and canvas scenes that sit behind your content, each one file with every setting as a prop.",
+    description: "Moving scenes and still textures that sit behind your content, each one file with every setting as a prop.",
     address: "perceptionui.dev/backgrounds",
   });
 }
