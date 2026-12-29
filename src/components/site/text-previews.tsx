@@ -2,8 +2,6 @@
 
 import type { JSX, ReactNode } from "react";
 import { AfterglowText } from "@/registry/perception/ui/afterglow-text";
-import { AnagramSwap } from "@/registry/perception/ui/anagram-swap";
-import { AssembleText } from "@/registry/perception/ui/assemble-text";
 import { AuroraText } from "@/registry/perception/ui/aurora-text";
 import { BlindsText } from "@/registry/perception/ui/blinds-text";
 import { BlockText } from "@/registry/perception/ui/block-text";
@@ -18,26 +16,17 @@ import { CubeSwap } from "@/registry/perception/ui/cube-swap";
 import { DepthText } from "@/registry/perception/ui/depth-text";
 import { DiagonalText } from "@/registry/perception/ui/diagonal-text";
 import { DriftText } from "@/registry/perception/ui/drift-text";
-import { DustText } from "@/registry/perception/ui/dust-text";
 import { EmboldenText } from "@/registry/perception/ui/embolden-text";
-import { FlapSwap } from "@/registry/perception/ui/flap-swap";
-import { FlashlightText } from "@/registry/perception/ui/flashlight-text";
 import { FlipText } from "@/registry/perception/ui/flip-text";
 import { FocusText } from "@/registry/perception/ui/focus-text";
 import { GlitchText } from "@/registry/perception/ui/glitch-text";
-import { GrainText } from "@/registry/perception/ui/grain-text";
 import { GrowText } from "@/registry/perception/ui/grow-text";
-import { HalftoneText } from "@/registry/perception/ui/halftone-text";
 import { HalvesText } from "@/registry/perception/ui/halves-text";
 import { InkText } from "@/registry/perception/ui/ink-text";
 import { IrisText } from "@/registry/perception/ui/iris-text";
-import { LensText } from "@/registry/perception/ui/lens-text";
 import { LinesText } from "@/registry/perception/ui/lines-text";
-import { LiquidText } from "@/registry/perception/ui/liquid-text";
 import { MarkText } from "@/registry/perception/ui/mark-text";
 import { MaskText } from "@/registry/perception/ui/mask-text";
-import { MorphSwap } from "@/registry/perception/ui/morph-swap";
-import { MosaicText } from "@/registry/perception/ui/mosaic-text";
 import { Odometer } from "@/registry/perception/ui/odometer";
 import { PopText } from "@/registry/perception/ui/pop-text";
 import { RandomText } from "@/registry/perception/ui/random-text";
@@ -111,11 +100,6 @@ export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
   "blinds-text": ({ replay }) => <BlindsText key={replay} className={look}>{line}</BlindsText>,
   "block-text": ({ replay }) => <BlockText key={replay} color="var(--brand)" className={look}>{line}</BlockText>,
   "read-along-text": ({ replay }) => <ReadAlongText key={replay} className="max-w-56 text-center text-base">Every scroll and every page has something to say.</ReadAlongText>,
-  "dust-text": ({ replay }) => <DustText key={replay} className={look}>{line}</DustText>,
-  "mosaic-text": ({ replay }) => <MosaicText key={replay} className={look}>{line}</MosaicText>,
-  "halftone-text": ({ replay }) => <HalftoneText key={replay} className={look}>{line}</HalftoneText>,
-  "grain-text": ({ replay }) => <GrainText key={replay} className={look}>{line}</GrainText>,
-  "liquid-text": ({ replay }) => <LiquidText key={replay} className={look}>{line}</LiquidText>,
   "shine-text": ({ replay }) => <ShineText key={replay} className={look}>{line}</ShineText>,
   "wave-text": ({ replay }) => <WaveText key={replay} className={look}>{line}</WaveText>,
   "glitch-text": ({ replay }) => <GlitchText key={replay} className={look}>{line}</GlitchText>,
@@ -125,21 +109,15 @@ export const TEXT_PREVIEWS: Partial<Record<string, Preview>> = {
   "slot-swap": swap(SlotSwap),
   "cube-swap": swap(CubeSwap),
   "blur-swap": swap(BlurSwap),
-  "morph-swap": swap(MorphSwap),
   "cascade-swap": swap(CascadeSwap),
-  "flap-swap": swap(FlapSwap),
-  "anagram-swap": swap(AnagramSwap),
   odometer: ({ replay }) => <Odometer value={ODOMETER_VALUES[replay % ODOMETER_VALUES.length]} className="text-3xl font-semibold tracking-[-0.03em]" />,
   "count-up": ({ replay }) => <CountUp key={replay} value={12480} className="text-3xl font-semibold tracking-[-0.03em]" />,
   "weight-text": () => <WeightText className="text-2xl tracking-[-0.02em] whitespace-nowrap">{line}</WeightText>,
   "repel-text": () => <RepelText className={look}>{line}</RepelText>,
-  "lens-text": () => <LensText className={look}>{line}</LensText>,
   "tilt-text": () => <TiltText color="var(--brand)" className={look}>{line}</TiltText>,
   "roll-text": () => <RollText className={look}>{line}</RollText>,
   "cast-text": () => <CastText className={look}>{line}</CastText>,
   "underline-text": () => <UnderlineText color="var(--brand)" className={look}>{line}</UnderlineText>,
-  "flashlight-text": () => <FlashlightText className={look}>{line}</FlashlightText>,
   "scroll-reveal-text": ({ replay }) => <ScrollRevealText key={replay} as="span" className={look}>{line}</ScrollRevealText>,
   "velocity-text": ({ replay }) => <VelocityText key={replay} className={look}>{line}</VelocityText>,
-  "assemble-text": ({ replay }) => <AssembleText key={replay} className={look}>{line}</AssembleText>,
 };

@@ -54,11 +54,6 @@ const TEXT_SHOT_AT = {
   "blinds-text": 550,
   "block-text": 750,
   "read-along-text": 1500,
-  "dust-text": 900,
-  "mosaic-text": 240,
-  "halftone-text": 900,
-  "grain-text": 750,
-  "liquid-text": 500,
   "mask-text": 260,
   "converge-text": 160,
   "wipe-text": 600,
@@ -78,28 +73,17 @@ const TEXT_SHOT_AT = {
   "aurora-text": 1600,
   "drift-text": 1200,
   // Swaps: one interval, then half a swap.
-  // Morph's melt eases in, so the visual midpoint is past half its duration.
-  "morph-swap": 3000,
   "cascade-swap": 2700,
-  "flap-swap": 2580,
-  "anagram-swap": 2850,
-  "lens-text": 400,
   "roll-text": 260,
-  "flashlight-text": 600,
   "tilt-text": 700,
   "cast-text": 700,
   "underline-text": 300,
-  "assemble-text": 250,
 };
-// Scroll text sits this many pixels lower on the stage, so its trigger finds it partway through its range.
-const TEXT_LOWER = { "assemble-text": 190 };
 // What a text demo needs before it moves: a pointer over its text, or a press of its button.
 const TEXT_SETUP = {
   "weight-text": "hover",
   "repel-text": "hover",
-  "lens-text": "hover",
   "roll-text": "hover",
-  "flashlight-text": "hover",
   "tilt-text": "hover",
   "cast-text": "hover",
   "underline-text": "hover",
@@ -155,7 +139,6 @@ async function textStage(name) {
   await textPage.emulateMedia({ reducedMotion: name === "count-up" ? "no-preference" : "reduce" });
   const response = await textPage.goto(`${BASE_URL}/og/stage/${name}-demo`, { waitUntil: "networkidle" });
   if (!response?.ok()) throw new Error(`stage returned ${response?.status()}`);
-  if (TEXT_LOWER[name]) await textPage.evaluate((y) => (document.querySelector("[data-capture] > div").style.translate = `0 ${y}px`), TEXT_LOWER[name]);
   if (name === "count-up") await textPage.waitForFunction(() => document.querySelector("[data-number-value]")?.textContent !== "0");
   else await textPage.emulateMedia({ reducedMotion: "no-preference" });
   const setup = TEXT_SETUP[name];
