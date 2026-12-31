@@ -4,7 +4,7 @@ import { RotateCcw } from "lucide-react";
 import { Button } from "@/registry/perception/ui/button";
 import { ColorPicker, ColorPickerArea, ColorPickerEyeDropper, ColorPickerHue, ColorPickerInput } from "@/registry/perception/ui/color-picker";
 
-/** What a color control opens: a picker, and the way back to the theme's own color. */
+/** What a color control opens: a picker, and the way back to the theme's own color where there is one. */
 export default function ColorPanel({
   hex,
   untouched,
@@ -14,7 +14,7 @@ export default function ColorPanel({
   hex: string;
   untouched: boolean;
   onChange: (hex: string) => void;
-  onReset: () => void;
+  onReset?: () => void;
 }) {
   return (
     <ColorPicker value={hex} onValueChange={onChange} alpha={false}>
@@ -23,10 +23,12 @@ export default function ColorPanel({
       <ColorPickerInput>
         <ColorPickerEyeDropper />
       </ColorPickerInput>
-      <Button variant="ghost" size="sm" disabled={untouched} onClick={onReset}>
-        <RotateCcw aria-hidden />
-        Use theme color
-      </Button>
+      {onReset && (
+        <Button variant="ghost" size="sm" disabled={untouched} onClick={onReset}>
+          <RotateCcw aria-hidden />
+          Use theme color
+        </Button>
+      )}
     </ColorPicker>
   );
 }

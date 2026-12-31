@@ -8,7 +8,7 @@ import { useThemeHex } from "./theme-hex";
 const loadColorPanel = () => import("./color-panel");
 const ColorPanel = lazy(loadColorPanel);
 
-/** A color setting: a button with a swatch and its hex, opening the color picker. */
+/** A color setting: a button with a swatch and its hex, opening the color picker. `initial` is the theme color it can go back to, if it has one. */
 export function ColorField({
   label,
   value,
@@ -17,7 +17,7 @@ export function ColorField({
 }: {
   label: string;
   value: string;
-  initial: string;
+  initial?: string;
   onChange: (value: string) => void;
 }) {
   const id = useId();
@@ -47,7 +47,7 @@ export function ColorField({
         <PopoverContent aria-label={label} align="start" className="w-auto p-3">
           {/* Holds the picker's size while it loads, so the popup never jumps. */}
           <Suspense fallback={<div className="h-71 w-66" />}>
-            {hex ? <ColorPanel hex={hex} untouched={value === initial} onChange={onChange} onReset={() => onChange(initial)} /> : null}
+            {hex ? <ColorPanel hex={hex} untouched={value === initial} onChange={onChange} onReset={initial === undefined ? undefined : () => onChange(initial)} /> : null}
           </Suspense>
         </PopoverContent>
       </Popover>
