@@ -1564,6 +1564,14 @@ export const SKETCHES: Record<string, () => ReactNode> = {
       <div className={`absolute top-7 right-5 size-12 rounded-full bg-(--sk-3) blur-md ${hl}`} />
     </div>
   ),
+  "gradient-background": () => (
+    <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
+      <div className="absolute -top-10 -left-6 size-24 rounded-full bg-(--sk-0) blur-md" />
+      <div className="absolute -right-6 -bottom-12 size-28 rounded-full bg-(--sk-2) blur-md" />
+      <div className="absolute top-5 left-9 size-3.5 rounded-full border-2 border-(--sk-1) bg-(--sk-2)" />
+      <div className={`absolute right-10 bottom-6 size-4.5 rounded-full border-2 border-(--sk-1) bg-(--sk-3) ${hl}`} />
+    </div>
+  ),
   "window-background": () => (
     <div className={`${panel} relative h-24 w-40 overflow-hidden`}>
       <div className="absolute -top-2 right-5 grid h-28 w-20 skew-x-[-12deg] skew-y-[18deg] grid-cols-3 grid-rows-4 gap-1">

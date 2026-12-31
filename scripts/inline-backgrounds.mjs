@@ -60,6 +60,7 @@ export const BACKGROUNDS = [
   "brushed-background",
   "rosette-background",
   "wash-background",
+  "gradient-background",
 ];
 
 export const ORBS = ["pearl-orb", "ink-orb", "spool-orb", "quill-orb", "slice-orb"];

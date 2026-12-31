@@ -148,6 +148,7 @@ export const controlsLoaders: Record<string, () => Promise<ControlsDef>> = {
   "underline-text": () => import("./underline-text.controls").then((m) => m.underlineTextControls),
   "velocity-text": () => import("./velocity-text.controls").then((m) => m.velocityTextControls),
   "wash-background": () => import("./wash-background.controls").then((m) => m.washBackgroundControls),
+  "gradient-background": () => import("./gradient-background.controls").then((m) => m.gradientBackgroundControls),
   "wave-text": () => import("./wave-text.controls").then((m) => m.waveTextControls),
   "waves-background": () => import("./waves-background.controls").then((m) => m.wavesBackgroundControls),
   "weave-background": () => import("./weave-background.controls").then((m) => m.weaveBackgroundControls),
