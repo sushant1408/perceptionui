@@ -14,6 +14,7 @@ const columns = [
     title: "Product",
     links: [
       { href: "/components", label: "Components" },
+      { href: "/gradient-generator", label: "Gradient generator" },
       { href: "/docs", label: "Docs" },
       { href: "/docs/installation", label: "Installation" },
       { href: "https://pro.perceptionui.dev", label: "PerceptionUI Pro" },

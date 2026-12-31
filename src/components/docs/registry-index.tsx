@@ -737,6 +737,12 @@ export const exampleLoaders: Record<string, () => Promise<{ default: ComponentTy
   "wash-background-demo": () => import("@/registry/perception/examples/wash-background-demo"),
   "wash-background-ink": () => import("@/registry/perception/examples/wash-background-ink"),
   "wash-background-card": () => import("@/registry/perception/examples/wash-background-card"),
+  "gradient-background-demo": () => import("@/registry/perception/examples/gradient-background-demo"),
+  "gradient-background-embers": () => import("@/registry/perception/examples/gradient-background-embers"),
+  "gradient-background-linear": () => import("@/registry/perception/examples/gradient-background-linear"),
+  "gradient-background-radial": () => import("@/registry/perception/examples/gradient-background-radial"),
+  "gradient-background-conic": () => import("@/registry/perception/examples/gradient-background-conic"),
+  "gradient-background-card": () => import("@/registry/perception/examples/gradient-background-card"),
   "weight-text-demo": () => import("@/registry/perception/examples/weight-text-demo"),
   "wipe-text-demo": () => import("@/registry/perception/examples/wipe-text-demo"),
 };

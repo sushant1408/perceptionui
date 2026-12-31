@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GeneratorLink } from "@/components/gradient/generator-link";
 import { CatalogPage } from "@/components/site/catalog-page";
 import { catalogEntries, slugOf } from "@/lib/catalog";
 import { backgroundGroups, backgroundSlugs } from "@/lib/families";
@@ -25,6 +26,7 @@ export default function BackgroundsPage() {
       intro="Backgrounds that sit behind your content, moving or still. Each one installs as a single file with no dependencies, and every setting is a prop."
       entries={entries}
       groups={backgroundGroups}
+      lead={<GeneratorLink />}
       searchLabel="Search backgrounds"
       favorites
     />

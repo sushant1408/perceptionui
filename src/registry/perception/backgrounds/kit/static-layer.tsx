@@ -13,7 +13,7 @@ export function StaticLayer(props: { slot: string; className?: string; backgroun
   );
 }
 
-const NOISE = `url("data:image/svg+xml,${encodeURIComponent(
+export const NOISE = `url("data:image/svg+xml,${encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 1'/></filter><rect width='256' height='256' filter='url(#n)'/></svg>",
 )}")`;
 

@@ -15232,6 +15232,114 @@
       ]
     },
     {
+      "name": "gradient-background",
+      "type": "registry:ui",
+      "title": "Gradient Background",
+      "description": "Pools of color you place yourself, or a linear, radial or conic gradient.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/ui/gradient-background.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gradient-background-demo",
+      "type": "registry:example",
+      "title": "Gradient Background demo",
+      "description": "A hero beside four pools of color gathered on the right.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/gradient-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/gradient-background-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "gradient-background-embers",
+      "type": "registry:example",
+      "title": "Gradient Background, embers",
+      "description": "Red, orange and pale yellow glowing up from under a headline.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/gradient-background.json",
+        "https://perceptionui.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/gradient-background-embers.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "gradient-background-linear",
+      "type": "registry:example",
+      "title": "Gradient Background, linear",
+      "description": "A smooth run from navy through coral to pale gold, top to bottom.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/gradient-background.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/gradient-background-linear.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "gradient-background-radial",
+      "type": "registry:example",
+      "title": "Gradient Background, radial",
+      "description": "Pale yellow, orange and red spreading out from the bottom edge.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/gradient-background.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/gradient-background-radial.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "gradient-background-conic",
+      "type": "registry:example",
+      "title": "Gradient Background, conic",
+      "description": "Teal turning to cream around the middle, with one crisp edge.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/gradient-background.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/gradient-background-conic.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "gradient-background-card",
+      "type": "registry:example",
+      "title": "Gradient Background in a card",
+      "description": "Two pools in the corner of a card, in the card's own color.",
+      "registryDependencies": [
+        "https://perceptionui.dev/r/gradient-background.json",
+        "https://perceptionui.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/perception/examples/gradient-background-card.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "pearl-orb-demo",
       "type": "registry:example",
       "title": "Pearl Orb demo",

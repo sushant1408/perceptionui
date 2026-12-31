@@ -47,6 +47,7 @@ export const SITE_ACTIONS: SiteAction[] = [
   goTo("goto-text", "Text animations", "/text-animations", "Text that arrives, loops, swaps, counts and answers the pointer.", ["gallery", "motion"]),
   goTo("goto-charts", "Charts", "/charts", "Every chart type, and which one fits your data.", ["gallery", "graphs", "data"]),
   goTo("goto-backgrounds", "Backgrounds", "/backgrounds", "Backgrounds that sit behind your content, moving or still.", ["gallery", "motion", "shaders", "gradients", "grids", "static"]),
+  goTo("goto-gradient-generator", "Gradient generator", "/gradient-generator", "Drag colors into a background, then copy it as React or CSS.", ["tool", "maker", "mesh", "background", "css", "colors", "palette"]),
   goTo("goto-orbs", "Orbs", "/orbs", "Animated orbs for assistants, with an option to react to voice.", ["gallery", "motion", "voice", "ai"]),
   goTo("goto-utilities", "Utilities", "/utilities", "The pieces the components share, for your own work."),
   goTo("goto-favorites", "Favorites", "/favorites", "The components you saved, with one command to install them all.", ["saved", "hearts"]),
